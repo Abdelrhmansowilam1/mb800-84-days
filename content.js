@@ -2389,11 +2389,11 @@ var DAYCONTENT = {
   "sources": [
    {
     "title": "Manage users and implement security (module)",
-    "url": "https://learn.microsoft.com/en-us/training/modules/manage-users-implement-security-dynamics-365-business-central/"
+    "url": "https://learn.microsoft.com/en-us/training/modules/users-security-dynamics-365-business-central/"
    },
    {
     "title": "Set up dimensions in Business Central (module)",
-    "url": "https://learn.microsoft.com/en-us/training/modules/set-up-dimensions-dynamics-365-business-central/"
+    "url": "https://learn.microsoft.com/en-us/training/modules/dimensions-dynamics-365-business-central/"
    },
    {
     "title": "MB-800 study guide (skills measured as of 18 December 2026)",
@@ -3461,7 +3461,7 @@ var DAYCONTENT = {
   "sources": [
    {
     "title": "Configure financials in Business Central (learning path)",
-    "url": "https://learn.microsoft.com/en-us/training/paths/configure-financials-dynamics-365-business-central/"
+    "url": "https://learn.microsoft.com/en-us/training/paths/configure-financials-business-central/"
    },
    {
     "title": "MB-800 study guide (skills measured as of 18 December 2026)",

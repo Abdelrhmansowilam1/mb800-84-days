@@ -958,6 +958,118 @@
     }
 
     /* ---------- start ---------- */
+
+    /* ---------- pace to the exam date: what today owes, by exam weight ---------- */
+    var W800 = { 'Set up BC': 22.5, 'Financials': 32.5, 'Sales & purchasing': 12.5, 'Operations': 32.5, 'Context': 0, 'Review': 0, 'Exam prep': 0 };
+    var D800 = { 'Set up BC': 'Set up Business Central (20-25%)', 'Financials': 'Configure financials (30-35%)', 'Sales & purchasing': 'Configure sales and purchasing (10-15%)', 'Operations': 'Perform Business Central operations (30-35%)', 'Context': 'context, not scored on its own', 'Review': 'review day, no new weight', 'Exam prep': 'exam prep, no new weight' };
+    var W820 = { 'Setup': 12.5, 'Tables': 32.5, 'Pages': 20, 'Deploy': 12.5, 'Debug': 12.5, 'Review': 0, 'AL': 32.5, 'UI': 20, 'Reports': 32.5, 'Codeunits': 32.5, 'Events': 32.5, 'ALM': 12.5, 'Queries': 32.5, 'Security': 7.5, 'Integration': 17.5, 'Performance': 12.5, 'Testing': 12.5, 'Telemetry': 12.5, 'Design': 7.5 };
+    var D820 = { 'Setup': 'Install, develop, and deploy (10-15%)', 'Deploy': 'Install, develop, and deploy (10-15%)', 'ALM': 'Install, develop, and deploy (10-15%)', 'Tables': 'Develop objects by using AL (30-35%)', 'Codeunits': 'Develop objects by using AL (30-35%)', 'Queries': 'Develop objects by using AL (30-35%)', 'Reports': 'Develop objects by using AL (30-35%)', 'Events': 'Develop objects by using AL (30-35%)', 'Pages': 'Develop user experiences and logic (15-20%)', 'UI': 'Develop user experiences and logic (15-20%)', 'Integration': 'Integrate with other applications (15-20%)', 'Debug': 'Test and monitor AL code (10-15%)', 'Testing': 'Test and monitor AL code (10-15%)', 'Telemetry': 'Test and monitor AL code (10-15%)', 'Performance': 'Test and monitor AL code (10-15%)', 'Security': 'Design Business Central solutions (5-10%)', 'Design': 'Design Business Central solutions (5-10%)', 'AL': 'Develop objects by using AL (30-35%)', 'Review': 'review day, no new weight' };
+
+    function paceQueue() {
+        var q = [], i, d;
+        for (i = 0; i < DAYS.length; i++) {
+            d = DAYS[i];
+            if (isDone(d.n)) continue;
+            q.push({ key: 'd' + d.n, label: 'Day ' + d.n + ' \u00b7 ' + d.topic, href: '#/day/' + d.n, w: (W800[d.area] != null ? W800[d.area] : 10), dom: D800[d.area] || 'Set up Business Central (20-25%)', track: 'mb800' });
+        }
+        for (i = 0; i < TECHDAYS.length; i++) {
+            d = TECHDAYS[i];
+            if (isTDone(d.n)) continue;
+            q.push({ key: 't' + d.n, label: 'Technical day ' + d.n + ' \u00b7 ' + d.topic, href: '#/technical/' + d.n, w: 32.5, dom: 'Develop objects by using AL (30-35%)', track: 'tech' });
+        }
+        for (i = 0; i < M820.length; i++) {
+            d = M820[i];
+            if (isMDone(d.n)) continue;
+            q.push({ key: 'm' + d.n, label: 'MB-820 day ' + d.n + ' \u00b7 ' + d.topic, href: '#/mb820/' + d.n, w: (W820[d.area] != null ? W820[d.area] : 10), dom: D820[d.area] || 'Develop objects by using AL (30-35%)', track: 'mb820' });
+        }
+        return q;
+    }
+    /* a day counts as worked when it is marked done, or when the lab was ticked
+       "done by hand", or when its lab notes hold a real answer. Not the clock. */
+    function labEvidence(key) {
+        if (state.labDone && state.labDone[key]) return true;
+        var l = state.lab && state.lab[key];
+        if (!l) return false;
+        return ((l.d || '').length >= 40 || (l.u || '').length >= 20);
+    }
+    function itemDone(key) {
+        var n = parseInt(key.slice(1), 10);
+        var marked = false;
+        if (key.charAt(0) === 'd') marked = isDone(n);
+        else if (key.charAt(0) === 't') marked = isTDone(n);
+        else if (key.charAt(0) === 'm') marked = isMDone(n);
+        return marked || labEvidence(key);
+    }
+    function pacePlan() {
+        var left = daysToExam();
+        if (left === null || left < 0) return null;
+        var q = paceQueue();
+        if (!q.length) return { left: left, perDay: 0, queue: q, today: [], doneToday: 0, feasible: true, done: true };
+        var cal = Math.max(1, left + 1);
+        var perDay = Math.ceil(q.length / cal);
+        var k = dayKeyOf(new Date());
+        if (!state.planToday || state.planToday.k !== k || state.planToday.perDay !== perDay) {
+            var ids = [];
+            for (var i = 0; i < Math.min(perDay, q.length); i++) ids.push(q[i].key);
+            state.planToday = { k: k, perDay: perDay, ids: ids };
+            save();
+        }
+        var byKey = {};
+        for (var j = 0; j < q.length; j++) byKey[q[j].key] = q[j];
+        var today = [], doneToday = 0;
+        for (var m = 0; m < state.planToday.ids.length; m++) {
+            var it = byKey[state.planToday.ids[m]];
+            if (!it) continue;
+            var dn = itemDone(it.key);
+            if (dn) doneToday++;
+            today.push({ key: it.key, label: it.label, href: it.href, done: dn });
+        }
+        return { left: left, perDay: perDay, queue: q, today: today, doneToday: doneToday, feasible: perDay <= 3, done: false };
+    }
+    function priorityList(q) {
+        var buckets = {}, order = [];
+        for (var i = 0; i < q.length; i++) {
+            var it = q[i];
+            if (it.w <= 0) continue;
+            if (!buckets[it.dom]) { buckets[it.dom] = { dom: it.dom, w: it.w, n: 0, first: it }; order.push(it.dom); }
+            buckets[it.dom].n++;
+        }
+        order.sort(function (a, b) { return buckets[b].w - buckets[a].w; });
+        return order.map(function (d) { return buckets[d]; });
+    }
+    function paceBlock() {
+        var p = pacePlan();
+        if (!p) return '';
+        if (p.done) return '<section class="block paceblock"><h2>Today</h2><p class="note">Every day in the plan is marked done. Nothing is owed today \u2014 sit the mock exams again before the date.</p></section>';
+        var leftInPlan = p.queue.length;
+        var h = '<section class="block paceblock"><h2>Today</h2>' +
+            '<div class="statgrid">' +
+            '<div class="stat"><b>' + p.perDay + '</b><span>' + (p.perDay === 1 ? 'day assigned today' : 'days assigned today') + '</span></div>' +
+            '<div class="stat ok"><b>' + p.doneToday + '</b><span>of them done</span></div>' +
+            '<div class="stat warn"><b>' + Math.max(0, p.today.length - p.doneToday) + '</b><span>still to do today</span></div>' +
+            '<div class="stat"><b>' + leftInPlan + '</b><span>days left in the plan</span></div>' +
+            '</div>' +
+            '<p class="small">' + p.left + ' days to your exam, ' + leftInPlan + ' days of work left, so ' + p.perDay + ' a day. Counted from the days you marked done and the labs you ticked or wrote up, not from the clock.</p>' +
+            '<p class="small">' + esc('النهارده عليك ' + p.perDay + ' يوم، خلصت منهم ' + p.doneToday + '، وفاضلك ' + Math.max(0, p.today.length - p.doneToday) + ' النهارده.') + '</p>' +
+            '<ul class="tightlist">';
+        for (var i = 0; i < p.today.length; i++) {
+            var t = p.today[i];
+            h += '<li>' + (t.done ? '<b>done</b> \u00b7 ' : '') + '<a href="' + t.href + '">' + esc(t.label) + '</a></li>';
+        }
+        h += '</ul>';
+        if (!p.feasible) {
+            h += '<p class="note"><strong>The time is not enough for all of it.</strong> ' + leftInPlan + ' days of work in ' + p.left + ' days is ' + p.perDay + ' days a day, and a day here is written as an hour or more. Pick in this order and let the rest go.</p>' +
+                '<ul class="tightlist">';
+            var pr = priorityList(p.queue);
+            for (var j = 0; j < Math.min(4, pr.length); j++) {
+                h += '<li><strong>' + esc(pr[j].dom) + '</strong> \u2014 ' + pr[j].n + ' days left, start at <a href="' + pr[j].first.href + '">' + esc(pr[j].first.label) + '</a></li>';
+            }
+            h += '</ul>';
+        }
+        h += '</section>';
+        return h;
+    }
+
     function viewStart() {
         var last = state.last && state.last.path ? state.last : null;
         var kicker = 'Nothing started yet';
@@ -1012,6 +1124,7 @@
         var T = ensureTime();
         return '<h1>MB-800, day by day</h1>' +
             '<p class="lead">One hour a day for twelve weeks, then a second track for MB-820. Everything is in this browser.</p>' +
+            paceBlock() +
 
             mapHtml(false) +
 
