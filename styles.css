@@ -1041,3 +1041,6 @@ button:not(.primary):not(.navtab):not(.stephead):hover { border-color: var(--acc
 .smallcode { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; word-break: normal; }
 
 .syncwarn { color: #a3341f; }
+
+.syncgoogle { margin: 10px 0 0; }
+.syncgoogle #gbtn { margin: 6px 0 0; }

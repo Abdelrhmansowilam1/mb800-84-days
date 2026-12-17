@@ -395,6 +395,22 @@
         if (!st) { st = state.picks[id] = {}; }
         return st;
     }
+
+    /* Marking a question is study time as well: a minute of work per question,
+       credited to today and to the day the question belongs to. */
+    function creditQuestionTime(id) {
+        var t = ensureTime();
+        var SEC = 60;
+        t.total += SEC;
+        t.byDate[dateKey(new Date())] = (t.byDate[dateKey(new Date())] || 0) + SEC;
+        var dayId = String(id || '').split('-')[0];
+        var n = parseInt(dayId.slice(1), 10);
+        if (dayId.charAt(0) === 'd') t.byDay[n] = (t.byDay[n] || 0) + SEC;
+        else if (dayId.charAt(0) === 'm') t.byM820[dayId] = (t.byM820[dayId] || 0) + SEC;
+        else t.byTechDay[dayId] = (t.byTechDay[dayId] || 0) + SEC;
+        updateClock();
+    }
+
     function autoGrade(item, id) {
         var st = autoPick(id);
         var sel = st.sel || [];
@@ -425,8 +441,10 @@
             else if (right > 0) value = 'partly';
             else value = 'missed';
         }
+        var firstMark = !state.marks[id];
         state.marks[id] = value;
         state.marksAt[id] = Date.now();
+        if (firstMark) creditQuestionTime(id);
         save();
         autoRefresh(id, value);
     }
@@ -741,6 +759,15 @@
     }
     function syncBlock() {
         if (!window.SYNC) return '';
+        setTimeout(function () {
+            if (window.SYNC && SYNC.googleConfig && document.getElementById('gbtn')) {
+                SYNC.googleConfig(function (id) {
+                    if (id && SYNC.googleInit) { SYNC.googleInit(id); return; }
+                    var g = document.querySelector('.syncgoogle');
+                    if (g) g.style.display = 'none';
+                });
+            }
+        }, 0);
         return '<section class="block syncblock"><h2>Sync across devices</h2>' + SYNC.view() + '</section>';
     }
 

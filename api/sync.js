@@ -5,6 +5,48 @@
    (about 1.1e12 combinations) and never expires. */
 
 const HASH = 'mb800:progress';
+const CERTS = 'https://www.googleapis.com/oauth2/v3/certs';
+let certs = { at: 0, keys: [] };
+
+function b64url(v) {
+  return Buffer.from(String(v).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+}
+async function googleKeys() {
+  if (certs.keys.length && Date.now() - certs.at < 3600 * 1000) return certs.keys;
+  const r = await fetch(CERTS);
+  if (!r.ok) throw new Error('certs ' + r.status);
+  const j = await r.json();
+  certs = { at: Date.now(), keys: j.keys || [] };
+  return certs.keys;
+}
+/* Verifies a Google ID token against Google's own keys. No secret involved:
+   the token is signed by Google, and we check the signature, the audience
+   (our client id), the issuer and the expiry. */
+async function verifyGoogle(idToken) {
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  if (!clientId) return null;
+  const parts = String(idToken || '').split('.');
+  if (parts.length !== 3) return null;
+  let head, body;
+  try {
+    head = JSON.parse(b64url(parts[0]).toString('utf8'));
+    body = JSON.parse(b64url(parts[1]).toString('utf8'));
+  } catch (e) { return null; }
+  if (head.alg !== 'RS256' || !head.kid) return null;
+  const keys = await googleKeys();
+  const jwk = keys.find(k => k.kid === head.kid);
+  if (!jwk) return null;
+  const crypto = require('crypto');
+  const key = crypto.createPublicKey({ key: jwk, format: 'jwk' });
+  const ok = crypto.createVerify('RSA-SHA256').update(parts[0] + '.' + parts[1]).verify(key, b64url(parts[2]));
+  if (!ok) return null;
+  const now = Date.now() / 1000;
+  if (!body.exp || body.exp < now - 60) return null;
+  if (body.aud !== clientId) return null;
+  if (body.iss !== 'accounts.google.com' && body.iss !== 'https://accounts.google.com') return null;
+  if (!body.sub) return null;
+  return body;
+}
 const MAX = 400 * 1024;
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -145,6 +187,10 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (!conf()) { res.status(503).json({ error: 'not_configured' }); return; }
   try {
+    if (req.method === 'GET' && req.query && req.query.config) {
+      res.status(200).json({ google_client_id: process.env.GOOGLE_CLIENT_ID || null });
+      return;
+    }
     if (req.method === 'GET') {
       const code = normCode((req.query && req.query.code) || '');
       if (!code) { res.status(400).json({ error: 'bad_code' }); return; }
@@ -160,6 +206,17 @@ module.exports = async function handler(req, res) {
         res.status(400).json({ error: 'bad_body' }); return;
       }
       if (JSON.stringify(body.snapshot).length > MAX) { res.status(413).json({ error: 'too_big' }); return; }
+      if (body.idToken) {
+        const who = await verifyGoogle(body.idToken);
+        if (!who) { res.status(401).json({ error: 'bad_google_token' }); return; }
+        const gkey = 'g:' + who.sub;
+        const graw = await redis(['HGET', HASH, gkey]);
+        const gold = graw ? JSON.parse(graw) : null;
+        const gmerged = merge(gold, body.snapshot);
+        await redis(['HSET', HASH, gkey, JSON.stringify(gmerged)]);
+        res.status(200).json({ google: true, sub: who.sub, email: who.email || null, snapshot: gmerged, created: !gold });
+        return;
+      }
       let code = normCode(body.code);
       if (!code) { code = newCode(); }
       const raw = await redis(['HGET', HASH, code]);

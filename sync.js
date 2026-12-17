@@ -4,7 +4,7 @@
 (function () {
     'use strict';
     var KEY = 'mb800.sync.v1';
-    var st = { code: '', last: '', busy: false, error: null, info: '', at: 0, pending: '' };
+    var st = { code: '', last: '', busy: false, error: null, info: '', at: 0, pending: '', g: null, gEmail: '' };
     var getState = null, applyState = null, rerender = null, timer = null;
 
     function normCode(v) {
@@ -36,7 +36,66 @@
         } catch (e) {}
     }
     function save() {
-        try { localStorage.setItem(KEY, JSON.stringify({ code: st.code, at: st.at })); } catch (e) {}
+        try { localStorage.setItem(KEY, JSON.stringify({ code: st.code, at: st.at, g: st.g, gEmail: st.gEmail })); } catch (e) {}
+    }
+    function googleUsable() {
+        if (!st.g) return false;
+        try {
+            var p = JSON.parse(atob(String(st.g).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            return p && p.exp && p.exp * 1000 > Date.now() + 60000;
+        } catch (e) { return false; }
+    }
+    function googlePush() {
+        if (!googleUsable()) return Promise.resolve(false);
+        var snap = snapshot();
+        st.busy = true; if (rerender) rerender();
+        return fetch('/api/sync', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ idToken: st.g, snapshot: snap })
+        }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+          .then(function (j) {
+              st.last = JSON.stringify(j.snapshot.data);
+              st.gEmail = j.email || st.gEmail;
+              st.at = Date.now(); st.error = null;
+              st.info = 'Saved to your Google account';
+              if (applyState && j.snapshot && j.snapshot.data) applyState(j.snapshot.data);
+              save();
+              return true;
+          })
+          .catch(function (e) { st.error = String((e && e.message) || e).slice(0, 60); return false; })
+          .then(function (ok) { st.busy = false; if (rerender) rerender(); return ok; });
+    }
+    function googleCredential(resp) {
+        st.g = resp && resp.credential ? resp.credential : '';
+        try {
+            var p = JSON.parse(atob(String(st.g).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+            st.gEmail = p.email || '';
+        } catch (e) { st.gEmail = ''; }
+        save();
+        googlePush();
+    }
+    function googleInit(clientId) {
+        if (!clientId || window.__gInit) return;
+        window.__gInit = true;
+        var sc = document.createElement('script');
+        sc.src = 'https://accounts.google.com/gsi/client';
+        sc.async = true;
+        sc.onload = function () {
+            try {
+                google.accounts.id.initialize({ client_id: clientId, callback: googleCredential, auto_select: false, ux_mode: 'popup' });
+                var box = document.getElementById('gbtn');
+                if (box) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+            } catch (e) { st.error = 'Google is not available right now.'; if (rerender) rerender(); }
+        };
+        sc.onerror = function () { st.error = 'Google is not available right now.'; if (rerender) rerender(); };
+        document.head.appendChild(sc);
+    }
+    var gCfg = null;
+    function googleConfig(cb) {
+        if (gCfg !== null) { cb(gCfg); return; }
+        fetch('/api/sync?config=1').then(function (r) { return r.json(); })
+            .then(function (j) { gCfg = j && j.google_client_id ? j.google_client_id : ''; cb(gCfg); })
+            .catch(function () { cb(''); });
     }
     function snapshot() {
         var s = getState() || {};
@@ -59,6 +118,7 @@
     }
     function push(silent) {
         if (!getState) return Promise.resolve();
+        if (googleUsable()) return googlePush();
         var snap = snapshot();
         var sig = JSON.stringify(snap.data);
         if (sig === st.last && silent) return Promise.resolve();
@@ -121,6 +181,8 @@
             }
             /* first visit: the server mints the code, we just store it */
             if (!st.code) push(true);
+            if (googleUsable()) googlePush();
+            else googleConfig(function (id) { if (id) googleInit(id); });
         },
         pending: function () { return st.pending; },
         resolvePending: function (open) {
@@ -131,6 +193,9 @@
             return Promise.resolve();
         },
         error: function () { return st.error || ''; },
+        googleInit: googleInit,
+        googleConfig: googleConfig,
+        googleSignedIn: function () { return googleUsable(); },
         link: myLink,
         code: function () { return st.code; },
         debug: function () { return { code: st.code, busy: st.busy, last: String(st.last).slice(0, 40), err: st.error }; },
@@ -154,6 +219,11 @@
                 '<span class="small">' + (st.busy ? 'Syncing\u2026' : (st.error ? 'Not synced: ' + esc(st.error) : (st.info || 'Ready'))) + '</span></div>' +
                 '<p class="small">Save this link on any device and it opens already synced: <code class="smallcode">' + esc(myLink()) + '</code></p>' +
                 '<p class="small">The code alone works too. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
+                '<div class="syncgoogle">' +
+                (st.gEmail && googleUsable()
+                    ? '<p class="small">Signed in with Google as <strong>' + esc(st.gEmail) + '</strong>. Your progress is saved to that account, so any device you sign in on has it.</p>'
+                    : '<p class="small">Or keep it with your Google account: sign in once and every device that signs in with it has your progress.</p><div id="gbtn"></div>') +
+                '</div>' +
                 '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="Use a different code" aria-label="Another sync code">' +
                 '<button type="button" data-syncrestore="1">Switch to it</button></div>' +
                 '<p class="small">The name and the code travel together, so the same row on the board follows you from device to device.</p>';
