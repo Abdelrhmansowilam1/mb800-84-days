@@ -80,11 +80,28 @@
             st.error = String((e && e.message) || e).slice(0, 60);
         }).then(function () { st.busy = false; if (rerender) rerender(); });
     }
+    function fetchRemote(code) {
+        return fetch('/api/sync?code=' + encodeURIComponent(code)).then(function (r) {
+            if (r.status === 404) return { found: false };
+            if (!r.ok) throw new Error('http ' + r.status);
+            return r.json().then(function (j) { return { found: true, snapshot: j.snapshot }; });
+        });
+    }
+    /* Adopt a code that already has something saved on the server. A code
+       nobody has used is not adopted: the server would happily create an empty
+       record and the person would think their progress was gone. */
     function restore(code) {
         var c = normCode(code);
         if (!c) { st.error = 'A code is at least 8 characters.'; if (rerender) rerender(); return Promise.resolve(false); }
-        st.code = c; save(); st.last = '';
-        return push(false).then(function () { return !st.error; });
+        return fetchRemote(c).then(function (res) {
+            if (!res.found) { st.error = 'That code has nothing saved yet.'; if (rerender) rerender(); return false; }
+            st.code = c; save(); st.last = '';
+            return push(false).then(function () { return !st.error; });
+        }).catch(function (e) {
+            st.error = String((e && e.message) || e).slice(0, 60);
+            if (rerender) rerender();
+            return false;
+        });
     }
     function autoSync() {
         if (!st.code) return;
@@ -97,7 +114,7 @@
             var k = linkCode();
             if (k) {
                 cleanUrl();
-                if (!st.code) { st.code = k; save(); push(true); }
+                if (!st.code) { restore(k); }
                 else if (st.code === k) { push(true); }
                 else { st.pending = k; if (rerender) rerender(); }
                 return;
@@ -109,10 +126,11 @@
         resolvePending: function (open) {
             var k = st.pending;
             st.pending = '';
-            if (open && k) { st.code = k; save(); st.last = ''; return push(false).then(function () { if (rerender) rerender(); }); }
+            if (open && k) { return restore(k).then(function () { if (rerender) rerender(); }); }
             if (rerender) rerender();
             return Promise.resolve();
         },
+        error: function () { return st.error || ''; },
         link: myLink,
         code: function () { return st.code; },
         debug: function () { return { code: st.code, busy: st.busy, last: String(st.last).slice(0, 40), err: st.error }; },
@@ -121,7 +139,8 @@
         auto: autoSync,
         view: function () {
             if (!st.code) {
-                return '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
+                return (st.error ? '<p class="small syncwarn">' + esc(st.error) + '</p>' : '') +
+                    '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
                     '<button type="button" class="primary" data-syncrestore="1">Restore my progress</button></div>' +
                     '<p class="small">Got a code from another device? Type it here and everything you did there comes down to this one.</p>';
             }

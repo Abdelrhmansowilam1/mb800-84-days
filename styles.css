@@ -1039,3 +1039,5 @@ button:not(.primary):not(.navtab):not(.stephead):hover { border-color: var(--acc
 .syncprompt p { margin: 0 0 12px; }
 .syncprompt h2 { margin-bottom: 6px; }
 .smallcode { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; word-break: normal; }
+
+.syncwarn { color: #a3341f; }

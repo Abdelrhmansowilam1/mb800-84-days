@@ -2594,7 +2594,7 @@
             var cv = sc ? sc.value : '';
             SYNC.restore(cv).then(function (ok) {
                 render();
-                toast(ok ? 'Progress brought over.' : 'That code did not work.');
+                toast(ok ? 'Progress brought over.' : (SYNC.error() || 'That code did not work.'));
             });
             return;
         }
@@ -2606,7 +2606,7 @@
             return;
         }
         if (t.getAttribute('data-syncopen') !== null && window.SYNC) {
-            SYNC.resolvePending(true).then(function () { render(); toast('Progress brought over.'); });
+            SYNC.resolvePending(true).then(function () { render(); toast(SYNC.error() ? SYNC.error() : 'Progress brought over.'); });
             return;
         }
         if (t.getAttribute('data-synckeep') !== null && window.SYNC) {
