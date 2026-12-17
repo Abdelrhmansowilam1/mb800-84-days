@@ -178,9 +178,10 @@ function merge(oldS, newS) {
       musts: Object.assign({}, o.musts || {}, n.musts || {}),
       open: Object.assign({}, o.open || {}, n.open || {}),
       seen: Object.assign({}, o.seen || {}, n.seen || {}),
-      lbId: o.lbId || n.lbId || null,
-      lbName: (newerName.lbName || o.lbName || n.lbName || null),
-      lbTrack: (newerName.lbTrack || o.lbTrack || n.lbTrack || null),
+      /* someone pressed "leave the board": that beats any name still lying around */
+      lbId: (n.lbLeft === true) ? null : (o.lbId || n.lbId || null),
+      lbName: (n.lbLeft === true) ? null : (newerName.lbName || o.lbName || n.lbName || null),
+      lbTrack: (n.lbLeft === true) ? null : (newerName.lbTrack || o.lbTrack || n.lbTrack || null),
       lbWatch: lbWatch,
       nameAt: nameAt || null,
       examDate: newerExam.examDate || null,

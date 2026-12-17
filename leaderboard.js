@@ -195,9 +195,11 @@
             if (bannerRef) bannerRef();
         },
         name: function () { return state.name; },
+        left: function () { return !!state.left; },
         id: function () { return state.id; },
         track: function () { return state.track; },
         applyRemote: function (name, track, id) {
+            if (state.left) name = '';
             var changed = false;
             if (id && id !== state.id) { state.id = id; changed = true; }
             if (name && name !== state.name) { state.name = name; changed = true; }
@@ -209,7 +211,26 @@
         },
         hasName: function () { return !!state.name; },
         asked: function () { return state.asked; },
-        set: function (name, track) { state.name = name; state.track = track; state.asked = true; save(); state.last = ''; return push().then(fetchRows); },
+        set: function (name, track) { state.name = name; state.track = track; state.asked = true; state.left = false; save(); state.last = ''; return push().then(fetchRows); },
+        /* take your own row off the board: delete it on the server and forget the name here,
+           so the next visit does not put it back */
+        leave: function () {
+            var id = state.id;
+            state.name = ''; state.asked = false; state.left = true; state.last = '';
+            state.watch = { me: null, above: [], seen: {}, pending: [] };
+            save();
+            return fetch('/api/leaderboard', {
+                method: 'DELETE', headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ id: id })
+            }).then(function (r) {
+                if (!r.ok) throw new Error('http ' + r.status);
+                return r.json();
+            }).then(function (j) {
+                state.rows = j.rows || [];
+                if (renderRef) renderRef();
+                return true;
+            }).catch(function () { if (renderRef) renderRef(); return false; });
+        },
         setTrack: function (track) { state.track = track; save(); state.last = ''; return push().then(fetchRows); },
         sync: syncSoon,
         refresh: fetchRows,
@@ -241,8 +262,10 @@
                 '<select id="lbtrack"><option value="mb800"' + (t === 'mb800' ? ' selected' : '') + '>MB-800 functional</option>' +
                 '<option value="tech"' + (t === 'tech' ? ' selected' : '') + '>Technical (AL)</option>' +
                 '<option value="mb820"' + (t === 'mb820' ? ' selected' : '') + '>MB-820 developer</option></select>' +
-                '<button type="button" class="primary" data-lbsave="1">' + (state.name ? 'Save' : 'Join the board') + '</button></div>' +
-                '<p class="small">Your name, your track, days finished, labs done by hand and your streak. Nothing else, no account, no email.</p>';
+                '<button type="button" class="primary" data-lbsave="1">' + (state.name ? 'Save' : 'Join the board') + '</button>' +
+                (state.name ? '<button type="button" class="ghostbtn" data-lbleave="1">Leave the board</button>' : '') + '</div>' +
+                '<p class="small">Your name, your track, days finished, labs done by hand and your streak. Nothing else, no account, no email.' +
+                (state.name ? ' Leaving the board deletes your row and clears the name from this device.' : '') + '</p>';
         }
     };
     function trackLabel(t) { return t === 'tech' ? 'Technical' : (t === 'mb820' ? 'MB-820' : 'MB-800'); }

@@ -2343,7 +2343,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-lbleave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2673,6 +2673,17 @@
             return;
         }
         if (t.getAttribute('data-lbdismiss') !== null && window.LB) { LB.dismiss(); return; }
+        if (t.getAttribute('data-lbleave') !== null && window.LB) {
+            if (!window.confirm('Remove your row from the board? Your progress stays on this device.')) return;
+            var keepY = window.scrollY || 0;
+            LB.leave().then(function (ok) {
+                if (window.SYNC) SYNC.push(false);
+                toast(ok ? 'You are off the board.' : 'Could not reach the board. Try again.');
+                render();
+                if (window.scrollY !== keepY) window.scrollTo(0, keepY);
+            });
+            return;
+        }
         if (t.getAttribute('data-lbsave') !== null && window.LB) {
             var nm = el('lbname'), tr = el('lbtrack');
             var nmv = nm ? nm.value.trim().slice(0, 24) : '';
@@ -2817,8 +2828,8 @@
     }
 
     var pendingScroll = null;
-    /* every page opens at the top: no restored scroll, no animation, and a second pass after the new page has laid out */
-    function scrollPageTop(hard) {
+    /* One jump to the top, once, when the route changes. Nothing scrolls after that. */
+    function jumpToTop() {
         var de = document.documentElement;
         var prev = de.style.scrollBehavior;
         de.style.scrollBehavior = 'auto';
@@ -2826,17 +2837,15 @@
         if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
         if (document.body) document.body.scrollTop = 0;
         de.style.scrollBehavior = prev;
-        if (!hard) return;
-        var again = function () {
-            if (window.scrollY === 0) return;
-            var p = de.style.scrollBehavior;
-            de.style.scrollBehavior = 'auto';
-            window.scrollTo(0, 0);
-            de.style.scrollBehavior = p;
-        };
-        if (window.requestAnimationFrame) requestAnimationFrame(again);
-        setTimeout(again, 90);
-        setTimeout(again, 320);
+    }
+    /* A re-render on the same page (sync reply, board refresh, clock) must not move the reader. */
+    function restoreScroll(y) {
+        if (!y) { jumpToTop(); return; }
+        var de = document.documentElement;
+        var prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+        de.style.scrollBehavior = prev;
     }
     function recordPlace() {
         var path = currentPath();
@@ -2934,7 +2943,12 @@
     function render() {
         var path = currentPath();
         var routeChanged = (path !== lastRenderedPath);
+        var keepY = routeChanged ? 0 : (window.scrollY || 0);
         lastRenderedPath = path;
+        if (routeChanged) {
+            if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
+            jumpToTop();
+        }
         var old = document.querySelector('.celebrate');
         if (old && old.parentNode) old.parentNode.removeChild(old);
         recordPlace();
@@ -2966,8 +2980,7 @@
             pendingScroll = null;
             if (target) { target.scrollIntoView({ block: 'start' }); return; }
         }
-        if (routeChanged && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
-        scrollPageTop(routeChanged);
+        if (!routeChanged && window.scrollY !== keepY) restoreScroll(keepY);
         paintBanner();
         if (window.LB) {
             if (path === '/leaderboard') { if (LB.opened) LB.opened(); LB.refresh(); }

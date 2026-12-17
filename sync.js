@@ -126,6 +126,7 @@
                 examDate: s.examDate || null, examDateAt: s.examDateAt || null, examAsked: !!s.examAsked,
                 lbId: (window.LB && LB.id ? LB.id() : null),
                 lbName: (window.LB && LB.name ? (LB.name() || null) : null),
+                lbLeft: !!(window.LB && LB.left && LB.left()),
                 lbTrack: (window.LB && LB.track ? LB.track() : null),
                 lbWatch: (window.LB && LB.watchSnapshot ? LB.watchSnapshot() : null),
                 nameAt: s.nameAt || null,
