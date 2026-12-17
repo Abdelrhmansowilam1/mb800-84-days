@@ -1031,3 +1031,11 @@ button:not(.primary):not(.navtab):not(.stephead):hover { border-color: var(--acc
   font-size: 15px; line-height: 1.2; height: auto; color: var(--ink);
 }
 .syncblock .synccode { letter-spacing: 0.12em; }
+.syncprompt {
+  background: var(--card); border: 1px solid var(--accent); border-radius: 14px;
+  padding: 16px 18px; margin: 0 0 22px;
+}
+.syncprompt h2 { font-size: 19px; line-height: 26px; }
+.syncprompt p { margin: 0 0 12px; }
+.syncprompt h2 { margin-bottom: 6px; }
+.smallcode { font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; word-break: normal; }

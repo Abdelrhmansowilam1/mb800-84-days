@@ -4,9 +4,31 @@
 (function () {
     'use strict';
     var KEY = 'mb800.sync.v1';
-    var st = { code: '', last: '', busy: false, error: null, info: '', at: 0 };
+    var st = { code: '', last: '', busy: false, error: null, info: '', at: 0, pending: '' };
     var getState = null, applyState = null, rerender = null, timer = null;
 
+    function normCode(v) {
+        var c = String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+        return c.length >= 8 && c.length <= 24 ? c : '';
+    }
+    function linkCode() {
+        try {
+            var u = new URL(location.href);
+            return normCode(u.searchParams.get('k') || u.searchParams.get('code') || '');
+        } catch (e) { return ''; }
+    }
+    function cleanUrl() {
+        try {
+            var u = new URL(location.href);
+            if (u.searchParams.has('k') || u.searchParams.has('code')) {
+                u.searchParams.delete('k');
+                u.searchParams.delete('code');
+                var q = u.searchParams.toString();
+                history.replaceState(null, '', u.pathname + (q ? '?' + q : '') + u.hash);
+            }
+        } catch (e) {}
+    }
+    function myLink() { return location.origin + '/?k=' + st.code; }
     function load() {
         try {
             var raw = localStorage.getItem(KEY);
@@ -59,8 +81,8 @@
         }).then(function () { st.busy = false; if (rerender) rerender(); });
     }
     function restore(code) {
-        var c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (c.length < 8) { st.error = 'A code is at least 8 characters.'; if (rerender) rerender(); return Promise.resolve(false); }
+        var c = normCode(code);
+        if (!c) { st.error = 'A code is at least 8 characters.'; if (rerender) rerender(); return Promise.resolve(false); }
         st.code = c; save(); st.last = '';
         return push(false).then(function () { return !st.error; });
     }
@@ -72,9 +94,26 @@
     window.SYNC = {
         boot: function (g, a, r) {
             load(); getState = g; applyState = a; rerender = r;
+            var k = linkCode();
+            if (k) {
+                cleanUrl();
+                if (!st.code) { st.code = k; save(); push(true); }
+                else if (st.code === k) { push(true); }
+                else { st.pending = k; if (rerender) rerender(); }
+                return;
+            }
             /* first visit: the server mints the code, we just store it */
             if (!st.code) push(true);
         },
+        pending: function () { return st.pending; },
+        resolvePending: function (open) {
+            var k = st.pending;
+            st.pending = '';
+            if (open && k) { st.code = k; save(); st.last = ''; return push(false).then(function () { if (rerender) rerender(); }); }
+            if (rerender) rerender();
+            return Promise.resolve();
+        },
+        link: myLink,
         code: function () { return st.code; },
         debug: function () { return { code: st.code, busy: st.busy, last: String(st.last).slice(0, 40), err: st.error }; },
         push: push,
@@ -92,8 +131,10 @@
                 '<button type="button" data-syncname="1">Save the name</button></div>' +
                 '<div class="syncrow"><code class="synccode" id="synccodeval">' + st.code + '</code>' +
                 '<button type="button" data-synccopy="1">Copy the code</button>' +
+                '<button type="button" class="primary" data-synclink="1">Copy my link</button>' +
                 '<span class="small">' + (st.busy ? 'Syncing\u2026' : (st.error ? 'Not synced: ' + esc(st.error) : (st.info || 'Ready'))) + '</span></div>' +
-                '<p class="small">Type this code on another device to bring your progress there. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
+                '<p class="small">Save this link on any device and it opens already synced: <code class="smallcode">' + esc(myLink()) + '</code></p>' +
+                '<p class="small">The code alone works too. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
                 '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="Use a different code" aria-label="Another sync code">' +
                 '<button type="button" data-syncrestore="1">Switch to it</button></div>' +
                 '<p class="small">The name and the code travel together, so the same row on the board follows you from device to device.</p>';

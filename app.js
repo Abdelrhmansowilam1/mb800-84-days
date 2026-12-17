@@ -731,6 +731,14 @@
         save(); flushSave();
         if (window.LB && LB.applyRemote && (d.lbName || d.lbTrack || d.lbId)) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
     }
+    function syncPromptBlock() {
+        var k = SYNC.pending();
+        return '<section class="block syncprompt"><h2>Open the progress behind code ' + esc(k) + '?</h2>' +
+            '<p>This device already has its own progress saved' + (SYNC.code() ? ' (code ' + esc(SYNC.code()) + ')' : '') + '. ' +
+            'Opening the other one brings what is saved there onto this device, and keeps the newer version of each item.</p>' +
+            '<div class="row"><button type="button" class="primary" data-syncopen="1">Open it</button>' +
+            '<button type="button" data-synckeep="1">Keep mine</button></div></section>';
+    }
     function syncBlock() {
         if (!window.SYNC) return '';
         return '<section class="block syncblock"><h2>Sync across devices</h2>' + SYNC.view() + '</section>';
@@ -2284,7 +2292,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-syncrestore],[data-synccopy],[data-syncname],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2590,6 +2598,21 @@
             });
             return;
         }
+        if (t.getAttribute('data-synclink') !== null && window.SYNC) {
+            var lnk = SYNC.link();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lnk).then(function () { toast('Link copied.'); }, function () { toast('Copy it by hand: ' + lnk); });
+            } else { toast('Your link: ' + lnk); }
+            return;
+        }
+        if (t.getAttribute('data-syncopen') !== null && window.SYNC) {
+            SYNC.resolvePending(true).then(function () { render(); toast('Progress brought over.'); });
+            return;
+        }
+        if (t.getAttribute('data-synckeep') !== null && window.SYNC) {
+            SYNC.resolvePending(false).then(function () { render(); toast('Kept this device as it is.'); });
+            return;
+        }
         if (t.getAttribute('data-synccopy') !== null && window.SYNC) {
             var codeEl = el('synccodeval');
             var codeTxt = codeEl ? codeEl.innerText : SYNC.code();
@@ -2872,6 +2895,9 @@
         if (window.LB) {
             if (path === '/leaderboard') LB.refresh();
             LB.sync();
+        }
+        if (window.SYNC && SYNC.pending && SYNC.pending() && app) {
+            app.insertAdjacentHTML('afterbegin', syncPromptBlock());
         }
         if (window.SYNC) SYNC.auto();
     }
