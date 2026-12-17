@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · BC study</title>
+<meta name="description" content="What the BC study site keeps in your browser, what leaves it, and how to remove it.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="stylesheet" href="styles.css?v=34">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brandrow"><a class="brand" href="/"><img class="brandmark" src="logo.svg" alt="" width="26" height="26">BC study · MB-800 + MB-820</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Privacy</h1>
+  <p class="meta">Last updated 17 December 2026</p>
+
+  <section class="block">
+    <h2>What stays in your browser</h2>
+    <p>Your progress, answers, marks, the days you finished, your lab notes and your exam date are stored in this browser's local storage. They are not sent anywhere unless one of the two cases below applies.</p>
+  </section>
+
+  <section class="block">
+    <h2>What leaves the browser, and only if you choose it</h2>
+    <p><strong>Cross-device sync.</strong> If you use a sync code or sign in with Google, the same progress snapshot is stored on our database (Upstash Redis) so another device can read it: the days finished, the questions you marked, your lab notes, your exam date and your time counter. The sync code is a random 8-character code that is not a password.</p>
+    <p><strong>The leaderboard.</strong> If you put a name on the board, the site publishes exactly these fields: the name you type, your track, the number of days finished, the labs you marked as done by hand, your streak and your points. Nothing else. You can delete your row at any time from the board page.</p>
+    <p><strong>Sign in with Google.</strong> If you sign in with Google, Google gives this site your name, your email address and your profile picture, and a signed token that proves the sign-in. The site uses the token to verify the sign-in with Google, stores your progress under your Google account, and shows your email on your report page. The site never receives your Google password.</p>
+  </section>
+
+  <section class="block">
+    <h2>What this site does not do</h2>
+    <p>No advertising. No analytics or tracking pixels. No selling or sharing of personal data with third parties. No account is needed to use any part of the study material.</p>
+  </section>
+
+  <section class="block">
+    <h2>Removing your data</h2>
+    <p>Clearing this site's data in your browser removes everything stored on this device. To remove a leaderboard row, use the delete action on the board page. To have a synced copy removed from our database, write to <a href="mailto:abdelrhmansowilam@gmail.com">abdelrhmansowilam@gmail.com</a> from the address you used, or with the sync code shown on your report page.</p>
+  </section>
+
+  <p class="small"><a href="/terms.html">Terms of use</a> · <a href="/">Back to the site</a></p>
+</main>
+</body>
+</html>
