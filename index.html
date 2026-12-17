@@ -8,17 +8,18 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f6f5c">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <div class="brandrow"><a class="brand" href="#/"><img class="brandmark" src="logo.svg" alt="" width="26" height="26">BC study · MB-800 + MB-820</a><span class="clockwrap"><button class="pausebtn" id="pausebtn" type="button" aria-pressed="false">Pause</button><span class="clock" id="clock">0m today</span></span></div>
+    <div class="brandrow"><a class="brand" href="#/"><img class="brandmark" src="logo.svg" alt="" width="26" height="26">BC study · MB-800 + MB-820</a><span class="clockwrap"><span class="examchip" id="examchip" hidden></span><button class="pausebtn" id="pausebtn" type="button" aria-pressed="false">Pause</button><span class="clock" id="clock">0m today</span></span></div>
     <nav id="nav" aria-label="Sections"></nav>
     <div id="navpanel" class="navpanel"></div>
     <div class="pbar" aria-hidden="true"><span id="pbarfill"></span></div>
   </div>
 </header>
+<div class="examprompt" id="examprompt" hidden></div>
 <main id="app" class="wrap"></main>
 <footer class="wrap foot">
   <p>Built from version 3 of the 84-day roadmap. Exam facts from Microsoft's study guide and certification page, read 17 December 2026. Every Microsoft Learn link was resolved against Microsoft's own table of contents and fetched before it was used.</p>
@@ -37,6 +38,6 @@
 <script src="why820ext.js?v=1"></script>
 <script src="content.js?v=42"></script>
 <script src="labs.js?v=1"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

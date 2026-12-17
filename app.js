@@ -46,7 +46,7 @@
     }
 
     var KEY = 'mb800.v1';
-    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {} };
+    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examAsked: false, firstSeen: null, lastSeen: null };
 
     function load() {
         try {
@@ -70,6 +70,10 @@
                 state.paused = !!parsed.paused;
                 state.picks = parsed.picks || {};
                 state.labDone = parsed.labDone || {};
+                state.examDate = parsed.examDate || null;
+                state.examAsked = !!parsed.examAsked;
+                state.firstSeen = parsed.firstSeen || null;
+                state.lastSeen = parsed.lastSeen || null;
             }
         } catch (e) { /* storage unavailable: keep working in memory */ }
     }
@@ -122,7 +126,7 @@
         { key: 'mocks', label: 'Mocks', sep: true, items: [
             ['#/mock', 'MB-800 mock exam', '50 questions, 100 minutes', 'M8'],
             ['#/mock820', 'MB-820 mock exam', '50 questions, 100 minutes', 'M2'],
-            ['#/external', 'External questions', 'community questions, labelled by source', 'EX']
+            ['#/external', 'Community questions (unofficial)', 'ExamTopics questions, labelled, in their own section', 'EX']
         ], match: ['/mock', '/mock820', '/external'] },
         { key: 'job', label: 'Job', href: '#/craft', match: ['/craft'] },
         { key: 'report', label: 'Report', sep: true, href: '#/report', match: ['/report'] },
@@ -603,7 +607,7 @@
         return [
             { href: '#/craft', name: 'Job', what: 'The consulting part the exam never asks: discovery, fit-gap, testing, cutover, handover.', ar: 'الشغل نفسه: discovery وfit-gap والتسليم.' },
             { href: '#/coverage', name: 'Coverage', what: 'Every skill Microsoft publishes, mapped to the day that teaches it.', ar: 'كل سكيل في المنهج ومرتبط باليوم اللي بيشرحه.' },
-            { href: '#/external', name: 'External', what: 'Community questions, labelled with their source, in their own section you can hide.', ar: 'أسئلة من برّه، متسمّية بمصدرها، في قسم لوحده.' }
+            { href: '#/external', name: 'Community questions', what: 'Unofficial community questions from ExamTopics, in their own section you can hide or delete.', ar: 'أسئلة من برّه، متسمّية بمصدرها، في قسم لوحده.' }
         ];
     }
     function tabTable() {
@@ -738,6 +742,7 @@
 
         var h = '<h1>Your report</h1><p class="meta">' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) +
             ' \u00b7 built from what you marked, not from a guess</p>';
+        h += examReportBlock();
 
         /* today */
         h += '<section class="block"><h2>Today</h2><div class="statgrid">' +
@@ -2013,31 +2018,31 @@
         if (extTried || window.EXTQ) return;
         extTried = true;
         var sc = document.createElement('script');
-        sc.src = 'external.js?v=6';
+        sc.src = 'external.js?v=7';
         sc.onload = function () { extTried = true; render(); };
         sc.onerror = function () { render(); };
         document.head.appendChild(sc);
     }
     function viewExternal() {
         if (state.extOff) {
-            return '<h1>External questions</h1><p>This section is switched off. Nothing from it is shown, and it is not counted anywhere in your progress.</p>' +
+            return '<h1>Community questions (unofficial)</h1><p>This section is switched off. Nothing from it is shown, and it is not counted anywhere in your progress.</p>' +
                 '<div class="row"><button type="button" data-extoff="0">Turn the section back on</button></div>';
         }
         if (!window.EXTQ) {
             loadExternal();
-            return '<h1>External questions</h1><p class="meta">Loading...</p>';
+            return '<h1>Community questions (unofficial)</h1><p class="meta">Loading...</p>';
         }
         var e = window.EXTQ;
         var key = state.extExam === 'mb-820' ? 'mb-820' : 'mb-800';
         var mkey = key === 'mb-820' ? 'mb820' : 'mb800';
         var set = (e.exams && e.exams[key]) ? e.exams[key] : { questions: [], listUrl: '' };
-        var h = '<h1>External questions</h1>' +
+        var h = '<h1>Community questions (unofficial)</h1>' +
             '<div class="warnbox"><p><strong>Not mine, not official.</strong> These questions are quoted from ExamTopics with a link back to each one. The answer shown is the community vote on that page, not Microsoft\'s official answer, and it can be wrong. Nothing here is scored, and it does not move your progress.</p>' +
             '<p class="small">These are real exam questions that leaked. Microsoft\'s exam rules forbid using them, and using them can get a certification revoked. Read them as a last check of what the exam asks, not as your study plan.</p>' +
             '<p class="small">Source: <a href="' + esc(set.listUrl || 'https://www.examtopics.com/exams/microsoft/mb-800/') + '" target="_blank" rel="noopener">' + esc(set.listUrl || '') + '</a> \u00b7 Official practice instead: <a href="' + MOCKS[mkey].practice + '" target="_blank" rel="noopener">Microsoft Practice Assessment</a> \u00b7 <a href="' + MOCKS[mkey].sandbox + '" target="_blank" rel="noopener">exam sandbox</a> \u00b7 <a href="' + MOCKS[mkey].guide + '" target="_blank" rel="noopener">study guide</a></p></div>' +
             '<p class="switchrow"><a href="#/external" data-extexam="mb-800"' + (key === 'mb-800' ? ' class="on"' : '') + '>MB-800</a>' +
             '<a href="#/external" data-extexam="mb-820"' + (key === 'mb-820' ? ' class="on"' : '') + '>MB-820</a></p>' +
-            '<p class="meta">' + set.questions.length + ' questions available here. ExamTopics shows 10 per exam to visitors without an account, and the rest sits behind their sign-in.</p>';
+            '<p class="meta">' + set.questions.length + ' questions here, all of them from page 1 of the exam on ExamTopics, which is what the site shows a visitor without an account. ' + set.questions.filter(function (x) { return x.answers && x.answers.length; }).length + ' carry a text answer; the rest are drag and drop or case study questions whose answer is an image on the source. The remaining questions and the discussions behind them need an ExamTopics account, so they are not reproduced here.</p>';
         for (var i = 0; i < set.questions.length; i++) {
             var q = set.questions[i];
             h += '<div class="extcard"><p class="meta">Question ' + q.n + ' \u00b7 ' + esc(q.topic) + '</p>' +
@@ -2045,6 +2050,14 @@
             for (var o = 0; o < q.options.length; o++) {
                 var isAns = q.answers.indexOf(o) !== -1;
                 h += '<p class="extopt' + (isAns ? ' correct' : '') + '"><b>' + String.fromCharCode(65 + o) + '.</b> ' + esc(q.options[o]) + (isAns ? ' <span class="tick">community answer</span>' : '') + '</p>';
+            }
+            if (!q.options.length && q.answerNote) {
+                h += '<p class="small"><b>Answer:</b> ' + esc(q.answerNote) + '</p>';
+            }
+            if (q.explain) {
+                h += '<p class="small"><b>Why:</b> ' + esc(q.explain) + '</p>';
+            } else {
+                h += '<p class="small"><b>Why:</b> the reasoning sits in the discussion on ExamTopics, which needs an account there, so it is not reproduced here.</p>';
             }
             h += '<p class="small"><a href="' + esc(q.url) + '" target="_blank" rel="noopener">Open question ' + q.n + ' on ExamTopics</a></p></div>';
         }
@@ -2055,7 +2068,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2340,6 +2353,29 @@
             render();
             return;
         }
+        if (t.getAttribute('data-examsave') !== null) {
+            var inp = el(t.getAttribute('data-examsave') === '2' ? 'examdate2' : 'examdate');
+            var val = inp ? inp.value : '';
+            if (parseDayKey(val)) {
+                state.examDate = val;
+                state.examAsked = true;
+                save(); flushSave();
+            }
+            render();
+            return;
+        }
+        if (t.getAttribute('data-examskip') !== null) {
+            state.examAsked = true;
+            save(); flushSave();
+            render();
+            return;
+        }
+        if (t.getAttribute('data-examclear') !== null) {
+            state.examDate = null;
+            save(); flushSave();
+            render();
+            return;
+        }
         var extExam = t.getAttribute('data-extexam');
         if (extExam) {
             state.extExam = extExam;
@@ -2462,6 +2498,83 @@
         save();
     }
     var lastRenderedPath = null;
+
+    /* ---------- exam date counter (all on this device, no account) ---------- */
+    function dayKeyOf(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function parseDayKey(k) {
+        if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return null;
+        var p = k.split('-');
+        return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    }
+    function daysToExam() {
+        var d = parseDayKey(state.examDate);
+        if (!d) return null;
+        var t = new Date(); t.setHours(0, 0, 0, 0);
+        return Math.round((d.getTime() - t.getTime()) / 86400000);
+    }
+    function examPhrase() {
+        var n = daysToExam();
+        if (n === null) return '';
+        if (n > 1) return n + ' days to your exam';
+        if (n === 1) return 'Your exam is tomorrow';
+        if (n === 0) return 'Your exam is today';
+        if (n === -1) return 'Your exam was yesterday';
+        return 'Your exam was ' + Math.abs(n) + ' days ago';
+    }
+    function updateExamChip() {
+        var chip = el('examchip');
+        if (!chip) return;
+        var n = daysToExam();
+        if (n === null) {
+            chip.hidden = true;
+            chip.innerHTML = '';
+            return;
+        }
+        chip.hidden = false;
+        chip.className = 'examchip' + (n <= 7 && n >= 0 ? ' soon' : '') + (n < 0 ? ' past' : '');
+        chip.innerHTML = '<a href="#/report">' + esc(examPhrase()) + '</a>';
+    }
+    function renderExamPrompt() {
+        var box = el('examprompt');
+        if (!box) return;
+        var show = !state.examDate && !state.examAsked;
+        if (!show) { box.hidden = true; box.innerHTML = ''; return; }
+        box.hidden = false;
+        box.innerHTML = '<div class="examcard"><p class="kicker">One question, then never again</p>' +
+            '<p><strong>When is your exam?</strong> The site counts the days down in the header and on your report. It stays on this device, no account and nothing sent anywhere.</p>' +
+            '<div class="row"><input type="date" id="examdate" aria-label="Exam date">' +
+            '<button type="button" data-examsave="1">Save the date</button>' +
+            '<button type="button" class="ghostbtn" data-examskip="1">Not decided yet</button></div></div>';
+    }
+    function examReportBlock() {
+        var n = daysToExam();
+        var first = state.firstSeen ? new Date(state.firstSeen) : null;
+        var last = state.lastSeen ? new Date(state.lastSeen) : null;
+        var fmt = function (d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+        var fmtT = function (d) {
+            var o = { day: 'numeric', month: 'short' };
+            if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+            return d.toLocaleDateString('en-GB', o) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        };
+        var h = '<section class="block"><h2>The countdown</h2>';
+        if (n === null) {
+            h += '<p class="note">No exam date set. Add it and this page counts the days for you.</p>';
+        } else {
+            h += '<div class="statgrid"><div class="stat' + (n >= 0 && n <= 7 ? ' warn' : '') + '"><b>' + (n >= 0 ? n : Math.abs(n)) + '</b><span>' + (n >= 0 ? (n === 1 ? 'day to the exam' : 'days to the exam') : (n === -1 ? 'day since the exam' : 'days since the exam')) + '</span></div>' +
+                '<div class="stat"><b>' + esc(parseDayKey(state.examDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) + '</b><span>your exam date</span></div></div>';
+            h += '<p class="small">' + esc(examPhrase()) + (n > 0 && n <= 7 ? '. Short enough that the mock exams are worth more than new material now.' : '.') + '</p>';
+        }
+        h += '<p class="small"><strong>First time here:</strong> ' + (first ? esc(fmt(first) + ' at ' + first.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) : 'today') +
+            ' · <strong>Last time you were here:</strong> ' + (last ? esc(fmtT(last)) : 'now') + '</p>';
+        h += '<div class="row"><label class="small" for="examdate2">Exam date</label><input type="date" id="examdate2" value="' + esc(state.examDate || '') + '">' +
+            '<button type="button" data-examsave="2">Save</button>' +
+            (state.examDate ? '<button type="button" class="ghostbtn" data-examclear="1">Clear it</button>' : '') + '</div>' +
+            '<p class="small">Everything on this page is stored in this browser only. Clearing the date removes it from this device, nothing else changes.</p></section>';
+        return h;
+    }
+
     function render() {
         var path = currentPath();
         var routeChanged = (path !== lastRenderedPath);
@@ -2470,6 +2583,8 @@
         if (old && old.parentNode) old.parentNode.removeChild(old);
         recordPlace();
         renderNav(path);
+        updateExamChip();
+        renderExamPrompt();
         updatePauseBtn();
         var app = el('app');
         if (path === '/' || path === '') app.innerHTML = viewStart();
@@ -2524,6 +2639,12 @@
 
     mergeQuiz();
     load();
+    (function stampVisit() {
+        var now = new Date().toISOString();
+        if (!state.firstSeen) state.firstSeen = now;
+        state.lastSeen = now;
+        save(); flushSave();
+    })();
     render();
     updateClock();
     updatePauseBtn();
