@@ -47,6 +47,7 @@
     }
     function googlePush() {
         if (!googleUsable()) return Promise.resolve(false);
+        var rev0 = getState ? (getState().rev || 0) : 0;
         var snap = snapshot();
         st.busy = true; if (rerender) rerender();
         return fetch('/api/sync', {
@@ -58,7 +59,7 @@
               st.gEmail = j.email || st.gEmail;
               st.at = Date.now(); st.error = null;
               st.info = 'Saved to your Google account';
-              if (applyState && j.snapshot && j.snapshot.data) applyState(j.snapshot.data);
+              if (applyState && j.snapshot && j.snapshot.data && (!getState || (getState().rev || 0) === rev0)) applyState(j.snapshot.data);
               save();
               return true;
           })
@@ -126,6 +127,7 @@
                 lbId: (window.LB && LB.id ? LB.id() : null),
                 lbName: (window.LB && LB.name ? (LB.name() || null) : null),
                 lbTrack: (window.LB && LB.track ? LB.track() : null),
+                lbWatch: (window.LB && LB.watchSnapshot ? LB.watchSnapshot() : null),
                 nameAt: s.nameAt || null,
                 time: s.time || { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {} }
             }
@@ -142,6 +144,7 @@
         return pushCode(silent);
     }
     function pushCode(silent) {
+        var rev0 = getState ? (getState().rev || 0) : 0;
         var snap = snapshot();
         var sig = JSON.stringify(snap.data);
         if (sig === st.last && silent) return Promise.resolve();
@@ -157,7 +160,7 @@
             st.last = JSON.stringify(j.snapshot.data);
             st.at = Date.now(); st.error = null;
             st.info = 'Saved ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-            if (applyState && j.snapshot && j.snapshot.data) applyState(j.snapshot.data);
+            if (applyState && j.snapshot && j.snapshot.data && (!getState || (getState().rev || 0) === rev0)) applyState(j.snapshot.data);
             save();
         }).catch(function (e) {
             st.error = String((e && e.message) || e).slice(0, 60);

@@ -3,7 +3,8 @@
 (function () {
     'use strict';
     var KEY = 'mb800.lb.v1';
-    var state = { id: null, name: '', track: 'mb800', last: '', lastSync: 0, rows: null, error: null, loading: false, asked: false };
+    var state = { id: null, name: '', track: 'mb800', last: '', lastSync: 0, rows: null, error: null, loading: false, asked: false, watch: null };
+    var bannerRef = null;
 
     function load() {
         try {
@@ -14,6 +15,7 @@
                 state.name = p.name || '';
                 state.track = p.track || 'mb800';
                 state.asked = !!p.asked;
+                state.watch = p.watch || null;
             }
         } catch (e) {}
         if (!state.id) {
@@ -26,7 +28,7 @@
     }
     function save() {
         try {
-            localStorage.setItem(KEY, JSON.stringify({ id: state.id, name: state.name, track: state.track, asked: state.asked }));
+            localStorage.setItem(KEY, JSON.stringify({ id: state.id, name: state.name, track: state.track, asked: state.asked, watch: state.watch }));
         } catch (e) {}
     }
     function todayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -57,7 +59,7 @@
                 if (!r.ok) throw new Error('http ' + r.status);
                 return r.json();
             })
-            .then(function (j) { state.rows = j.rows || []; state.error = null; })
+            .then(function (j) { state.rows = j.rows || []; state.error = null; checkRows(state.rows); })
             .catch(function (e) { state.error = String(e.message || e).slice(0, 80); state.rows = null; })
             .then(function () { state.loading = false; if (renderRef) renderRef(); });
     }
@@ -73,6 +75,7 @@
             return r.json();
         }).then(function (j) {
             state.last = sig; state.rows = j.rows || state.rows; state.error = null; state.lastSync = Date.now();
+            checkRows(state.rows);
             if (renderRef) renderRef();
         }).catch(function (e) { state.error = String(e.message || e).slice(0, 80); if (renderRef) renderRef(); });
     }
@@ -82,8 +85,115 @@
         clearTimeout(t);
         t = setTimeout(function () { push(); }, 1200);
     }
+
+    /* ---------- "someone passed you" watch ----------
+       The baseline travels inside the synced record: my points and rank, who was
+       above me, and who I have already been told about. That makes it the same on
+       every device. The pending alert itself stays on the device that saw the
+       change, so the banner shows where the person is looking. */
+    function watchNow() {
+        var w = state.watch || {};
+        return {
+            me: w.me || null,
+            above: Array.isArray(w.above) ? w.above : [],
+            seen: (w.seen && typeof w.seen === 'object') ? w.seen : {}
+        };
+    }
+    function pendingList() {
+        var p = (state.watch || {}).pending;
+        return Array.isArray(p) ? p : [];
+    }
+    /* Called on every board read. One pass: who is above me now, and did any of
+       them get there since the last time I looked. */
+    function checkRows(rows) {
+        if (!rows || !rows.length) return;
+        var i, me = null, myIdx = -1;
+        for (i = 0; i < rows.length; i++) { if (rows[i].id === state.id) { me = rows[i]; myIdx = i; break; } }
+        if (!me) return;                                    /* no row of mine on the board yet */
+        var myPoints = Number(me.points) || 0;
+        var above = [];
+        for (i = 0; i < myIdx; i++) {
+            above.push({ id: rows[i].id, name: rows[i].name, points: Number(rows[i].points) || 0, rank: i + 1 });
+        }
+        var w = watchNow();
+        var seen = w.seen;
+        var pending = pendingList().slice();
+        if (w.me) {                                          /* first look stores a baseline, no banner */
+            var before = {};
+            for (i = 0; i < w.above.length; i++) before[w.above[i].id] = 1;
+            var was = Number(w.me.points) || 0;
+            for (i = 0; i < above.length; i++) {
+                var a = above[i];
+                if (a.id === state.id) continue;             /* my own row */
+                if (before[a.id]) continue;                  /* already above me: not a new pass */
+                if (!(a.points > myPoints)) continue;        /* equal points or a tiebreak flip is not a pass */
+                if (!(a.points > was)) continue;             /* they did not gain on what I had */
+                if (seen[a.id] != null && Number(seen[a.id]) >= a.points) continue;  /* already told */
+                pending.push({ id: a.id, name: a.name, points: a.points, rank: a.rank, myPoints: myPoints, myRank: myIdx + 1, at: Date.now() });
+            }
+        }
+        pending = pending.slice(-6);
+        state.watch = { me: { points: myPoints, rank: myIdx + 1, at: Date.now() }, above: above, seen: seen, pending: pending };
+        save();
+        if (bannerRef) bannerRef();
+    }
+    /* Dismissing the banner, or opening the board, records what was seen so the
+       same person at the same points never raises a second banner. */
+    function markSeen() {
+        var w = watchNow();
+        var pending = pendingList();
+        if (!pending.length && state.watch) return;
+        var seen = {}, k;
+        for (k in w.seen) if (Object.prototype.hasOwnProperty.call(w.seen, k)) seen[k] = Number(w.seen[k]) || 0;
+        for (var i = 0; i < pending.length; i++) {
+            seen[pending[i].id] = Math.max(Number(seen[pending[i].id]) || 0, Number(pending[i].points) || 0);
+        }
+        state.watch = { me: w.me, above: w.above, seen: seen, pending: [] };
+        save();
+        if (bannerRef) bannerRef();
+    }
     window.LB = {
-        boot: function (getState, rerender) { load(); attach(getState, rerender); },
+        boot: function (getState, rerender, repaint) {
+            load(); attach(getState, rerender); bannerRef = repaint || null;
+            /* look at the board on every open, not only when the board page is visited */
+            if (state.name) fetchRows();
+        },
+        bannerHtml: function () {
+            var p = pendingList();
+            if (!p.length) return '';
+            p = p.slice().sort(function (a, b) { return (b.points - a.points) || (b.at - a.at); });
+            var x = p[0], d = Math.max(0, (Number(x.points) || 0) - (Number(x.myPoints) || 0));
+            var more = p.length > 1 ? ' And ' + (p.length - 1) + ' more ' + (p.length === 2 ? 'is' : 'are') + ' above you too.' : '';
+            return '<div class="lbbanner" role="status">' +
+                '<div class="wrap">' +
+                '<p class="kicker">Someone passed you on the board</p>' +
+                '<p class="lbmsg"><strong>' + escapeHtml(x.name) + '</strong> is now #' + x.rank + ' with ' + (Number(x.points) || 0) + ' points. ' +
+                'You are #' + x.myRank + ' with ' + (Number(x.myPoints) || 0) + ', so ' + d + ' point' + (d === 1 ? '' : 's') + ' behind.' + more + '</p>' +
+                '<p class="lbar" dir="rtl">حد عدّاك على البورد: ' + escapeHtml(x.name) + ' بقى رقم ' + x.rank + ' بـ' + (Number(x.points) || 0) +
+                ' نقطة، وإنت رقم ' + x.myRank + ' بـ' + (Number(x.myPoints) || 0) + '، فارق ' + d + ' نقطة.</p>' +
+                '<div class="row"><button type="button" class="primary" data-lbdismiss="1">Got it</button>' +
+                '<a class="btnlink" href="#/leaderboard">See the board</a></div>' +
+                '</div></div>';
+        },
+        dismiss: markSeen,
+        opened: markSeen,
+        pending: pendingList,
+        watchSnapshot: function () { var w = watchNow(); return w.me ? w : null; },
+        applyWatch: function (remote) {
+            if (!remote || !remote.me) return;
+            var w = watchNow(), seen = {}, k;
+            for (k in (remote.seen || {})) if (Object.prototype.hasOwnProperty.call(remote.seen, k)) seen[k] = Number(remote.seen[k]) || 0;
+            for (k in w.seen) if (Object.prototype.hasOwnProperty.call(w.seen, k)) seen[k] = Math.max(Number(seen[k]) || 0, Number(w.seen[k]) || 0);
+            var newer = !w.me || (Number(remote.me.at) || 0) > (Number(w.me.at) || 0);
+            state.watch = {
+                me: newer ? remote.me : w.me,
+                above: newer ? (Array.isArray(remote.above) ? remote.above : []) : w.above,
+                seen: seen,
+                pending: pendingList()
+            };
+            save();
+            if (bannerRef) bannerRef();
+        },
         name: function () { return state.name; },
         id: function () { return state.id; },
         track: function () { return state.track; },

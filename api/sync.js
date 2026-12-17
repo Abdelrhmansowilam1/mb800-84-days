@@ -145,6 +145,19 @@ function merge(oldS, newS) {
   const newerName = (Number(n.nameAt) || 0) >= (Number(o.nameAt) || 0) ? n : o;
   const examAt = Math.max(Number(o.examDateAt) || 0, Number(n.examDateAt) || 0);
   const newerExam = (Number(n.examDateAt) || 0) >= (Number(o.examDateAt) || 0) ? n : o;
+  const wA = o.lbWatch || null, wB = n.lbWatch || null;
+  let lbWatch = null;
+  if (wA || wB) {
+    if (!wA) lbWatch = wB;
+    else if (!wB) lbWatch = wA;
+    else {
+      const newer = (Number((wB.me || {}).at) || 0) >= (Number((wA.me || {}).at) || 0) ? wB : wA;
+      const older = newer === wA ? wB : wA;
+      const seen = Object.assign({}, older.seen || {});
+      Object.keys(newer.seen || {}).forEach(k => { seen[k] = Math.max(Number(seen[k]) || 0, Number(newer.seen[k]) || 0); });
+      lbWatch = { me: newer.me || null, above: Array.isArray(newer.above) ? newer.above.slice(0, 60) : [], seen };
+    }
+  }
   const labDone = Object.assign({}, o.labDone || {});
   Object.keys(n.labDone || {}).forEach(k => { if (n.labDone[k] || labDone[k]) labDone[k] = true; });
   return {
@@ -168,6 +181,7 @@ function merge(oldS, newS) {
       lbId: o.lbId || n.lbId || null,
       lbName: (newerName.lbName || o.lbName || n.lbName || null),
       lbTrack: (newerName.lbTrack || o.lbTrack || n.lbTrack || null),
+      lbWatch: lbWatch,
       nameAt: nameAt || null,
       examDate: newerExam.examDate || null,
       examDateAt: examAt || null,

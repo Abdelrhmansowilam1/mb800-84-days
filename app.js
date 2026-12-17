@@ -84,6 +84,9 @@
         try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     }
     function save() {
+        /* every change bumps a revision; a sync response that started before this
+           change must not be allowed to write over it when it lands late */
+        state.rev = (state.rev || 0) + 1;
         clearTimeout(saveTimer);
         saveTimer = setTimeout(flushSave, 200);
     }
@@ -746,6 +749,7 @@
         if (d.examDateAt !== undefined) state.examDateAt = d.examDateAt;
         if (d.examAsked !== undefined) state.examAsked = !!d.examAsked;
         if (d.nameAt !== undefined) state.nameAt = d.nameAt;
+        if (d.lbWatch && window.LB && LB.applyWatch) LB.applyWatch(d.lbWatch);
         save(); flushSave();
         if (window.LB && LB.applyRemote && (d.lbName || d.lbTrack || d.lbId)) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
     }
@@ -841,6 +845,13 @@
         return '<h1>The board</h1>' +
             '<p class="meta">Ranked by points, worked out from what each person marked done</p>' +
             lbLegend() + lbInner();
+    }
+    /* The "someone passed you" banner sits under the header on every page, so it
+       is in front of the person the moment they open the site, not only on the board. */
+    function paintBanner() {
+        var b = el('lbbanner');
+        if (!b) return;
+        b.innerHTML = (window.LB && LB.bannerHtml) ? LB.bannerHtml() : '';
     }
     function lbRepaint() {
         var box = el('lbbody');
@@ -2323,7 +2334,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2652,6 +2663,7 @@
             } else { toast('Your code: ' + codeTxt); }
             return;
         }
+        if (t.getAttribute('data-lbdismiss') !== null && window.LB) { LB.dismiss(); return; }
         if (t.getAttribute('data-lbsave') !== null && window.LB) {
             var nm = el('lbname'), tr = el('lbtrack');
             var nmv = nm ? nm.value.trim().slice(0, 24) : '';
@@ -2923,8 +2935,9 @@
             if (target) { target.scrollIntoView({ block: 'start' }); return; }
         }
         window.scrollTo(0, 0);
+        paintBanner();
         if (window.LB) {
-            if (path === '/leaderboard') LB.refresh();
+            if (path === '/leaderboard') { if (LB.opened) LB.opened(); LB.refresh(); }
             LB.sync();
         }
         if (window.SYNC && SYNC.pending && SYNC.pending() && app) {
@@ -2961,7 +2974,7 @@
 
     mergeQuiz();
     load();
-    if (window.LB) LB.boot(lbStats, lbRepaint);
+    if (window.LB) LB.boot(lbStats, lbRepaint, paintBanner);
     if (window.SYNC) SYNC.boot(function () { return state; }, syncApply, function () { if (currentPath() === '/report') render(); });
     (function stampVisit() {
         var now = new Date().toISOString();
