@@ -74,19 +74,34 @@
         save();
         googlePush();
     }
+    var gClientId = '';
+    function googleRender() {
+        var box = document.getElementById('gbtn');
+        if (!box || !window.google || !google.accounts || !google.accounts.id || !gClientId) return;
+        box.innerHTML = '';
+        try {
+            google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+        } catch (e) {}
+    }
     function googleInit(clientId) {
-        if (!clientId || window.__gInit) return;
-        window.__gInit = true;
+        if (clientId) gClientId = clientId;
+        if (!gClientId) return;
+        if (window.google && google.accounts && google.accounts.id) {
+            if (!window.__gCb) {
+                try {
+                    google.accounts.id.initialize({ client_id: gClientId, callback: googleCredential, auto_select: false, ux_mode: 'popup' });
+                    window.__gCb = true;
+                } catch (e) { st.error = 'Google is not available right now.'; if (rerender) rerender(); return; }
+            }
+            googleRender();
+            return;
+        }
+        if (window.__gScript) return;
+        window.__gScript = true;
         var sc = document.createElement('script');
         sc.src = 'https://accounts.google.com/gsi/client';
         sc.async = true;
-        sc.onload = function () {
-            try {
-                google.accounts.id.initialize({ client_id: clientId, callback: googleCredential, auto_select: false, ux_mode: 'popup' });
-                var box = document.getElementById('gbtn');
-                if (box) google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
-            } catch (e) { st.error = 'Google is not available right now.'; if (rerender) rerender(); }
-        };
+        sc.onload = function () { googleInit(gClientId); };
         sc.onerror = function () { st.error = 'Google is not available right now.'; if (rerender) rerender(); };
         document.head.appendChild(sc);
     }
@@ -116,9 +131,17 @@
             }
         };
     }
+    /* A signed-in account and the personal link both stay current: the same
+       snapshot goes to both, so the link never goes stale while someone is
+       moving over to Google. */
     function push(silent) {
         if (!getState) return Promise.resolve();
-        if (googleUsable()) return googlePush();
+        if (googleUsable()) {
+            return googlePush().then(function (ok) { return st.code ? pushCode(silent) : ok; });
+        }
+        return pushCode(silent);
+    }
+    function pushCode(silent) {
         var snap = snapshot();
         var sig = JSON.stringify(snap.data);
         if (sig === st.last && silent) return Promise.resolve();
@@ -194,6 +217,7 @@
         },
         error: function () { return st.error || ''; },
         googleInit: googleInit,
+        googleRender: googleRender,
         googleConfig: googleConfig,
         googleSignedIn: function () { return googleUsable(); },
         link: myLink,

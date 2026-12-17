@@ -762,7 +762,11 @@
         setTimeout(function () {
             if (window.SYNC && SYNC.googleConfig && document.getElementById('gbtn')) {
                 SYNC.googleConfig(function (id) {
-                    if (id && SYNC.googleInit) { SYNC.googleInit(id); return; }
+                    if (id && SYNC.googleInit) {
+                        SYNC.googleInit(id);
+                        setTimeout(function () { if (SYNC.googleRender) SYNC.googleRender(); }, 600);
+                        return;
+                    }
                     var g = document.querySelector('.syncgoogle');
                     if (g) g.style.display = 'none';
                 });
