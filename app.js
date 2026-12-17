@@ -159,7 +159,16 @@
                 html += '<button type="button" class="navtab' + (on ? ' active' : '') + (navOpen === e.key ? ' open' : '') + '" data-navgroup="' + e.key + '" aria-expanded="' + (navOpen === e.key ? 'true' : 'false') + '">' + e.label + '<span class="caret">\u25be</span></button>';
             }
         }
-        el('nav').innerHTML = html;
+        var navEl = el('nav');
+        navEl.innerHTML = html;
+        /* on a phone the row scrolls sideways: bring the tab you are on into view without moving the page */
+        if (navEl.scrollWidth > navEl.clientWidth + 4) {
+            var act = navEl.querySelector('a.active, button.active');
+            if (act) {
+                var left = act.offsetLeft - Math.round((navEl.clientWidth - act.offsetWidth) / 2);
+                navEl.scrollLeft = left > 0 ? left : 0;
+            } else if (navEl.scrollLeft) navEl.scrollLeft = 0;
+        }
         var panel = el('navpanel');
         if (panel) {
             var h = '';
@@ -2808,6 +2817,27 @@
     }
 
     var pendingScroll = null;
+    /* every page opens at the top: no restored scroll, no animation, and a second pass after the new page has laid out */
+    function scrollPageTop(hard) {
+        var de = document.documentElement;
+        var prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+        de.style.scrollBehavior = prev;
+        if (!hard) return;
+        var again = function () {
+            if (window.scrollY === 0) return;
+            var p = de.style.scrollBehavior;
+            de.style.scrollBehavior = 'auto';
+            window.scrollTo(0, 0);
+            de.style.scrollBehavior = p;
+        };
+        if (window.requestAnimationFrame) requestAnimationFrame(again);
+        setTimeout(again, 90);
+        setTimeout(again, 320);
+    }
     function recordPlace() {
         var path = currentPath();
         if (path.indexOf('/day/') !== 0 && path.indexOf('/technical/') !== 0 && path.indexOf('/mb820/') !== 0) return;
@@ -2860,10 +2890,12 @@
         chip.className = 'examchip' + (n <= 7 && n >= 0 ? ' soon' : '') + (n < 0 ? ' past' : '');
         chip.innerHTML = '<a href="#/report">' + esc(examPhrase()) + '</a>';
     }
-    function renderExamPrompt() {
+    function renderExamPrompt(path) {
         var box = el('examprompt');
         if (!box) return;
-        var show = !state.examDate && !state.examAsked;
+        /* the question sits on the home page only, so every other page opens on its own title */
+        var home = (path === '/' || path === '' || path === undefined);
+        var show = home && !state.examDate && !state.examAsked;
         if (!show) { box.hidden = true; box.innerHTML = ''; return; }
         box.hidden = false;
         box.innerHTML = '<div class="examcard"><p class="kicker">One question, then never again</p>' +
@@ -2908,7 +2940,7 @@
         recordPlace();
         renderNav(path);
         updateExamChip();
-        renderExamPrompt();
+        renderExamPrompt(path);
         updatePauseBtn();
         var app = el('app');
         if (path === '/' || path === '') app.innerHTML = viewStart();
@@ -2934,7 +2966,8 @@
             pendingScroll = null;
             if (target) { target.scrollIntoView({ block: 'start' }); return; }
         }
-        window.scrollTo(0, 0);
+        if (routeChanged && document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
+        scrollPageTop(routeChanged);
         paintBanner();
         if (window.LB) {
             if (path === '/leaderboard') { if (LB.opened) LB.opened(); LB.refresh(); }
@@ -2972,6 +3005,7 @@
         save();
     });
 
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     mergeQuiz();
     load();
     if (window.LB) LB.boot(lbStats, lbRepaint, paintBanner);
