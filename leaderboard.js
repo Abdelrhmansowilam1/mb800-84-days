@@ -16,6 +16,8 @@
                 state.track = p.track || 'mb800';
                 state.asked = !!p.asked;
                 state.watch = p.watch || null;
+                state.left = !!p.left;
+                state.last = p.last || '';
             }
         } catch (e) {}
         if (!state.id) {
@@ -28,7 +30,7 @@
     }
     function save() {
         try {
-            localStorage.setItem(KEY, JSON.stringify({ id: state.id, name: state.name, track: state.track, asked: state.asked, watch: state.watch }));
+            localStorage.setItem(KEY, JSON.stringify({ id: state.id, name: state.name, track: state.track, asked: state.asked, watch: state.watch, left: !!state.left, last: state.last || '' }));
         } catch (e) {}
     }
     function todayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -74,7 +76,7 @@
             if (!r.ok) throw new Error('http ' + r.status);
             return r.json();
         }).then(function (j) {
-            state.last = sig; state.rows = j.rows || state.rows; state.error = null; state.lastSync = Date.now();
+            state.last = sig; save(); state.rows = j.rows || state.rows; state.error = null; state.lastSync = Date.now();
             checkRows(state.rows);
             if (renderRef) renderRef();
         }).catch(function (e) { state.error = String(e.message || e).slice(0, 80); if (renderRef) renderRef(); });
