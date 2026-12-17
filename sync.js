@@ -1,0 +1,104 @@
+/* Progress sync client. Pushes this browser's progress to /api/sync under a
+   short code, and adopts whatever the server sends back (it merges, newest wins
+   per item). If the server is down the site keeps working from localStorage. */
+(function () {
+    'use strict';
+    var KEY = 'mb800.sync.v1';
+    var st = { code: '', last: '', busy: false, error: null, info: '', at: 0 };
+    var getState = null, applyState = null, rerender = null, timer = null;
+
+    function load() {
+        try {
+            var raw = localStorage.getItem(KEY);
+            if (raw) { var p = JSON.parse(raw); st.code = p.code || ''; st.at = p.at || 0; }
+        } catch (e) {}
+    }
+    function save() {
+        try { localStorage.setItem(KEY, JSON.stringify({ code: st.code, at: st.at })); } catch (e) {}
+    }
+    function snapshot() {
+        var s = getState() || {};
+        return {
+            v: 1, at: Date.now(),
+            data: {
+                done: s.done || [], tdone: s.tdone || [], mdone: s.mdone || [],
+                marks: s.marks || {}, marksAt: s.marksAt || {}, doneLog: s.doneLog || [],
+                answers: s.answers || {}, lab: s.lab || {}, labDone: s.labDone || {},
+                mock: s.mock || {}, picks: s.picks || {}, musts: s.musts || {},
+                open: s.open || {}, seen: s.seen || {},
+                examDate: s.examDate || null, examDateAt: s.examDateAt || null, examAsked: !!s.examAsked,
+                lbId: (window.LB && LB.id ? LB.id() : null),
+                lbName: (window.LB && LB.name ? (LB.name() || null) : null),
+                lbTrack: (window.LB && LB.track ? LB.track() : null),
+                nameAt: s.nameAt || null,
+                time: s.time || { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {} }
+            }
+        };
+    }
+    function push(silent) {
+        if (!getState) return Promise.resolve();
+        var snap = snapshot();
+        var sig = JSON.stringify(snap.data);
+        if (sig === st.last && silent) return Promise.resolve();
+        st.busy = true; if (rerender) rerender();
+        return fetch('/api/sync', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ code: st.code, snapshot: snap })
+        }).then(function (r) {
+            if (!r.ok) throw new Error('http ' + r.status);
+            return r.json();
+        }).then(function (j) {
+            if (j && j.code) st.code = j.code;
+            st.last = JSON.stringify(j.snapshot.data);
+            st.at = Date.now(); st.error = null;
+            st.info = 'Saved ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            if (applyState && j.snapshot && j.snapshot.data) applyState(j.snapshot.data);
+            save();
+        }).catch(function (e) {
+            st.error = String((e && e.message) || e).slice(0, 60);
+        }).then(function () { st.busy = false; if (rerender) rerender(); });
+    }
+    function restore(code) {
+        var c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (c.length < 8) { st.error = 'A code is at least 8 characters.'; if (rerender) rerender(); return Promise.resolve(false); }
+        st.code = c; save(); st.last = '';
+        return push(false).then(function () { return !st.error; });
+    }
+    function autoSync() {
+        if (!st.code) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () { push(true); }, 2500);
+    }
+    window.SYNC = {
+        boot: function (g, a, r) {
+            load(); getState = g; applyState = a; rerender = r;
+            /* first visit: the server mints the code, we just store it */
+            if (!st.code) push(true);
+        },
+        code: function () { return st.code; },
+        debug: function () { return { code: st.code, busy: st.busy, last: String(st.last).slice(0, 40), err: st.error }; },
+        push: push,
+        restore: restore,
+        auto: autoSync,
+        view: function () {
+            if (!st.code) {
+                return '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
+                    '<button type="button" class="primary" data-syncrestore="1">Restore my progress</button></div>' +
+                    '<p class="small">Got a code from another device? Type it here and everything you did there comes down to this one.</p>';
+            }
+            var nmv = (window.LB && LB.name) ? LB.name() : '';
+            var h = '<div class="row"><label class="small" for="syncname">Your name on the board</label>' +
+                '<input id="syncname" type="text" maxlength="24" placeholder="First name is enough" value="' + esc(nmv) + '">' +
+                '<button type="button" data-syncname="1">Save the name</button></div>' +
+                '<div class="syncrow"><code class="synccode" id="synccodeval">' + st.code + '</code>' +
+                '<button type="button" data-synccopy="1">Copy the code</button>' +
+                '<span class="small">' + (st.busy ? 'Syncing\u2026' : (st.error ? 'Not synced: ' + esc(st.error) : (st.info || 'Ready'))) + '</span></div>' +
+                '<p class="small">Type this code on another device to bring your progress there. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
+                '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="Use a different code" aria-label="Another sync code">' +
+                '<button type="button" data-syncrestore="1">Switch to it</button></div>' +
+                '<p class="small">The name and the code travel together, so the same row on the board follows you from device to device.</p>';
+            return h;
+        }
+    };
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+})();

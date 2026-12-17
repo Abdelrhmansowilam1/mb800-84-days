@@ -85,6 +85,18 @@
     window.LB = {
         boot: function (getState, rerender) { load(); attach(getState, rerender); },
         name: function () { return state.name; },
+        id: function () { return state.id; },
+        track: function () { return state.track; },
+        applyRemote: function (name, track, id) {
+            var changed = false;
+            if (id && id !== state.id) { state.id = id; changed = true; }
+            if (name && name !== state.name) { state.name = name; changed = true; }
+            if (track && track !== state.track) { state.track = track; changed = true; }
+            if (!changed) return Promise.resolve();
+            state.asked = !!state.name;
+            save(); state.last = '';
+            return push().then(fetchRows);
+        },
         hasName: function () { return !!state.name; },
         asked: function () { return state.asked; },
         set: function (name, track) { state.name = name; state.track = track; state.asked = true; save(); state.last = ''; return push().then(fetchRows); },

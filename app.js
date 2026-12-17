@@ -46,7 +46,7 @@
     }
 
     var KEY = 'mb800.v1';
-    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examAsked: false, firstSeen: null, lastSeen: null };
+    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null };
 
     function load() {
         try {
@@ -71,6 +71,7 @@
                 state.picks = parsed.picks || {};
                 state.labDone = parsed.labDone || {};
                 state.examDate = parsed.examDate || null;
+                state.examDateAt = parsed.examDateAt || null;
                 state.examAsked = !!parsed.examAsked;
                 state.firstSeen = parsed.firstSeen || null;
                 state.lastSeen = parsed.lastSeen || null;
@@ -713,6 +714,28 @@
     }
 
 
+
+    /* ---------- cross-device sync ---------- */
+    function syncApply(d) {
+        if (!d) return;
+        var k;
+        var fields = ['done', 'tdone', 'mdone', 'doneLog'];
+        for (k = 0; k < fields.length; k++) if (Array.isArray(d[fields[k]])) state[fields[k]] = d[fields[k]];
+        var maps = ['marks', 'marksAt', 'answers', 'lab', 'labDone', 'mock', 'picks', 'musts', 'open', 'seen'];
+        for (k = 0; k < maps.length; k++) if (d[maps[k]] && typeof d[maps[k]] === 'object') state[maps[k]] = d[maps[k]];
+        if (d.time && typeof d.time === 'object') state.time = d.time;
+        if (d.examDate !== undefined) state.examDate = d.examDate;
+        if (d.examDateAt !== undefined) state.examDateAt = d.examDateAt;
+        if (d.examAsked !== undefined) state.examAsked = !!d.examAsked;
+        if (d.nameAt !== undefined) state.nameAt = d.nameAt;
+        save(); flushSave();
+        if (window.LB && LB.applyRemote && (d.lbName || d.lbTrack || d.lbId)) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
+    }
+    function syncBlock() {
+        if (!window.SYNC) return '';
+        return '<section class="block syncblock"><h2>Sync across devices</h2>' + SYNC.view() + '</section>';
+    }
+
     /* ---------- leaderboard points: one function, computed from stored facts only ----------
        day done 10 - lab by hand 5 - auto question right 1 - full mock 25 (+25 at 700+)
        streak +2 per consecutive day, capped at 20. Nothing is incremented, so a reload
@@ -822,6 +845,7 @@
         var h = '<h1>Your report</h1><p class="meta">' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) +
             ' \u00b7 built from what you marked, not from a guess</p>';
         h += examReportBlock();
+        h += syncBlock();
 
         /* today */
         h += '<section class="block"><h2>Today</h2><div class="statgrid">' +
@@ -2260,7 +2284,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-syncrestore],[data-synccopy],[data-syncname],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2545,12 +2569,44 @@
             render();
             return;
         }
+        if (t.getAttribute('data-syncname') !== null && window.LB) {
+            var sn = el('syncname');
+            var snv = sn ? sn.value.trim().slice(0, 24) : '';
+            if (!snv) { toast('Write a name first.'); if (sn) sn.focus(); return; }
+            state.nameAt = Date.now();
+            save(); flushSave();
+            LB.set(snv, LB.track()).then(lbRepaint);
+            lbRepaint();
+            if (window.SYNC) SYNC.push(false);
+            toast('Name saved. Your row on the board is updated.');
+            return;
+        }
+        if (t.getAttribute('data-syncrestore') !== null && window.SYNC) {
+            var sc = el('synccode');
+            var cv = sc ? sc.value : '';
+            SYNC.restore(cv).then(function (ok) {
+                render();
+                toast(ok ? 'Progress brought over.' : 'That code did not work.');
+            });
+            return;
+        }
+        if (t.getAttribute('data-synccopy') !== null && window.SYNC) {
+            var codeEl = el('synccodeval');
+            var codeTxt = codeEl ? codeEl.innerText : SYNC.code();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(codeTxt).then(function () { toast('Code copied.'); }, function () { toast('Copy it by hand: ' + codeTxt); });
+            } else { toast('Your code: ' + codeTxt); }
+            return;
+        }
         if (t.getAttribute('data-lbsave') !== null && window.LB) {
             var nm = el('lbname'), tr = el('lbtrack');
             var nmv = nm ? nm.value.trim().slice(0, 24) : '';
             if (!nmv) { toast('Write a name first.'); if (nm) nm.focus(); return; }
+            state.nameAt = Date.now();
+            save(); flushSave();
             LB.set(nmv, tr ? tr.value : 'mb800').then(lbRepaint);
             lbRepaint();
+            if (window.SYNC) SYNC.push(false);
             toast('Saved. You are on the board.');
             return;
         }
@@ -2559,6 +2615,7 @@
             var val = inp ? inp.value : '';
             if (parseDayKey(val)) {
                 state.examDate = val;
+                state.examDateAt = Date.now();
                 state.examAsked = true;
                 save(); flushSave();
             }
@@ -2816,6 +2873,7 @@
             if (path === '/leaderboard') LB.refresh();
             LB.sync();
         }
+        if (window.SYNC) SYNC.auto();
     }
 
     window.addEventListener('hashchange', function () {
@@ -2847,6 +2905,7 @@
     mergeQuiz();
     load();
     if (window.LB) LB.boot(lbStats, lbRepaint);
+    if (window.SYNC) SYNC.boot(function () { return state; }, syncApply, function () { if (currentPath() === '/report') render(); });
     (function stampVisit() {
         var now = new Date().toISOString();
         if (!state.firstSeen) state.firstSeen = now;
