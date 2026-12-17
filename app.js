@@ -129,7 +129,8 @@
             ['#/external', 'Community questions (unofficial)', 'ExamTopics questions, labelled, in their own section', 'EX']
         ], match: ['/mock', '/mock820', '/external'] },
         { key: 'job', label: 'Job', href: '#/craft', match: ['/craft'] },
-        { key: 'report', label: 'Report', sep: true, href: '#/report', match: ['/report'] },
+        { key: 'board', label: 'Board', sep: true, href: '#/leaderboard', match: ['/leaderboard'] },
+        { key: 'report', label: 'Report', href: '#/report', match: ['/report'] },
         { key: 'map', label: 'Map', href: '#/map', match: ['/map'] }
     ];
     var navOpen = null;
@@ -710,6 +711,84 @@
         for (i = 0; i < M820.length; i++) if (!isMDone(M820[i].n)) return { href: '#/mb820/' + M820[i].n, label: 'MB-820 day ' + M820[i].n + ' \u00b7 ' + M820[i].topic };
         return null;
     }
+
+
+    /* ---------- leaderboard points: one function, computed from stored facts only ----------
+       day done 10 - lab by hand 5 - auto question right 1 - full mock 25 (+25 at 700+)
+       streak +2 per consecutive day, capped at 20. Nothing is incremented, so a reload
+       cannot count the same day twice. */
+    function lbStreakDays() {
+        var days = {}, i;
+        for (i = 0; i < state.doneLog.length; i++) {
+            if (state.doneLog[i] && state.doneLog[i].at) days[dayKeyOf(new Date(state.doneLog[i].at))] = 1;
+        }
+        var n = 0, d = new Date();
+        if (!days[dayKeyOf(d)]) d.setDate(d.getDate() - 1);
+        while (days[dayKeyOf(d)]) { n++; d.setDate(d.getDate() - 1); }
+        return n;
+    }
+    function lbStats() {
+        var k, days = state.done.length + state.tdone.length + state.mdone.length;
+        var labs = 0;
+        for (k in state.labDone) { if (state.labDone[k]) labs++; }
+        var correct = 0;
+        for (k in state.marks) { if (state.marks[k] === 'got') correct++; }
+        var mocks = 0, bonus = 0;
+        for (k in state.mock) {
+            var m = state.mock[k];
+            if (!m || !m.total) continue;
+            mocks++;
+            if (m.scaled >= 700) bonus++;
+        }
+        var streak = lbStreakDays();
+        var streakPts = Math.min(streak * 2, 20);
+        var points = days * 10 + labs * 5 + correct * 1 + mocks * 25 + bonus * 25 + streakPts;
+        return { days: days, labs: labs, correct: correct, mocks: mocks, streak: streak, points: points };
+    }
+    var lbPoll = null;
+    /* ---------- leaderboard ---------- */
+    function myTrackGuess() {
+        var d = state.done.length, t = state.tdone.length, m = state.mdone.length;
+        if (m > d && m > t) return 'mb820';
+        if (t > d && t > m) return 'tech';
+        return 'mb800';
+    }
+    function lbInner() {
+        if (!window.LB) return '<p class="small">The leaderboard could not start in this browser.</p>';
+        var h = '<div id="lbbody">';
+        if (!LB.hasName()) {
+            h += '<p class="lead">Put your name on the board. It shows your track, the days you finished, the labs you did by hand and your streak \u2014 nothing else.</p>' + LB.form(myTrackGuess());
+        } else {
+            h += LB.form(myTrackGuess());
+            h += '<div id="lblist" style="margin-top:14px">' + LB.view() + '</div>';
+        }
+        return h + '</div>';
+    }
+    function lbLegend() {
+        var st = lbStats();
+        return '<div class="note lblegend"><strong>How points work</strong> a day finished 10 \u00b7 a lab done by hand 5 \u00b7 an auto question right 1 \u00b7 a full mock 25 (and 25 more at 700+) \u00b7 your streak 2 a day, up to 20. Nothing is counted twice: it is worked out from what you marked, every time.</div>' +
+            '<p class="small">You right now: <strong>' + st.points + '</strong> points \u00b7 ' + st.days + ' days \u00b7 ' + st.labs + ' labs \u00b7 ' +
+            st.correct + ' questions right \u00b7 ' + st.mocks + ' mocks \u00b7 streak ' + st.streak + '</p>';
+    }
+    function viewLeaderboard() {
+        if (lbPoll) clearInterval(lbPoll);
+        lbPoll = setInterval(function () {
+            if (currentPath() !== '/leaderboard') { clearInterval(lbPoll); lbPoll = null; return; }
+            if (window.LB && LB.hasName()) LB.refresh();
+        }, 25000);
+        return '<h1>The board</h1>' +
+            '<p class="meta">Ranked by points, worked out from what each person marked done</p>' +
+            lbLegend() + lbInner();
+    }
+    function lbRepaint() {
+        var box = el('lbbody');
+        if (!box || !window.LB) return;
+        var h = '';
+        if (!LB.hasName()) h += '<p class="lead">Put your name on the board. It shows your track, the days you finished, the labs you did by hand and your streak \u2014 nothing else.</p>' + LB.form(myTrackGuess());
+        else h += LB.form(myTrackGuess()) + '<div id="lblist" style="margin-top:14px">' + LB.view() + '</div>';
+        box.innerHTML = h;
+    }
+
     function viewReport() {
         var rows = checkRows(), i, r, byArea = {}, order = [];
         var dk = dateKey(new Date());
@@ -2181,7 +2260,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2466,6 +2545,15 @@
             render();
             return;
         }
+        if (t.getAttribute('data-lbsave') !== null && window.LB) {
+            var nm = el('lbname'), tr = el('lbtrack');
+            var nmv = nm ? nm.value.trim().slice(0, 24) : '';
+            if (!nmv) { toast('Write a name first.'); if (nm) nm.focus(); return; }
+            LB.set(nmv, tr ? tr.value : 'mb800').then(lbRepaint);
+            lbRepaint();
+            toast('Saved. You are on the board.');
+            return;
+        }
         if (t.getAttribute('data-examsave') !== null) {
             var inp = el(t.getAttribute('data-examsave') === '2' ? 'examdate2' : 'examdate');
             var val = inp ? inp.value : '';
@@ -2712,6 +2800,7 @@
         else if (path === '/mock') app.innerHTML = viewMock('mb800');
         else if (path === '/mock820') app.innerHTML = viewMock('mb820');
         else if (path === '/external') app.innerHTML = viewExternal();
+        else if (path === '/leaderboard') app.innerHTML = viewLeaderboard();
         else if (path === '/report') app.innerHTML = viewReport();
         else if (path === '/map') app.innerHTML = viewMap();
         else app.innerHTML = '<h1>Not found</h1><p><a href="#/">Start here</a></p>';
@@ -2723,6 +2812,10 @@
             if (target) { target.scrollIntoView({ block: 'start' }); return; }
         }
         window.scrollTo(0, 0);
+        if (window.LB) {
+            if (path === '/leaderboard') LB.refresh();
+            LB.sync();
+        }
     }
 
     window.addEventListener('hashchange', function () {
@@ -2738,6 +2831,7 @@
 
     document.addEventListener('change', function (ev) {
         var sl = ev.target;
+        if (sl && sl.id === 'lbtrack' && window.LB && LB.hasName()) { LB.setTrack(sl.value).then(lbRepaint); return; }
         if (!sl || !sl.getAttribute || !sl.getAttribute('data-qasel')) return;
         var qid = sl.getAttribute('data-q');
         var qitem = findQuestion(qid);
@@ -2752,6 +2846,7 @@
 
     mergeQuiz();
     load();
+    if (window.LB) LB.boot(lbStats, lbRepaint);
     (function stampVisit() {
         var now = new Date().toISOString();
         if (!state.firstSeen) state.firstSeen = now;
