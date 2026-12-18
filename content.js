@@ -43293,7 +43293,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "The handover a customer's IT team actually needs",
-    "en": "Every project ends with someone asking what to do when it breaks. This is the page you write once and reuse, and the order matters because the first item is the one that gets read.",
+    "en": "Every project ends with someone asking what to do when it breaks. This is the page you write once and reuse, and the order matters because the first item is the one that gets read. And the handover is a document, not a meeting, because the person who needs it is not in the meeting.",
     "items": [
      {
       "en": "What the app is: its name, its id, its type (PTE or Marketplace), and which Business Central versions it supports. One paragraph, no marketing.",
@@ -43331,7 +43331,13 @@ var DAYCONTENT = {
       "en": "A one-line version history: what changed in each release, in words the customer's admin can repeat to their users.",
       "ar": "تاريخ إصدارات في سطر لكل إصدار: اتغير إيه في كل release، بكلام أدمن العميل يقدر يكرره لمستخدميه."
      }
-    ]
+    ],
+    "ar": "undefinedوالتسليم مستند مش اجتماع، لأن الشخص اللي محتاجه مش في الاجتماع."
+   },
+   {
+    "h": "What a handover needs that a demo does not",
+    "en": "A customer's IT team does not need a demo; they need four things they can find without you. One: the list of objects with their ids, so a support case can name something. Two: the permission sets and which role gets which. Three: the extensions the app depends on, with versions. Four: the two things that must never be changed without a conversation, which in most projects are the key field and the number series. How to produce it in an hour: export the object list, screenshot the permission sets, read the dependencies out of app.json, and write the two prohibitions as sentences. Why the prohibitions are the part that saves the relationship: everything else can be rediscovered by reading code, and those two cannot, because breaking them produces data that looks fine until it does not.",
+    "ar": "IT العميل مش محتاجين ديمو؛ محتاجين أربع حاجات يلاقوها من غيرك. واحد: ليستة الكائنات بالـids، عشان تكت الدعم يقدر يسمّي حاجة. اتنين: الـpermission sets وأنهي دور بياخد أنهي واحد. تلاتة: الامتدادات اللي التطبيق بيعتمد عليها بإصداراتها. أربعة: الحاجتين اللي ممنوع يتغيروا من غير كلام، وهما في معظم المشاريع المفتاح الرئيسي وسلسلة الأرقام. وإزاي تطلّعها في ساعة: صدّر ليستة الكائنات، وسكرين شوت للـpermission sets، واقرا الـdependencies من app.json، واكتب التحريمين جمل. وليه التحريمين هما الجزء اللي بينقذ العلاقة: أي حاجة تانية ينفع تكتشفها من الكود، والاتنين دول لأ، لأن كسرهم بينتج بيانات شكلها تمام لحد ما تبقى مش تمام."
    },
    {
     "kind": "list",
@@ -43552,7 +43558,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Keeping translations from rotting",
-    "en": "Translations decay the moment they are done, because the app keeps changing and the file does not. These five habits are what keep a two-language app honest a year later.",
+    "en": "Translations decay the moment they are done, because the app keeps changing and the file does not. These five habits are what keep a two-language app honest a year later. And the rule that keeps translations alive is the same as the rule for code: nothing is translated until somebody owns the file.",
     "items": [
      {
       "en": "Commit the translated .xlf files and never let a build regenerate over them. The generated file is an input to translation, not an output of the release.",
@@ -43574,7 +43580,8 @@ var DAYCONTENT = {
       "en": "Keep one sandbox where the app runs in the language you ship, and open it before every release. A translation that was right in March can be wrong after four features changed the sentences around it.",
       "ar": "خلي sandbox واحدة الـapp بتشتغل فيها باللغة اللي بتنشرها، وافتحها قبل كل release. ترجمة كانت صح في مارس ممكن تبقى غلط بعد أربع ميزات غيّرت الجمل حواليها."
      }
-    ]
+    ],
+    "ar": "undefinedوالقاعدة اللي بتخلّي الترجمات عايشة زي قاعدة الكود: مفيش حاجة بتتترجم لحد ما حد يملك الملف."
    },
    {
     "kind": "table",
@@ -43612,6 +43619,11 @@ var DAYCONTENT = {
       "Rename it before translating, and keep the renamed file in source control"
      ]
     ]
+   },
+   {
+    "h": "The translator is a person with a deadline",
+    "en": "A translator working from a file needs three things from you: a label with a complete sentence, a comment that says where the label appears, and a locked promise that the English will not change under them. Give them all three and the file comes back usable; give them two and the file comes back with translations for text you have already rewritten. The habit that makes it work: freeze the labels before the translation starts, and treat any later change as a new label rather than an edit to the old one.",
+    "ar": "المترجم اللي بيشتغل على ملف محتاج منك تلات حاجات: label بجملة كاملة، وتعليق بيقول الـlabel بيظهر فين، ووعد مقفول إن الإنجليزي مش هيتغير تحته. ادّيه التلاتة والملف يرجع صالح؛ وادّيه اتنين والملف يرجع بترجمات لنص إنت كتبته من جديد. والعادة اللي بتخلّيه يشتغل: جمّد الـlabels قبل ما الترجمة تبدأ، واعتبر أي تغيير بعدها label جديد مش تعديل على القديم."
    },
    {
     "kind": "steps",
@@ -43833,6 +43845,11 @@ var DAYCONTENT = {
     ]
    },
    {
+    "h": "Two people, one report, and the argument that always happens",
+    "en": "The developer owns the text inside the report, the report designer owns the layout and the text inside it, and neither can see the other's file. The argument that always happens is a label that appears twice, once from each side, and the fix is a rule written before the work starts: anything a user reads that is about data comes from the report, anything that is about layout comes from the layout file, and nothing is typed twice. Write that rule down and the second report takes half the time of the first.",
+    "ar": "المطوّر بيملك النص اللي جوه التقرير، ومصمم التقرير بيملك التخطيط والنص اللي جواه، ومحدش فيهم شايف ملف التاني. والخلاف اللي بيحصل دايمًا label بيظهر مرتين، مرة من كل ناحية، والحل قاعدة بتتكتب قبل الشغل: أي حاجة المستخدم بيقراها وبتخص بيانات بتيجي من التقرير، وأي حاجة بتخص التخطيط بتيجي من ملف التخطيط، ومفيش حاجة بتتكتب مرتين. اكتب القاعدة والتقرير التاني بياخد نص وقت الأول."
+   },
+   {
     "kind": "table",
     "h": "Which text is which, in a report",
     "en": "Five kinds of text appear in one report, and only three of them are translatable. Knowing which is which is what stops a half-translated printout.",
@@ -43877,7 +43894,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Working with the person who builds the layout",
-    "en": "Report work is always two people, and the bugs live in the seam between them. These five agreements remove most of it.",
+    "en": "Report work is always two people, and the bugs live in the seam between them. These five agreements remove most of it. And the layout is not the translation; the report text and the layout text are two different files with two different owners.",
     "items": [
      {
       "en": "Agree with whoever builds the layout that every string on the page is a report label. A layout that hard-codes its headings is a layout that will be rebuilt in a year, by you.",
@@ -43907,7 +43924,8 @@ var DAYCONTENT = {
       "en": "Keep one sample report output per language in the repository, generated from a fixed dataset, and compare against it after layout changes. A picture of the correct printout is worth more than a paragraph of instructions.",
       "ar": "احتفظ بنموذج مخرج واحد لكل لغة في الـrepo، مولّد من بيانات ثابتة، وقارن بيه بعد تغييرات الـlayout. صورة المطبوع الصح بتساوي أكتر من باراجراف تعليمات."
      }
-    ]
+    ],
+    "ar": "undefinedوالتخطيط مش الترجمة؛ نص التقرير ونص التخطيط ملفين مختلفين بمالكين مختلفين."
    },
    {
     "kind": "table",
@@ -44089,7 +44107,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Sizing: fixed or adaptive, and the properties that decide",
-    "en": "A control add-in that only looks right at one window size is a control add-in that looks broken on a phone, which is a growing share of the users you are building for.",
+    "en": "A control add-in that only looks right at one window size is a control add-in that looks broken on a phone, which is a growing share of the users you are building for. And sizing is the property that decides whether the add-in looks broken on a laptop, so it is a decision to make before the first screenshot.",
     "cols": [
      "Property group",
      "What it controls",
@@ -44116,7 +44134,8 @@ var DAYCONTENT = {
       "One size, everywhere",
       "Only for something genuinely fixed, such as a signature pad of a known size"
      ]
-    ]
+    ],
+    "ar": "undefinedوالتحجيم هو الخاصية اللي بتحدد إذا كان الـadd-in شكله مكسور على لابتوب، فهو قرار بتاخده قبل أول سكرين شوت."
    },
    {
     "kind": "steps",
@@ -44202,6 +44221,11 @@ var DAYCONTENT = {
       "An add-in exists only where a browser renders the page"
      ]
     ]
+   },
+   {
+    "h": "The five things not to skip on the JavaScript side",
+    "en": "An add-in that forgets these five is an add-in that fails on the customer's machine and never on yours: do not assume the control is visible when the script runs, do not hold a reference to a control you did not create, do not throw an error the user cannot see, do not assume the browser is the one you tested on, and do not do work in the script that the AL side can do with data it already has. Each one is a support call, and all five are written in the same page of the documentation you were going to skip.",
+    "ar": "الـadd-in اللي بينسى الخمسة دول هو add-in بيفشل على جهاز العميل وعمره ما بيفشل على جهازك: ماتفترضش إن الكونترول ظاهر وقت ما السكريبت بيشتغل، وماتمسكش reference لكونترول إنت ماعملتهوش، وماترميش خطأ المستخدم مش شايفه، وماتفترضش إن المتصفح هو اللي جربت عليه، وماتعملش في السكريبت شغل الـAL يقدر يعمله ببيانات معاه أصلاً. كل واحدة فيهم تكت دعم، والخمسة مكتوبين في نفس صفحة التوثيق اللي كنت هتتخطاها."
    },
    {
     "kind": "steps",
@@ -44491,6 +44515,11 @@ var DAYCONTENT = {
     ]
    },
    {
+    "h": "What the background session cannot see",
+    "en": "A job queue codeunit runs without a user, which means no company filter you did not set, no language you did not choose, no permissions beyond the user the job queue entry runs as, and no error dialog for anyone to click. That last one is the one that hurts: an error in a background session is an entry in the job queue log, and if nobody reads the log the run that stopped on Tuesday is discovered on Friday. Set the run-as user deliberately, set the company and the language deliberately, and make the codeunit write one line per run whether it succeeded or not.",
+    "ar": "codeunit في الـjob queue بيشتغل من غير مستخدم، يعني مفيش فلتر شركة إنت ماظبطهوش، ولا لغة إنت ماخترتهاش، ولا صلاحيات أكتر من المستخدم اللي الـentry بتشتغل بيه، ولا ديالوج خطأ حد يدوس عليه. والتانية دي هي اللي بتوجع: خطأ في جلسة خلفية بيبقى سطر في log الـjob queue، ولو محدش بيقرا الـlog فالتشغيل اللي وقف الثلاثاء بيتكتشف الجمعة. ظبط مستخدم التشغيل بقصد، وظبط الشركة واللغة بقصد، وخلّي الـcodeunit يكتب سطر لكل تشغيل نجح ولا فشل."
+   },
+   {
     "kind": "table",
     "h": "What breaks in a background session that never breaks in the UI",
     "en": "The first three rows are the reasons a job queue codeunit that works perfectly when you run it manually fails at 3am.",
@@ -44535,7 +44564,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Operating a job queue, not only writing it",
-    "en": "The code is half the job. These five habits are what a partner does in the first week after go-live, and what separates a job that works from a job nobody trusts.",
+    "en": "The code is half the job. These five habits are what a partner does in the first week after go-live, and what separates a job that works from a job nobody trusts. And a job queue entry nobody watches is a background process that stops silently, so the monitoring is part of writing it.",
     "items": [
      {
       "en": "Look at the job queue log, not the job queue entry, when something did not run. The entry tells you its current state; the log tells you what happened last night, which is the question.",
@@ -44557,7 +44586,8 @@ var DAYCONTENT = {
       "en": "Put the job on the same telemetry as everything else, with its own event IDs, so a failure has a trace and not only a log line someone has to go looking for.",
       "ar": "حط الشغل على نفس التليمتري بتاعة أي حاجة تانية، بـevent IDs خاصة بيه، عشان الفشل يبقى له trace مش سطر log حد لازم يروح يدوّر عليه."
      }
-    ]
+    ],
+    "ar": "undefinedوjob queue entry محدش بيراقبه هو عملية في الخلفية بتوقف بصمت، فالمراقبة جزء من كتابته."
    },
    {
     "kind": "list",

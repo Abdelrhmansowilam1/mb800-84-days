@@ -1,7 +1,7 @@
 /* Offline shell. The site is static, so the shell is cached once and every
    page keeps working without a connection. Pages are network-first: a new
    deploy lands on the next load, and the cache only answers when offline. */
-var CACHE = 'mb800-v35';
+var CACHE = 'mb800-v36';
 var SHELL = [
     './', 'index.html', 'styles.css', 'study.js', 'app.js', 'sync.js', 'leaderboard.js',
     'data.js', 'content.js', 'covdata.js', 'labs.js', 'mb820.js', 'mb820ext.js', 'quiz.js',
