@@ -26436,6 +26436,48 @@ var DAYCONTENT = {
       "modify(GroupName)",
       "A group that already exists: change its caption or visibility, which is the cheapest way to make a base page read your way"
      ]
+    ],
+    "rowsAr": [
+     [
+      "addfirst",
+      "addfirst(Anchor)",
+      "منطقة أو group: الكونترول الجديد بيبقى أول ابن فيه"
+     ],
+     [
+      "addlast",
+      "addlast(Anchor)",
+      "منطقة أو group: الكونترول الجديد بيبقى آخر ابن فيه"
+     ],
+     [
+      "addafter",
+      "addafter(Anchor)",
+      "كونترول أو إجراء أو group: بيتحط بعديه على طول"
+     ],
+     [
+      "addbefore",
+      "addbefore(Anchor)",
+      "كونترول أو إجراء أو group: بيتحط قبله على طول"
+     ],
+     [
+      "modify",
+      "modify(Target)",
+      "كونترول أو إجراء أو group موجود: تغيّر خصائصه وتضيف triggers"
+     ],
+     [
+      "movefirst وmovelast وmoveafter وmovebefore",
+      "moveafter(Anchor; Target1, Target2)",
+      "تنقل كونترولات أو إجراءات موجودة بالنسبة لـanchor، من غير ما تضيف حاجة"
+     ],
+     [
+      "moveafter وmovebefore",
+      "moveafter(Anchor; Target)",
+      "كونترولات أو إجراءات موجودة: إعادة ترتيب من غير إضافة، ودي طريقة تصلّح ترتيب اختاره التطبيق الأساسي"
+     ],
+     [
+      "modify على group",
+      "modify(GroupName)",
+      "group موجود خلاص: تغيّر الـcaption أو الظهور، وهي أرخص طريقة تخلي صفحة أساسية تتقرا بطريقتك"
+     ]
     ]
    },
    {
@@ -26573,6 +26615,43 @@ var DAYCONTENT = {
       "The tenant: the new version replaces the old one, upgrade code runs if the app has it, and the data stays",
       "Bumping only the fourth number when the change needs an upgrade codeunit: the app updates and the new field stays empty on existing records"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Publish (Publish-NAVApp)",
+      "قاعدة بيانات تطبيق الـserver instance: الباكدج بيتسجل ويترجم وكائنات metadata بتتبني",
+      "تنشر وتقول للمستخدم جرّب: التطبيق متاح بس مش مركّب، فمفيش حاجة بتظهر في الكلاينت"
+     ],
+     [
+      "Synchronize (Sync-NavApp)",
+      "schema قاعدة بيانات الـtenant: الجداول والجداول المرافقة لكائناتك بتتعمل",
+      "تتخطاه: التطبيق بيتركب وبعدها بيفشل في أول قراية لجدول مش موجود في الـtenant"
+     ],
+     [
+      "Install (Install-NAVApp)",
+      "الـtenant: الامتداد بيتفعّل للمستخدمين، وكود التركيب بتاعه بيشتغل",
+      "تركّب باكدج قديم لأن الجديد عمره ما اتنشر: رقم الإصدار في Extension Management هو دليلك"
+     ],
+     [
+      "Uninstall",
+      "الـtenant بس: الامتداد بيتقفل، وواجهته بتختفي، والبيانات بتفضل",
+      "تفترض إن البيانات راحت وتعيد بناها بإيدك؛ البيانات لسه موجودة وبترجع مع إعادة التركيب"
+     ],
+     [
+      "Unpublish",
+      "قاعدة بيانات التطبيق: الباكدج بيتمسح ومفيش tenant يقدر يركّبه",
+      "تعمل unpublish ولسه tenant مركّبه: بيترفض، وعن حق"
+     ],
+     [
+      "Synchronize في وضع clean",
+      "schema قاعدة بيانات الـtenant: جداول ومرافقات كل الإصدارات بتتشال، والبيانات معاهم",
+      "تشغّله على بيئة عميل عشان «تنضّف»: البيانات بتتمسح، وده العملية الوحيدة اللي مش ينفع تترجع"
+     ],
+     [
+      "Upgrade (تنشر إصدار أعلى، وبعدها تركّب)",
+      "الـtenant: الإصدار الجديد بيحل محل القديم، وكود الترقية بيشتغل لو التطبيق عنده، والبيانات بتفضل",
+      "ترفع الرقم الرابع بس والتغيير محتاج upgrade codeunit: التطبيق بيتحدث والحقل الجديد بيفضل فاضي على السجلات الموجودة"
+     ]
     ]
    },
    {
@@ -26660,6 +26739,43 @@ var DAYCONTENT = {
       "After uninstall of a dependent app",
       "The dependent app keeps working if it only reads your tables; a publish of the dependent app fails if your app is gone",
       "Uninstall in reverse dependency order, and never remove a library app a customer's app is built on"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "بعد النشر بس",
+      "ولا حاجة خالص؛ وExtension Management ممكن تسرد الباكدج",
+      "لسه: التطبيق على السيرفر مش في شركتك"
+     ],
+     [
+      "بعد التركيب",
+      "الصفحات الجديدة بتظهر، والحقول موجودة، والبيانات فاضية أو متزرعة",
+      "الميزة شغالة، وأهي الصفحة الوحيدة اللي تفتحها الأول"
+     ],
+     [
+      "بعد إلغاء التركيب",
+      "الصفحات والحقول بتختفي؛ والبيانات بتفضل",
+      "الميزة متقفلة، وتشغيلها تاني بيرجّع البيانات"
+     ],
+     [
+      "بعد ترقية إصدار",
+      "نفس الواجهة بالإصلاح؛ ورقم الإصدار في Extension Management اتغير",
+      "الإصلاح بقى لايف من إصدار 1.0.0.2، وأهو اللي اتغير"
+     ],
+     [
+      "بعد clean sync",
+      "الجداول وبياناتها راحت",
+      "دي العملية الوحيدة اللي بتمسح بيانات؛ عمرها ما تكون جزء من إصدار عادي"
+     ],
+     [
+      "بعد نشر إصدار أعلى، قبل التركيب",
+      "النسخة القديمة لسه شغالة؛ والجديدة مستنية",
+      "مفيش حاجة اتغيرت لسه: الترقية بتحصل لما الإصدار الجديد يتركّب"
+     ],
+     [
+      "بعد إلغاء تركيب تطبيق تابع",
+      "التطبيق التابع بيكمّل شغل لو بيقرا جداولك بس؛ ونشره بيفشل لو تطبيقك راح",
+      "الغي التركيب بترتيب الـdependency المعاكس، وعمرك ما تشيل library app تطبيق العميل مبني عليها"
      ]
     ]
    },
