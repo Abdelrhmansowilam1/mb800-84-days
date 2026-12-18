@@ -44721,6 +44721,43 @@ var DAYCONTENT = {
       "It stays in Error if Maximum No. of Attempts was exceeded and it is not recurring; it is rescheduled if the attempts were not exceeded and it is recurring",
       "The Maximum No. of Attempts value and the recurrence, which together decide whether a broken job retries forever or stops loudly"
      ]
+    ],
+    "rowsAr": [
+     [
+      "1. بيتعمل ويتظبط على ready",
+      "مهمة مجدولة بتتعمل، بس مش قبل Earliest Start Date/Time",
+      "اختيار وقت بداية مش بيتصادم مع آخر الشهر ولا مع نافذة backup"
+     ],
+     [
+      "2. الـscheduler بياخد المهمة",
+      "جلسة خلفية جديدة بتبدأ",
+      "تعرف إن مفيش مستخدم مربوط بالجلسة دي، يعني مفيش ديالوجات ولا تأكيدات ولا Message"
+     ],
+     [
+      "3. الـJob Queue Dispatcher بيشتغل",
+      "بيشوف إذا كان الشغل لازم يشتغل ولا يتأجل؛ ولو مش المفروض يشتغل بيتشال، أو يتأجل لما Category Code شغال خلاص",
+      "اختيار الـCategory Code، اللي بيقرر إذا كان شغلين من نفس النوع ينفع يتداخلوا"
+     ],
+     [
+      "4. الـentry بيبقى In-Progress",
+      "سطر job queue log بيتعمل",
+      "ولا حاجة؛ بس السطر ده أول دليل عندك في تكت دعم"
+     ],
+     [
+      "5. معرّف الكائن يبدأ",
+      "OnRun trigger بتاع الـcodeunit بيشتغل",
+      "كل حاجة جوه الـcodeunit، بما فيها إذا كان يتحمل يشتغل مرتين"
+     ],
+     [
+      "6. استثناء بيترمي",
+      "مسار الـdispatcher بيقف ومسار الفشل بيشتغل: الـJob Queue Error Handler بيحط الـentry على Error في جلسة جديدة، ويحفظ الأخطاء ويحدّث الـlog",
+      "هل كودك بيرمي حاجة ليها معنى، لأن النص ده هو اللي الـhandler بيخزنه"
+     ],
+     [
+      "7. Error أو إعادة جدولة",
+      "بيفضل Error لو Maximum No. of Attempts اتعدى وهو مش متكرر؛ وبيتعاد جدولته لو المحاولات ماتعدتش وهو متكرر",
+      "قيمة Maximum No. of Attempts والتكرار، والاتنين بيقرروا إذا كان job مكسور يعيد للأبد ولا يقف بصوت عالي"
+     ]
     ]
    },
    {
@@ -44757,6 +44794,33 @@ var DAYCONTENT = {
       "A control add-in",
       "JavaScript in the page",
       "Presentation and interaction, never background processing"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الـjob queue",
+      "المستخدمين يقدروا يشوفوا ويعملوا ويعدّلوا المهام، بجدول متكرر، وlog ومسار أخطاء",
+      "شغل أدمن المفروض يقدر يشوفه ويعيد جدولته ويوقفه من غير مطوّر"
+     ],
+     [
+      "الـtask scheduler",
+      "آلية المنصة اللي تحت، مستخدمة مباشرة",
+      "كود لازم يشتغل بجدول من غير job queue entry، ومطوّر هيملك مراقبته"
+     ],
+     [
+      "جلسة جديدة",
+      "كود بيبدأ في جلسته الخاصة، من الكود",
+      "شغل لمرة واحدة مطلوب من إجراء مستخدم، وتقبل إن مفيش حاجة بتسجله ليك"
+     ],
+     [
+      "Page background tasks",
+      "شغل مربوط بصفحة المستخدم فاتحها",
+      "حسابات بتخلّي الصفحة سريعة، والمستخدم موجود ومستني"
+     ],
+     [
+      "control add-in",
+      "JavaScript في الصفحة",
+      "عرض وتفاعل، وعمره ما يكون معالجة في الخلفية"
      ]
     ]
    },
@@ -44843,6 +44907,38 @@ var DAYCONTENT = {
       "An assumption that it runs once",
       "A recurring job runs again, and a retry runs the same code after a failure",
       "Make the work idempotent: check whether the record was already updated"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Message أو Dialog.Confirm",
+      "مفيش جلسة مستخدم ترد عليه، وكود AL اللي بيرمي استثناءات غير قابلة لإعادة المحاولة في job queue entries موثّق كفئة حقيقية",
+      "سجّل النتيجة بالـtelemetry، أو خزّنها في جدول إنسان بيقراه"
+     ],
+     [
+      "صفحة بتفتح",
+      "مفيش حاجة تقدر تفتح صفحة في جلسة من غير كلاينت",
+      "اعمل الشغل في codeunit وسيب إنسان يفتح الصفحة لما يختار"
+     ],
+     [
+      "نداء لفحص صلاحيات تفاعلي",
+      "الجلسة الخلفية بتشتغل بمستخدم الـjob queue، مش باللي عمل الـentry",
+      "ادّي مستخدم الـjob queue permission set بيغطي بالظبط الشغل"
+     ],
+     [
+      "مسار ثابت أو ملف محلي",
+      "الجلسة الخلفية بتشتغل على سيرفر، مش على جهاز مطوّر",
+      "استخدم مكان متظبط من الإعداد، أو Azure Blob، أو stream"
+     ],
+     [
+      "transaction طويلة بتمسك locks",
+      "الجلسة بتشتغل من غير مراقبة وتقدر تعطّل ترحيل مستخدم لدقايق",
+      "قسّم الشغل دفعات، واعمل commit على أجزاء، واستخدم الـcategory لمنع التداخل"
+     ],
+     [
+      "افتراض إنه بيشتغل مرة واحدة",
+      "job متكرر بيشتغل تاني، والـretry بيشغّل نفس الكود بعد فشل",
+      "خلّي الشغل idempotent: افحص إذا كان السجل اتحدّث خلاص"
      ]
     ]
    },
