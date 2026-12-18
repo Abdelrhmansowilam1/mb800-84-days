@@ -12149,6 +12149,11 @@ var DAYCONTENT = {
     "ar": "وقت الـcut-over، كل رصيد الشركة بتيجي بيه من نظامها القديم لازم يكون موجود في Business Central قبل أول حركة حقيقية. الطريقة النظيفة batch واحد في general journal، بيتعمل post في تاريخ الـcut-over، وفيه ميزان المراجعة زي ما محاسب العميل وقّعه، متوازن على حساب opening balance equity. وأي حاجة تانية، ومنها سجلات العملاء والموردين والمخزون، متعلقة بنفس التاريخ، ولو التاريخ اتغيّر بعدين، كل reconciliation بعده بتتغير معاه."
    },
    {
+    "h": "One journal, one date, and the three checks that prove it",
+    "en": "The opening balance is not a series of postings, it is one event: a general journal batch, dated the cut-over date, with one line per account, debits equal to credits, posted once. The date matters because every report from that date forward includes it and every report before it does not. How to do it in order: agree the cut-over date with the accountant, get the trial balance as of that date, post one journal batch with those accounts and amounts, then run the trial balance report in Business Central and compare it line by line with the accountant sheet. The three checks: the totals agree, the number of accounts agrees, and each account balance agrees. Only the third one is convincing, because the first two can agree while two accounts are swapped. Example with numbers: 214 accounts, 1,240,000 debit and 1,240,000 credit, and the check that found the problem was account 1200 sitting at 84,000 when the sheet said 48,000, a transposition that the totals never catch.",
+    "ar": "الرصيد الافتتاحي مش سلسلة ترحيلات، هو حدث واحد: batch يومية عامة بتاريخ الـcut-over، بسطر لكل حساب، والمدين يساوي الدائن، ويترحّل مرة واحدة. والتاريخ مهم لأن كل تقرير من التاريخ ده لقدّام بيشيله وكل تقرير قبله مبيشيلهوش. وإزاي تعملها بالترتيب: اتفق مع المحاسب على تاريخ الـcut-over، وخد ميزان المراجعة بذلك التاريخ، ورحّل batch واحد بالحسابات والمبالغ دي، وبعدها طلّع ميزان المراجعة من بيزنس سنترال وقارنه سطر بسطر مع شيت المحاسب. والتلات فحوص: الإجماليات متطابقة، وعدد الحسابات متطابق، ورصيد كل حساب متطابق. والتالت بس هو المقنع، لأن الأول والتاني ينفعوا يتطابقوا وحسابين متبادلين. مثال بالأرقام: 214 حساب، و1,240,000 مدين و1,240,000 دائن، والفحص اللي كشف المشكلة كان حساب 1200 قاعد بـ84,000 والشيت بيقول 48,000، قلب أرقام الإجماليات عمره ما بتلقطه."
+   },
+   {
     "kind": "text",
     "h": "What the cut-over date actually decides",
     "en": "The cut-over date is not a formality. It decides which period the opening balance lands in, which fiscal year the first reports cover, whether the client's old system and Business Central can be compared for one overlapping week, and how every due date in the subledgers is calculated. Choose it with the accountant, put it in the project plan, and do not move it because a data file was late: a moved cut-over date means re-dating every line you already posted, and re-dating posted entries is a new journal, not an edit.",
@@ -12203,6 +12208,48 @@ var DAYCONTENT = {
       "Currency Code on the line",
       "The journal line",
       "An opening balance in EUR posted in LCY creates a rate difference on day one that nobody can explain"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "تاريخ الترحيل",
+      "كل سطر يومية",
+      "سطور بتواريخ مختلفة بتقسّم الرصيد على فترات، وتقرير أول شهر بياخد نص افتتاحي"
+     ],
+     [
+      "Allow Posting From وAllow Posting To",
+      "General Ledger Setup، وUser Setup للمستخدم",
+      "الترحيل بيترفض. الاتنين دول هما الحاجة الوحيدة اللي بتحكم تواريخ الترحيل"
+     ],
+     [
+      "الفترات المحاسبية وخانة Closed",
+      "Accounting Periods",
+      "ولا حاجة. قفل فترة مش بيمنع الترحيل، وده بيفاجئ الكل مرة على الأقل"
+     ],
+     [
+      "نوع الحساب ورقم الحساب",
+      "سطر اليومية",
+      "سطر مرحّل على نوع حساب غلط بيروح للأستاذ من غير قيد تفصيلي، والمطابقة اللي هتعملها الأسبوع الجاي مش هتلاقيه"
+     ],
+     [
+      "نوع حساب الموازنة ورقمه",
+      "سطر اليومية، أو افتراضي على الـbatch",
+      "من غير حساب موازنة اليومية مش بترحّل، وأول واحد بيضيف واحد بيضيف الغلط"
+     ],
+     [
+      "متطلبات الأبعاد",
+      "Default Dimensions وإعداد الأبعاد للحسابات",
+      "بُعد إلزامي ناقص بيوقف الترحيل، أو أسوأ، بيرحّل ببُعد بيخلّي كل التقارير غلط"
+     ],
+     [
+      "رقم المستند والأرقام المسلسلة",
+      "الـbatch بتاع اليومية",
+      "رقم مسلسل مشترك مع يوميات شغّالة بيعمل قيود افتتاحية شكلها بيزنس حالي"
+     ],
+     [
+      "كود العملة على السطر",
+      "سطر اليومية",
+      "رصيد افتتاحي باليورو مرحّل بالعملة المحلية بيعمل فرق سعر من أول يوم محدش يقدر يفسّره"
      ]
     ]
    },
@@ -12390,8 +12437,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The ledger can be right and the company still be wrong",
-    "en": "Yesterday's trial balance put the totals in the general ledger. But a receivable of 180,000 means nothing until the customer ledger can say which customer owes what, on which invoice, due when. The control account and the subledger are two views of the same money, and the go-live is only clean when every subledger adds up to its control account on the cut-over date. That reconciliation is the document the client's accountant will ask for, and the one you should hand over without being asked.",
-    "ar": "ميزان المراجعة بتاع امبارح حط الإجماليات في الـgeneral ledger. بس receivable بـ180,000 مش معناها حاجة لحد ما سجل العملاء يقول مين العميل اللي عليه كام، على أنهي فاتورة، ومستحقة إمتى. حساب المراقبة والسجل الفرعي رأيين لنفس الفلوس، والـgo-live نضيف بس لما كل سجل فرعي يجمع لحساب مراقبته في تاريخ الـcut-over. الـreconciliation ده هو المستند اللي محاسب العميل هيطلبه، واللي المفروض تسلّمه من غير ما حد يطلبه."
+    "en": "Yesterday's trial balance put the totals in the general ledger. But a receivable of 180,000 means nothing until the customer ledger can say which customer owes what, on which invoice, due when. The control account and the subledger are two views of the same money, and the go-live is only clean when every subledger adds up to its control account on the cut-over date. That reconciliation is the document the client's accountant will ask for, and the one you should hand over without being asked. Two numbers, one page, and the difference between them is either a pass or an afternoon.",
+    "ar": "ميزان المراجعة بتاع امبارح حط الإجماليات في الـgeneral ledger. بس receivable بـ180,000 مش معناها حاجة لحد ما سجل العملاء يقول مين العميل اللي عليه كام، على أنهي فاتورة، ومستحقة إمتى. حساب المراقبة والسجل الفرعي رأيين لنفس الفلوس، والـgo-live نضيف بس لما كل سجل فرعي يجمع لحساب مراقبته في تاريخ الـcut-over. الـreconciliation ده هو المستند اللي محاسب العميل هيطلبه، واللي المفروض تسلّمه من غير ما حد يطلبه.رقمين وصفحة واحدة، والفرق بينهم يا نجاح يا نص يوم."
+   },
+   {
+    "h": "Control account and subledger: the check that catches everything",
+    "en": "The general ledger holds one receivables control account; the customer ledger holds one row per customer. They must add up to the same number, and the check is a page, not a feeling: run the customer ledger totals and compare with the control account balance on the cut-over date. The same for vendors and for inventory against the inventory account. Why this is the check that matters: it is the only one that catches a subledger loaded twice, a customer missing from the import, or a balance posted to the control account without a matching customer row. How to load them: one journal line per customer through a customer journal, or a configuration package if there are hundreds, and the same for stock with an item journal. Example with numbers: 1,900 customers summing to 640,000 against a control account of 640,000 is a pass; 1,900 customers summing to 640,000 against 641,200 is one customer loaded twice, and the 1,200 is the difference you look for by name.",
+    "ar": "الأستاذ العام فيه حساب مراقبة واحد للمدينين؛ ودفتر العملاء فيه سطر لكل عميل. والاتنين لازم يجمعوا نفس الرقم، والفحص صفحة مش إحساس: طلّع إجمالي دفتر العملاء وقارنه برصيد حساب المراقبة بتاريخ الـcut-over. ونفس الحكاية للموردين وللمخزون مقابل حساب المخزون. وليه الفحص ده هو المهم: هو الوحيد اللي بيلقط دفتر محمّل مرتين، أو عميل ناقص من الاستيراد، أو رصيد مرحّل على حساب المراقبة من غير سطر عميل يقابله. وإزاي تحمّلهم: سطر يومية لكل عميل من يومية عملاء، أو configuration package لو العدد بالمئات، ونفس الحكاية للمخزون بيومية أصناف. مثال بالأرقام: 1,900 عميل مجموعهم 640,000 مقابل حساب مراقبة 640,000 يبقى عدّى؛ و1,900 عميل مجموعهم 640,000 مقابل 641,200 يبقى عميل محمّل مرتين، والـ1,200 هو الفرق اللي تدوّر عليه بالاسم."
    },
    {
     "kind": "text",
@@ -12428,6 +12480,28 @@ var DAYCONTENT = {
       "Bank",
       "A bank account ledger entry posted through a bank account reconciliation, never a direct posting to the G/L",
       "Post the bank balance straight into the bank G/L account, which is the entry that stops the first reconciliation from balancing"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "العملاء",
+      "سطر يومية بنوع حساب Customer، واحد لكل فاتورة مفتوحة بتاريخ استحقاقها، متوازن على حساب حقوق الملكية الافتتاحي",
+      "ترحّل رصيد مجمّع لكل عميل: تقرير الأعمار بيوري مبلغ واحد من غير تاريخ استحقاق وفريق التحصيل مش قادر يشتغل"
+     ],
+     [
+      "الموردين",
+      "نفس اليومية بنوع حساب Vendor، سطر لكل فاتورة أو إشعار مفتوح",
+      "تتخطى ناحية المورد لأن الإجمالي صغير؛ تشغيل الدفع محتاج القيود مش الإجمالي"
+     ],
+     [
+      "المخزون",
+      "سطر يومية أصناف بتعديل موجب لكل صنف في كل موقع، بتكلفة الوحدة اللي تقييم العميل بيستخدمها",
+      "تستخدم تكلفة وحدة الكارت لما تقييم العميل بيقول حاجة تانية، لأن حساب المخزون هيفرق من أول يوم"
+     ],
+     [
+      "البنك",
+      "قيد دفتر بنك مرحّل من مطابقة حساب بنك، وعمره ما يترحّل مباشرة للأستاذ",
+      "ترحّل رصيد البنك على طول في حساب البنك في الأستاذ، وده القيد اللي بيمنع أول مطابقة من إنها تتوازن"
      ]
     ]
    },
@@ -12529,6 +12603,32 @@ var DAYCONTENT = {
       "Balance on the bank account card",
       "The bank G/L account balance",
       "Bank account reconciliation, not a general journal"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "العملاء",
+      "Remaining Amount على كل قيود العملاء المفتوحة",
+      "حساب المدينين في ميزان المراجعة",
+      "قيود العملاء المفلترة على المفتوح، مقابل الميزانية"
+     ],
+     [
+      "الموردين",
+      "Remaining Amount على كل قيود الموردين المفتوحة",
+      "حساب الدائنين في ميزان المراجعة",
+      "قيود الموردين المفلترة على المفتوح، مقابل الميزانية"
+     ],
+     [
+      "المخزون",
+      "Cost Amount (Actual) على كل قيود الأصناف",
+      "حساب المخزون في ميزان المراجعة",
+      "تقرير تقييم المخزون مقابل الميزانية"
+     ],
+     [
+      "البنك",
+      "الرصيد على كارت حساب البنك",
+      "رصيد حساب البنك في الأستاذ",
+      "مطابقة حساب البنك، مش يومية عامة"
      ]
     ]
    },
@@ -12654,6 +12754,21 @@ var DAYCONTENT = {
     "ar": "أيام 43-48 أدّتك locations وأسعار وخصومات وأرصدة افتتاحية والـreconciliation اللي يثبتها. النهارده هو الأسبوع اللي بعد الـgo-live، لما التليفون يبدأ يرن. كل شكوى تحت رقم مش متطابق مع رقم تاني أو مع اتفاق موقّع، وكل واحدة فيهم حقل، مش bug. اكتب إجابتك قبل ما تقرا إجابتي. لاحظ القاسم المشترك في العشرة: المستند اتعمله post، والعميل وثق فيه، والغلطة مابانتش غير لما رقم تاني اختلف معاه."
    },
    {
+    "h": "How to run this one in thirty-five minutes",
+    "en": "Ten minutes writing one answer per complaint with the answers covered, fifteen minutes marking yourself and naming the day behind each miss, five minutes redoing the two worst, five minutes writing the two facts you had to guess. This is the week after go-live, so the standard is different from the earlier reviews: the answer has to be something you could say to the client on the phone, in one sentence, with the page you would open next. If your sentence needs the word maybe, the day behind it needs the ten minutes. And if two complaints have the same root, say so, because that is the sentence that saves the next project rather than this ticket.",
+    "ar": "عشر دقايق تكتب إجابة لكل شكوى والإجابات مغطّاة، وخمستاشر دقيقة تصحح لنفسك وتسمّي اليوم اللي ورا كل غلطة، وخمس دقايق تعيد أسوأ اتنين، وخمس دقايق تكتب الحقيقتين اللي اضطررت تخمّنهم. ده الأسبوع اللي بعد الإطلاق، فالمعيار مختلف عن المراجعات اللي فاتت: الإجابة لازم تكون حاجة تقدر تقولها للعميل في التليفون، في جملة، والصفحة اللي هتفتحها بعدها. ولو جملتك محتاجة كلمة «يمكن»، فاليوم اللي وراها محتاج العشر دقايق. ولو شكويين ليهم نفس السبب، قول كده، لأن الجملة دي بتنقذ المشروع اللي بعده مش التكت ده."
+   },
+   {
+    "h": "The seven habits that made this week",
+    "en": "One: a cut-over date agreed in writing before anyone posts. Two: one journal batch for the trial balance, posted once, not a series of corrections. Three: the control account checked against the subledger before go-live, not after. Four: opening balances loaded per customer and per item, so the detail exists behind the total. Five: prices and discounts tested with a real order before the first real order. Six: locations and bins decided by what the client counts, not by what the product can do. Seven: every complaint answered with a page and a sentence, not with a setting name. Say each one out loud; the ones you cannot finish are the days to redo.",
+    "ar": "واحد: تاريخ cut-over متفق عليه كتابةً قبل ما حد يرحّل. اتنين: batch واحد لميزان المراجعة، يترحّل مرة، مش سلسلة تصحيحات. تلاتة: حساب المراقبة بيتطابق مع الدفتر قبل الإطلاق، مش بعده. أربعة: الأرصدة الافتتاحية بتتحمّل لكل عميل ولكل صنف، فالتفصيل موجود ورا الإجمالي. خمسة: الأسعار والخصومات بتتجرّب بأوردر حقيقي قبل أول أوردر حقيقي. ستة: المواقع والـbins بتتقرر باللي العميل بيجرده، مش باللي المنتج يقدر يعمله. سبعة: كل شكوى بتتجاوب بصفحة وجملة، مش باسم إعداد. قول كل واحدة بصوت عالي؛ واللي مش هتكمّلها هي الأيام اللي تعيدها."
+   },
+   {
+    "h": "What the client is really asking",
+    "en": "Every complaint in this list is one of three sentences underneath: something does not add up, something did not arrive, or something takes too long. Sorting the complaint into one of the three takes ten seconds and decides which page you open. Does not add up: control account against subledger, or ledger against value entries. Did not arrive: Find Entries on the document, then the job queue or the approval entry. Takes too long: a view, a filter, or a batch job that should be running on a schedule. Answering the surface complaint instead of the sentence underneath is how a ticket comes back next week.",
+    "ar": "كل شكوى في الليستة دي هي واحدة من تلات جمل تحتها: حاجة مش متطابقة، أو حاجة موصلتش، أو حاجة بتاخد وقت طويل. وتصنيف الشكوى في واحدة من التلاتة بياخد عشر ثواني وبيقرر أنهي صفحة تفتح. مش متطابقة: حساب المراقبة مقابل الدفتر، أو الأستاذ مقابل قيود القيمة. موصلتش: Find Entries على المستند، وبعدها الـjob queue أو سطر الاعتماد. بتاخد وقت: view أو فلتر أو batch job المفروض يشتغل بجدول. والرد على الشكوى السطحية بدل الجملة اللي تحتها هو الطريق اللي التكت بيرجع بيه الأسبوع الجاي."
+   },
+   {
     "kind": "table",
     "h": "The ten complaints",
     "en": "Read the complaint, then say the field out loud before you look at the next table.",
@@ -12712,6 +12827,58 @@ var DAYCONTENT = {
       "10",
       "The item cost on the card is not the cost used in the valuation.",
       "Item journal line Unit Amount, then the value entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "عميل خد 8% بدل الـ5% المتفق عليها.",
+      "سطر الأوردر، وبعدها Line Discounts وشرائح خصم الفاتورة"
+     ],
+     [
+      "2",
+      "أوردر 12 قطعة خد سعر المجموعة مش سعر العميل.",
+      "سطر قائمة الأسعار: Minimum Quantity ونوع البيع"
+     ],
+     [
+      "3",
+      "الأسعار في قائمة الأسعار الجديدة بتتجاهل خالص.",
+      "خانة Status في قائمة الأسعار"
+     ],
+     [
+      "4",
+      "عميل واحد في المجموعة بيدفع سعر القائمة والباقي بياخدوا سعر المجموعة.",
+      "Bill-to Customer No. على الأوردر"
+     ],
+     [
+      "5",
+      "السعر المتفق عليه مع مورد عمره ما بيظهر على أمر الشراء.",
+      "Buy-from مقابل Pay-to Vendor No.، وبعدها قائمة الأسعار"
+     ],
+     [
+      "6",
+      "حساب المخزون أقل من تقرير تقييم المخزون.",
+      "قيود القيمة، وCost Posted to G/L"
+     ],
+     [
+      "7",
+      "إجمالي دفتر العملاء مش مطابق لحساب المدينين.",
+      "سطور يومية الافتتاحي ونوع الحساب بتاعها"
+     ],
+     [
+      "8",
+      "تقرير الأعمار بيوري سطر واحد لكل عميل، كله مستحق في تاريخ الـcut-over.",
+      "قيود العملاء لعميل واحد"
+     ],
+     [
+      "9",
+      "مورد عليه رصيد افتتاحي مش بينفع يتختار في تشغيل الدفع.",
+      "قيود الموردين، القيود المفتوحة"
+     ],
+     [
+      "10",
+      "تكلفة الصنف على الكارت مش التكلفة المستخدمة في التقييم.",
+      "Unit Amount على سطر يومية الأصناف، وبعدها قيود القيمة"
      ]
     ]
    },
@@ -12775,6 +12942,58 @@ var DAYCONTENT = {
       "Unit Amount on the item journal line versus the item card cost",
       "Item Journal Line"
      ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "Line Discount % وشريحة خصم الفاتورة، الاتنين بيطبقوا",
+      "Line Discounts وCust. Invoice Discounts"
+     ],
+     [
+      "2",
+      "Minimum Quantity، أو نوع البيع متظبط على المجموعة بدل العميل",
+      "سطر قائمة الأسعار"
+     ],
+     [
+      "3",
+      "Status مسودة بدل نشطة",
+      "Sales Price Lists"
+     ],
+     [
+      "4",
+      "Bill-to Customer No. في رأس المستند",
+      "رأس أمر البيع"
+     ],
+     [
+      "5",
+      "Buy-from Vendor No. مقابل Pay-to Vendor No.، حسب تجربة التسعير",
+      "رأس أمر الشراء"
+     ],
+     [
+      "6",
+      "Cost Posted to G/L، وAutomatic Cost Posting",
+      "Value Entries وInventory Setup"
+     ],
+     [
+      "7",
+      "نوع الحساب على سطر يومية الافتتاحي: Customer مقابل G/L Account",
+      "Gen. Journal Line"
+     ],
+     [
+      "8",
+      "سطر افتتاحي مجمّع لكل عميل بدل سطر لكل فاتورة",
+      "Customer Ledger Entries"
+     ],
+     [
+      "9",
+      "مفيش قيود موردين مفتوحة، لأن ناحية المورد اتخطت",
+      "Vendor Ledger Entries"
+     ],
+     [
+      "10",
+      "Unit Amount على سطر يومية الأصناف مقابل تكلفة الكارت",
+      "Item Journal Line"
+     ]
     ]
    },
    {
@@ -12803,7 +13022,7 @@ var DAYCONTENT = {
    {
     "kind": "list",
     "h": "Scenarios 1 to 5: prices and discounts",
-    "en": "Each fix names the field and the cost of the mistake.",
+    "en": "Each fix names the field and the cost of the mistake. And the habit list is the part worth reading twice, because the habits are what produce the complaints.",
     "items": [
      {
       "en": "1. The 8 percent is usually 5 percent line discount plus a 3 percent invoice discount tier that also qualified. Fix nothing until you read both pages; then decide with the client which one was agreed, and credit the difference where it was not.",
@@ -12825,7 +13044,8 @@ var DAYCONTENT = {
       "en": "5. In the current experience purchase prices use the Pay-to Vendor No.; in the new experience they use the Buy-from Vendor No., while invoice discounts always read the pay-to. Set the agreement on the vendor the document actually reads.",
       "ar": "5. في التجربة الحالية أسعار الشراء بتستخدم Pay-to Vendor No.؛ وفي التجربة الجديدة بتستخدم Buy-from Vendor No.، أما خصم الفاتورة فبيقرا الـpay-to دايمًا. ظبّط الاتفاق على المورد اللي المستند بيقراه فعلًا."
      }
-    ]
+    ],
+    "ar": "undefinedوليستة العادات هي الجزء اللي يستاهل تتقرا مرتين، لأن العادات هي اللي بتعمل الشكاوى."
    },
    {
     "kind": "list",
@@ -12958,6 +13178,28 @@ var DAYCONTENT = {
       "This week did not land",
       "Go back to day 43 and work forward one day at a time"
      ]
+    ],
+    "rowsAr": [
+     [
+      "9 لـ10",
+      "تقدر تشيل الأسبوع اللي بعد الإطلاق",
+      "كمّل، وخلي الرد بتاع الخمس سطور هو الـtemplate بتاعك"
+     ],
+     [
+      "7 لـ8",
+      "المفاهيم موجودة والحقول ضبابية",
+      "اقرا جدول الحقول في يوم 44 ويوم 48 تاني، وبعدها أعد"
+     ],
+     [
+      "5 لـ6",
+      "إنت بتخمّن الصفحات",
+      "أعد يوم 45 ويوم 47 في الـsandbox قبل يوم 50"
+     ],
+     [
+      "أقل من 5",
+      "الأسبوع مادخلش",
+      "ارجع ليوم 43 وامشي يوم بيوم"
+     ]
     ]
    }
   ],
@@ -13008,8 +13250,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "This day is about minutes, and minutes are what the client remembers",
-    "en": "A consultant who can find a document in ten seconds looks competent even when the answer is bad news. A consultant who scrolls a list for two minutes looks lost even when the answer is right. Business Central has four tools for this and most users know one of them badly. Today you learn all four and the filter syntax behind the best one. There is a second reason: every one of these tools is also how you answer the questions the exam asks in scenario form, because a scenario is a filter on a list of facts.",
-    "ar": "استشاري يلاقي مستند في عشر ثواني بيبان شاطر حتى لو الإجابة وحشة. واستشاري بيعمل scroll في ليستة دقيقتين بيبان تايه حتى لو الإجابة صح. Business Central فيها أربع أدوات لكده ومعظم المستخدمين عارفين واحدة منهم بشكل ضعيف. النهارده هتتعلم الأربعة، وصيغة الفلترة اللي ورا أحسن واحدة فيهم. وفيه سبب تاني: كل واحدة من الأدوات دي هي كمان طريقة تجاوب بيها على أسئلة الامتحان في شكل سيناريو، لأن السيناريو فلتر على ليستة حقائق."
+    "en": "A consultant who can find a document in ten seconds looks competent even when the answer is bad news. A consultant who scrolls a list for two minutes looks lost even when the answer is right. Business Central has four tools for this and most users know one of them badly. Today you learn all four and the filter syntax behind the best one. There is a second reason: every one of these tools is also how you answer the questions the exam asks in scenario form, because a scenario is a filter on a list of facts. And the tool you reach for first is the one that ends the call fastest, not the one you like.",
+    "ar": "استشاري يلاقي مستند في عشر ثواني بيبان شاطر حتى لو الإجابة وحشة. واستشاري بيعمل scroll في ليستة دقيقتين بيبان تايه حتى لو الإجابة صح. Business Central فيها أربع أدوات لكده ومعظم المستخدمين عارفين واحدة منهم بشكل ضعيف. النهارده هتتعلم الأربعة، وصيغة الفلترة اللي ورا أحسن واحدة فيهم. وفيه سبب تاني: كل واحدة من الأدوات دي هي كمان طريقة تجاوب بيها على أسئلة الامتحان في شكل سيناريو، لأن السيناريو فلتر على ليستة حقائق.والأداة اللي تبدأ بيها هي اللي تخلّص المكالمة أسرع، مش اللي إنت بتحبها."
+   },
+   {
+    "h": "Four tools, and the one you reach for first",
+    "en": "Search finds a page by name, filter narrows a list, a view saves that filter for later, and Find Entries follows one document into every ledger it touched. The order that saves minutes: search for the page, filter to the record, then Find Entries for the trail, and only then build a view if you will do it again next week. The mistake is building a view before you know what you are looking for, which is how a consultant ends up with forty saved views and no answer. Example with numbers: finding one invoice in a list of 12,000 by scrolling takes minutes; filtering on the customer and the amount takes seconds; and Find Entries on the posted invoice gives the customer ledger, item ledger and G/L entries in one screen, which is the answer the client is waiting for.",
+    "ar": "البحث بيلاقي صفحة بالاسم، والفلتر بيضيّق ليستة، والـview بيحفظ الفلتر لبعدين، وFind Entries بيتبع مستند واحد في كل دفتر لمسه. والترتيب اللي بيوفّر دقايق: ابحث عن الصفحة، وفلتر للسجل، وبعدها Find Entries للأثر، وبعد كده بس اعمل view لو هتكررها الأسبوع الجاي. والغلط إنك تبني view قبل ما تعرف بتدوّر على إيه، وده الطريق اللي بيخلّي الكونسلتنت عنده أربعين view محفوظة ومفيش إجابة. مثال بالأرقام: تلاقي فاتورة في ليستة 12,000 بالسحب بياخد دقايق؛ وبالفلتر على العميل والمبلغ بياخد ثواني؛ وFind Entries على الفاتورة المرحّلة بيديك دفتر العملاء ودفتر الأصناف وقيود الأستاذ في شاشة واحدة، وده الجواب اللي العميل مستنيه."
    },
    {
     "kind": "table",
@@ -13045,6 +13292,33 @@ var DAYCONTENT = {
       "Find Entries",
       "Ctrl+Alt+Q, or the Find entries action on a posted document",
       "Where did this document go, across customer, vendor, item and G/L entries, in one screen?"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Tell Me",
+      "Alt+Q",
+      "فين الصفحة أو التقرير أو الإجراء اللي اسمه حاجة زي كده؟ وبيدوّر كمان في البيانات والتوثيق، وبيستخدم المرادفات، فلو كتبت product بيلاقي الأصناف"
+     ],
+     [
+      "Advanced Tell Me",
+      "Alt+Q، تاب Advanced، لما الأدمن يفعّل الخاصية",
+      "نفس السؤال بس بلغة عادية، بيتطابق بالمعنى مش بالكلمات"
+     ],
+     [
+      "List search",
+      "F3، أو زرار البحث فوق الليستة",
+      "أنهي سجلات في الليستة دي فيها النص ده في أي حقل ظاهر؟"
+     ],
+     [
+      "Filter pane",
+      "Shift+F3، أو السهم اللي جنب اسم الصفحة",
+      "أنهي سجلات مطابقة للشروط دي بالظبط، على أي حقل في الجدول، حتى اللي مش على الصفحة؟"
+     ],
+     [
+      "Find Entries",
+      "Ctrl+Alt+Q، أو إجراء Find entries على مستند مرحّل",
+      "المستند ده راح فين، عبر قيود العملاء والموردين والأصناف والأستاذ، في شاشة واحدة؟"
      ]
     ]
    },
@@ -13093,6 +13367,38 @@ var DAYCONTENT = {
       "A*",
       "Starts with A",
       "Every customer whose name starts with A"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1100..2100",
+      "من 1100 لـ2100، الاتنين داخلين",
+      "كل الحسابات في نطاق الإيرادات"
+     ],
+     [
+      "..2500",
+      "لحد 2500 وشاملة",
+      "كل فاتورة لحد 2,500"
+     ],
+     [
+      "23..",
+      "من يوم 23 في الشهر الحالي لآخر الزمن",
+      "كل اللي اترحّل من آخر أسبوع في الشهر ده وطالع"
+     ],
+     [
+      "1200|1300",
+      "يا 1200 يا 1300",
+      "رقمين حسابات محددين"
+     ],
+     [
+      "<>0",
+      "أي حاجة إلا الصفر",
+      "كل عميل عنده رصيد"
+     ],
+     [
+      "A*",
+      "بيبدأ بحرف A",
+      "كل عميل اسمه بيبدأ بـA"
      ]
     ]
    },
@@ -13294,8 +13600,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Three different things that all look like changing a page",
-    "en": "Personalization is what a user does to their own screen. Customization is what an administrator does to a profile, which is the same change applied to everybody with that role. Page inspection is neither: it changes nothing and tells you what the page is built from. A consultant who confuses the first two delivers a screen that only works on their own laptop, and a consultant who never uses the third spends an afternoon guessing which table a number comes from.",
-    "ar": "الـpersonalization هي اللي المستخدم بيعمله لشاشته. والـcustomization هي اللي الأدمن بيعمله لـprofile، وهو نفس التغيير بيتطبق على كل واحد بالدور ده. والـpage inspection مش من دول: مابتغيّرش حاجة وبتقولك الصفحة متبنية من إيه. الاستشاري اللي بيلخبط بين الأولين بيسلّم شاشة شغالة على لابتوبه بس، واللي عمره ما استخدم التالت بيضيّع بعد ظهر يخمّن الرقم جاي من أنهي جدول."
+    "en": "Personalization is what a user does to their own screen. Customization is what an administrator does to a profile, which is the same change applied to everybody with that role. Page inspection is neither: it changes nothing and tells you what the page is built from. A consultant who confuses the first two delivers a screen that only works on their own laptop, and a consultant who never uses the third spends an afternoon guessing which table a number comes from. The whole day is one question repeated: what is the person in front of you trying to finish?",
+    "ar": "الـpersonalization هي اللي المستخدم بيعمله لشاشته. والـcustomization هي اللي الأدمن بيعمله لـprofile، وهو نفس التغيير بيتطبق على كل واحد بالدور ده. والـpage inspection مش من دول: مابتغيّرش حاجة وبتقولك الصفحة متبنية من إيه. الاستشاري اللي بيلخبط بين الأولين بيسلّم شاشة شغالة على لابتوبه بس، واللي عمره ما استخدم التالت بيضيّع بعد ظهر يخمّن الرقم جاي من أنهي جدول.اليوم كله سؤال واحد متكرر: الشخص اللي قدامك بيحاول يخلّص إيه؟"
+   },
+   {
+    "h": "Which of the four you use depends on the question",
+    "en": "Ask what the person is actually trying to do before you show them a tool. Looking for one record they saw yesterday: search by number. Reviewing everything for one customer: filter, then save it as a view if they will do it weekly. Explaining where an amount went: Find Entries, because it follows the document rather than the list. Producing a list for someone else: a view they can open themselves, which is the difference between a consultant who is needed and one who is not. Example with numbers: the collections team needed three views, overdue customers, customers over their credit limit and invoices due this week, and those three replaced eleven phone calls a week to the consultant.",
+    "ar": "اسأل الشخص بيعمل إيه فعلاً قبل ما توريه أداة. بيدوّر على سجل واحد شافه إمبارح: بحث بالرقم. بيراجع كل حاجة لعميل واحد: فلتر، وبعدها احفظه view لو هيعمله أسبوعيًا. بيشرح مبلغ راح فين: Find Entries، لأنه بيتبع المستند مش الليستة. بيطلّع ليستة لحد تاني: view يفتحها بنفسه، وده الفرق بين كونسلتنت محتاجينه وكونسلتنت مش محتاجينه. مثال بالأرقام: فريق التحصيل كان محتاج تلات views: عملاء متأخرين، وعملاء عدّوا الحد الائتماني، وفواتير مستحقة الأسبوع ده، والتلاتة دول شالوا حداشر مكالمة في الأسبوع للكونسلتنت."
    },
    {
     "kind": "table",
@@ -13337,6 +13648,38 @@ var DAYCONTENT = {
       "When the user clears personalization or changes profile",
       "When the administrator resets the profile",
       "When you close the pane"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "مين بيعملها",
+      "أي مستخدم، لنفسه",
+      "أدمن عنده الـpermission set D365 PROFILE MGT أو ما يعادله",
+      "أي مستخدم، من غير أي حقوق زيادة عن القراءة"
+     ],
+     [
+      "من فين تبدأ",
+      "Settings وبعدها Personalize، أو شريط Personalizing على الصفحة",
+      "Profiles (Roles)، وبعدها الـprofile، وبعدها Customize pages",
+      "Ctrl+Alt+F1، أو Help & Support وبعدها Inspect pages and data"
+     ],
+     [
+      "بتغيّر إيه",
+      "بتوري وتخفي وتنقل الحقول والأعمدة والإجراءات والأجزاء للمستخدم ده",
+      "نفس التخطيط لكل مستخدم متعيّن على الـprofile، وتقدر تضيف حقول موجودة في الجدول المصدر بس مش معرّفة على الصفحة",
+      "ولا حاجة. بتقول الصفحة والجدول المصدر والحقول والفلاتر اللي ورا اللي إنت شايفه"
+     ],
+     [
+      "مبتقدرش تعمل إيه",
+      "تضيف حقل مش موجود على الصفحة خالص",
+      "تلغي personalization المستخدم نفسه، إلا لو الـpersonalization متقفلة للـprofile",
+      "تغيّر أي حاجة خالص"
+     ],
+     [
+      "بتختفي إمتى",
+      "لما المستخدم يمسح الـpersonalization أو يغيّر الـprofile",
+      "لما الأدمن يعمل reset للـprofile",
+      "لما تقفل الشاشة الجانبية"
      ]
     ]
    },
