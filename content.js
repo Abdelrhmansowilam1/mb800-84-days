@@ -39970,12 +39970,44 @@ var DAYCONTENT = {
       "After a reset, later loads behave as if SetLoadFields was never called"
      ]
     ],
-    "ar": "قبل ما تستخدم الحاجات دي، حاجتين كمان: partial records بتشتغل على مصادر بيانات SQL، والمكسب أكبر بالظبط في المكان اللي صفحة Learn بتقوله، في التطبيقات اللي بتستخدم table extensions كتير، لأن table extension مفيهوش حقول تتحمّل بيخرج من الـjoin كله."
+    "ar": "قبل ما تستخدم الحاجات دي، حاجتين كمان: partial records بتشتغل على مصادر بيانات SQL، والمكسب أكبر بالظبط في المكان اللي صفحة Learn بتقوله، في التطبيقات اللي بتستخدم table extensions كتير، لأن table extension مفيهوش حقول تتحمّل بيخرج من الـjoin كله.",
+    "rowsAr": [
+     [
+      "SetLoadFields",
+      "بيحدد الحقول اللي تتحمّل في القراية الجاية",
+      "بيغطي على أي مجموعة عملتها قبله، فاستدعاء تاني بيستبدل الأول بدل ما يضيف عليه"
+     ],
+     [
+      "AddLoadFields",
+      "بيضيف حقول للمجموعة الحالية",
+      "مش بيغطي، فأمن تناديه من مكانين؛ استخدمه لما إجراء مساعد يحتاج حقل زيادة"
+     ],
+     [
+      "SetBaseLoadFields",
+      "بيحمّل كل حقول الجدول الأساسي",
+      "اتضاف في Business Central 2023 release wave 2؛ وبيغطي المجموعة الحالية كمان، وهو المخرج لما table extension يكون التكلفة اللي عايز تتخطاها"
+     ],
+     [
+      "AreFieldsLoaded",
+      "بيقولك الحقول اللي سميتها متحمّلة خلاص ولا لأ",
+      "الطريقة الأمينة الوحيدة تتحقق بيها قبل ما تشغّل JIT load"
+     ],
+     [
+      "LoadFields",
+      "بيحمّل الحقول المسمّاة على السجل اللي معاك خلاص",
+      "الحل لسجل اتحمّل قبل كده من غير الحقل اللي محتاجه دلوقتي"
+     ],
+     [
+      "SetLoadFields من غير بارامترات، أو Reset",
+      "بيرجع لتحميل كل حاجة",
+      "بعد الـreset التحميلات اللي بعده بتتصرف كأن SetLoadFields عمره ما اتنادى"
+     ]
+    ]
    },
    {
     "kind": "steps",
     "h": "Apply it to a loop we already have",
-    "en": "Our loyalty calculation reads items and sums a value per tier. This is the same shape as the Learn example, with our own field names, and the order of the two calls is the entire lesson.",
+    "en": "Our loyalty calculation reads items and sums a value per tier. This is the same shape as the Learn example, with our own field names, and the order of the two calls is the entire lesson. Take the loop you wrote on day 30 and change one thing: the method that writes the record back. Nothing else about the loop moves.",
     "items": [
      {
       "en": "Call SetLoadFields before the Find, not after. The call decides what the Find loads, so calling it after you already have a record does nothing for that record.",
@@ -40009,7 +40041,8 @@ var DAYCONTENT = {
       "en": "When the loop only needs a count, do not loop at all. A query or a Count with a filter does the same work without loading a single record, and that is a bigger win than any field list.",
       "ar": "لما الـloop محتاج عدد بس، متعملش loop خالص. query أو Count بفلتر بيعمل نفس الشغل من غير ما يحمّل سجل واحد، وده مكسب أكبر من أي قائمة حقول."
      }
-    ]
+    ],
+    "ar": "undefinedخد اللوب اللي كتبته في يوم 30 وغيّر حاجة واحدة: الإجراء اللي بيكتب السجل راجع. مفيش حاجة تانية في اللوب بتتحرك."
    },
    {
     "kind": "table",
@@ -40050,6 +40083,38 @@ var DAYCONTENT = {
       "What if the replica lags?",
       "Replication delay means a slight delay reading from the secondary, so an object that cannot tolerate it should overwrite the intent",
       "That the replica is always current"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "أنهي كائنات تستخدمه؟",
+      "التقارير وصفحات API وكائنات الاستعلام",
+      "إن codeunit يقدر يطلب قراية فقط وياخد النسخة"
+     ],
+     [
+      "بتطلبه إزاي؟",
+      "خاصية DataAccessIntent على الكائن، متظبطة ReadOnly أو ReadWrite",
+      "إن ReadOnly بتضمن النسخة الثانوية. هي بس بتقول إن الكود محتاج قراية"
+     ],
+     [
+      "بيتطبق في نص transaction؟",
+      "لأ. للاستعلامات الخاصية بتتطبق بالكامل بس لما تتعرض كـAPI أو OData feed مباشرة",
+      "إن ظبط الخاصية بيخلّي كل قراية في الجلسة رخيصة"
+     ],
+     [
+      "وبالنسبة للـonline؟",
+      "Read scale-out متاح ومتفعّل أوتوماتيك على قواعد الخدمة",
+      "إن on-premises مش محتاج إعداد؛ محتاج"
+     ],
+     [
+      "وبالنسبة لطلبات OData GET؟",
+      "تقريبًا كلها بتستخدم read-only intent أونلاين؛ وعلى on-premises هو إعداد السيرفر ODataReadonlyGetEnabled، ومفعّل افتراضيًا",
+      "إن GET معين مستحيل يستثنى؛ فيه إعداد exempt objects"
+     ],
+     [
+      "لو النسخة اتأخرت؟",
+      "تأخير التكرار معناه تأخير بسيط في القراية من الثانوية، فالكائن اللي مش يتحمل ده لازم يكتب فوق الـintent",
+      "إن النسخة دايمًا محدّثة"
      ]
     ]
    },
@@ -40180,6 +40245,38 @@ var DAYCONTENT = {
       "Whether the extension added fields to a table your loops read",
       "SetLoadFields or SetBaseLoadFields, and a conversation with whoever owns the extension"
      ]
+    ],
+    "rowsAr": [
+     [
+      "تقرير بياخد أربعين دقيقة والمستخدم مستني",
+      "كام حقل وكام سطر بيقرا، وهل فيه FlowField بيتحسب لكل سطر",
+      "SetLoadFields وشيل الحسابات لكل سطر قبل أي حاجة"
+     ],
+     [
+      "صفحة بطيئة للكل طول اليوم",
+      "هل validation أو trigger بيشغّل استعلام لكل سطر",
+      "صلّح الاستعلام لكل سطر؛ مفيش تغيير بنية تحتية هيخفيه"
+     ],
+     [
+      "ترحيل آخر الشهر بطيء لأن تقارير بتشتغل في نفس الوقت",
+      "هل التقارير أعباء تحليلية بتتنافس مع الكتابة",
+      "DataAccessIntent ReadOnly وread scale-out"
+     ],
+     [
+      "صفحة API بتعمل timeout لشريك",
+      "هل الصفحة بتحمّل كل حقل في table extension عريض",
+      "SetLoadFields على سجل مصدر الصفحة، و$select من ناحية المستهلك"
+     ],
+     [
+      "لوب على جدول مؤقت بطيء",
+      "هل السجل جزئي وبيتحمّل JIT مع كل وصول لحقل",
+      "شيل المجموعة الجزئية على السجل ده؛ الجداول المؤقتة محتاجة كل الحقول"
+     ],
+     [
+      "كل حاجة بقت أبطأ بعد تركيب extension",
+      "هل الـextension ضاف حقول لجدول لوباتك بتقراه",
+      "SetLoadFields أو SetBaseLoadFields، وكلام مع صاحب الـextension"
+     ]
     ]
    }
   ],
@@ -40228,7 +40325,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The six ideas of the week, and the sentence you should be able to say",
-    "en": "Read the middle column out loud. If any sentence comes out vague, that is the block you reread today, not the whole week.",
+    "en": "Read the middle column out loud. If any sentence comes out vague, that is the block you reread today, not the whole week. And a week you cannot summarise in six sentences is a week you practised rather than learned.",
     "cols": [
      "Day and idea",
      "The sentence you should be able to say",
@@ -40265,7 +40362,8 @@ var DAYCONTENT = {
       "Know what your code needs before it asks for it, in fields and in infrastructure",
       "Calling SetLoadFields after the Find"
      ]
-    ]
+    ],
+    "ar": "undefinedوالأسبوع اللي مش قادر تلخصه في ست جمل هو أسبوع اتمرنت فيه مش اتعلمت."
    },
    {
     "kind": "steps",
@@ -40352,7 +40450,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Answering the design question you will actually be asked",
-    "en": "In an interview or a customer meeting the question is never 'what does ODataKeyFields do'. It is 'we have a supplier price feed, make it work'. Here is the order that produces a defensible answer in five minutes.",
+    "en": "In an interview or a customer meeting the question is never 'what does ODataKeyFields do'. It is 'we have a supplier price feed, make it work'. Here is the order that produces a defensible answer in five minutes. And the answer is never the feature name; it is the sentence that says what the client stops doing.",
     "items": [
      {
       "en": "Ask who owns the truth. If the supplier owns the price and you copy it, say so out loud, because that sentence decides everything after it: the copy needs a timestamp, a rule for stale data, and a person who owns the reconciliation.",
@@ -40378,7 +40476,8 @@ var DAYCONTENT = {
       "en": "Only then talk about code. Everything before this step is what makes the code correct, and it is also the part the customer remembers you for.",
       "ar": "بعد كده بس اتكلم عن الكود. كل اللي قبل الخطوة دي هو اللي بيخلي الكود صح، وهو كمان الجزء اللي العميل بيفتكرك بيه."
      }
-    ]
+    ],
+    "ar": "undefinedوالإجابة عمرها ما بتكون اسم الميزة؛ هي الجملة اللي بتقول العميل بيبطّل يعمل إيه."
    },
    {
     "kind": "table",
