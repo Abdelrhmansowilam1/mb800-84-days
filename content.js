@@ -10384,8 +10384,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "This week's review is about numbers that disagree",
-    "en": "Days 36 to 41 gave you fixed assets, inventory setup, items and costing. Every complaint today is a number that does not match another number, and the skill is knowing which of the two is the truth. Write your answer first. In a real project these ten arrive as one email, and the person who can answer them without opening Excel is the one the client keeps. A second reason these ten matter: each one has a field you can name, which means each one has an answer you can defend in a meeting even when the client disagrees.",
-    "ar": "أيام 36-41 أدّتك fixed assets وinventory setup والأصناف والتكلفة. كل شكوى النهارده رقم مش متطابق مع رقم تاني، والمهارة إنك تعرف أنهي واحد فيهم الحقيقة. اكتب إجابتك الأول. في مشروع حقيقي العشرة دول بيوصلوا في إيميل واحد، واللي يقدر يجاوب من غير ما يفتح إكسل هو اللي العميل بيمسكه. وسبب تاني إن العشرة دول مهمين: كل واحد فيهم وراه حقل تقدر تسمّيه، يعني كل واحد ليه إجابة تقدر تدافع بيها في اجتماع حتى لو العميل مش موافق."
+    "en": "Days 36 to 41 gave you fixed assets, inventory setup, items and costing. Every complaint today is a number that does not match another number, and the skill is knowing which of the two is the truth. Write your answer first. In a real project these ten arrive as one email, and the person who can answer them without opening Excel is the one the client keeps. A second reason these ten matter: each one has a field you can name, which means each one has an answer you can defend in a meeting even when the client disagrees. Which number is the symptom and which page holds the truth is the whole skill of this week. And the answer is always a page plus a field, never a feeling.",
+    "ar": "أيام 36-41 أدّتك fixed assets وinventory setup والأصناف والتكلفة. كل شكوى النهارده رقم مش متطابق مع رقم تاني، والمهارة إنك تعرف أنهي واحد فيهم الحقيقة. اكتب إجابتك الأول. في مشروع حقيقي العشرة دول بيوصلوا في إيميل واحد، واللي يقدر يجاوب من غير ما يفتح إكسل هو اللي العميل بيمسكه. وسبب تاني إن العشرة دول مهمين: كل واحد فيهم وراه حقل تقدر تسمّيه، يعني كل واحد ليه إجابة تقدر تدافع بيها في اجتماع حتى لو العميل مش موافق.أنهي رقم هو العَرَض وأنهي صفحة فيها الحقيقة هو مهارة الأسبوع ده كلها.والإجابة دايمًا صفحة وحقل، مش إحساس."
+   },
+   {
+    "h": "How to run this one in thirty-five minutes",
+    "en": "Ten minutes writing one answer per complaint with the answers covered, fifteen minutes marking yourself and naming the day behind each miss, five minutes redoing the two worst, five minutes writing the two facts you had to guess. This week every complaint is a number that does not match another number, so the answer has two halves: which page holds the truth, and which number is the symptom. An answer that names the page but not the symptom is half an answer, and an answer that says the batch job needs running without naming which batch job is a guess. If a complaint takes more than four minutes, the day behind it needs the time, not the complaint.",
+    "ar": "عشر دقايق تكتب إجابة لكل شكوى والإجابات مغطّاة، وخمستاشر دقيقة تصحح لنفسك وتسمّي اليوم اللي ورا كل غلطة، وخمس دقايق تعيد أسوأ اتنين، وخمس دقايق تكتب الحقيقتين اللي اضطررت تخمّنهم. الأسبوع ده كل شكوى رقم مش مطابق لرقم تاني، فالإجابة ليها نصين: أنهي صفحة فيها الحقيقة، وأنهي رقم هو العَرَض. إجابة بتسمّي الصفحة ومش العَرَض تبقى نص إجابة، وإجابة بتقول الـbatch job محتاج تشغيل من غير ما تسمّي أنهي batch تبقى تخمين. ولو شكوى خدت أكتر من أربع دقايق، فاليوم اللي وراها محتاج الوقت مش الشكوى."
    },
    {
     "kind": "table",
@@ -10447,7 +10452,64 @@ var DAYCONTENT = {
       "The stock count finds two colours in one bin.",
       "Attributes versus Variants on the item"
      ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "الإهلاك بيقع في حساب الاقتناء.",
+      "FA Posting Groups، وبعدها إعداد نوع الترحيل"
+     ],
+     [
+      "2",
+      "كارت الأصل بيوري صفر مع إن الفاتورة مرحّلة.",
+      "سطور فاتورة الشراء المرحّلة، خانة Type"
+     ],
+     [
+      "3",
+      "الأصل عمره ما اهلك.",
+      "تاب Depreciation Book على الكارت"
+     ],
+     [
+      "4",
+      "ماكينة اتباعت في السنة الرابعة ومش مهلكة بالكامل.",
+      "Depreciation Ending Date وUse Half-Year Convention"
+     ],
+     [
+      "5",
+      "تكلفة الصنف على الكارت مش التكلفة اللي على سطر الشراء.",
+      "قيود قيمة الاستلام، وبعدها كارت الصنف"
+     ],
+     [
+      "6",
+      "حساب المخزون أقل من تقييم المخزون.",
+      "Cost Posted to G/L على قيود القيمة"
+     ],
+     [
+      "7",
+      "نفس الصنف اتباع بتكلفتين مختلفتين في أسبوع.",
+      "Average Cost Period وAverage Cost Calc. Type"
+     ],
+     [
+      "8",
+      "استلام بيوري 4.99998 قطعة.",
+      "Item Units of Measure، وQuantity Rounding Precision"
+     ],
+     [
+      "9",
+      "العميل عايز طريقة تكلفة مختلفة على صنف شغّال.",
+      "قيود أصناف، وبعدها كارت الصنف"
+     ],
+     [
+      "10",
+      "الجرد لقى لونين في bin واحد.",
+      "Attributes مقابل Variants على الصنف"
+     ]
     ]
+   },
+   {
+    "h": "The seven things week 6 must leave you with",
+    "en": "One: fixed assets is four layers in order, setup, posting groups, classes, book, and the book comes before the asset. Two: the depreciation method and life live on the book, so two books is how a company keeps tax and financial reporting apart. Three: straight-line is arithmetic, cost minus salvage over the months, and the run only posts what the book allows. Four: Inventory Setup decides when the ledger learns about stock, not how the warehouse moves it. Five: the costing method is stamped on the item at creation and cannot be changed afterwards. Six: FIFO, LIFO, Average and Standard give different numbers on the same transactions, and the difference is an assumption, not an error. Seven: a value entry is where cost lives, and the cost amount against the actual cost amount tells you whether an adjustment has run. Say each one out loud without opening the product.",
+    "ar": "واحد: الأصول الثابتة أربع طبقات بالترتيب: الإعداد، ومجموعات الترحيل، والفئات، والدفتر، والدفتر بييجي قبل الأصل. اتنين: طريقة الإهلاك والعمر عايشين على الدفتر، فدفترين هي طريقة الشركة تفرّق بين الضريبة والتقارير المالية. تلاتة: القسط الثابت حساب: التكلفة ناقص المتبقي على الشهور، والتشغيل بيرحّل اللي الدفتر بيسمح بيه بس. أربعة: Inventory Setup بتقرر الأستاذ بيعرف عن المخزون إمتى، مش المخزن بيتحرك إزاي. خمسة: طريقة التكلفة بتتختم على الصنف وقت إنشائه ومينفعش تتغير بعدها. ستة: FIFO وLIFO والمتوسط والقياسي بيدّوا أرقام مختلفة على نفس الحركات، والفرق افتراض مش غلطة. سبعة: قيد القيمة هو مكان التكلفة، ومبلغ التكلفة مقابل الفعلي بيقولك التعديل اشتغل ولا لأ. قول كل واحدة بصوت عالي من غير ما تفتح المنتج."
    },
    {
     "kind": "table",
@@ -10508,6 +10570,58 @@ var DAYCONTENT = {
       "10",
       "Main Asset style choice between Attribute and Variant",
       "Item Card, Variants"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "الحساب على FA Posting Group لنوع ترحيل الإهلاك",
+      "FA Posting Groups"
+     ],
+     [
+      "2",
+      "Type على سطر الشراء: Fixed Asset أو G/L Account",
+      "فاتورة الشراء المرحّلة"
+     ],
+     [
+      "3",
+      "Depreciation Method Manual، أو تاريخ بداية فاضي",
+      "Fixed Asset Card، تاب Depreciation Book"
+     ],
+     [
+      "4",
+      "Depreciation Ending Date، ست شهور قبل نهاية آخر سنة مالية",
+      "Depreciation Book"
+     ],
+     [
+      "5",
+      "Direct Unit Cost زائد نسبة التكلفة غير المباشرة على الاستلام",
+      "Value Entries"
+     ],
+     [
+      "6",
+      "Cost Posted to G/L، وAutomatic Cost Posting",
+      "Value Entries وInventory Setup"
+     ],
+     [
+      "7",
+      "Average Cost Period",
+      "Inventory Setup"
+     ],
+     [
+      "8",
+      "Quantity Rounding Precision على الوحدة البديلة",
+      "Item Units of Measure"
+     ],
+     [
+      "9",
+      "Costing Method، ومينفعش تتغير بعد وجود قيود",
+      "Item Card"
+     ],
+     [
+      "10",
+      "اختيار Attribute أو Variant على مستوى الأصل الرئيسي",
+      "Item Card، Variants"
      ]
     ]
    },
@@ -10655,6 +10769,28 @@ var DAYCONTENT = {
       "The week did not land",
       "Redo days 38 and 41 in the sandbox before day 43"
      ]
+    ],
+    "rowsAr": [
+     [
+      "9 لـ10",
+      "تقدر تدافع عن أرقام الأسبوع ده في اجتماع عميل",
+      "كمّل، وارجع للغلطات بعد أسبوع"
+     ],
+     [
+      "7 لـ8",
+      "إنت عارف الصفحات مش الحقول",
+      "أعد جدول الحقول من دماغك، وبعدها أعد اليوم ده"
+     ],
+     [
+      "5 لـ6",
+      "المفاهيم موجودة والتفاصيل لأ",
+      "اقرا يوم 36 ويوم 41 تاني، وبعدها أعد اليوم ده"
+     ],
+     [
+      "أقل من 5",
+      "الأسبوع مادخلش",
+      "أعد يوم 38 ويوم 41 في الـsandbox قبل يوم 43"
+     ]
     ]
    }
   ],
@@ -10705,8 +10841,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A location is a stock dimension with a policy attached",
-    "en": "A location is a place where the company buys, stores or sells: a warehouse, a shop, a van, a service car. It is not just a label. Each location carries its own warehouse policy, its own bins if the client needs them, and its own default dimensions, and every item ledger entry names one. That is why availability, planning and the inventory account can all be reported per location, and why creating a location is a decision the client lives with.",
-    "ar": "الـlocation مكان الشركة بتشتري أو تخزّن أو تبيع فيه: مخزن، محل، عربية، عربية خدمة. وهي مش مجرد لافتة. كل location ليها سياسة مخزن خاصة، وبins خاصة لو العميل محتاجها، وdefault dimensions خاصة، وكل item ledger entry بتسمّي واحدة. وعشان كده الإتاحة والتخطيط وحساب المخزون ممكن يتقروا لكل location، وعشان كده إنشاء location قرار العميل بيعيش معاه."
+    "en": "A location is a place where the company buys, stores or sells: a warehouse, a shop, a van, a service car. It is not just a label. Each location carries its own warehouse policy, its own bins if the client needs them, and its own default dimensions, and every item ledger entry names one. That is why availability, planning and the inventory account can all be reported per location, and why creating a location is a decision the client lives with. And the location is the first place a stock discrepancy is explained, because two locations with one account look identical until someone counts. The setup decides what the warehouse can do, so the client conversation is about counting and reporting, not about the fields.",
+    "ar": "الـlocation مكان الشركة بتشتري أو تخزّن أو تبيع فيه: مخزن، محل، عربية، عربية خدمة. وهي مش مجرد لافتة. كل location ليها سياسة مخزن خاصة، وبins خاصة لو العميل محتاجها، وdefault dimensions خاصة، وكل item ledger entry بتسمّي واحدة. وعشان كده الإتاحة والتخطيط وحساب المخزون ممكن يتقروا لكل location، وعشان كده إنشاء location قرار العميل بيعيش معاه.والموقع هو أول مكان بيتفسّر فيه فرق المخزون، لأن موقعين بحساب واحد شكلهم واحد لحد ما حد يجرد.الإعداد بيقرر المخزن يقدر يعمل إيه، فالكلام مع العميل عن الجرد والتقارير، مش عن الحقول."
+   },
+   {
+    "h": "Location, bin and zone: three answers to three questions",
+    "en": "A location is the legal and accounting place: it carries the inventory account through Inventory Posting Setup, and it is what a transaction must name when Location Mandatory is on. A bin is a physical shelf inside that location, and it exists only if the location is set to require bins. A zone is a group of bins used for picking and putting away, and it matters when the warehouse is big enough that walking is the cost. The test that keeps a project sane: ask what the client counts, then ask what the client reports, then create only the levels the answer needs. Example with numbers: one warehouse with 40 bins needs the location and the bins; a second van that carries stock needs its own location, because the stock is physically elsewhere and the balance sheet should say so; a third location called Main and a fourth called Main 2 is how two people report the same stock twice.",
+    "ar": "الموقع هو المكان القانوني والمحاسبي: بيشيل حساب المخزون من خلال Inventory Posting Setup، وهو اللي الحركة لازم تسمّيه لما Location Mandatory يبقى متشغّل. والـbin رف فعلي جوه الموقع، وموجود بس لو الموقع متظبط يطلب bins. والـzone مجموعة bins للالتقاط والتخزين، وبيفرق لما المخزن يبقى كبير لدرجة إن المشي هو التكلفة. والاختبار اللي بيخلّي المشروع عاقل: اسأل العميل بيجرد إيه، وبعدها بيعمل تقرير عن إيه، وبعدها اعمل المستويات اللي الإجابة محتاجاها بس. مثال بالأرقام: مخزن واحد فيه 40 bin محتاج الموقع والـbins؛ وعربية تانية شايلة مخزون محتاجة موقع لوحدها، لأن المخزون فعليًا في مكان تاني والميزانية المفروض تقول كده؛ وموقع تالت اسمه Main ورابع اسمه Main 2 هي الطريقة اللي بيها اتنين بيعملوا تقرير عن نفس المخزون مرتين."
    },
    {
     "kind": "table",
@@ -10748,13 +10889,45 @@ var DAYCONTENT = {
       "Where stock sits while it is between two locations",
       "Without it, a transfer in transit shows as gone from one place and not yet in the other, and the stock report cannot explain the gap"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الكود والاسم",
+      "المعرّف على كل قيد صنف وكل سطر مستند",
+      "كود اتغير اسمه بعدين بيسيب قيود قديمة بتشاور على اسم محدش يعرفه"
+     ],
+     [
+      "Bin Mandatory (تاب Warehouse)",
+      "هل الأصناف في الموقع ده لازم تقعد في bin",
+      "متشغّل لعميل مفيهوش bins: كل استلام وشحنة بيقف لحد ما bins تتعمل"
+     ],
+     [
+      "Bins وZones وBin Policies",
+      "الهيكل الفيزيائي وقواعد التخزين والالتقاط",
+      "bins اتعملت من غير policy: التخزين الموجّه بيقترح أماكن المخزن بيرفضها"
+     ],
+     [
+      "حقول عمليات المخزن",
+      "هل الاستلام والشحن والتخزين والالتقاط محتاجين مستندات لوحدهم",
+      "متشغّلة لعميل صغير: تلات مستندات زيادة لكل بيعة وفريق مخزن بيقف"
+     ],
+     [
+      "الأبعاد الافتراضية للموقع",
+      "أبعاد بتتنسخ على القيود المرحّلة في الموقع ده",
+      "كل بيعة من المحل شايلة إدارة غلط، ومحدش بياخد باله غير في تقرير التكلفة"
+     ],
+     [
+      "موقع في الطريق على مسار التحويل",
+      "فين المخزون بيقعد وهو بين موقعين",
+      "من غيره، تحويل في الطريق بيبان خارج من مكان ومش داخل في التاني، وتقرير المخزون مش بيفسّر الفرق"
+     ]
     ]
    },
    {
     "kind": "text",
     "h": "The sentence that makes locations a day-one decision",
-    "en": "You can change the configuration of a location as long as it has no item ledger entries. After the first posting, the policy is frozen, because every existing entry was recorded under the old rules. A client who wants bin tracking next year needs a new location and a transfer, not a toggle. Say this in the workshop, not in month six.",
-    "ar": "تقدر تغيّر إعدادات الـlocation طول ما مفيش عليها item ledger entries. بعد أول posting، السياسة بتتجمد، لأن كل entry موجودة اتسجلت بالقواعد القديمة. عميل عايز bin tracking السنة الجاية محتاج location جديد وتحويل، مش toggle. قولها في الـworkshop، مش في الشهر السادس."
+    "en": "You can change the configuration of a location as long as it has no item ledger entries. After the first posting, the policy is frozen, because every existing entry was recorded under the old rules. A client who wants bin tracking next year needs a new location and a transfer, not a toggle. Say this in the workshop, not in month six. Ask what the client counts before you create a second location.",
+    "ar": "تقدر تغيّر إعدادات الـlocation طول ما مفيش عليها item ledger entries. بعد أول posting، السياسة بتتجمد، لأن كل entry موجودة اتسجلت بالقواعد القديمة. عميل عايز bin tracking السنة الجاية محتاج location جديد وتحويل، مش toggle. قولها في الـworkshop، مش في الشهر السادس.اسأل العميل بيجرد إيه قبل ما تعمل موقع تاني."
    },
    {
     "kind": "steps",
@@ -10790,7 +10963,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "When the client really needs bins",
-    "en": "Only do this if the warehouse is big enough that a person cannot find the item without a bin number.",
+    "en": "Only do this if the warehouse is big enough that a person cannot find the item without a bin number. And the transfer route is where the in-transit location earns its place.",
     "items": [
      {
       "en": "Create the bin codes first on the Bins page, for example A-01-01 to A-01-10, before you touch the location card. The location cannot point at bins that do not exist.",
@@ -10812,7 +10985,8 @@ var DAYCONTENT = {
       "en": "Decide about zones only if the client has physical areas with different rules, such as a cold room. Zones add structure and add work, and the warehouse will tell you which one they needed.",
       "ar": "قرّر موضوع الـzones بس لو العميل عنده مناطق فيزيائية بقواعد مختلفة، زي غرفة تبريد. الـZones بتضيف هيكل وبتضيف شغل، والمخزن هو اللي هيقولك محتاج أنهي واحد."
      }
-    ]
+    ],
+    "ar": "undefinedومسار التحويل هو اللي بيخلّي موقع «في الطريق» يستاهل وجوده."
    },
    {
     "kind": "text",
@@ -10965,6 +11139,11 @@ var DAYCONTENT = {
     "ar": "Business Central مش شايلة سعر واحد لكل صنف. شايلة مجموعة اتفاقات، وعلى كل سطر بيع بتسأل: أنهي اتفاقات تنطبق على العميل ده، والصنف ده، والوحدة دي، والكمية دي، والتاريخ ده. سعر الوحدة على كارد الصنف مجرد بديل لما مفيش حاجة تانية تنطبق. وعشان كده عميلين ممكن يشتروا نفس القطعة نفس اليوم بأسعار مختلفة، والاتنين صح. عادة مفيدة: لما السعر يبان غلط، متفتحش الـprice list الأول. افتح سطر الأمر واقرا Bill-to Customer No. والصنف والوحدة والكمية، لأن الأربع قيم دول هم السؤال اللي النظام جاوب عليه."
    },
    {
+    "h": "The order the line asks its questions",
+    "en": "A sales line does not look for a price, it resolves a set of agreements in a fixed order, and knowing the order is the whole day. First the unit price from the price list that matches the customer, item, unit, currency and date, with the lowest unit price winning where several apply. Then any line discount for the same combination, with the highest discount winning. Then the invoice discount at the document level, calculated on the total after line discounts. Then, if the client has one, the campaign or the special price that overrides the list for a period. Two of those rules are counter-intuitive and both are exam material: for prices the system takes the lowest, and for discounts it takes the highest, because in both cases it is doing the customer the favour. Example with numbers: an item listed at 500 for a retail group and 450 for a wholesale group, sold to a customer in both groups, resolves at 450, not 500, and the line discount is added on top of that 450.",
+    "ar": "سطر البيع مش بيدوّر على سعر، هو بيحل مجموعة اتفاقيات بترتيب ثابت، ومعرفة الترتيب هي اليوم كله. الأول سعر الوحدة من قائمة الأسعار اللي تطابق العميل والصنف والوحدة والعملة والتاريخ، وأقل سعر وحدة بيكسب لو أكتر من واحد ينطبق. وبعدها أي خصم سطر لنفس التركيبة، وأعلى خصم بيكسب. وبعدها خصم الفاتورة على مستوى المستند، بيتحسب على الإجمالي بعد خصومات السطور. وبعدها، لو العميل عنده، الحملة أو السعر الخاص اللي بيغلب القائمة لفترة. قاعدتين منهم عكس المتوقع والاتنين مادة امتحان: في الأسعار النظام بياخد الأقل، وفي الخصومات بياخد الأعلى، لأن في الحالتين بيعمل مصلحة للعميل. مثال بالأرقام: صنف في القائمة بـ500 لمجموعة تجزئة و450 لمجموعة جملة، ومبيع لعميل في المجموعتين، بيتحل بـ450 مش 500، وخصم السطر بيتضاف فوق الـ450."
+   },
+   {
     "kind": "table",
     "h": "What an agreement can be keyed on",
     "en": "Every row is a field on the Sales Prices page or on the price list line.",
@@ -11003,6 +11182,38 @@ var DAYCONTENT = {
       "Currency Code",
       "The currency the agreement is stated in",
       "A price set in LCY used on a EUR order, and the exchange rate does the rest"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "نوع البيع والكود",
+      "العميل، أو مجموعة أسعار العملاء، أو كل العملاء",
+      "سعر معمول لعميل واحد بيتطبق على الكل، والعميل بيخسر هامش في كل فاتورة"
+     ],
+     [
+      "رقم الصنف أو مجموعة خصم الأصناف",
+      "صنف واحد، أو مجموعة أصناف بتشترك في سياسة سعر",
+      "مجموعة خصم فيها أصناف غلط بتخصم المنتج الوحيد اللي العميل عمره ما بيخصمه"
+     ],
+     [
+      "كود وحدة القياس",
+      "السعر بيطبق على الوحدة دي بس، والأسعار اللي من غير وحدة لسه بتطبق كبديل",
+      "سعر الكرتونة بيتقري كسعر قطعة، فبتدي ستة أضعاف الخصم"
+     ],
+     [
+      "الحد الأدنى للكمية",
+      "الكمية اللي لازم تكون على السطر قبل ما السعر يطبق",
+      "مفيش حد أدنى على سعر كمية معناه أصغر أوردر بياخد أكبر خصم"
+     ],
+     [
+      "تاريخ البداية والنهاية",
+      "نافذة الصلاحية. للفواتير والإشعارات التاريخ هو تاريخ الترحيل، وللمستندات التانية تاريخ الأوردر",
+      "سعر حملة عمره ما انتهى بيبقى السعر القياسي بهدوء"
+     ],
+     [
+      "كود العملة",
+      "العملة اللي الاتفاقية متسعّرة بيها",
+      "سعر بالعملة المحلية مستخدم في أوردر يورو، وسعر الصرف بيعمل الباقي"
      ]
     ]
    },
@@ -11077,6 +11288,32 @@ var DAYCONTENT = {
       "None",
       "1,200 from the item card",
       "The item's unit price is the fallback, not a rule"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "4 قطع، عميل ورشة",
+      "المجموعة 1,050 والعميل 980 بحد أدنى 10",
+      "1,050",
+      "سعر العميل محتاج 10 قطع، فاتفاقية المجموعة بس هي اللي تنطبق"
+     ],
+     [
+      "12 قطعة، عميل ورشة",
+      "المجموعة 1,050 والعميل 980 بحد أدنى 10",
+      "980",
+      "اتفاقية العميل بقت مؤهلة وهي الأقل"
+     ],
+     [
+      "4 قطع، عميل تاني في المجموعة",
+      "المجموعة 1,050",
+      "1,050",
+      "سطر العميل مفتوح على عميل واحد"
+     ],
+     [
+      "4 قطع، مفيش أي اتفاقية",
+      "مفيش",
+      "1,200 من كارت الصنف",
+      "سعر وحدة الصنف هو البديل، مش قاعدة"
      ]
     ]
    },
@@ -11227,13 +11464,18 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Two discounts, two different bases",
-    "en": "A line discount is attached to a line and calculated on that line's amount, using a combination of customer, item, minimum quantity, unit of measure and dates. An invoice discount is a percentage taken off the document total once the total passes a minimum. They are set up on different pages, calculated at different moments, and the client usually agrees to both without realising it. Your job is to make the two behave the way the signed agreement reads.",
-    "ar": "خصم السطر متعلق بالسطر وبيتحسب على مبلغ السطر، بتركيبة من العميل والصنف والحد الأدنى للكمية والوحدة والتواريخ. وخصم الفاتورة نسبة بتتخصم من إجمالي المستند لما الإجمالي يعدي حد أدنى. الاتنين بيتظبطوا في صفحات مختلفة، وبيتحسبوا في لحظات مختلفة، والعميل عادةً بيوافق على الاتنين من غير ما ياخد باله. شغلك إنك تخلي الاتنين يتصرفوا زي ما الاتفاقية الموقعة بتقرا."
+    "en": "A line discount is attached to a line and calculated on that line's amount, using a combination of customer, item, minimum quantity, unit of measure and dates. An invoice discount is a percentage taken off the document total once the total passes a minimum. They are set up on different pages, calculated at different moments, and the client usually agrees to both without realising it. Your job is to make the two behave the way the signed agreement reads. Both discounts are money out of the same pocket, and the order they apply is the difference between 850 and 855. Both are set up per customer, and both are calculated by the system on the line or the document, never typed into a total.",
+    "ar": "خصم السطر متعلق بالسطر وبيتحسب على مبلغ السطر، بتركيبة من العميل والصنف والحد الأدنى للكمية والوحدة والتواريخ. وخصم الفاتورة نسبة بتتخصم من إجمالي المستند لما الإجمالي يعدي حد أدنى. الاتنين بيتظبطوا في صفحات مختلفة، وبيتحسبوا في لحظات مختلفة، والعميل عادةً بيوافق على الاتنين من غير ما ياخد باله. شغلك إنك تخلي الاتنين يتصرفوا زي ما الاتفاقية الموقعة بتقرا.الخصمين فلوس من نفس الجيب، والترتيب اللي بيتطبقوا بيه هو الفرق بين 850 و855.الاتنين بيتظبطوا لكل عميل، والاتنين النظام بيحسبهم على السطر أو المستند، وعمرهم ما بيتكتبوا في إجمالي."
+   },
+   {
+    "h": "Two discounts, two bases, and the order they apply",
+    "en": "A line discount is a percentage or an amount taken off one line, and it is keyed on customer, item, minimum quantity, unit and dates. An invoice discount is a percentage taken off the whole document once the lines are priced and discounted. The order matters because the second is calculated on the result of the first: 10 percent line discount then 5 percent invoice discount on 1,000 gives 855, not 850, and that five is the number a client will call about. The setup that keeps it honest: decide who owns each discount, write it down, and never let a user type a discount by hand on a line where an agreement exists, because the agreement will be recalculated at the next change and the manual number will disappear. Example with numbers: one order of 10 units at 100 with a 10 percent line discount and a 5 percent invoice discount totals 855, and the margin report reads both discounts as separate lines, which is how you prove the order was right. Two discounts, one base each, and the order is the thing to write down.",
+    "ar": "خصم السطر نسبة أو مبلغ بيتخصم من سطر واحد، ومفتاحه العميل والصنف والحد الأدنى للكمية والوحدة والتواريخ. وخصم الفاتورة نسبة بتتخصم من المستند كله بعد ما السطور تتسعّر وتتخصم. والترتيب مهم لأن التاني بيتحسب على نتيجة الأول: 10% خصم سطر وبعدها 5% خصم فاتورة على 1,000 بيدّي 855 مش 850، والخمسة دي الرقم اللي العميل هيتصل عشانه. والإعداد اللي بيخلّي ده أمين: قرر مين مسؤول عن كل خصم، واكتبه، ومتسيبش مستخدم يكتب خصم بالإيد على سطر فيه اتفاقية، لأن الاتفاقية هتتحسب تاني مع أول تغيير والرقم اليدوي هيختفي. مثال بالأرقام: أمر بـ10 وحدات بـ100 وخصم سطر 10% وخصم فاتورة 5% إجماليه 855، وتقرير الهامش بيقرا الخصمين كسطرين منفصلين، وده إثبات إن الترتيب كان صح.خصمين وأساس واحد لكل واحد، والترتيب هو اللي تتكتب."
    },
    {
     "kind": "table",
     "h": "Line discount versus invoice discount",
-    "en": "The right-hand column is what the exam and the client both ask about.",
+    "en": "The right-hand column is what the exam and the client both ask about. And write the base on the quote, because the client will compute the other order and call you.",
     "cols": [
      "",
      "Line discount",
@@ -11270,6 +11512,44 @@ var DAYCONTENT = {
       "Reduces the line amount, so revenue and VAT follow the discounted value",
       "Reduces the document total and posts to the invoice discount account from the posting setup"
      ]
+    ],
+    "ar": "undefinedواكتب الأساس على عرض السعر، لأن العميل هيحسب بالترتيب التاني وهيتصل بيك.",
+    "rowsAr": [
+     [
+      "",
+      "خصم السطر",
+      "خصم الفاتورة"
+     ],
+     [
+      "فين بيتظبط",
+      "Line Discounts من كارت العميل، أو سطر في قائمة أسعار بـDefines على Discount أو Price & Discount",
+      "Cust. Invoice Discounts، من كارت العميل بأمر Invoice Discounts"
+     ],
+     [
+      "بيتحسب على إيه",
+      "مبلغ السطر اللي بيتطبق عليه",
+      "إجمالي المستند، بعد خصومات السطور"
+     ],
+     [
+      "إيه اللي يتأهل",
+      "العميل أو المجموعة، والصنف أو مجموعة الخصم، والحد الأدنى للكمية، والوحدة، والتواريخ",
+      "حد أدنى للمبلغ لكل عملة، متسجل كشريحة نسبة"
+     ],
+     [
+      "بيتحسب إمتى",
+      "لما السطر يتعمل أو يتغير",
+      "أوتوماتيك لو Calc. Inv. Discount متشغّل في Sales & Receivables Setup، أو بالطلب بـCalculate Invoice Discount"
+     ],
+     [
+      "مش بيقدر يلمس إيه",
+      "مفيش؛ هو مبلغ سطر",
+      "السطور اللي Allow Invoice Disc. مقفول عليها، زي سطور رسوم الأصناف"
+     ],
+     [
+      "بيعمل إيه في الأستاذ",
+      "بيقلل مبلغ السطر، فالإيراد والضريبة بيمشوا على القيمة المخصومة",
+      "بيقلل إجمالي المستند وبيرحّل على حساب خصم الفاتورة من إعداد الترحيل"
+     ]
     ]
    },
    {
@@ -11302,7 +11582,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Set up the line discount for the workshop group",
-    "en": "Today's case: five percent off brake kits for the workshop customer group, from the first of the month.",
+    "en": "Today's case: five percent off brake kits for the workshop customer group, from the first of the month. And the invoice discount line on the printed invoice is what the customer audits.",
     "items": [
      {
       "en": "Open the customer card and choose Line Discounts. The Sales Type Filter and Sales Code Filter are set for that customer and cannot be removed, which is how the system keeps you from editing somebody else's agreement by accident.",
@@ -11328,18 +11608,19 @@ var DAYCONTENT = {
       "en": "Now change the quantity to 10 and confirm the discount did not change, because the minimum quantity is 1. If it did change, you have a second agreement you did not know about, and finding it now is cheaper than finding it in an audit.",
       "ar": "غيّر الكمية لـ10 واتأكد إن الخصم ماتغيرش، لأن الحد الأدنى 1. لو اتغير، يبقى فيه اتفاق تاني مش عارفه، ولقيه دلوقتي أرخص من لقيه في مراجعة."
      }
-    ]
+    ],
+    "ar": "undefinedوسطر خصم الفاتورة على الفاتورة المطبوعة هو اللي العميل بيراجعه."
    },
    {
     "kind": "text",
     "h": "Invoice discounts are calculated later than people expect",
-    "en": "With Calc. Inv. Discount turned on in Sales & Receivables Setup, a sales order recalculates the invoice discount when you add a line, so the number moves as you type. A sales invoice does not: it calculates on View Statistics, on a test report, on print, and on posting. That difference is why a user can look at an invoice, see one total, and post a different one. The discount itself comes from the Cust. Invoice Discounts page, matched on the document's currency.",
-    "ar": "مع Calc. Inv. Discount شغال في Sales & Receivables Setup، أمر البيع بيعيد حساب خصم الفاتورة لما تضيف سطر، فالرقم بيتحرك وانت بتكتب. أما فاتورة البيع فلا: بتحسب عند View Statistics، أو تقرير تجريبي، أو الطباعة، أو الـposting. الفرق ده هو اللي بيخلي المستخدم يبص على الفاتورة ويشوف إجمالي، ويعمل post لإجمالي تاني. والخصم نفسه بييجي من صفحة Cust. Invoice Discounts، ومتطابق بعملة المستند."
+    "en": "With Calc. Inv. Discount turned on in Sales & Receivables Setup, a sales order recalculates the invoice discount when you add a line, so the number moves as you type. A sales invoice does not: it calculates on View Statistics, on a test report, on print, and on posting. That difference is why a user can look at an invoice, see one total, and post a different one. The discount itself comes from the Cust. Invoice Discounts page, matched on the document's currency. And the discount account on the posting setup is where the accountant looks first.",
+    "ar": "مع Calc. Inv. Discount شغال في Sales & Receivables Setup، أمر البيع بيعيد حساب خصم الفاتورة لما تضيف سطر، فالرقم بيتحرك وانت بتكتب. أما فاتورة البيع فلا: بتحسب عند View Statistics، أو تقرير تجريبي، أو الطباعة، أو الـposting. الفرق ده هو اللي بيخلي المستخدم يبص على الفاتورة ويشوف إجمالي، ويعمل post لإجمالي تاني. والخصم نفسه بييجي من صفحة Cust. Invoice Discounts، ومتطابق بعملة المستند.وحساب الخصم في إعداد الترحيل هو أول حاجة المحاسب بيبص عليها."
    },
    {
     "kind": "steps",
     "h": "Set up invoice discount tiers with a service charge",
-    "en": "Today's case: 2 percent over 10,000, 3 percent over 25,000, and a 150 service charge on invoices over 50,000.",
+    "en": "Today's case: 2 percent over 10,000, 3 percent over 25,000, and a 150 service charge on invoices over 50,000. The worked example below is the one to keep on paper.",
     "items": [
      {
       "en": "On the customer card set Invoice Disc. Code. The code is another customer's number, because invoice discount codes are represented by customer cards. That is a design quirk worth knowing before a client asks why their code looks like a customer.",
@@ -11361,7 +11642,8 @@ var DAYCONTENT = {
       "en": "Add a line for EUR if the customer is invoiced in EUR, because a currency with no invoice discount terms falls back to the LCY tiers converted at the posting date's rate.",
       "ar": "ضيف سطر للـEUR لو العميل بيتفوتر باليورو، لأن عملة مفيهاش شروط خصم فاتورة بترجع لمستويات الـLCY محوّلة بسعر تاريخ الـposting."
      }
-    ]
+    ],
+    "ar": "undefinedالمثال اللي تحت هو اللي تحتفظ بيه على ورق."
    },
    {
     "kind": "table",
@@ -11397,6 +11679,33 @@ var DAYCONTENT = {
       "Invoice total before VAT",
       "22,344",
       "This is the number the customer checks against the agreement"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "20 طقم فرامل بـ1,200",
+      "24,000",
+      "سعر السطر جاي من قائمة الأسعار أو كارت الصنف"
+     ],
+     [
+      "خصم سطر 5%",
+      "-1,200",
+      "مبلغ السطر بقى 22,800، والضريبة بتمشي على 22,800"
+     ],
+     [
+      "حد خصم الفاتورة 10,000",
+      "22,800 مؤهل",
+      "شريحة الـ2% هي اللي تنطبق، مش الـ3%"
+     ],
+     [
+      "خصم فاتورة 2%",
+      "-456",
+      "بيترحّل على حساب خصم الفاتورة من إعداد الترحيل"
+     ],
+     [
+      "إجمالي الفاتورة قبل الضريبة",
+      "22,344",
+      "ده الرقم اللي العميل بيقارنه بالاتفاقية"
      ]
     ]
    },
@@ -11510,8 +11819,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The purchase side mirrors sales, with three real differences",
-    "en": "Purchase prices and line discounts work on the same idea as sales: a combination of vendor, item, quantity, unit, currency and dates, and the system picks the best combination on the line. But three things are genuinely different, and each one has caught out a consultant who assumed symmetry: which vendor is used to find the agreement, the fact that purchases have no vendor price groups, and the discount posting principle that decides where a purchase discount lands in the ledger. A practical way to hold it: on the sales side the customer is the key, and on the purchase side the vendor is the key, but which vendor field the system reads is a setting you can only confirm by testing one line.",
-    "ar": "أسعار الشراء وخصومات السطر شغالة بنفس فكرة المبيعات: تركيبة من المورد والصنف والكمية والوحدة والعملة والتواريخ، والنظام بيختار أفضل تركيبة على السطر. بس تلات حاجات مختلفة فعلًا، وكل واحدة فيهم وقع فيها استشاري افترض التماثل: مين المورد اللي بيتستخدم لإيجاد الاتفاق، وإن المشتريات مفيهاش vendor price groups، وقاعدة ترحيل الخصم اللي بتحدد الخصم ينزل فين في الـledger. طريقة عملية لتثبيتها: في المبيعات العميل هو المفتاح، وفي المشتريات المورد هو المفتاح، بس أنهي حقل مورد النظام بيقراه ده إعداد مش هتتأكد منه غير بتجربة سطر واحد."
+    "en": "Purchase prices and line discounts work on the same idea as sales: a combination of vendor, item, quantity, unit, currency and dates, and the system picks the best combination on the line. But three things are genuinely different, and each one has caught out a consultant who assumed symmetry: which vendor is used to find the agreement, the fact that purchases have no vendor price groups, and the discount posting principle that decides where a purchase discount lands in the ledger. A practical way to hold it: on the sales side the customer is the key, and on the purchase side the vendor is the key, but which vendor field the system reads is a setting you can only confirm by testing one line. The vendor is the key on every agreement, which is why a purchase price error is found by the invoice and not by the order. And the discount posting choice is the one that changes the inventory value, which is why the accountant has to make it.",
+    "ar": "أسعار الشراء وخصومات السطر شغالة بنفس فكرة المبيعات: تركيبة من المورد والصنف والكمية والوحدة والعملة والتواريخ، والنظام بيختار أفضل تركيبة على السطر. بس تلات حاجات مختلفة فعلًا، وكل واحدة فيهم وقع فيها استشاري افترض التماثل: مين المورد اللي بيتستخدم لإيجاد الاتفاق، وإن المشتريات مفيهاش vendor price groups، وقاعدة ترحيل الخصم اللي بتحدد الخصم ينزل فين في الـledger. طريقة عملية لتثبيتها: في المبيعات العميل هو المفتاح، وفي المشتريات المورد هو المفتاح، بس أنهي حقل مورد النظام بيقراه ده إعداد مش هتتأكد منه غير بتجربة سطر واحد.المورد هو المفتاح في كل اتفاقية، وعشان كده غلطة سعر الشراء بتتكشف بالفاتورة مش بالأوردر.واختيار ترحيل الخصم هو اللي بيغيّر قيمة المخزون، وعشان كده المحاسب هو اللي لازم ياخده."
+   },
+   {
+    "h": "Three differences on the purchase side, and what each one costs",
+    "en": "Purchase pricing runs on the same idea with three differences worth knowing. First, the vendor is the key, so a price agreement for a vendor applies to every purchase document for that vendor, and a wrong agreement is discovered at the invoice, after the goods arrived. Second, purchase line discounts come off the cost, which means they change the inventory value and the cost of goods, not just the payable. Third, discount posting decides where the discount lands: as a reduction of the cost, as a separate account, or as a line the accountant reconciles. The practical consequence: a purchase discount typed as a document discount instead of a line discount leaves the inventory at the higher value, and the month-end stock figure is wrong by the discount on every open receipt. Example with numbers: 10 units at 500 with a 5 percent line discount makes the inventory 4,750; the same 5 percent as an invoice discount leaves inventory at 5,000 and puts 250 somewhere else.",
+    "ar": "تسعير الشراء بيمشي بنفس الفكرة مع تلات فروق تستاهل تعرفها. الأول: المورد هو المفتاح، فاتفاقية سعر لمورد بتنطبق على كل مستند شراء للمورد ده، والاتفاقية الغلط بتتكشف عند الفاتورة، بعد ما البضاعة وصلت. التاني: خصومات سطور الشراء بتتخصم من التكلفة، يعني بتغيّر قيمة المخزون وتكلفة المبيعات، مش الدائن بس. التالت: discount posting بيقرر الخصم بيقع فين: تخفيض في التكلفة، أو حساب منفصل، أو سطر المحاسب بيطابقه. والنتيجة العملية: خصم شراء مكتوب كخصم مستند بدل خصم سطر بيسيب المخزون بالقيمة الأعلى، وقيمة المخزون آخر الشهر تبقى غلط بمقدار الخصم على كل استلام مفتوح. مثال بالأرقام: 10 وحدات بـ500 بخصم سطر 5% بتخلّي المخزون 4,750؛ ونفس الـ5% كخصم فاتورة بتسيب المخزون 5,000 وبتودّي الـ250 في مكان تاني."
    },
    {
     "kind": "table",
@@ -11542,6 +11856,28 @@ var DAYCONTENT = {
       "Fallback cost",
       "When no purchase price applies, the SKU's last direct cost is used when available, otherwise the item's last direct cost",
       "A buyer sees a cost nobody agreed to, and the variance shows up at invoicing"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "أنهي مورد بيتستخدم",
+      "التجربة الحالية بتستخدم Pay-to Vendor No. على المستند. والتجربة الجديدة بتستخدم Buy-from Vendor No. وخصومات الفاتورة دايمًا بتستخدم كود خصم الفاتورة من المورد اللي بيتدفع له",
+      "اتفاقية متظبطة على الـbuy-from مش بتتطبق في التجربة الحالية، فالمشتري بيتفاوض على سعر النظام بيتجاهله"
+     ],
+     [
+      "مفيش مجموعات موردين",
+      "الشراء بيدعم مورد محدد أو كل الموردين في التجربة الجديدة، وخصومات السطور تنفع لمجموعة خصم أصناف. ومفيش مجموعات أسعار موردين ولا مجموعات خصم موردين",
+      "بتصرف يوم تبني مجموعة موردين ملهاش مكان تتكتب فيه"
+     ],
+     [
+      "ترحيل الخصم",
+      "Discount Posting في Purchases & Payables Setup بيقرر هل كل نوع خصم بيترحّل لوحده ولا بيتخصم من المبلغ",
+      "الخصم بيقع في تكلفة الصنف بدل حساب خصم، وقيمة المخزون تبقى أقل من اللي المحاسب متوقعه"
+     ],
+     [
+      "تكلفة البديل",
+      "لما مفيش سعر شراء ينطبق، آخر تكلفة مباشرة للـSKU بتستخدم لو موجودة، وإلا آخر تكلفة مباشرة للصنف",
+      "المشتري بيشوف تكلفة محدش اتفق عليها، والفرق بيبان عند الفوترة"
      ]
     ]
    },
@@ -11637,6 +11973,32 @@ var DAYCONTENT = {
       "Subtracted",
       "Subtracted",
       "The net cost after both discounts"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Discount Posting",
+      "خصم الفاتورة",
+      "خصم السطر",
+      "تكلفة الصنف بتعكس إيه"
+     ],
+     [
+      "All Discounts",
+      "بيترحّل لوحده",
+      "بيترحّل لوحده",
+      "تكلفة الشراء الإجمالية، والخصمين في حساباتهم"
+     ],
+     [
+      "Invoice Discounts",
+      "بيترحّل لوحده",
+      "بيتخصم",
+      "تكلفة مقلولة بخصم السطر بس"
+     ],
+     [
+      "Line Discounts",
+      "بيتخصم",
+      "بيترحّل لوحده",
+      "تكلفة مقلولة بخصم الفاتورة بس"
      ]
     ]
    },
