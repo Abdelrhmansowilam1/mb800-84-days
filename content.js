@@ -4528,12 +4528,6 @@ var DAYCONTENT = {
     "h": "What the approver actually receives, and how it ends",
     "en": "The approver gets an internal note or an email, depending on the method you chose; the email layout comes from Report 1320, Notification Email. They can act from the notification link or from the Requests to Approve page, where several lines can be approved at once. Approve, Reject and Delegate are all there. If requests pile up, an approver or the approval administrator can delegate to a substitute, and the substitute gets the notification. To chase what is late, open Overdue Approval Requests and run Send Overdue Approval Notifications: every approver with an overdue entry gets one note listing them, and their approver and the requestors are copied so the request can be delegated.",
     "ar": "الـapprover بيوصله note داخلي أو email حسب الطريقة اللي اخترتها؛ وشكل الـemail جاي من Report 1320 Notification Email. يقدر يتصرف من لينك الإشعار أو من صفحة Requests to Approve اللي فيها يوافق على كذا سطر مرة واحدة. وفيها Approve و Reject و Delegate. ولو الطلبات اتكدست، الـapprover أو الـapproval administrator يقدر يفوّض لبديل، والبديل بيوصله الإشعار. ولمتابعة المتأخر، افتح Overdue Approval Requests وشغّل Send Overdue Approval Notifications: كل approver عنده طلب متأخر بيوصله note بيهم، وبيتبعت كمان للـapprover بتاعه وللـrequestors عشان الطلب يتفوّض."
-   },
-   {
-    "kind": "text",
-    "h": "The notification and the workflow user group",
-    "en": "Two settings decide whether an approval actually reaches a person. The notification setup decides when and how the approver is told: in the browser, by email, or both, and how often the overdue reminder runs. The workflow user group is a separate list from the approval user list: it says who may receive a request for a workflow step, so a user who is set up as an approver but sits in no group gets nothing. Check both before you blame the workflow.",
-    "ar": "إعدادين هما اللي بيحددوا إذا كان طلب الموافقة هيوصل لحد فعلًا: إعداد الإشعارات (متى وإزاي وبريد ولا في المتصفح، وكام مرة يتبعت تذكير للمتأخر)، وworkflow user group اللي بيقول مين مسموح له يستقبل الطلب. مستخدم متظبط كـapprover بس مش في أي group مش هيوصله حاجة. راجع الاتنين قبل ما تلوم الـworkflow."
    }
   ],
   "exercises": [
@@ -6072,12 +6066,6 @@ var DAYCONTENT = {
       "ar": "تقدر تسمّي الحقل اللي بيحدد فلوس المورد تروح فين، والطريقة اللي تغيّره بيها بأمان."
      }
     ]
-   },
-   {
-    "kind": "text",
-    "h": "Order address, lead time and the vendor bank account",
-    "en": "The vendor card carries what the purchase side needs: the order address (where purchase orders are sent, which is not always the invoice address), the lead time that drives the expected receipt date and the planning suggestions, and the vendor bank account that the payment journal proposes. Vendor ledger entries, detailed vendor ledger entries and the G/L entries are three views of the same posting, which is why the reconciliation question keeps coming back to them.",
-    "ar": "كارت المورد فيه اللي جانب الشراء محتاجه: order address (عنوان إرسال أوامر الشراء، ومش دايمًا هو عنوان الفاتورة)، والـlead time اللي بيحدد تاريخ الاستلام المتوقع واقتراحات التخطيط، وحساب بنك المورد اللي يومية الدفع بتقترحه. قيود المورد وقيوده التفصيلية وقيود الأستاذ تلاتة عرض لنفس الترحيل، وعشان كده سؤال المطابقة بيرجع لهم دايمًا."
    }
   ],
   "exercises": [
@@ -6910,12 +6898,6 @@ var DAYCONTENT = {
       "ar": "عارف هتفتح أنهي صفحة لو عميل قال إن الإهلاك نزل على الحساب الغلط."
      }
     ]
-   },
-   {
-    "kind": "text",
-    "h": "Book, class and the depreciation method",
-    "en": "A fixed asset carries a depreciation book, and the book carries the depreciation method and the fields that decide how the monthly amount is calculated. Classes and subclasses are the reporting layer on top: they group assets for the fixed asset reports and for the default G/L accounts, and they are not the same thing as the book. Changing the book changes the numbers; changing the class changes where the numbers land.",
-    "ar": "الأصل الثابت بيحمل depreciation book، والكتاب هو اللي فيه طريقة الإهلاك والحقول اللي بتحدد الحساب الشهري. الـclasses والـsubclasses طبقة تقارير فوق: بتجمّع الأصول لتقارير الأصول الثابتة ولحسابات الأستاذ الافتراضية، ومش هي نفس الكتاب. تغيير الكتاب بيغيّر الأرقام، وتغيير الـclass بيغيّر الأرقام بتروح فين."
    }
   ],
   "exercises": [
@@ -11922,12 +11904,6 @@ var DAYCONTENT = {
       "ar": "الشرط الواحد للدمج اللي الناس بتنساه: نفس العميل ونفس العملة."
      }
     ]
-   },
-   {
-    "kind": "text",
-    "h": "Combine shipments into one invoice",
-    "en": "Shipments are posted documents, so they are combined rather than edited: Combine Shipments collects the posted shipments of one customer into a single sales invoice. That is the supported answer for one invoice covering three deliveries. Nothing is deleted; the invoice points at the shipments, and the customer receives one document instead of three.",
-    "ar": "الشحنات مستندات مرحّلة، فبتتجمّع مش بتتعدّل: Combine Shipments بيلم شحنات عميل واحد في فاتورة بيع واحدة. ده الحل المدعوم لفاتورة واحدة تغطي تلات تسليمات. مفيش حاجة بتتحذف؛ الفاتورة بتشاور على الشحنات، والعميل بياخد مستند واحد بدل تلاتة."
    }
   ],
   "exercises": [
@@ -13782,12 +13758,6 @@ var DAYCONTENT = {
     "h": "What the audit trail should look like afterwards",
     "en": "After a clean correction you should be able to hand an auditor three documents: the original invoice with Canceled set to Yes, the corrective credit memo that voided it, and, if you corrected rather than cancelled, the new invoice with its own number. Nobody deletes anything, and no number disappears from the sequence.",
     "ar": "بعد تصحيح نظيف لازم تقدر تسلّم المدقق تلات مستندات: الفاتورة الأصلية وعليها Canceled = Yes، والـcorrective credit memo اللي ألغتها، ولو صحّحت بدل ما تلغي، الفاتورة الجديدة برقمها. محدش بيمسح حاجة، ومفيش رقم بيختفي من المسلسل."
-   },
-   {
-    "kind": "text",
-    "h": "Credit memos and correcting a posted invoice",
-    "en": "A posted invoice is never edited. Three supported routes: a credit memo that reverses it (a purchase credit memo on the vendor side), Correct on the posted invoice itself where the correction is allowed, and Cancel for an unpaid invoice, which posts a reversing entry. Release and reopen change the document status, not the amounts.",
-    "ar": "الفاتورة المرحّلة مبتتعدلش. فيه تلات طرق مدعومة: إشعار دائن بيعكسها (وإشعار شراء على جانب المورد)، وCorrect على الفاتورة نفسها لو التصحيح مسموح، وCancel للفاتورة غير المدفوعة اللي بيترحّل قيد عكسي. الـrelease والـreopen بيغيّروا حالة المستند مش المبالغ."
    }
   ],
   "exercises": [
@@ -14635,12 +14605,6 @@ var DAYCONTENT = {
     "h": "How to choose under pressure",
     "en": "Ask one question: does the wrong thing have a document behind it. If yes, correct the document or credit it. If it came from a journal, reverse it. If it is a quantity with no invoice, undo it. If only the dimensions are wrong, correct the dimensions. Four questions, four tools, and no guessing.",
     "ar": "اسأل سؤال واحد: الحاجة الغلط وراها مستند ولا لأ. لو آه، صحّح المستند أو اعمله credit. ولو جاية من جورنال، اعمله reverse. ولو كمية من غير فاتورة، اعمل undo. ولو الأبعاد بس هي الغلط، صحّح الأبعاد. أربع أسئلة، أربع أدوات، ومفيش تخمين."
-   },
-   {
-    "kind": "text",
-    "h": "Reverse a posted journal is not the same as unapply",
-    "en": "Unapply only removes the link between entries; the entries themselves stay and the balance does not move. Reverse a posted journal posts a new, opposite entry and leaves the original where it is, which is why the audit trail shows both. Use unapply to fix a wrong application, and reverse to undo a posting.",
-    "ar": "الـunapply بيشيل الربط بين القيود بس؛ القيود نفسها بتفضل والرصيد ما بيتحركش. أما Reverse a posted journal فبيرحّل قيد جديد بالعكس ويسيب الأصلي مكانه، وعشان كده الاتنين بيظهروا في الـaudit trail. استخدم unapply لتصحيح ربط غلط، وreverse لإلغاء ترحيل."
    }
   ],
   "exercises": [
