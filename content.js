@@ -4035,8 +4035,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Week 3 review: period, currency and account decisions",
-    "en": "Ten scenarios from days 15 to 20: general ledger setup, accounting periods, payment terms and methods, currencies and rates, the chart of accounts, and account categories. Every one of them is a decision somebody made in a meeting, and every one of them has a wrong answer that sounds efficient.",
-    "ar": "عشرة سيناريوهات من أيام 15 لـ20: إعداد الـgeneral ledger، والفترات المحاسبية، وشروط وطرق الدفع، والعملات وأسعارها، ودليل الحسابات، وفئات الحسابات. كل واحد فيهم قرار اتاخد في اجتماع، وكل واحد له إجابة غلط شكلها عملي."
+    "en": "Ten scenarios from days 15 to 20: general ledger setup, accounting periods, payment terms and methods, currencies and rates, the chart of accounts, and account categories. Every one of them is a decision somebody made in a meeting, and every one of them has a wrong answer that sounds efficient. The point of a review week is not to feel ready, it is to find the two days that are still soft while there is still time to redo them.",
+    "ar": "عشرة سيناريوهات من أيام 15 لـ20: إعداد الـgeneral ledger، والفترات المحاسبية، وشروط وطرق الدفع، والعملات وأسعارها، ودليل الحسابات، وفئات الحسابات. كل واحد فيهم قرار اتاخد في اجتماع، وكل واحد له إجابة غلط شكلها عملي. الهدف من أسبوع مراجعة مش إنك تحس إنك جاهز، هو إنك تلاقي اليومين اللي لسه ضعيفين وإنت لسه عندك وقت تعيدهم."
+   },
+   {
+    "h": "How to run this one in thirty-five minutes",
+    "en": "Ten minutes writing one sentence of answer per scenario with the answers covered, fifteen minutes marking yourself and naming the day behind each miss, five minutes redoing the two worst in full sentences, five minutes writing the two facts you had to guess. Week 3 is the first week where a wrong answer costs money rather than time: a payment term gives away a discount, a currency account hides a gain, a chart of accounts shape decides whether the month-end close takes an afternoon or a week. So mark this one harder than the previous two: an answer that names the page but not the field is a half answer here, and a scenario where you would have to open the product to be sure is a miss, not a pass.",
+    "ar": "عشر دقايق تكتب جملة إجابة لكل سيناريو والإجابات مغطّاة، وخمستاشر دقيقة تصحح لنفسك وتسمّي اليوم اللي ورا كل غلطة، وخمس دقايق تعيد أسوأ اتنين بجمل كاملة، وخمس دقايق تكتب الحقيقتين اللي اضطررت تخمّنهم. الأسبوع التالت أول أسبوع الإجابة الغلط فيه بتكلف فلوس مش وقت: شرط دفع بيدي خصم، وحساب عملة بيخبّي ربح، وشكل شجرة حسابات بيقرر إذا كان قفل الشهر ياخد نص يوم ولا أسبوع. فصحّح ده أصعب من الاتنين اللي قبله: إجابة بتسمّي الصفحة ومش الحقل تبقى نص إجابة هنا، وسيناريو هتفتح المنتج عشان تتأكد منه يبقى غلطة مش نجاح."
    },
    {
     "kind": "steps",
@@ -4086,6 +4091,11 @@ var DAYCONTENT = {
     ]
    },
    {
+    "h": "The seven things week 3 must leave you with",
+    "en": "One: two pages run every posting, General Ledger Setup and General Posting Setup, and a wrong account is almost always a missing row for a pair of posting groups. Two: accounting periods do not control posting dates, Allow Posting From and Allow Posting To do. Three: Close Year moves the income statement to retained earnings and marks the year closed, and it does not stop posting into that year. Four: a payment term is a date formula evaluated at posting, so 1M and 30D are different dates and 2%10D has a discount date that is stored on the entry. Five: a realized currency gain lands on the account on the Currency Card, and an unrealized one comes from the revaluation, with its own two accounts. Six: a chart of accounts is a directory, and its posting/heading/total types decide whether the statement balances. Seven: account categories are what turn accounts into a statement, and an account with no category disappears from the generated report. Say each one in one sentence, out loud, without opening anything.",
+    "ar": "واحد: صفحتين بيديروا كل ترحيل، General Ledger Setup وGeneral Posting Setup، والحساب الغلط تقريبًا دايمًا سطر ناقص لزوج من مجموعات الترحيل. اتنين: الفترات المحاسبية مش هي اللي بتحكم تواريخ الترحيل، اللي بيحكمها Allow Posting From وAllow Posting To. تلاتة: Close Year بينقل قائمة الدخل للأرباح المحتجزة وبيعلّم السنة مقفولة، ومش بيمنع الترحيل في السنة دي. أربعة: شرط الدفع date formula بتتحسب وقت الترحيل، فـ1M و30D تاريخين مختلفين، و2%10D ليه تاريخ خصم متخزن على القيد. خمسة: ربح العملة المحقق بيقع على الحساب اللي في كارت العملة، وغير المحقق بييجي من إعادة التقييم وليه حسابين. ستة: شجرة الحسابات دليل، وأنواع posting/heading/total فيها هي اللي بتقرر إذا كانت القائمة بتوازن. سبعة: فئات الحسابات هي اللي بتحوّل الحسابات لقائمة، والحساب اللي من غير فئة بيختفي من التقرير المولّد. قول كل واحدة في جملة واحدة، بصوت عالي، من غير ما تفتح حاجة."
+   },
+   {
     "kind": "list",
     "h": "Five traps that lose marks",
     "items": [
@@ -4114,8 +4124,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Score yourself honestly",
-    "en": "Eight with the right reasons is ready for week 4. Six or seven: redo the lab behind the two you missed, because week 4 is posting groups and financial reports, and both assume the periods and the chart are already correct. Four or fewer: repeat days 15 to 20's labs before you continue, and tell yourself the truth about which day you skipped.",
-    "ar": "تمانية بأسباب صح يعني جاهز لأسبوع 4. ستة أو سبعة: أعد اللاب اللي ورا الاتنين اللي غلطت فيهم، لأن أسبوع 4 هو posting groups وتقارير مالية، والاتنين بيفترضوا الفترات والدليل صح. أربعة أو أقل: أعد لابات أيام 15 لـ20 قبل ما تكمل، وقول لنفسك الحقيقة عن اليوم اللي عدّيته."
+    "en": "Eight with the right reasons is ready for week 4. Six or seven: redo the lab behind the two you missed, because week 4 is posting groups and financial reports, and both assume the periods and the chart are already correct. Four or fewer: repeat days 15 to 20's labs before you continue, and tell yourself the truth about which day you skipped. And write down which two days you are redoing, with the date you will redo them: a review that ends in a feeling ends in nothing.",
+    "ar": "تمانية بأسباب صح يعني جاهز لأسبوع 4. ستة أو سبعة: أعد اللاب اللي ورا الاتنين اللي غلطت فيهم، لأن أسبوع 4 هو posting groups وتقارير مالية، والاتنين بيفترضوا الفترات والدليل صح. أربعة أو أقل: أعد لابات أيام 15 لـ20 قبل ما تكمل، وقول لنفسك الحقيقة عن اليوم اللي عدّيته. واكتب اليومين اللي هتعيدهم، والتاريخ اللي هتعيدهم فيه: مراجعة بتخلص بإحساس بتخلص من غير حاجة."
    }
   ],
   "exercises": [
@@ -4157,8 +4167,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A financial report is rows and columns, not a new chart of accounts",
-    "en": "The Financial Reports feature gives you insight into the financial data on your chart of accounts: you analyse figures in G/L accounts and compare G/L entries with budget entries. The number of reports you can create is unlimited and needs no developer, which is exactly why the design matters: a report is a row definition (which accounts, in which order, with which totals) and a column definition (which periods, which comparisons). Business Central ships sample reports you can use as templates, and the built-in Balance Sheet, Income Statement, Cash Flow and Retained Earnings reports are defined by this same feature.",
-    "ar": "خصيصة Financial Reports بتديك نظرة على البيانات المالية في دليل الحسابات: بتحلل أرقام الحسابات وبتقارن قيود الـG/L بقيود الموازنة. عدد التقارير اللي تعملها غير محدود ومش محتاج مطوّر، وده بالظبط سبب إن التصميم مهم: التقرير هو تعريف سطور (أنهي حسابات، بأي ترتيب، وبأي مجاميع) وتعريف أعمدة (أنهي فترات، وأنهي مقارنات). بيزنس سنترال بيجي بتقارير نموذجية تستخدمها كقوالب، وتقارير الميزانية وقائمة الدخل والتدفقات النقدية والأرباح المحتجزة المدمجة معرّفة بنفس الخصيصة دي."
+    "en": "The Financial Reports feature gives you insight into the financial data on your chart of accounts: you analyse figures in G/L accounts and compare G/L entries with budget entries. The number of reports you can create is unlimited and needs no developer, which is exactly why the design matters: a report is a row definition (which accounts, in which order, with which totals) and a column definition (which periods, which comparisons). Business Central ships sample reports you can use as templates, and the built-in Balance Sheet, Income Statement, Cash Flow and Retained Earnings reports are defined by this same feature. The reason the feature is worth an afternoon of design is the comparison: one report can hold this month, year to date and last year, which is the difference between a list of numbers and a control.",
+    "ar": "خصيصة Financial Reports بتديك نظرة على البيانات المالية في دليل الحسابات: بتحلل أرقام الحسابات وبتقارن قيود الـG/L بقيود الموازنة. عدد التقارير اللي تعملها غير محدود ومش محتاج مطوّر، وده بالظبط سبب إن التصميم مهم: التقرير هو تعريف سطور (أنهي حسابات، بأي ترتيب، وبأي مجاميع) وتعريف أعمدة (أنهي فترات، وأنهي مقارنات). بيزنس سنترال بيجي بتقارير نموذجية تستخدمها كقوالب، وتقارير الميزانية وقائمة الدخل والتدفقات النقدية والأرباح المحتجزة المدمجة معرّفة بنفس الخصيصة دي. وسبب إن الأداة دي تستاهل نص يوم تصميم هو المقارنة: تقرير واحد بيشيل الشهر ده والسنة حتى تاريخه والسنة اللي فاتت، والفرق بين ليستة أرقام وأداة تحكم هو ده."
    },
    {
     "kind": "table",
@@ -4195,7 +4205,39 @@ var DAYCONTENT = {
       "Which period, which comparison, which budget, net change or balance.",
       "One period per report, and the client keeps exporting to Excel."
      ]
+    ],
+    "rowsAr": [
+     [
+      "حسابات الترحيل مربوطة بفئات الحسابات",
+      "الفئات بتبسّط تعريفات التقرير وبتخلّيها تعيش مع تغييرات شجرة الحسابات.",
+      "هتبني كل تقرير من الأول مع كل حساب جديد، وحساب واحد من غير مابنج بيسقّط رقم بهدوء."
+     ],
+     [
+      "تصميم للأبعاد",
+      "الأبعاد هي طريقة تقطيع نفس الأرقام بالإدارة أو المشروع أو مجموعة العملاء من غير حسابات جديدة.",
+      "كل تقطيع يبقى تقرير جديد، وأول سؤال للعميل، بالإدارة، مش هتلاقي له إجابة."
+     ],
+     [
+      "موازنات الأستاذ العام",
+      "محتاج موازنات عشان تشوف القيود كنسب من الموازنة.",
+      "أعمدة المقارنة تبقى فاضية والتقرير يبقى ليستة مش أداة تحكم."
+     ],
+     [
+      "تعريف السطور",
+      "أنهي حسابات، بأي ترتيب، بإجماليات فرعية وفورمولات الشجرة مش تقدر تعبّر عنها.",
+      "ميزان مراجعة مسطح من غير حكاية."
+     ],
+     [
+      "تعريف الأعمدة",
+      "أنهي فترة، وأنهي مقارنة، وأنهي موازنة، صافي التغيير ولا الرصيد.",
+      "فترة واحدة في التقرير، والعميل يفضل يصدّر لإكسل."
+     ]
     ]
+   },
+   {
+    "h": "Row definition first, column definition second, and why",
+    "en": "The order is not cosmetic: rows decide what the report says, columns decide what it compares, and a report built the other way round is a spreadsheet with a title. Start with rows: one row per category you actually report, then the accounts under it, then the subtotal rows the chart cannot express (gross margin is income minus cost of goods, and no account holds it). Set the totalling type on each row, because that is what makes the subtotal add the rows above it rather than the whole chart. Then columns: this month, year to date, and the same two for last year, which is four column definitions that reference periods, not four copies of the report. Then the comparison column that turns amounts into percentages of budget, and only if the client has budgets. Example with numbers: 14 rows and 4 columns covered the whole monthly P&L, and the CFO's first question (how did we do against last year) is one column, not a second report. And prove the report against the trial balance on the same date before the client sees it: a financial report that does not tie to the ledger is a drawing.",
+    "ar": "الترتيب مش شكليات: السطور بتقرر التقرير بيقول إيه، والأعمدة بتقرر بيقارن إيه، وتقرير مبني بالعكس يبقى شيت إكسل بعنوان. ابدأ بالسطور: سطر لكل فئة بتقارر عنها فعلاً، وبعدها الحسابات تحتها، وبعدها سطور الإجماليات اللي الشجرة مش تقدر تعبّر عنها (هامش الربح الإجمالي = الإيراد ناقص تكلفة المبيعات، ومفيش حساب شايله). وظبّط نوع التجميع على كل سطر، لأن ده اللي بيخلّي الإجمالي يجمع السطور اللي فوقه مش الشجرة كلها. وبعدها الأعمدة: الشهر ده، والسنة حتى تاريخه، ونفس الاتنين للسنة اللي فاتت، يعني أربع تعريفات أعمدة بتشاور على فترات، مش أربع نسخ من التقرير. وبعدها عمود المقارنة اللي بيحوّل المبالغ لنسب من الموازنة، وبس لو العميل عنده موازنات. مثال بالأرقام: 14 سطر و4 أعمدة غطّوا قائمة الأرباح والخسائر الشهرية كلها، وأول سؤال للمدير المالي (إحنا عملنا إيه مقابل السنة اللي فاتت) بقى عمود واحد مش تقرير تاني. وأثبت التقرير على ميزان المراجعة في نفس التاريخ قبل ما العميل يشوفه: تقرير مالي مش مطابق للأستاذ يبقى رسمة."
    },
    {
     "kind": "steps",
@@ -4252,7 +4294,9 @@ var DAYCONTENT = {
       "en": "Overwriting the standard statements. Cost: the client's signed-off layout changes without a conversation, and the audit trail of the change is a shrug.",
       "ar": "تكتب فوق القوائم القياسية. التكلفة: الشكل اللي العميل وافق عليه يتغير من غير كلام، وأثر التغيير يبقى مجرد هز كتف."
      }
-    ]
+    ],
+    "en": "undefined Two definitions, one report, and a proof line the accountant signs.",
+    "ar": "undefined تعريفين وتقرير واحد وسطر إثبات المحاسب بيمضيه."
    },
    {
     "kind": "text",
