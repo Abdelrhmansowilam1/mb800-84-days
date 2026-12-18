@@ -38654,12 +38654,69 @@ var DAYCONTENT = {
       "Hands you the token when you do not know at design time whether a value is an object, an array or a scalar.",
       "A GetObject call on a property that is sometimes a string and sometimes an object, which throws on the day the partner changes it."
      ]
+    ],
+    "rowsAr": [
+     [
+      "ReadFrom(Text)",
+      "بيحوّل نص JSON لكائن. بيرمي خطأ لو النص مش JSON سليم.",
+      "شجرة نص-مقروءة شكلها تمام وبعدها تفشل بعد تلات سطور، بعيد عن الـpayload اللي سببها"
+     ],
+     [
+      "GetText(Key [, ErrorIfNotFound])",
+      "بيقرا خاصية كنص. البارامتر التاني بيقرر إذا كان مفتاح ناقص يرمي خطأ ولا يرجّع قيمة فاضية",
+      "النص الفاضي الصامت. لو المفتاح مهم، ابعت true وسيبه يفشل بصوت عالي في السطر الصح"
+     ],
+     [
+      "GetDecimal وGetInteger وGetDate وGetDateTime",
+      "بيقراوا خاصية كنوع محدد بدل نص بتحوّله بعدين",
+      "سعر بيوصل \"1,250.00\" بفاصل آلاف ويتحول 1.25 بعد تحويلك إنت"
+     ],
+     [
+      "GetObject(Key) وGetArray(Key)",
+      "بينزلوا لكائن متداخل أو ليستة بدل تقسيم النص",
+      "حساب indexes على نص بيتكسر أول مرة المورد يضيف حقل"
+     ],
+     [
+      "Count() على JsonArray",
+      "عدد العناصر. استخدمه كحد اللوب.",
+      "خطأ off-by-one بيقرا عنصر بعد النهاية، أو لوب بيعدّي آخر سطر في الـfeed"
+     ],
+     [
+      "Contains(Key)",
+      "بيقولك الخاصية موجودة قبل ما تقراها",
+      "معاملة حقل اختياري ناقص كأنه سعر صفر"
+     ],
+     [
+      "WriteTo(var Text)",
+      "بيعيد تسلسل الشجرة لنص تقدر تبعته أو تخزنه",
+      "أجسام مبنية بالإيد بتبقى JSON غلط أول مرة اسم منتج فيه علامة اقتباس"
+     ],
+     [
+      "Clone()",
+      "نسخة عميقة من الـtoken",
+      "إجرائين بيعدّلوا نفس الشجرة وواحد بيمسح خاصية التاني"
+     ],
+     [
+      "SelectToken(JPath, var JsonToken)",
+      "بيختار عقدة بتعبير مسار زي /items/0/price بدل ما تمشي كل مستوى",
+      "مشي متداخل عميق بيتكسر لما كائن وسيط يكون ناقص"
+     ],
+     [
+      "ReadFromYaml / WriteToYaml",
+      "نفس الشجرة بتتقرا أو تتكتب YAML",
+      "افتراض إن شريك التكامل بيبعت JSON دايمًا. فيه ناس لأ"
+     ],
+     [
+      "AsToken()",
+      "بيديك الـtoken لما مش عارف وقت التصميم إذا كانت القيمة كائن ولا مصفوفة ولا قيمة مفردة",
+      "استدعاء GetObject على خاصية ساعات نص وساعات كائن، بيرمي في اليوم اللي الشريك يغيّرها"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Read a supplier price feed into NorthwindSetup and Item",
-    "en": "A worked example with the objects we have been building since day 3. The feed is an array of items; each element has a code, a description, a unit price and an optional loyalty tier. Nothing here invents a field that does not exist on our tables.",
+    "en": "A worked example with the objects we have been building since day 3. The feed is an array of items; each element has a code, a description, a unit price and an optional loyalty tier. Nothing here invents a field that does not exist on our tables. Read it as a tree: the root object, then the property you want, then the array, then the element. Splitting the text on commas gives you a list of strings and no idea which one is a price.",
     "items": [
      {
       "en": "Read the base address and the API key from table 50100 NorthwindSetup, not from a constant. Add a field if the key is not there yet, of type Text with DataClassification set to SystemMetadata or higher.",
@@ -38697,12 +38754,13 @@ var DAYCONTENT = {
       "en": "Decide before you code what a duplicate code in the feed means: update the existing Item, skip it, or fail the row. Write that decision in the code as a comment, because the next developer will guess differently.",
       "ar": "قرر قبل ما تكتب كود معنى تكرار الكود في الـfeed: تحديث الـItem الموجود، ولا تخطيه، ولا فشل السطر. اكتب القرار ده تعليق في الكود، لأن اللي بعدك هيخمّن غيره."
      }
-    ]
+    ],
+    "ar": "undefinedاقراها كشجرة: الكائن الجذر، وبعدها الخاصية اللي عايزها، وبعدها المصفوفة، وبعدها العنصر. تقسيم النص على الفواصل بيديك ليستة نصوص ومش بيقولك أنهي واحد فيهم سعر."
    },
    {
     "kind": "table",
     "h": "Five type traps that turn a good payload into a wrong number",
-    "en": "Each of these is a real difference between what the JSON says and what AL stores. Read the third column twice.",
+    "en": "Each of these is a real difference between what the JSON says and what AL stores. Read the third column twice. Read the type before the value, every time.",
     "cols": [
      "In the payload",
      "In AL",
@@ -38738,6 +38796,39 @@ var DAYCONTENT = {
       "An empty array []",
       "Count() is 0, and the loop body never runs",
       "Decide whether an empty feed means 'nothing to do' or 'the feed failed', and log which one you assumed"
+     ]
+    ],
+    "ar": "undefinedاقرا النوع قبل القيمة، كل مرة.",
+    "rowsAr": [
+     [
+      "12.5 كرقم JSON",
+      "Decimal بيحفظ العشريات، وInteger بيقرّب أو بيرمي",
+      "اقرا الأسعار بـGetDecimal، وعمرك ما تستخدم GetInteger، حتى لو أسعار النهاردة أرقام صحيحة"
+     ],
+     [
+      "null",
+      "GetText بيرجّع نص فاضي، وGetDecimal بيرجّع 0",
+      "افحص Contains الأول، وقرر في التصميم إذا كان null معناه «مش معروف» ولا «امسح القيمة»"
+     ],
+     [
+      "تاريخ بشكل \"2026-12-17T00:00:00Z\"",
+      "GetDateTime بيديك DateTime بتوقيت UTC",
+      "حوّل لتوقيت المستخدم قبل ما تكتب حقل Date، وإلا تاريخ الترحيل ينزل يوم بدري"
+     ],
+     [
+      "حقل Option متعرض على API",
+      "الـOptions بتبقى Edm.String في الـmetadata",
+      "استخدم Enum لما مجموعة القيم بتاعتك؛ قيمة option تتغير بعدين بتكسر كل المستهلكين"
+     ],
+     [
+      "رقم id صحيح كبير جدًا",
+      "Integer بيعمل overflow؛ والقيمة توصل كنص",
+      "اقراها كـText أو BigInteger وخزّنها Text لو مش محتاج حساب عليها"
+     ],
+     [
+      "مصفوفة فاضية []",
+      "Count() صفر، وجسم اللوب عمره ما بيشتغل",
+      "قرر إذا كان الـfeed الفاضي معناه «مفيش حاجة تعملها» ولا «الـfeed فشل»، وسجّل إيه اللي افترضته"
      ]
     ]
    },
@@ -38866,7 +38957,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The properties that decide the shape of your endpoint",
-    "en": "Every row is a property on the page object. Get one wrong and the endpoint still answers, which is why these cost people weeks instead of minutes.",
+    "en": "Every row is a property on the page object. Get one wrong and the endpoint still answers, which is why these cost people weeks instead of minutes. And the version number is the part a consumer reads first, so it is the part you must not change by accident.",
     "cols": [
      "Property",
      "What it decides",
@@ -38912,6 +39003,49 @@ var DAYCONTENT = {
       "AboutText",
       "The description the MCP server uses when the API is exposed as a tool",
       "Without it the server falls back to the entity set caption, then to a camel-cased entity name"
+     ]
+    ],
+    "ar": "undefinedورقم النسخة هو الجزء اللي المستهلك بيقراه الأول، فهو الجزء اللي ممنوع يتغير بالغلط.",
+    "rowsAr": [
+     [
+      "APIPublisher وAPIGroup وAPIVersion",
+      "مسار الـURL: /api/ وبعده publisher وgroup وversion وبعدها companies({id}) واسم الـentity set",
+      "نسخة مش بصيغة vX.Y أو beta بتبقى خطأ تسمية وقت الترجمة؛ وpublisher بيتغير بعدين بيكسر الـURL المخزّن عند كل مستهلك"
+     ],
+     [
+      "EntityName",
+      "الاسم المفرد للكيان في الـmetadata",
+      "اسم مش مطابق للـentity set بينتج مستند metadata المستهلك مش قادر يحله"
+     ],
+     [
+      "EntitySetName",
+      "الاسم الجمع في الـURL وفي $metadata",
+      "صفحتين API بينشروا نفس اسم الـentity set بيتخانقوا، وواحد فيهم بيكسب بصمت"
+     ],
+     [
+      "EntityCaption وEntitySetCaption",
+      "العناوين المترجمة اللي بتظهر في entityDefinitions وفي أوصاف أدوات MCP",
+      "caption فاضي بيسيب مطوّر التكامل من غير حاجة يختار منها، وعميل MCP من غير وصف"
+     ],
+     [
+      "ODataKeyFields",
+      "أنهي حقل هو مفتاح السجل في الـpayload",
+      "أي حاجة غير حقل GUID واحد بتكسر Power Automate وPower Apps. استخدم SystemId"
+     ],
+     [
+      "DelayedInsert",
+      "إذا كان السجل بيتحط عند أول كتابة ولا لما الكيان يكتمل",
+      "نسيانه على صفحة فيها subpage بيديك سجلات نص-مبنية بتفشل في التحقق بعدين"
+     ],
+     [
+      "InsertAllowed وModifyAllowed وDeleteAllowed",
+      "إذا كان المستهلك يقدر يعمل أو يغيّر أو يمسح من خلال الـAPI",
+      "سيبان InsertAllowed على feed للقراءة معناه أي حد معاه الـtoken يقدر يعمل سجلات في جدولك"
+     ],
+     [
+      "AboutText",
+      "الوصف اللي سيرفر MCP بيستخدمه لما الـAPI يتعرض كأداة",
+      "من غيره السيرفر بيرجع لـentity set caption، وبعدها لاسم الكيان بـcamel case"
      ]
     ]
    },
@@ -38989,6 +39123,33 @@ var DAYCONTENT = {
       "A composite key in the URL: /carModels(Name='x',BrandId='y')",
       "Power Automate and Power Apps do not handle it, which the Learn page warns about directly"
      ]
+    ],
+    "rowsAr": [
+     [
+      "APIVersion = 'v1.0', 'v1.0'",
+      "endpoint واحد ومستند metadata واحد",
+      "نسختين متطابقتين في الليستة غلطة copy-paste مش بتبان غير لما تحاول تسحب واحدة"
+     ],
+     [
+      "APIVersion = 'v2.0', 'v1.0'",
+      "النسختين بيتخدموا في نفس الوقت",
+      "دي طريقة تضيف حقل من غير ما تكسر الشريك اللي لسه على v1.0"
+     ],
+     [
+      "field(fuelType; Rec.\"Fuel Type\") مع Enum",
+      "بلوك EnumType اسمه fuelType، وعضو لكل قيمة enum",
+      "المستهلك يقدر يتحقق من مجموعة القيم ويعمل enum في لغته"
+     ],
+     [
+      "نفس الحقل كـOption",
+      "Property عادي اسمه fuelType نوعه Edm.String",
+      "المستهلك بياخد حقل نص حر ومش عارف أنهي قيم قانونية"
+     ],
+     [
+      "ODataKeyFields = Name, \"Brand Id\"",
+      "مفتاح مركب في الـURL: /carModels(Name='x',BrandId='y')",
+      "Power Automate وPower Apps مش بيتعاملوا معاه، وصفحة Learn بتحذر منه مباشرة"
+     ]
     ]
    },
    {
@@ -39040,13 +39201,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What an API page does not do, and what comes next",
-    "en": "An API page gives you create, read, update and delete on a table, and that is all. The moment a consumer needs to do something that is not a row operation, such as post a document, recalculate a tier, or start a batch, you need an action, and actions come in two kinds: bound to an entity, so the URL is the entity plus the action name, or unbound, so it sits at the service root and takes parameters. That is tomorrow, and it is where most API designs fail, because people publish an action that does five things and call it a day. The discipline that saves you is the same one as today: one action, one intention, one version, and a name a stranger can read. One habit worth forming now: before you call an API design done, write the three-line how-to-call-it note a stranger could follow. If you cannot write it, the design is not done.",
-    "ar": "الـAPI page بيديك create وread وupdate وdelete على جدول، وده كل حاجة. في اللحظة اللي المستهلك محتاج يعمل حاجة مش عملية على سطر، زي ترحيل مستند، أو إعادة حساب tier، أو بدء batch، إنت محتاج action، والـactions نوعين: bound على entity فالـURL بيبقى الـentity زائد اسم الـaction، أو unbound فبيبقى عند جذر الخدمة وبياخد parameters. ده بكرة، وهو المكان اللي معظم تصميمات الـAPI بتفشل فيه، لأن الناس بتنشر action بيعمل خمس حاجات وخلاص. الانضباط اللي بينجيك هو نفسه بتاع النهاردة: action واحد، نية واحدة، إصدار واحد، واسم غريب يقدر يقراه. وعادة تستاهل تتبني من دلوقتي: قبل ما تعتبر تصميم الـAPI خلص، اكتب ملاحظة من تلات سطور بتشرح إزاي تناديه، غريب يقدر يمشي عليها. لو مش قادر تكتبها، التصميم مش خلص."
+    "en": "An API page gives you create, read, update and delete on a table, and that is all. The moment a consumer needs to do something that is not a row operation, such as post a document, recalculate a tier, or start a batch, you need an action, and actions come in two kinds: bound to an entity, so the URL is the entity plus the action name, or unbound, so it sits at the service root and takes parameters. That is tomorrow, and it is where most API designs fail, because people publish an action that does five things and call it a day. The discipline that saves you is the same one as today: one action, one intention, one version, and a name a stranger can read. One habit worth forming now: before you call an API design done, write the three-line how-to-call-it note a stranger could follow. If you cannot write it, the design is not done. And a consumer who has to read your source code to understand the contract is a consumer who will not upgrade when you publish version two.",
+    "ar": "الـAPI page بيديك create وread وupdate وdelete على جدول، وده كل حاجة. في اللحظة اللي المستهلك محتاج يعمل حاجة مش عملية على سطر، زي ترحيل مستند، أو إعادة حساب tier، أو بدء batch، إنت محتاج action، والـactions نوعين: bound على entity فالـURL بيبقى الـentity زائد اسم الـaction، أو unbound فبيبقى عند جذر الخدمة وبياخد parameters. ده بكرة، وهو المكان اللي معظم تصميمات الـAPI بتفشل فيه، لأن الناس بتنشر action بيعمل خمس حاجات وخلاص. الانضباط اللي بينجيك هو نفسه بتاع النهاردة: action واحد، نية واحدة، إصدار واحد، واسم غريب يقدر يقراه. وعادة تستاهل تتبني من دلوقتي: قبل ما تعتبر تصميم الـAPI خلص، اكتب ملاحظة من تلات سطور بتشرح إزاي تناديه، غريب يقدر يمشي عليها. لو مش قادر تكتبها، التصميم مش خلص.والمستهلك اللي لازم يقرا الكود بتاعك عشان يفهم العقد هو مستهلك مش هيعمل upgrade لما تنشر النسخة التانية."
    },
    {
     "kind": "steps",
     "h": "What the consumer does, in order, and what you owe them",
-    "en": "This is the sequence a partner's developer follows. Knowing it is how you answer their questions in one reply instead of five.",
+    "en": "This is the sequence a partner's developer follows. Knowing it is how you answer their questions in one reply instead of five. And the metadata is the contract; if a consumer cannot resolve it, the endpoint does not exist for them.",
     "items": [
      {
       "en": "Authenticate against Microsoft Entra ID with the integration's own app registration, not with a human's credentials. The token carries the user context the API will apply.",
@@ -39068,7 +39229,8 @@ var DAYCONTENT = {
       "en": "You owe them three things in writing: the URL shape with the real company id, the permission set name the integration user needs, and one example request and response per entity. Everything else is them reading $metadata.",
       "ar": "إنت مدين لهم بتلات حاجات مكتوبة: شكل الـURL بالـcompany id الحقيقي، واسم الـpermission set اللي مستخدم التكامل محتاجه، ومثال request وresponse واحد لكل entity. أي حاجة تانية هي قراءتهم لـ$metadata."
      }
-    ]
+    ],
+    "ar": "undefinedوالـmetadata هي العقد؛ ولو المستهلك مش قادر يحلها، فالـendpoint مش موجود بالنسبة له."
    },
    {
     "kind": "list",
@@ -39177,12 +39339,49 @@ var DAYCONTENT = {
       "When the work is meaningless without a record, because the caller then has to pass the key as a parameter and you have rebuilt a bound action badly"
      ]
     ],
-    "ar": "اختبار عملي يحسم الاختيار في عشر ثواني: قول الـURL بصوت عالي. لو الجملة ليها معنى وفيه مفتاح سجل في نصها، يبقى bound. لو ليها معنى كأمر بـparameters، يبقى unbound."
+    "ar": "اختبار عملي يحسم الاختيار في عشر ثواني: قول الـURL بصوت عالي. لو الجملة ليها معنى وفيه مفتاح سجل في نصها، يبقى bound. لو ليها معنى كأمر بـparameters، يبقى unbound.",
+    "rowsAr": [
+     [
+      "المتصل بيخاطب إيه؟",
+      "سجل واحد، بمفتاحه في الـURL",
+      "جذر الخدمة، والبارامترات في الجسم"
+     ],
+     [
+      "الإجراء فين؟",
+      "على كائن الصفحة، بـServiceEnabled attribute",
+      "على codeunit، كإجراء public، من غير ServiceEnabled"
+     ],
+     [
+      "اللي بيتنشر إيه؟",
+      "الصفحة، كـOData web service",
+      "الـcodeunit، كـOData web service"
+     ],
+     [
+      "الـURL شكله إيه؟",
+      "ODataV4 واسم الخدمة ومفتاح الكيان واسم الإجراء",
+      "ODataV4 واسم الخدمة، شرطة سفلية، واسم الإجراء"
+     ],
+     [
+      "البارامترات بتوصل إزاي؟",
+      "الكيان هو السياق؛ البارامترات الزيادة بتيجي JSON في الجسم",
+      "كل بارامتر بييجي خاصية JSON بنفس اسم بارامتر AL بالظبط"
+     ],
+     [
+      "النتيجة شكلها إيه؟",
+      "كود نتيجة ومفتاح الكيان للسجل اللي اتعمل أو اتغير",
+      "اللي الإجراء بيرجّعه، في خاصية value"
+     ],
+     [
+      "إمتى يكون اختيار غلط؟",
+      "لما المتصل معندوش سجل لسه، أو الشغل مش عن سجل واحد",
+      "لما الشغل ملهوش معنى من غير سجل، لأن المتصل ساعتها يبعت المفتاح كبارامتر وإنت تكون أعدت بناء bound action بشكل وحش"
+     ]
+    ]
    },
    {
     "kind": "steps",
     "h": "Publish a bound action on our loyalty API",
-    "en": "This is the shape from the Learn bound-action article, applied to the objects we have been building. The action recalculates one item's loyalty tier from its sales history.",
+    "en": "This is the shape from the Learn bound-action article, applied to the objects we have been building. The action recalculates one item's loyalty tier from its sales history. The verb lives in the action name, and the noun lives in the entity set, and a consumer who has to guess either one will call support instead of the API.",
     "items": [
      {
       "en": "Declare the procedure on the page object itself, not in a pageextension. Put the ServiceEnabled attribute on the line above the procedure signature.",
@@ -39220,7 +39419,8 @@ var DAYCONTENT = {
       "en": "Remember that permissions and validation still run. Suppressing a dialog hides the question, it does not skip the rule, so an action that posts a document can still fail on a missing posting date.",
       "ar": "افتكر إن الصلاحيات والتحقق لسه بيشتغلوا. إنك تقفل dialog بتخفي السؤال، مش بتتخطى القاعدة، فـaction بيرحّل مستند ممكن يفشل برضه بسبب تاريخ ترحيل ناقص."
      }
-    ]
+    ],
+    "ar": "undefinedالفعل في اسم الإجراء، والاسم في الـentity set، والمستهلك اللي يضطر يخمّن واحد منهم هيكلم الدعم بدل الـAPI."
    },
    {
     "kind": "steps",
@@ -39311,6 +39511,53 @@ var DAYCONTENT = {
       "A 400 with a message about the request body",
       "The JSON property names do not match the parameter names",
       "Compare the body to the procedure signature character by character, casing included"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "404 على URL الإجراء",
+      "الصفحة أو الـcodeunit مش منشورين كـweb service، أو اسم الخدمة في الـURL مش اللي على صفحة Web Services",
+      "افتح Web Services، اقرا عمود Service Name، وانسخه بدل ما تعيد كتابته"
+     ],
+     [
+      "404 والـURL شكله صح",
+      "اسم الإجراء ومفتاح الكيان بترتيب غلط، أو بارامتر الشركة ناقص",
+      "انسخ شكل الـURL بالظبط من مقال Learn لنوع الإجراء اللي بنيته"
+     ],
+     [
+      "الإجراء مش موجود مع إن الإجراء متعرّف",
+      "الإجراء في pageextension، أو ServiceEnabled attribute ناقص",
+      "انقل الإجراء على كائن الصفحة نفسه وضيف الـattribute"
+     ],
+     [
+      "كل بارامتر بيوصل صفر أو فاضي",
+      "أسماء الخصائص في الجسم مش مطابقة لأسماء البارامترات، بما فيها حالة الحروف",
+      "ابعت أصغر جسم يثبت بارامتر واحد، وبعدها ضيف الباقي واحد واحد"
+     ],
+     [
+      "‎-1 من إجراء المفروض يرجّع طول",
+      "بارامتر نص JSON اتبعت ككائن متداخل بدل نص",
+      "غلّف الـJSON في قيمة نص في جسم الطلب"
+     ],
+     [
+      "شغال في الـsandbox و403 عند العميل",
+      "هوية الاستدعاء معندهاش permission set للـcodeunit أو للجدول اللي وراه",
+      "ادّي مستخدم التكامل permission set بيغطي بالظبط اللي الإجراء بيلمسه"
+     ],
+     [
+      "كود نتيجة 200 ومفيش حاجة اتغيرت",
+      "الإجراء اشتغل بس عمره ما ظبط كود النتيجة، أو مافحصش حاجة وعدّى بصمت",
+      "نادي TestField على السجل قبل الشغل، وظبط كود النتيجة دايمًا"
+     ],
+     [
+      "الإجراء بيشتغل مرتين لكليك واحد",
+      "retry على timeout، ومفيش طريقة للإجراء يعرف إنه اشتغل خلاص",
+      "خلّي الإجراء idempotent، أو رجّع نفس النتيجة لاستدعاء مكرر بنفس المفتاح"
+     ],
+     [
+      "400 برسالة عن جسم الطلب",
+      "أسماء خصائص JSON مش مطابقة لأسماء البارامترات",
+      "قارن الجسم بتوقيع الإجراء حرف بحرف، بحالة الحروف"
      ]
     ]
    },
