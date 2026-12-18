@@ -1559,6 +1559,7 @@
             '<p>Twelve weeks, one hour a day. Open a week to see its days. Each week opens with what must already exist in your company.</p>' +
             labCounterHtml() + mockReminderHtml();
         var opened = false;
+        var nextUp = firstUndone(state.done, 1, DAYS.length);
         for (var w = 0; w < WEEKS.length; w++) {
             var week = WEEKS[w];
             var inWeek = 0, doneInWeek = 0;
@@ -1577,7 +1578,7 @@
             for (var i = 0; i < DAYS.length; i++) {
                 var d = DAYS[i];
                 if (d.n < week.from || d.n > week.to) continue;
-                h += '<a class="dayrow' + (isDone(d.n) ? ' done' : '') + '" href="#/day/' + d.n + '">' +
+                h += '<a class="dayrow' + (isDone(d.n) ? ' done' : '') + (d.n === nextUp ? ' current' : '') + '" href="#/day/' + d.n + '">' +
                     '<span class="n">' + d.n + '</span>' +
                     '<span class="body"><span class="t">' + esc(d.topic) + '</span>' +
                     '<span class="d">' + esc(d.nw) + '</span>' + marksHtml('d', d.n, isDone(d.n)) + '</span>' +

@@ -1387,7 +1387,7 @@ h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; }
 /* ---------- final look: warm paper, forest ink, editorial type, steps that open into a card ---------- */
 :root{
   --page:#f5f4ef; --card:#ffffff;
-  --ink:#18251f; --ink-2:#5f6a63; --ink-3:#8d968f;
+  --ink:#18251f; --ink-2:#5f6a63; --ink-3:#68746d;
   --line:#e4e6dd; --line-2:#d3dad0;
   --accent:#24765a; --accent-ink:#195b43; --accent-soft:#e8f2eb;
   --radius:16px;
@@ -1430,8 +1430,13 @@ button, .btn{ border-radius:10px; }
 .stephead .sh{ min-width:0; }
 /* mobile: every section visible, no hidden horizontal scroller */
 @media (max-width: 640px) {
-  #nav { flex-wrap: wrap; overflow-x: visible; gap: 4px; }
-  #nav > a, #nav > .navtab { min-height: 34px; padding: 0 11px; font-size: 13.5px; }
+  #nav {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 2px;
+    margin: 0 -14px; padding: 0 14px; scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav > a, #nav > .navtab { flex: 0 0 auto; min-height: 34px; padding: 0 11px; font-size: 13.5px; white-space: nowrap; }
 }
 
 /* ---------- the name step + one short beat on every win ---------- */
@@ -1547,3 +1552,8 @@ button, .btn{ border-radius:10px; }
 .boardsync p { margin: 0 0 8px; }
 .boardsync.ok { color: #2c6b57; }
 html { scroll-padding-top: 130px; }
+
+/* the day you are on next, so the plan shows where to start */
+.dayrow.current { background: var(--accent-soft); border-color: var(--accent); }
+.dayrow.current .n { background: var(--accent); color: #fff; }
+.dayrow.current .t { color: #145243; }
