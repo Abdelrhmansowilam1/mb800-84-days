@@ -643,9 +643,10 @@ td.num a:hover { text-decoration: underline; }
 .snap-big { margin: 18px 0 22px; padding: 14px 16px; border-radius: 14px; }
 .snap .kicker { color: var(--accent); margin-bottom: 6px; }
 .snaplead { font-size: 14px; line-height: 21px; margin: 0; color: var(--ink-2); }
-.snapnums { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-.snapnums .sn { font-size: 12px; color: var(--ink-3); }
-.snapnums .sn b { font-size: 17px; font-variant-numeric: tabular-nums; margin-right: 3px; }
+.snapnums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 4px; }
+.snapnums .sn { display: flex; flex-direction: column; gap: 4px; width: auto; height: auto; min-width: 0; padding: 12px 14px; border: 1px solid #e6e2da; border-radius: 12px; background: #fff; font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--ink-3); }
+.snapnums .sn b { display: block; font-size: 21px; line-height: 24px; font-variant-numeric: tabular-nums; margin: 0; color: var(--ink); }
+@media (max-width: 720px) { .snapnums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .snapnums .ok b { color: var(--accent); }
 .snapnums .mid b { color: #b8801f; }
 .snapnums .bad b { color: #b4442b; }
@@ -1634,3 +1635,19 @@ html { scroll-padding-top: 130px; }
 .vfallback { position: absolute; inset: 0; display: block; background-size: cover; background-position: center; }
 .vfallback::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.12)); }
 .vfallback .play { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; display: flex; gap: 10px; align-items: center; color: #fff; }
+
+/* the optional "I watched this" tick: personal only, no points */
+.watchseen { display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 2px; padding: 7px 12px; border: 1px solid #ddd8cf; border-radius: 999px; background: #fff; font-size: 13.5px; cursor: pointer; user-select: none; }
+.watchseen input { width: 15px; height: 15px; margin: 0; accent-color: #1f6f43; cursor: pointer; }
+.watchseen.on { border-color: #9dc4ac; background: #f2f8f3; color: #1d5b2b; }
+
+/* --- breathing room on the long pages: more air between sections, looser small text --- */
+.block { margin: 0 0 36px; padding: 24px 26px; }
+.block > h2:first-child, .block > .kicker:first-child { margin-bottom: 12px; }
+.block > .secnote:first-of-type { margin-bottom: 16px; }
+.secnote, .small, .note, .block li, .block p { line-height: 1.62; }
+.homecard, .examcard { padding: 22px 24px; margin-bottom: 22px; }
+@media (max-width: 720px) {
+  .block { margin: 0 0 26px; padding: 18px 16px; }
+  .homecard, .examcard { padding: 18px 16px; margin-bottom: 16px; }
+}

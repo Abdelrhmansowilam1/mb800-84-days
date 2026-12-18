@@ -47,7 +47,7 @@
 
     var KEY = 'mb800.v1';
     var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null, lastStudyAt: null,
-      notes: {}, bm: {}, review: {}, mockLog: [], practice: null, practiceWrong: {} };
+      notes: {}, bm: {}, review: {}, mockLog: [], practice: null, practiceWrong: {}, watched: {} };
 
     function load() {
         try {
@@ -83,6 +83,7 @@
                 state.mockLog = parsed.mockLog || [];
                 state.practice = parsed.practice || null;
                 state.practiceWrong = parsed.practiceWrong || {};
+                state.watched = parsed.watched || {};
             }
         } catch (e) { /* storage unavailable: keep working in memory */ }
     }
@@ -539,7 +540,10 @@
         if (!w || !w.en) return '';
         var h = '<div class="watchblock"><p class="kicker">Watch it done</p>' + watchPlayer(w.en, 'English', false);
         if (w.ar) h += '<p class="kicker watchar">\u0628\u0627\u0644\u0639\u0631\u0628\u064a</p>' + watchPlayer(w.ar, '\u0639\u0631\u0628\u064a', true);
-        return h + '<p class="small">Plays here, nothing loads until you press play. Watching is optional; the lab is not.</p></div>';
+        var seen = !!(state.watched && state.watched[key]);
+        h += '<label class="watchseen' + (seen ? ' on' : '') + '"><input type="checkbox" data-watched="' + esc(key) + '"' + (seen ? ' checked' : '') + '> ' +
+            '<span>\u0634\u0641\u062a \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u062f\u0647</span></label>';
+        return h + '<p class="small">Plays here, nothing loads until you press play. Watching is optional; the lab is not. The tick is yours only: no points, no effect on the day.</p></div>';
     }
 
     function videoBlock(day) {
@@ -2727,6 +2731,19 @@
     }
 
     /* ---------- events ---------- */
+    /* the optional watched tick: a change event, not a click, so the label's
+       forwarded click cannot toggle it twice */
+    document.addEventListener('change', function (ev) {
+        var box = ev.target;
+        if (!box || !box.getAttribute || !box.getAttribute('data-watched')) return;
+        var wk = box.getAttribute('data-watched');
+        state.watched = state.watched || {};
+        if (box.checked) state.watched[wk] = 1; else delete state.watched[wk];
+        save();
+        var lab = box.closest('.watchseen');
+        if (lab) lab.classList.toggle('on', !!box.checked);
+    });
+
     document.addEventListener('click', function (ev) {
         var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-namesave],[data-nameskip],[data-lbsave],[data-lbleave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
