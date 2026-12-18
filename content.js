@@ -42331,6 +42331,73 @@ var DAYCONTENT = {
       "Rules that treat changes to translation IDs as breaking changes, such as AS0125",
       "Renaming an object or moving a namespace is a change you must plan, not a cleanup"
      ]
+    ],
+    "rowsAr": [
+     [
+      "CodeCop",
+      "إرشادات كود AL الرسمية",
+      "أي مشروع، من أول يوم؛ وهو اللي بيتخانق على المسافات والأسماء والأنماط"
+     ],
+     [
+      "PerTenantExtensionCop",
+      "القواعد اللي لازم الامتدادات المركّبة لكل عميل تحترمها",
+      "أي per-tenant extension، قبل ما تسلمه لعميل"
+     ],
+     [
+      "AppSourceCop",
+      "القواعد اللي لازم الامتدادات المنشورة على Microsoft Marketplace تحترمها",
+      "لحظة ما تخطط تنشر، وبدري أرخص"
+     ],
+     [
+      "UICop",
+      "القواعد اللي لازم الامتدادات اللي بتخصص الويب كلاينت تحترمها",
+      "الصفحات والإجراءات وأي حاجة بتغيّر سلوك الكلاينت"
+     ],
+     [
+      "CodeCop والـlabels بتاعتك",
+      "قواعد تسمية متغيرات Label، زي قاعدة AA0074 عن اللاحقة المعتمدة",
+      "الـanalyzer بيلقط عادة التسمية قبل المراجع، وده كل حجة تفعيله بدري"
+     ],
+     [
+      "AppSourceCop والترجمات",
+      "قواعد بتعتبر التغييرات في معرّفات الترجمة تغييرات كاسرة، زي AS0125",
+      "تغيير اسم كائن أو نقل namespace تغيير لازم تخططه، مش تنظيف"
+     ],
+     [
+      "ملفات .al المصدرية",
+      "أيوه، دايمًا",
+      "هي التطبيق؛ وأي حاجة تانية ينفع تتولد تاني"
+     ],
+     [
+      "app.json",
+      "أيوه، دايمًا",
+      "فيه الـid والاسم والإصدار والـdependencies، وتغييره تغيير في التطبيق"
+     ],
+     [
+      "إعدادات AppSourceCop وCodeCop في settings file متعملها commit",
+      "أيوه",
+      "قاعدة موجودة على جهاز واحد مش قاعدة"
+     ],
+     [
+      "الـsymbols المحمّلة",
+      "لأ",
+      "كبيرة، ومرتبطة بإصدار، والـbuild بيحمّلها تاني"
+     ],
+     [
+      "ملفات .app المبنية",
+      "لأ، بتروح في release artifacts",
+      "binary في الريبو بيخلّي كل diff مش مقروء"
+     ],
+     [
+      "أسرار وconnection strings وtenant ids",
+      "عمرها",
+      "مكانها secret store بتاع الـpipeline، والريبو للأبد"
+     ],
+     [
+      "README بأوامر الـbuild والاختبار",
+      "أيوه",
+      "أول ساعة لمطوّر جديد بتتحدد بالملف ده"
+     ]
     ]
    },
    {
@@ -42387,7 +42454,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "What belongs in the repository, decided once",
-    "en": "This is team practice rather than a platform rule, and the reason to write it down is that every project argues about it twice a year.",
+    "en": "This is team practice rather than a platform rule, and the reason to write it down is that every project argues about it twice a year. And the review that matters is not the one that finds a style problem; it is the one that finds a change nobody can roll back on a Friday.",
     "cols": [
      "The file or folder",
      "In the repo?",
@@ -42429,7 +42496,8 @@ var DAYCONTENT = {
       "Yes",
       "The first hour of a new developer is decided by this file"
      ]
-    ]
+    ],
+    "ar": "undefinedوالمراجعة اللي تفرق مش اللي بتلاقي مشكلة تنسيق؛ هي اللي بتلاقي تغيير محدش يقدر يرجّعه يوم جمعة."
    },
    {
     "kind": "steps",
@@ -42550,8 +42618,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What comes after the pipeline",
-    "en": "With source control, a build and analyzers in place, the project stops depending on memory. The next three days move to the last area of the exam and the one that most developers meet last: shipping to other people's environments. Application types and what each one allows, the Marketplace validation path, and the difference between online and on-premises that changes your design and not only your deployment. The habit worth keeping from today is simple: if a check can be automated, it should not be a person's job to remember it. And one rule that saves arguments: the pipeline decides, not the person with the strongest opinion. Write the rule down once, then let the build enforce it. If you only keep one habit from today, keep this: make the check automatic before you make it a rule, because a rule needs someone to remember it and a check does not.",
-    "ar": "بعد ما الـsource control والـbuild والـanalyzers يبقوا موجودين، المشروع بيبطّل يعتمد على الذاكرة. التلات أيام الجاية بتتنقل لآخر منطقة في الامتحان واللي معظم المطوّرين بيقابلوها في الآخر: أنواع التطبيقات وكل واحد بيسمح بإيه، ومسار التحقق لـMarketplace، والفرق بين online وon-premises اللي بيغيّر تصميمك مش نشرك بس. العادة اللي تستاهل تاخدها من النهاردة بسيطة: لو فحص ينفع يتأتمت، مش المفروض يبقى شغل إنسان يفتكره. وقاعدة بتوفر جدال: الـpipeline هي اللي بتقرر، مش الشخص اللي رأيه أقوى. اكتب القاعدة مرة، وسيب الـbuild يفرضها. لو هتاخد عادة واحدة من النهاردة، خد دي: خلّي الفحص أوتوماتيك قبل ما تحوّله قاعدة، لأن القاعدة محتاجة حد يفتكرها والفحص لأ."
+    "en": "With source control, a build and analyzers in place, the project stops depending on memory. The next three days move to the last area of the exam and the one that most developers meet last: shipping to other people's environments. Application types and what each one allows, the Marketplace validation path, and the difference between online and on-premises that changes your design and not only your deployment. The habit worth keeping from today is simple: if a check can be automated, it should not be a person's job to remember it. And one rule that saves arguments: the pipeline decides, not the person with the strongest opinion. Write the rule down once, then let the build enforce it. If you only keep one habit from today, keep this: make the check automatic before you make it a rule, because a rule needs someone to remember it and a check does not. And a pipeline that fails loudly on the first bad commit is worth more than three that nobody reads.",
+    "ar": "بعد ما الـsource control والـbuild والـanalyzers يبقوا موجودين، المشروع بيبطّل يعتمد على الذاكرة. التلات أيام الجاية بتتنقل لآخر منطقة في الامتحان واللي معظم المطوّرين بيقابلوها في الآخر: أنواع التطبيقات وكل واحد بيسمح بإيه، ومسار التحقق لـMarketplace، والفرق بين online وon-premises اللي بيغيّر تصميمك مش نشرك بس. العادة اللي تستاهل تاخدها من النهاردة بسيطة: لو فحص ينفع يتأتمت، مش المفروض يبقى شغل إنسان يفتكره. وقاعدة بتوفر جدال: الـpipeline هي اللي بتقرر، مش الشخص اللي رأيه أقوى. اكتب القاعدة مرة، وسيب الـbuild يفرضها. لو هتاخد عادة واحدة من النهاردة، خد دي: خلّي الفحص أوتوماتيك قبل ما تحوّله قاعدة، لأن القاعدة محتاجة حد يفتكرها والفحص لأ.وpipeline بيفشل بصوت عالي على أول commit غلط بيساوي أكتر من تلاتة محدش بيقراهم."
    }
   ],
   "exercises": [
@@ -42593,8 +42661,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The same code, three different kinds of app",
-    "en": "The app you have been building is not one thing. Depending on how you ship it, it is a global app, a per-tenant extension or a DEV extension, and the difference is not packaging: it is who controls publishing, what it may depend on, and what happens to it during an environment upgrade. A global app is one Microsoft publishes, or one installed from the Marketplace, or one an Embed ISV provides for a code-customized base application. It is uniquely defined by its id and its version, and you cannot deploy a global app with the same id and version but different content to two environments. A per-tenant extension is unique per environment: it is defined by id, version and the environment it is deployed to, which is exactly why you can ship different content with the same version to two customers. A DEV extension is for development, including the ones you publish from Visual Studio Code or create with Designer in the client. The whole topic becomes practical the first time a customer asks why they cannot unpublish your app. One detail that surprises people: an extension can move from one scope to another under certain circumstances, and the Learn page for extension types links to a separate article on moving between extension scopes. Do not assume a PTE can become a Marketplace app by changing app.json, because the id, the publisher and the review are all part of the change.",
-    "ar": "الـapp اللي إنت بتبنيها مش حاجة واحدة. حسب إنت بتنشرها إزاي، هي global app أو per-tenant extension أو DEV extension، والفرق مش في التغليف: الفرق في مين بيتحكم في النشر، وإيه اللي مسموح لها تعتمد عليه، وبيحصل لها إيه وقت ترقية البيئة. الـglobal app هي واحدة مايكروسوفت بتنشرها، أو واحدة بتتثبت من الـMarketplace، أو واحدة Embed ISV بيوفرها لـbase application معدّل بالكود. بتتعرف بـid وversion بس، ومينفعش تنشر global app بنفس الـid والـversion وبمحتوى مختلف لبيئتين. الـper-tenant extension فريدة لكل بيئة: بتتعرف بالـid والـversion والبيئة اللي بتنشر فيها، وده بالظبط سبب إنك تقدر تنشر محتوى مختلف بنفس الإصدار لعميلين. والـDEV extension للتطوير، ومنها اللي بتنشرها من Visual Studio Code أو بتعملها بـDesigner في الكلاينت. الموضوع كله بيبقى عملي أول مرة عميل يسألك ليه مش قادر يعمل unpublish لـapp بتاعتك. تفصيلة بتفاجئ الناس: الـextension تقدر تتنقل من scope لـscope تحت ظروف معينة، وصفحة Learn بتاعة الأنواع بتشير لمقال منفصل عن النقل بين الـscopes. متفترضش إن PTE تبقى app في الـMarketplace بمجرد تغيير app.json، لأن الـid والناشر والمراجعة كلهم جزء من التغيير."
+    "en": "The app you have been building is not one thing. Depending on how you ship it, it is a global app, a per-tenant extension or a DEV extension, and the difference is not packaging: it is who controls publishing, what it may depend on, and what happens to it during an environment upgrade. A global app is one Microsoft publishes, or one installed from the Marketplace, or one an Embed ISV provides for a code-customized base application. It is uniquely defined by its id and its version, and you cannot deploy a global app with the same id and version but different content to two environments. A per-tenant extension is unique per environment: it is defined by id, version and the environment it is deployed to, which is exactly why you can ship different content with the same version to two customers. A DEV extension is for development, including the ones you publish from Visual Studio Code or create with Designer in the client. The whole topic becomes practical the first time a customer asks why they cannot unpublish your app. One detail that surprises people: an extension can move from one scope to another under certain circumstances, and the Learn page for extension types links to a separate article on moving between extension scopes. Do not assume a PTE can become a Marketplace app by changing app.json, because the id, the publisher and the review are all part of the change. And the type you choose decides who can fix the app at two in the morning, which is a design decision, not a packaging one.",
+    "ar": "الـapp اللي إنت بتبنيها مش حاجة واحدة. حسب إنت بتنشرها إزاي، هي global app أو per-tenant extension أو DEV extension، والفرق مش في التغليف: الفرق في مين بيتحكم في النشر، وإيه اللي مسموح لها تعتمد عليه، وبيحصل لها إيه وقت ترقية البيئة. الـglobal app هي واحدة مايكروسوفت بتنشرها، أو واحدة بتتثبت من الـMarketplace، أو واحدة Embed ISV بيوفرها لـbase application معدّل بالكود. بتتعرف بـid وversion بس، ومينفعش تنشر global app بنفس الـid والـversion وبمحتوى مختلف لبيئتين. الـper-tenant extension فريدة لكل بيئة: بتتعرف بالـid والـversion والبيئة اللي بتنشر فيها، وده بالظبط سبب إنك تقدر تنشر محتوى مختلف بنفس الإصدار لعميلين. والـDEV extension للتطوير، ومنها اللي بتنشرها من Visual Studio Code أو بتعملها بـDesigner في الكلاينت. الموضوع كله بيبقى عملي أول مرة عميل يسألك ليه مش قادر يعمل unpublish لـapp بتاعتك. تفصيلة بتفاجئ الناس: الـextension تقدر تتنقل من scope لـscope تحت ظروف معينة، وصفحة Learn بتاعة الأنواع بتشير لمقال منفصل عن النقل بين الـscopes. متفترضش إن PTE تبقى app في الـMarketplace بمجرد تغيير app.json، لأن الـid والناشر والمراجعة كلهم جزء من التغيير.والنوع اللي تختاره بيحدد مين يقدر يصلّح التطبيق الساعة اتنين الصبح، وده قرار تصميم مش قرار تغليف."
    },
    {
     "kind": "table",
