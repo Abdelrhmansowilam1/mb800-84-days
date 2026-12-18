@@ -250,7 +250,7 @@
                 var r = rows[i], mine = r.id === state.id;
                 h += '<tr' + (mine ? ' class="you"' : '') + '>' +
                     '<td class="n">' + (i + 1) + '</td>' +
-                    '<td>' + escapeHtml(r.name) + (mine ? ' <span class="youtag">you</span>' : '') + '</td>' +
+                    '<td>' + escapeHtml(r.name) + (mine ? ' <span class="youtag">you</span>' : '') + rankTag(r) + '</td>' +
                     '<td><span class="trk trk-' + escapeHtml(r.track) + '">' + trackLabel(r.track) + '</span></td>' +
                     '<td class="n"><strong>' + (r.points || 0) + '</strong></td>' +
                     '<td class="n">' + (r.days || 0) + '</td><td class="n">' + (r.labs || 0) + '</td><td class="n">' + (r.streak || 0) + '</td></tr>';
@@ -270,6 +270,13 @@
         }
     };
     function trackLabel(t) { return t === 'tech' ? 'Technical' : (t === 'mb820' ? 'MB-820' : 'MB-800'); }
+    /* The rank travels with the row: worked out from the points and the day the row was
+       last written, so an old row shows the right standing without being re-saved. */
+    function rankTag(r) {
+        var k = (window.MBRANK && window.MBRANK.ofRow) ? window.MBRANK.ofRow(r) : null;
+        if (!k) return '';
+        return '<span class="lbrank' + (k.cooled ? ' cooled' : '') + '">' + escapeHtml(k.name) + (k.cooled ? ' \u00b7 cooling' : '') + '</span>';
+    }
     function escapeHtml(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }

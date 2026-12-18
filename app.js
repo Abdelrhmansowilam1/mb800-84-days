@@ -46,7 +46,7 @@
     }
 
     var KEY = 'mb800.v1';
-    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null };
+    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null, lastStudyAt: null };
 
     function load() {
         try {
@@ -75,6 +75,7 @@
                 state.examAsked = !!parsed.examAsked;
                 state.firstSeen = parsed.firstSeen || null;
                 state.lastSeen = parsed.lastSeen || null;
+                state.lastStudyAt = parsed.lastStudyAt || null;
             }
         } catch (e) { /* storage unavailable: keep working in memory */ }
     }
@@ -116,6 +117,159 @@
         return WEEKS[0];
     }
     function isDone(n) { return state.done.indexOf(n) !== -1; }
+
+    /* ---------- rank: one professional ladder, earned by real work, and it cools off ----------
+       Points are the same numbers the board uses, so the home page and the board can never
+       disagree. The earned rank follows points; the standing you see is the earned rank
+       minus what idle days take, never below the first rank. Nothing is ever taken off
+       the points, and one finished thing puts the rank back. */
+    var RANKS = [
+        { p: 0, name: 'Junior Consultant', why: 'The fundamentals, and a process you can follow.' },
+        { p: 150, name: 'Associate Consultant', why: 'The core of the product, and a process you can walk.' },
+        { p: 350, name: 'Consultant', why: 'You configure a company and answer for what you set up.' },
+        { p: 650, name: 'Senior Consultant', why: 'The harder processes, on your own.' },
+        { p: 1000, name: 'Lead Consultant', why: 'Functional and technical, end to end.' },
+        { p: 1500, name: 'Solution Architect', why: 'A requirement turned into a design that holds.' },
+        { p: 2200, name: 'Practice Lead', why: 'The whole track, mastered.' }
+    ];
+    var TITLES = {
+        f: { name: 'Functional Consultant', when: 'all 84 MB-800 days' },
+        t: { name: 'AL Technical Specialist', when: 'the 24 technical days' },
+        m: { name: 'AL Developer', when: 'all 49 MB-820 days' },
+        all: { name: 'Business Central Professional', when: 'all 157 days' }
+    };
+    function levelFor(points) {
+        var i = RANKS.length - 1;
+        while (i > 0 && points < RANKS[i].p) i--;
+        return i;
+    }
+    /* The last day he actually studied: a finished day, a marked question, a lab, a mock,
+       or a quarter of an hour on the clock. Opening the site and closing it is not study. */
+    function lastStudyMs() {
+        var last = Number(state.lastStudyAt) || 0, i, k;
+        if (state.doneLog) for (i = 0; i < state.doneLog.length; i++) { if (state.doneLog[i] && state.doneLog[i].at > last) last = state.doneLog[i].at; }
+        for (k in state.marksAt) { if (Object.prototype.hasOwnProperty.call(state.marksAt, k) && state.marksAt[k] > last) last = state.marksAt[k]; }
+        if (state.mock) for (k in state.mock) { if (Object.prototype.hasOwnProperty.call(state.mock, k) && state.mock[k] && state.mock[k].at > last) last = state.mock[k].at; }
+        if (state.time && state.time.byDate) {
+            for (k in state.time.byDate) {
+                if (!Object.prototype.hasOwnProperty.call(state.time.byDate, k) || (state.time.byDate[k] || 0) < 900) continue;
+                var pp = k.split('-');
+                if (pp.length !== 3) continue;
+                var dm = new Date(parseInt(pp[0], 10), parseInt(pp[1], 10) - 1, parseInt(pp[2], 10)).getTime();
+                if (dm > last) last = dm;
+            }
+        }
+        return last;
+    }
+    function daysSince(ms) {
+        var a = new Date(ms), b = new Date();
+        a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0);
+        return Math.max(0, Math.round((b.getTime() - a.getTime()) / 86400000));
+    }
+    /* Three quiet days are fine. Four to six cost one rank, a week or more costs two.
+       Never below the first rank, and never a change to the points themselves. */
+    function decayFor(lastMs) {
+        if (!lastMs) return 0;
+        var idle = daysSince(lastMs);
+        if (idle <= 3) return 0;
+        if (idle <= 6) return 1;
+        return 2;
+    }
+    function rankInfo() {
+        var st = lbStats();
+        var earned = levelFor(st.points);
+        var last = lastStudyMs();
+        var decay = Math.min(earned, decayFor(last));
+        var idx = earned - decay;
+        var next = RANKS[idx + 1] || null;
+        var from = RANKS[idx].p, to = next ? next.p : from;
+        return {
+            points: st.points, streak: st.streak, idx: idx, name: RANKS[idx].name, why: RANKS[idx].why,
+            earned: earned, earnedName: RANKS[earned].name, decay: decay, idle: last ? daysSince(last) : 0,
+            nextName: next ? next.name : '', toNext: next ? Math.max(0, next.p - st.points) : 0,
+            pct: next ? Math.max(0, Math.min(100, Math.round((st.points - from) / Math.max(1, to - from) * 100))) : 100
+        };
+    }
+    function titlesEarned() {
+        var out = [];
+        if (state.done.length >= DAYS.length) out.push(TITLES.f);
+        if (state.tdone.length >= TECHDAYS.length) out.push(TITLES.t);
+        if (state.mdone.length >= M820.length) out.push(TITLES.m);
+        if (out.length === 3) out.push(TITLES.all);
+        return out;
+    }
+    function quizDone(prefix, n) {
+        var q = QUIZ[prefix + n];
+        if (!q || !q.length) return false;
+        for (var i = 0; i < q.length; i++) if (state.marks[prefix + n + '-' + i] === undefined) return false;
+        return true;
+    }
+    /* What is finished shows on the card itself, so a day never has to be opened to know. */
+    function marksHtml(prefix, n, done) {
+        var h = '';
+        if (done) h += '<span class="mk ok">\u2713 Done</span>';
+        if (quizDone(prefix, n)) h += '<span class="mk">\u2713 Quiz</span>';
+        if (state.labDone[prefix + n]) h += '<span class="mk">\u2713 Lab</span>';
+        return h ? '<span class="marks">' + h + '</span>' : '';
+    }
+    function chipRow(prefix, n, done, dayLabel) {
+        var h = '';
+        if (done) h += '<span class="mk ok">\u2713 ' + esc(dayLabel) + ' done</span>';
+        if (quizDone(prefix, n)) h += '<span class="mk">\u2713 Quiz done</span>';
+        if (state.labDone[prefix + n]) h += '<span class="mk">\u2713 Lab done by hand</span>';
+        return h ? '<div class="chiprow">' + h + '</div>' : '';
+    }
+    function trackChip(kind) {
+        var done = kind === 'f' ? state.done.length >= DAYS.length : (kind === 't' ? state.tdone.length >= TECHDAYS.length : state.mdone.length >= M820.length);
+        if (!done) return '';
+        var t = kind === 'f' ? TITLES.f : (kind === 't' ? TITLES.t : TITLES.m);
+        return '<div class="chiprow"><span class="mk ok big">\u2713 Track complete \u00b7 ' + esc(t.name) + '</span></div>';
+    }
+    function trackLine(label, done, total, href, title) {
+        var complete = done >= total;
+        var pct = Math.round(done / Math.max(1, total) * 100);
+        return '<a class="rankcard' + (complete ? ' complete' : '') + '" href="' + href + '">' +
+            '<span class="rc-name">' + esc(label) + '</span>' +
+            '<span class="rc-val">' + (complete ? '\u2713 ' + esc(title) : done + ' of ' + total + ' days') + '</span>' +
+            '<span class="rc-bar"><span style="width:' + pct + '%"></span></span></a>';
+    }
+    function standingHtml() {
+        var r = rankInfo(), t = titlesEarned(), i;
+        var h = '<section class="stand">' +
+            '<div class="standtop"><div><p class="kicker">Your standing</p><p class="rankname">' + esc(r.name) + '</p></div>' +
+            '<p class="rankpts"><strong>' + r.points + '</strong> points' + (r.streak ? ' \u00b7 ' + r.streak + '-day streak' : '') + '</p></div>' +
+            '<div class="bar rankbar"><span style="width:' + r.pct + '%"></span></div>' +
+            '<p class="small">' + (r.decay
+                ? 'Your points still earn <strong>' + esc(r.earnedName) + '</strong>. One finished thing puts the rank back.'
+                : (r.nextName ? r.toNext + ' points to <strong>' + esc(r.nextName) + '</strong>. ' + esc(r.why) : 'Top rank reached. ' + esc(r.why))) + '</p>' +
+            (r.decay ? '<p class="cool">' + r.idle + ' days without study, so the rank is cooling (' + r.decay + ' level' + (r.decay === 1 ? '' : 's') + '). Nothing is taken off your points.</p>' : '') +
+            '<div class="trackrow">' +
+            trackLine('MB-800 functional', state.done.length, DAYS.length, '#/plan', TITLES.f.name) +
+            trackLine('Technical (AL)', state.tdone.length, TECHDAYS.length, '#/technical', TITLES.t.name) +
+            trackLine('MB-820 developer', state.mdone.length, M820.length, '#/mb820', TITLES.m.name) +
+            '</div>' +
+            '<div class="titlechips">';
+        if (t.length) { for (i = 0; i < t.length; i++) h += '<span class="titlechip">' + esc(t[i].name) + '</span>'; }
+        else h += '<span class="small">A whole track earns its title and keeps it, whatever the rank does.</span>';
+        return h + '</div></section>';
+    }
+    function rankLineHtml() {
+        var r = rankInfo();
+        return '<div class="chiprow"><span class="mk ok">' + esc(r.name) + '</span>' +
+            '<span class="mk">' + r.points + ' points</span>' +
+            (r.decay ? '<span class="mk">earned: ' + esc(r.earnedName) + '</span>' : '') +
+            (r.streak ? '<span class="mk">' + r.streak + '-day streak</span>' : '') + '</div>';
+    }
+    /* The board works every row's rank out from the row itself, so an old row needs no new field. */
+    window.MBRANK = {
+        ofRow: function (r) {
+            var p = Number(r && r.points) || 0;
+            var earned = levelFor(p);
+            var idx = Math.max(0, earned - decayFor(Number(r && r.at) || 0));
+            return { name: RANKS[idx].name, earned: RANKS[earned].name, cooled: idx < earned };
+        },
+        ofPoints: function (p) { return RANKS[levelFor(Number(p) || 0)].name; }
+    };
 
     /* ---------- navigation: two exams, four groups ---------- */
     var NAVG = [
@@ -590,6 +744,7 @@
     }
 
     function logDone(kind, n) {
+        state.lastStudyAt = Date.now();
         if (!state.doneLog) state.doneLog = [];
         state.doneLog.push({ k: kind, n: n, at: Date.now() });
         if (state.doneLog.length > 400) state.doneLog = state.doneLog.slice(-400);
@@ -656,7 +811,7 @@
               done: state.tdone.length, total: TECHDAYS.length },
             { href: '#/mb820', tag: 'Second exam', name: 'MB-820', cls: 'c',
               what: 'The developer exam, 49 days. A separate certification: start it after the functional one.',
-              ar: 'امتحان المطوّر، 42 يوم، تبدأه بعد ما تخلص الفانكشنال.',
+              ar: 'امتحان المطوّر، 49 يوم، تبدأه بعد ما تخلص الفانكشنال.',
               done: state.mdone.length, total: M820.length },
             { href: '#/mock', tag: 'Measurement', name: 'Mock', cls: 'd',
               what: 'Two full papers, 50 questions in 100 minutes each. Sit them on day 78 and day 80 only.',
@@ -934,7 +1089,7 @@
         if (state.doneLog) for (i = 0; i < state.doneLog.length; i++) if (dateKey(new Date(state.doneLog[i].at)) === dk) daysToday++;
 
         var h = '<h1>Your report</h1><p class="meta">' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) +
-            ' \u00b7 built from what you marked, not from a guess</p>';
+            ' \u00b7 built from what you marked, not from a guess</p>' + rankLineHtml();
         h += examReportBlock();
 
         /* today */
@@ -1327,6 +1482,7 @@
             '<a class="btn ghostbtn" href="#/plan">See the 84 days</a></div>' +
             '<p class="herosmall">' + (done ? done + ' of 157 days done on this device' : 'No account needed. Your progress stays in this browser.') + '</p>' +
             '</header>' +
+            standingHtml() +
             '<div class="examprompt" id="exampromptinline" hidden></div>' +
             paceBlock() +
 
@@ -1377,7 +1533,7 @@
     }
     function viewPlan() {
         var pct = Math.round(state.done.length / Math.max(1, DAYS.length) * 100);
-        var h = '<h1>The 84 days</h1>' +
+        var h = '<h1>The 84 days</h1>' + trackChip('f') +
             '<div class="place"><div class="row2"><span>' + state.done.length + ' of ' + DAYS.length + ' days done</span>' +
             '<span class="accent">' + pct + '%</span></div>' +
             '<div class="bar"><span style="width:' + pct + '%"></span></div></div>' +
@@ -1405,7 +1561,7 @@
                 h += '<a class="dayrow' + (isDone(d.n) ? ' done' : '') + '" href="#/day/' + d.n + '">' +
                     '<span class="n">' + d.n + '</span>' +
                     '<span class="body"><span class="t">' + esc(d.topic) + '</span>' +
-                    '<span class="d">' + esc(d.nw) + '</span></span>' +
+                    '<span class="d">' + esc(d.nw) + '</span>' + marksHtml('d', d.n, isDone(d.n)) + '</span>' +
                     '<span class="a">' + esc(d.area) + '</span></a>';
             }
             h += '</details>';
@@ -1738,7 +1894,7 @@
         var dcn = DAYCONTENT[n];
         var h = '<p class="meta">Day ' + n + ' of ' + DAYS.length + ' · Week ' + week.w + ' · ' + esc(day.area) +
             ' · day ' + (n - week.from + 1) + ' of ' + (week.to - week.from + 1) + ' this week</p>' +
-            '<h1>' + esc(day.topic) + '</h1>' +
+            '<h1>' + esc(day.topic) + '</h1>' + chipRow('d', n, isDone(n), 'Day') +
             (dcn ? '<p class="timebasis"><strong>' + dcn.minutes + ' minutes</strong> \u00b7 ' + esc(dcn.basis) + '</p>' +
                 (dcn.split ? '<p class="timesplit">' + esc(dcn.split) + '</p>' : '') +
                 (dcn.paths ? '<div class="paths"><p class="kicker">Three ways to take this day</p>' +
@@ -1791,7 +1947,7 @@
 
     /* ---------- technical ---------- */
     function viewTechnical() {
-        var h = '<h1>The technical track</h1>' +
+        var h = '<h1>The technical track</h1>' + trackChip('t') +
             '<p class="meta accent">' + TECHDAYS.length + ' days · built instead of configured</p>' +
             '<p>You are not becoming a developer. You are becoming a consultant who can build a small extension, read someone else\'s, and tell a client what is possible without guessing. Every day ends with something published to your own sandbox and a sentence you could say to a client.</p>' +
             '<p>This runs beside the 84 functional days, at the same shape and the same one-hour rhythm. Its progress counts on its own.</p>' +
@@ -1819,7 +1975,7 @@
             h += '<a class="dayrow' + (isTDone(t.n) ? ' done' : '') + '" href="#/technical/' + t.n + '">' +
                 '<span class="n">' + t.n + '</span>' +
                 '<span class="body"><span class="t">' + esc(t.topic) + '</span>' +
-                '<span class="d">' + esc(t.nw) + '</span></span>' +
+                '<span class="d">' + esc(t.nw) + '</span>' + marksHtml('t', t.n, isTDone(t.n)) + '</span>' +
                 '<span class="a">Build</span></a>';
             var next = TECHDAYS[i + 1];
             if (!next || next.w !== t.w) h += '</details>';
@@ -1907,7 +2063,7 @@
         else continueLabel = 'Back to the technical track';
 
         var h = '<p class="meta">Technical day ' + n + ' of ' + TECHDAYS.length + ' · Week ' + t.w + '</p>' +
-            '<h1>' + esc(t.topic) + '</h1>' +
+            '<h1>' + esc(t.topic) + '</h1>' + chipRow('t', n, isTDone(n), 'Day') +
             '<p class="note"><strong>Northwind:</strong> ' + esc(t.nw) + '</p>' +
             fc.head +
             '<div class="place">' +
@@ -1966,7 +2122,7 @@
         else continueLabel = 'Back to the MB-820 track';
 
         var h = '<p class="meta">MB-820 day ' + n + ' of ' + M820.length + ' \u00b7 Week ' + t.w + ' \u00b7 separate exam</p>' +
-            '<h1>' + esc(t.topic) + '</h1>' +
+            '<h1>' + esc(t.topic) + '</h1>' + chipRow('m', n, isMDone(n), 'Day') +
             '<p class="note"><strong>You build:</strong> ' + esc(t.nw) + '</p>' +
             fc.head +
             '<div class="place">' +
@@ -2009,7 +2165,7 @@
 
     function viewMb820() {
         var pct = Math.round(state.mdone.length / Math.max(1, M820.length) * 100);
-        var h = '<h1>MB-820, the developer exam</h1>' +
+        var h = '<h1>MB-820, the developer exam</h1>' + trackChip('m') +
             '<p class="meta accent">A separate certification \u00b7 ' + M820.length + ' days \u00b7 one hour a day</p>' +
             '<p>MB-820 is <strong>Developing Solutions with Microsoft Dynamics 365 Business Central</strong>, the developer exam. It is not a harder MB-800, and it is not the technical track inside the 84 days. MB-800 asks you to configure a company. MB-820 asks you to write the extension.</p>' +
             '<p>All of it is AL: tables, pages, reports, codeunits, events, queries, permission sets, tests, telemetry, APIs and Copilot. You need a sandbox and Visual Studio Code. Nothing here is configured by hand.</p>' +
@@ -2035,7 +2191,7 @@
             h += '<a class="dayrow' + (isMDone(t.n) ? ' done' : '') + '" href="#/mb820/' + t.n + '">' +
                 '<span class="n">' + t.n + '</span>' +
                 '<span class="body"><span class="t">' + esc(t.topic) + '</span>' +
-                '<span class="d">' + esc(t.nw) + '</span></span>' +
+                '<span class="d">' + esc(t.nw) + '</span>' + marksHtml('m', t.n, isMDone(t.n)) + '</span>' +
                 '<span class="a">' + esc(t.area || 'AL') + '</span></a>';
             var nxt = M820[i + 1];
             if (!nxt || nxt.w !== t.w) h += '</details>';
@@ -2237,9 +2393,10 @@
             var bank = MOCKBANK[key] || [];
             var total = 0;
             for (var w = 0; w < cfg.weights.length; w++) total += cfg.weights[w][2];
-            var h = '<p class="switchrow"><a href="#/mock"' + (key === 'mb800' ? ' class="on"' : '') + '>MB-800 mock</a>' +
-                '<a href="#/mock820"' + (key === 'mb820' ? ' class="on"' : '') + '>MB-820 mock</a></p>' +
+            var h = '<p class="switchrow"><a href="#/mock"' + (key === 'mb800' ? ' class="on"' : '') + '>MB-800 mock' + (state.mock && state.mock.mb800 ? ' \u2713' : '') + '</a>' +
+                '<a href="#/mock820"' + (key === 'mb820' ? ' class="on"' : '') + '>MB-820 mock' + (state.mock && state.mock.mb820 ? ' \u2713' : '') + '</a></p>' +
                 '<h1>' + esc(cfg.title) + '</h1>' +
+                (state.mock && state.mock[key] ? '<div class="chiprow"><span class="mk ok">\u2713 Sat \u00b7 ' + state.mock[key].scaled + '/1000</span></div>' : '') +
                 '<p class="meta accent">' + total + ' questions \u00b7 ' + cfg.minutes + ' minutes \u00b7 pass 700 out of 1000</p>' +
                 '<p>' + esc(cfg.blurb) + ' This paper is written to the skill areas Microsoft publishes for the exam, in the question shapes the exam uses. It is not a real paper and nothing in it is copied from one.</p>' +
                 '<p>Give yourself the full ' + cfg.minutes + ' minutes, no notes, and mark every guess on paper as you go. A correct guess is still a gap.</p>' +
@@ -2251,7 +2408,7 @@
                 '<p class="small">Question shapes in the paper: one best answer, choose two or three, build a list in the right order, and one case study set (a scenario, then questions on it, the way the real exam delivers them).</p>' +
                 '<p class="small">Official things worth opening before or after: the <a href="' + cfg.practice + '" target="_blank" rel="noopener">Microsoft Practice Assessment</a> (free, needs a Microsoft sign-in), the <a href="' + cfg.sandbox + '" target="_blank" rel="noopener">exam sandbox</a> (the real exam interface, no sign-in), and the <a href="' + cfg.guide + '" target="_blank" rel="noopener">study guide</a>.</p>';
             var last = state.mock && state.mock[key];
-            if (last) h += '<p class="note"><strong>Last result:</strong> ' + last.score + ' of ' + last.total + ' \u00b7 ' + last.scaled + '/1000 on ' + esc(last.takenAt) + '. Starting again replaces it.</p>';
+            if (last) h += '<p class="note"><strong>Last sat:</strong> ' + esc(last.takenAt) + '. Starting again replaces that result.</p>';
             h += '<div class="row"><button class="primary" type="button" data-mock-start="' + key + '">Start the ' + cfg.minutes + ' minutes</button></div>';
             return h;
         }
@@ -2359,6 +2516,7 @@
         mockRun.result = { score: right, total: paper.length, scaled: Math.round((right / paper.length) * 1000), byArea: byArea, takenAt: takenAt, at: Date.now() };
         if (!state.mock) state.mock = {};
         state.mock[mockRun.key] = mockRun.result;
+        state.lastStudyAt = Date.now();
         save();
         render();
     }
@@ -2442,6 +2600,7 @@
         var ld = t.getAttribute('data-labdone');
         if (ld) {
             state.labDone[ld] = !state.labDone[ld];
+            if (state.labDone[ld]) state.lastStudyAt = Date.now();
             save();
             render();
             if (state.labDone[ld]) toast('Lab counted \u00b7 ' + labDoneCount() + ' of ' + labTotal() + ' by hand');
