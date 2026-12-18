@@ -20765,6 +20765,11 @@ var DAYCONTENT = {
     "ar": "كل سؤال هتشوفه واقع في واحدة من أربع مناطق: المالية، والعمليات، وسياق التطبيق، والإعداد اللي شايل التلاتة. الحيلة مش تحفظ إجابات، لكن تحدد السؤال مكانه الأول، لأن المكان بيقولك تفكر في أنهي صفحات. سؤال عن COGS مالية + إعداد مخزون؛ وسؤال عن مستند مش عارف يترحّل إعداد + سياق تطبيق."
    },
    {
+    "h": "How to use this map in the last three weeks",
+    "en": "The map is not a summary, it is a filter. Four areas, and each area is tested by a different kind of question: setup questions that ask which field, document questions that ask what posts, data questions that ask what moves, and process questions that ask who does what and in what order. The trick that beats memorising is to attach one real number to every area, because a number you can reproduce is knowledge and a definition you can recite is not. For financial management, the number is the control account against the subledger. For sales and purchasing, it is one order from quote to cash with its three postings. For the warehouse side, it is a transfer with its in-transit entry. For the platform side, it is a configuration package and the tables inside it. How to work the map tonight: take the ten scenarios, cover the answers, answer each in one sentence with a page name and a number, then mark the four you could not finish. Why four is the right number to look for: at this stage the useful signal is not a percentage, it is a short list of specific gaps, and a list longer than four is not a study plan, it is panic. Example with numbers: of ten scenarios, six answered with a page and a number, two answered with a page only, and two blank, so tonight is two pages of reading and not a re-read of the whole book.",
+    "ar": "الخريطة مش ملخص، هي فلتر. أربع مناطق، وكل منطقة بيختبرها نوع سؤال مختلف: أسئلة إعداد بتسأل عن أنهي حقل، وأسئلة مستندات بتسأل إيه اللي بيترحّل، وأسئلة بيانات بتسأل إيه اللي بيتحرك، وأسئلة عملية بتسأل مين بيعمل إيه وبأي ترتيب. والحيلة اللي بتغلب الحفظ هي إنك تربط رقم حقيقي بكل منطقة، لأن رقم تقدر تعيده معرفة وتعريف تقدر تقوله مش معرفة. في الإدارة المالية الرقم هو حساب المراقبة مقابل الدفتر. وفي البيع والشراء أوردر واحد من العرض للتحصيل بتلات ترحيلاته. وفي ناحية المخزن تحويل بقيد النقل بتاعه. وفي ناحية المنصة configuration package والجداول اللي جواها. وإزاي تشتغل الخريطة النهاردة: خد العشر سيناريوهات، وغطّي الإجابات، وجاوب كل واحد في جملة فيها اسم صفحة ورقم، وبعدها علّم الأربعة اللي مش قدرت تكمّلهم. وليه أربعة هو الرقم الصح تدوّر عليه: في المرحلة دي الإشارة المفيدة مش نسبة، هي ليستة قصيرة من فجوات محددة، وليستة أطول من أربعة مش خطة مذاكرة، دي رعب. مثال بالأرقام: من عشر سيناريوهات، ستة اتجاوبوا بصفحة ورقم، واتنين بصفحة بس، واتنين فاضيين، فالنهاردة صفحتين قراية مش إعادة قراءة الكتاب كله."
+   },
+   {
     "kind": "table",
     "h": "The map, and what each area really tests",
     "en": "Six rows because two areas split in practice: what you configure, and what you decide before you configure.",
@@ -20804,7 +20809,44 @@ var DAYCONTENT = {
       "Microsoft 365, Power Platform, apps, Copilot",
       "Extension Management, Copilot FAQ, the Outlook add-in"
      ]
+    ],
+    "rowsAr": [
+     [
+      "المالية: الإعداد",
+      "مجموعات الترحيل، والـgeneral posting setup، والضريبة، والأبعاد",
+      "General Posting Setup، ومجموعات ترحيل البيزنس والمنتج، وVAT Posting Setup"
+     ],
+     [
+      "المالية: المعاملات",
+      "اليوميات والتخصيصات والتأجيلات والعملات والأصول الثابتة",
+      "General Journals، واليوميات المتكررة، وAdjust Exchange Rates، والأصول الثابتة"
+     ],
+     [
+      "العمليات: المخزون",
+      "إعداد ترحيل المخزون، وتعديل التكلفة، والجرد، والتحويلات",
+      "Inventory Posting Setup، وAdjust Cost، ويوميات الأصناف، وأوامر التحويل"
+     ],
+     [
+      "العمليات: المستندات",
+      "سلاسل البيع والشراء، والاستلام، والفواتير، والدفعات المقدمة، والتصحيحات",
+      "أوامر البيع والشراء، والفواتير المرحّلة، وإشعارات الدائن، وإعداد الدفعات المقدمة"
+     ],
+     [
+      "سياق التنفيذ",
+      "الاختبار، والـcutover، والمتطلبات، والبيانات",
+      "تسجيل الصفحات، وconfiguration packages، والبيئات، وشيت التتبع"
+     ],
+     [
+      "الجيران",
+      "Microsoft 365 وPower Platform والتطبيقات وCopilot",
+      "Extension Management، وCopilot FAQ، وإضافة Outlook"
+     ]
     ]
+   },
+   {
+    "h": "The one habit that turns a scenario into a mark",
+    "en": "Answer in the order the question asks, not the order you know. A scenario usually has three parts: what the client says, what the system should do, and what the person should do first. Most lost marks come from answering the third when the question asked the second, or from naming a page when the question asked for a posting. The habit is mechanical: underline the verb in the question before you read the options, because the verb tells you which of the three parts is being asked. Then answer in one sentence, then check whether the options contain your sentence. Why that beats elimination: elimination works when you know two options are wrong, and at this stage the wrong options are usually plausible settings you have seen work in a different context. Example with numbers: a question that asks what posts when a shipment is posted has one answer about item ledger entries and cost of goods sold, and three answers about setup pages, and the verb posts is what separates them.",
+    "ar": "جاوب بالترتيب اللي السؤال بيطلبه، مش الترتيب اللي إنت عارفه. السيناريو عادة فيه تلات أجزاء: العميل بيقول إيه، والنظام المفروض يعمل إيه، والشخص المفروض يعمل إيه الأول. معظم الدرجات الضايعة بتيجي من إجابة التالت والسؤال طالب التاني، أو من تسمية صفحة والسؤال طالب ترحيل. والعادة ميكانيكية: ضع خط تحت الفعل في السؤال قبل ما تقرا الاختيارات، لأن الفعل بيقولك أنهي جزء من التلاتة مطلوب. وبعدها جاوب في جملة، وبعدها شوف الاختيارات فيها جملتك ولا لأ. وليه ده أحسن من الاستبعاد: الاستبعاد بيشتغل لما تعرف إن اختيارين غلط، وفي المرحلة دي الاختيارات الغلط عادة إعدادات معقولة شفتها بتشتغل في سياق تاني. مثال بالأرقام: سؤال بيسأل إيه اللي بيترحّل لما شحنة تترحّل له إجابة واحدة عن قيود الأصناف وتكلفة البضاعة المباعة، وتلات إجابات عن صفحات إعداد، وفعل «يترحّل» هو اللي بيفصلهم."
    },
    {
     "kind": "table",
@@ -20876,6 +20918,68 @@ var DAYCONTENT = {
       "A EUR balance is stale at month end",
       "Financials transactions",
       "Set the adjustment rate and run Adjust Exchange Rates"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "بيعة اترحّلت وقائمة الدخل مفيها تكلفة",
+      "العمليات وإعداد المالية",
+      "شغّل Adjust Cost، وبعدها افحص Post Inventory Cost to G/L"
+     ],
+     [
+      "2",
+      "فاتورة اترحّلت على حساب مصروف غلط",
+      "إعداد المالية",
+      "اقرا سطر General Posting Setup لتركيبة مجموعة البيزنس والمنتج دي"
+     ],
+     [
+      "3",
+      "أمر شراء مش راضي يتعمل release",
+      "سياق التنفيذ والعمليات",
+      "افحص workflow الاعتماد وأي شرط دفعة مقدمة"
+     ],
+     [
+      "4",
+      "دفعة اترحّلت والفاتورة لسه مفتوحة",
+      "معاملات المالية",
+      "طبّق الدفعة على القيد"
+     ],
+     [
+      "5",
+      "مطابقة البنك مش بترحّل",
+      "معاملات المالية",
+      "فيه سطر كشف لسه عليه Difference؛ حله، أو انقله ليومية"
+     ],
+     [
+      "6",
+      "موقعين بيوروا نفس حساب المخزون",
+      "إعداد العمليات",
+      "افصل سطور Inventory Posting Setup لو البيزنس محتاجهم منفصلين"
+     ],
+     [
+      "7",
+      "إهلاك ناقص على أصل واحد",
+      "معاملات المالية",
+      "الأصل blocked أو inactive أو مبيع أو بطريقة Manual"
+     ],
+     [
+      "8",
+      "إطلاق من غير سطر رجوع",
+      "سياق التنفيذ",
+      "اكتب خطة الـcutover بمسؤول قرار بالاسم"
+     ],
+     [
+      "9",
+      "أدمن مش قادر يركّب تطبيق",
+      "الجيران",
+      "متوقفين بالتصميم؛ استخدم الـpermission set أو admin مفوّض"
+     ],
+     [
+      "10",
+      "رصيد يورو قديم آخر الشهر",
+      "معاملات المالية",
+      "حط سعر التعديل وشغّل Adjust Exchange Rates"
      ]
     ]
    },
@@ -20979,8 +21083,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Today is a measurement, not a study day",
-    "en": "One timed run, no notes, no product open in the next tab. The score matters less than the shape of the score: which of the four areas it came from. A 700 pass mark with 65% of the losses in one area is a better position than a 720 spread evenly, because the first one tells you exactly what to do tomorrow.",
-    "ar": "جولة واحدة بوقت، من غير ملاحظات ومن غير المنتج مفتوح في تاب جنب. الدرجة أقل أهمية من شكلها: جاية من أنهي منطقة من الأربعة. درجة 700 وفقدان 65% منها في منطقة واحدة وضع أحسن من 720 موزعة بالتساوي، لأن الأولى بتقولك بالظبط تعمل إيه بكرة."
+    "en": "One timed run, no notes, no product open in the next tab. The score matters less than the shape of the score: which of the four areas it came from. A 700 pass mark with 65% of the losses in one area is a better position than a 720 spread evenly, because the first one tells you exactly what to do tomorrow. A mock you paused to research is a study session with a score attached, and the score is the part you will misread later.",
+    "ar": "جولة واحدة بوقت، من غير ملاحظات ومن غير المنتج مفتوح في تاب جنب. الدرجة أقل أهمية من شكلها: جاية من أنهي منطقة من الأربعة. درجة 700 وفقدان 65% منها في منطقة واحدة وضع أحسن من 720 موزعة بالتساوي، لأن الأولى بتقولك بالظبط تعمل إيه بكرة.الامتحان التجريبي اللي وقفت فيه تدوّر جلسة مذاكرة عليها درجة، والدرجة هي الجزء اللي هتقراه غلط بعدين."
+   },
+   {
+    "h": "Sitting a mock so the score means something",
+    "en": "A mock exam is a measurement, and a measurement is only useful if you do not interfere with it. That means one sitting, no notes, no pausing to look something up, and the same proportion of questions per area as the real exam. The study guide gives you those weights, and using them is the difference between a score that predicts your exam and a score that flatters you. How to sit it properly: pick a time when you have the full duration, put the phone away, answer every question even when you are guessing, and mark the ones you guessed with a dot so you can separate knowledge from luck when you score. Why the dot matters more than the score: a 78 percent made of 60 percent knowledge and 18 percent guesses is a different result from a 78 percent made of 78 percent knowledge, and only one of them is safe to sit the exam on. Example with numbers: 60 questions, 44 correct, 6 of the 44 marked as guesses, so the honest knowledge score is 38 of 60, which is 63 percent, and that number, not 73, is what you plan the next three days around. And the weights are the reason a mock made of your favourite questions tells you nothing.",
+    "ar": "الامتحان التجريبي قياس، والقياس مفيد بس لو ماتدخلش فيه. يعني قعدة واحدة، من غير ملاحظات، من غير توقف تدوّر على حاجة، وبنفس نسبة الأسئلة لكل منطقة زي الامتحان الحقيقي. ودليل الدراسة بيديك الأوزان دي، واستخدامها هو الفرق بين نتيجة بتتوقع امتحانك ونتيجة بتجاملك. وإزاي تقعد الامتحان صح: اختار وقت عندك فيه المدة كاملة، وشيل التليفون، وجاوب كل سؤال حتى لو بتخمّن، وعلّم اللي خمّنتهم بنقطة عشان تفصل المعرفة عن الحظ وقت التصحيح. وليه النقطة أهم من الدرجة: 78% جاية من 60% معرفة و18% تخمين نتيجة مختلفة عن 78% جاية من 78% معرفة، وواحد بس منهم آمن إنك تدخل بيه الامتحان. مثال بالأرقام: 60 سؤال، 44 صح، 6 من الـ44 متعلّمين كتخمين، فدرجة المعرفة الأمينة 38 من 60، يعني 63%، والرقم ده مش 73 هو اللي تخطط على أساسه التلات أيام الجاية.والأوزان هي السبب إن امتحان تجريبي من الأسئلة اللي بتحبها مش بيقولك حاجة."
    },
    {
     "kind": "table",
@@ -21007,12 +21116,35 @@ var DAYCONTENT = {
       "Perform Business Central operations",
       "30 to 35 percent"
      ]
+    ],
+    "rowsAr": [
+     [
+      "إعداد بيزنس سنترال",
+      "20 لـ25%"
+     ],
+     [
+      "إعداد المالية",
+      "30 لـ35%"
+     ],
+     [
+      "إعداد البيع والشراء",
+      "10 لـ15%"
+     ],
+     [
+      "تشغيل عمليات بيزنس سنترال",
+      "30 لـ35%"
+     ]
     ]
+   },
+   {
+    "h": "What to do in the twenty minutes after you score it",
+    "en": "The scoring is not the point; the twenty minutes after it are. Sort every wrong answer into one of three buckets before you read any explanation: did not know the fact, knew the fact and misread the question, or knew it and ran out of time. The three buckets have three different fixes, and treating them as one is why people study hard and score the same. Did not know means read the day again. Misread means practise the verb habit. Ran out of time means practise the pace, not the content. Why the bucket counts matter: if five of your eight misses are misreads, re-reading the syllabus is wasted effort and the only useful exercise is answering questions with a pencil under the verb. Example with numbers: 16 misses split as 6 unknown, 8 misread and 2 timing means the next day is one hour of questions and one hour of reading, not a full re-read.",
+    "ar": "التصحيح مش هو الهدف؛ العشرين دقيقة اللي بعده هما الهدف. صنّف كل إجابة غلط في واحد من تلات سلال قبل ما تقرا أي شرح: مكنتش أعرف الحقيقة، أو عرفتها وقريت السؤال غلط، أو عرفتها وخلص الوقت. والتلات سلال ليهم تلات تصليحات مختلفة، ومعاملتهم كأنهم حاجة واحدة هي سبب إن ناس بتذاكر كتير وتجيب نفس الدرجة. مكنتش أعرف معناها اقرا اليوم تاني. قريت غلط معناها اتمرن على عادة الفعل. خلص الوقت معناها اتمرن على الإيقاع مش على المحتوى. وليه عدد كل سلة مهم: لو خمسة من تمانية غلط كانوا قراءة غلط، فإعادة قراءة المنهج مجهود ضايع والتمرين المفيد الوحيد هو أسئلة وقلم تحت الفعل. مثال بالأرقام: 16 غلط موزعين 6 مش عارف و8 قراءة غلط و2 وقت، معناها اليوم اللي بعده ساعة أسئلة وساعة قراية، مش إعادة قراءة كاملة."
    },
    {
     "kind": "steps",
     "h": "Sit the mock properly",
-    "en": "The rules exist so the number means something.",
+    "en": "The rules exist so the number means something. And write the number where you will see it, because the last three days are planned from it.",
     "items": [
      {
       "en": "Set a 100 minute timer and put the phone out of reach.",
@@ -21034,7 +21166,8 @@ var DAYCONTENT = {
       "en": "After the timer, score it, then score it again by area. Two numbers, not one.",
       "ar": "بعد المؤقت، صحّح، وبعدها صحّح تاني بالمنطقة. رقمين، مش رقم."
      }
-    ]
+    ],
+    "ar": "undefinedواكتب الرقم في مكان هتشوفه، لأن التلات أيام الأخيرة بتتخطط منه."
    },
    {
     "kind": "table",
@@ -21065,6 +21198,28 @@ var DAYCONTENT = {
       "Below 700, losses everywhere",
       "The map is not in your head yet",
       "Day 77 again before day 79"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "فوق 700 والخسارة موزعة",
+      "إنت قريب؛ الفجوات تفاصيل",
+      "يوم 79 زي ما هو، زائد إعادة قراية صفحتين إعداد"
+     ],
+     [
+      "فوق 700 ومنطقة واحدة تقيلة",
+      "منطقة واحدة شايلة الدرجة",
+      "يوم 79 كله في المنطقة دي"
+     ],
+     [
+      "تحت 700 ومنطقة واحدة تقيلة",
+      "المنطقة دي هي المشكلة كلها",
+      "يوم 79 في المنطقة دي، وأعد يوم 80 بعدها"
+     ],
+     [
+      "تحت 700 والخسارة في كل حتة",
+      "الخريطة لسه مش في دماغك",
+      "يوم 77 تاني قبل يوم 79"
      ]
     ]
    },
@@ -21145,6 +21300,11 @@ var DAYCONTENT = {
     "ar": "يوم التصليح له قاعدة واحدة: تلمس بس المنطقة اللي فيها أكتر خسائر من امبارح، وتلمسها في المنتج مش في كتاب. القراءة عن Inventory Posting Setup للمرة الرابعة مش بتسد فجوة؛ إنك تكتب سطر غلط وتشوف الترحيل بيفشل هو اللي بيسدها."
    },
    {
+    "h": "A repair day fixes one mechanism, not one topic",
+    "en": "Repairing an area does not mean re-reading its four days. It means finding the mechanism that broke and rebuilding it until you can run it from memory with a number attached. A mechanism is a small chain: which setup feeds which field, which field decides which posting, which posting appears in which report. How to repair one in ninety minutes: write the chain from memory on a blank page, open the day that describes it, mark every link you got wrong, then close the day and write the chain again. Why the second write is the repair: reading produces recognition, and the exam tests recall under time, so the only evidence that the repair worked is producing the chain without the page open. Example with numbers: the posting chain for a sales shipment has four links, setup to field to item ledger entry to cost of goods sold, and if you can write all four with the account types, you have repaired the mechanism the scenarios were testing, not just the day they came from.",
+    "ar": "تصليح منطقة مش إعادة قراية أيامها الأربعة. هو إنك تلاقي الميكانيزم اللي اتكسر وتعيد بناءه لحد ما تقدر تشغّله من دماغك ورقم معاه. والميكانيزم سلسلة صغيرة: أنهي إعداد بيغذي أنهي حقل، وأنهي حقل بيحدد أنهي ترحيل، وأنهي ترحيل بيظهر في أنهي تقرير. وإزاي تصلّح واحد في تسعين دقيقة: اكتب السلسلة من دماغك على ورقة فاضية، وافتح اليوم اللي بيوصفها، وعلّم كل حلقة غلطت فيها، وبعدها اقفل اليوم واكتب السلسلة تاني. وليه الكتابة التانية هي التصليح: القراءة بتعمل تعرّف، والامتحان بيختبر استرجاع تحت وقت، فالدليل الوحيد إن التصليح نجح هو إنك تطلّع السلسلة من غير الصفحة مفتوحة. مثال بالأرقام: سلسلة ترحيل شحنة بيع فيها أربع حلقات، إعداد فحقل فقيد صنف فتكلفة بضاعة مباعة، ولو قدرت تكتب الأربعة بأنواع الحسابات، يبقى صلّحت الميكانيزم اللي السيناريوهات كانت بتختبره، مش اليوم اللي جايين منه."
+   },
+   {
     "kind": "table",
     "h": "What a repair looks like per area",
     "en": "The right activity depends on which area is weak, and the wrong activity wastes the day.",
@@ -21174,7 +21334,39 @@ var DAYCONTENT = {
       "Reconcile a bank, adjust a cost, depreciate an asset, fix a payment",
       "Reading your own notes from week 9"
      ]
+    ],
+    "rowsAr": [
+     [
+      "إعداد بيزنس سنترال",
+      "ابني permission set وسلسلة أرقام وconfiguration package في شركة جديدة",
+      "إعادة قراية صفحات الإعداد"
+     ],
+     [
+      "إعداد المالية",
+      "رحّل بيعة، وتتبّعها للأستاذ، وبعدها اكسر مجموعة ترحيل واقرا الخطأ",
+      "مشاهدة فيديو بسرعة مضاعفة"
+     ],
+     [
+      "إعداد البيع والشراء",
+      "شغّل سلسلة عرض لفاتورة كاملة، وبعدها مرتجع، وبعدها دفعة مقدمة",
+      "حفظ أسماء الحقول من ليستة"
+     ],
+     [
+      "تشغيل عمليات بيزنس سنترال",
+      "طابق بنك، وعدّل تكلفة، وهلك أصل، وصلّح دفعة",
+      "قراية ملاحظاتك من الأسبوع التاسع"
+     ]
     ]
+   },
+   {
+    "h": "Pick the day by the mistake, not by the topic name",
+    "en": "When the bucket says you did not know the fact, the mistake tells you which day to open, and it is usually not the day named after the topic. A question about a credit memo that you got wrong because you did not know when a posted invoice can be cancelled sends you to the cancel and correct day, not the credit memo day. A question about stock that you got wrong because you mixed the transfer with the adjustment sends you to the transfer day. How to find the day: search the content file for the field name in the question and read the day that owns the field, not the day that owns the word. Why this saves the whole evening: at this stage you have maybe six evenings left, and opening the wrong day costs one of them.",
+    "ar": "لما السلة تقول مكنتش أعرف الحقيقة، الغلطة بتقولك تفتح أنهي يوم، وعادة مش اليوم اللي اسمه على الموضوع. سؤال عن إشعار دائن غلطت فيه لأنك مش عارف إمتى الفاتورة المرحّلة ينفع تتلغي بيوديك ليوم cancel وcorrect، مش يوم الإشعار الدائن. وسؤال عن مخزون غلطت فيه لأنك خلطت التحويل بالتعديل بيوديك ليوم التحويل. وإزاي تلاقي اليوم: دوّر في ملف المحتوى على اسم الحقل اللي في السؤال واقرا اليوم اللي بيملك الحقل، مش اليوم اللي بيملك الكلمة. وليه ده بيوفّر الليلة كلها: في المرحلة دي عندك يمكن ست ليالي، وفتح اليوم الغلط بيكلّفك واحدة منهم."
+   },
+   {
+    "h": "The repair is done when you can teach it in ninety seconds",
+    "en": "The test of a repaired mechanism is not that you can answer a question about it, it is that you can explain it to someone else in ninety seconds without the page open. If the explanation needs the word basically, the chain has a gap. If it needs a page name you cannot produce, the field is not attached to anything. How to use this tonight: record yourself on the phone explaining the mechanism, play it back, and mark the sentence where you hesitated, because the hesitation is the exact gap the exam will find. Why the recording beats re-reading: hesitation is invisible when you read, and it is the thing that costs marks when you answer.",
+    "ar": "اختبار الميكانيزم اللي اتصحح مش إنك تجاوب سؤال عنه، هو إنك تشرحه لحد تاني في تسعين ثانية من غير الصفحة مفتوحة. لو الشرح محتاج كلمة «يعني تقريبًا»، فالسلسلة فيها فجوة. ولو محتاج اسم صفحة مش قادر تطلّعه، فالحقل مش متوصل بحاجة. وإزاي تستخدم ده النهاردة: سجّل نفسك على التليفون بتشرح الميكانيزم، واسمعه، وعلّم الجملة اللي اتلخبطت فيها، لأن التلخبط هو الفجوة بالظبط اللي الامتحان هيلاقيها. وليه التسجيل أحسن من إعادة القراية: التلخبط مش باين وإنت بتقرا، وهو اللي بيكلّف درجات وإنت بتجاوب."
    },
    {
     "kind": "steps",
@@ -21280,6 +21472,16 @@ var DAYCONTENT = {
     "ar": "الجولة الأولى قالتلك إنت ضعيف فين. الجولة التانية بتقولك التصليح نجح ولا لأ، وهي مش هتقول غير كده لو الظروف هي هي. نفس المؤقت، نفس الهدوء، نفس تعليم التخمينات. غيّر الظروف وهتبقى قست الظروف، مش نفسك."
    },
    {
+    "h": "Run two measures pace, not knowledge",
+    "en": "The second mock answers a question the first one could not: can you produce what you know inside the time. So run two is judged on different numbers. Not the score, but the number of questions you left blank, the number you answered in the last ten minutes, and whether your accuracy in the final third of the paper dropped. How to run it that way: sit it in one block, keep a rough clock, and mark the question number where you crossed the halfway point of the time, because that mark tells you whether you are spending too long on the early questions. Why pace is the thing to fix on run two: knowledge that arrives four minutes after the exam ends is worth nothing, and most candidates who fail by a few marks fail on the last ten questions, not on the first forty. Example with numbers: 60 questions in 100 minutes gives 1 minute 40 per question, so crossing question 30 at minute 50 means you are on pace, and crossing it at minute 62 means the last twenty questions will be guesses.",
+    "ar": "الامتحان التجريبي التاني بيجاوب على سؤال الأول ماقدرش يجاوبه: تقدر تطلّع اللي تعرفه في الوقت؟ فرن تو بيتحاكم بأرقام مختلفة. مش الدرجة، لكن عدد الأسئلة اللي سيبتها فاضية، وعدد اللي جاوبتهم في العشر دقايق الأخيرة، وهل دقتك في التلت الأخير من الورقة نزلت. وإزاي تشغّله كده: اقعد فيه بلوك واحد، وخلّي عندك ساعة تقريبية، وعلّم رقم السؤال اللي عدّيت فيه نص الوقت، لأن العلامة دي بتقولك بتصرف وقت زيادة على الأسئلة الأولى ولا لأ. وليه الإيقاع هو اللي يتصلح في فرن تو: معرفة بتوصل أربع دقايق بعد نهاية الامتحان ملهاش قيمة، ومعظم اللي بيفشلوا بدرجتين بيفشلوا في العشر أسئلة الأخيرة مش في الأربعين الأولى. مثال بالأرقام: 60 سؤال في 100 دقيقة يعني دقيقة و40 للسؤال، فعدّيك سؤال 30 عند الدقيقة 50 معناها إنت على الإيقاع، وعدّيك عند الدقيقة 62 معناها العشرين الأخيرين هيكونوا تخمين."
+   },
+   {
+    "h": "The three numbers worth writing down",
+    "en": "Write three numbers after run two and nothing else: the number of blanks, the number of misses that were misreads, and the minute at which you finished the first half. Those three decide the last three days better than the score does. Blanks mean pace or nerve, misreads mean attention, and the halfway minute means whether your pace is even or front-loaded. Why only three: a long report after a mock is a way of feeling productive without changing anything, and the three numbers each have exactly one action attached. Example with numbers: 4 blanks, 5 misreads, halfway at minute 58 of 100 means the next day is twenty timed questions, one page of verb-habit practice, and no new reading at all.",
+    "ar": "اكتب تلات أرقام بعد فرن تو ومفيش غيرهم: عدد الفاضي، وعدد الغلط اللي كان قراءة غلط، والدقيقة اللي خلصت فيها النص الأول. التلاتة دول بيحددوا التلات أيام الأخيرة أحسن من الدرجة. الفاضي معناه إيقاع أو توتر، والقراءة الغلط معناها انتباه، ودقيقة النص معناها إيقاعك متساوي ولا مقدّم. وليه تلاتة بس: تقرير طويل بعد امتحان تجريبي طريقة تحس بيها إنك عملت حاجة من غير ما تغيّر حاجة، والتلات أرقام كل واحد ليه إجراء واحد بالظبط. مثال بالأرقام: 4 فاضي و5 قراءة غلط والنص عند الدقيقة 58 من 100 معناها اليوم اللي بعده عشرين سؤال بوقت، وصفحة تمرين على عادة الفعل، ومن غير أي قراية جديدة."
+   },
+   {
     "kind": "table",
     "h": "Run one versus run two",
     "en": "Write both columns before you read the third. The third column is the only decision you have to make tonight.",
@@ -21309,7 +21511,34 @@ var DAYCONTENT = {
       "The repair did not land",
       "Day 81 repeats day 79 on that area with a different activity"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الدرجة طلعت والمنطقة الضعيفة طلعت",
+      "التصليح اشتغل",
+      "يوم 81 يروح لتاني أضعف منطقة"
+     ],
+     [
+      "الدرجة ثابتة والمنطقة الضعيفة طلعت",
+      "منطقة تانية نزلت",
+      "يوم 81 يروح لللي نزل"
+     ],
+     [
+      "الدرجة نزلت والتخمين زاد",
+      "إنت تعبت، مش بقيت أسوأ",
+      "يوم 81 قصير، وبعدها نوم"
+     ],
+     [
+      "الدرجة نزلت ونفس المنطقة نزلت",
+      "التصليح مادخلش",
+      "يوم 81 يعيد يوم 79 على المنطقة دي بنشاط مختلف"
+     ]
     ]
+   },
+   {
+    "h": "Answer the questions you cannot finish before the exam, not after",
+    "en": "Every mock leaves a few questions you could not settle even with time. Those are the highest-value reading you have, because they are the ones where two plausible answers are fighting in your head, and the exam will ask one of them again. How to use them: write each one as a sentence with the two options, then find the page that separates them, and write the separating field or sentence under it. Why this beats reading a whole day again: a day you already know contains one separating sentence, and finding that sentence takes ten minutes instead of forty. Example with numbers: five unsettled questions, five separating sentences, and forty minutes spent, which is the best return you will get on any forty minutes in the last week.",
+    "ar": "كل امتحان تجريبي بيسيب كام سؤال ماقدرتش تحسمهم حتى بالوقت. دول أعلى قراية عندك قيمة، لأنهم الأسئلة اللي إجابتين معقولين بيتخانقوا في دماغك، والامتحان هيسأل واحد منهم تاني. وإزاي تستخدمهم: اكتب كل واحد جملة بالاختيارين، وبعدها لاقي الصفحة اللي بتفصل بينهم، واكتب الحقل أو الجملة الفاصلة تحتها. وليه ده أحسن من إعادة قراية يوم كامل: اليوم اللي إنت عارفه فيه جملة فاصلة واحدة، ولقاها بياخد عشر دقايق مش أربعين. مثال بالأرقام: خمس أسئلة غير محسومة، وخمس جمل فاصلة، وأربعين دقيقة، وده أفضل عائد هتجِيبه من أي أربعين دقيقة في الأسبوع الأخير."
    },
    {
     "kind": "steps",
@@ -21415,6 +21644,11 @@ var DAYCONTENT = {
     "ar": "النهاردة تقفل اللي تقدر عليه وتقبل بشكل واعي اللي مش هتقدر عليه. قائمة فجوات مفتوحة ليلة الامتحان بتكلف أكتر من الفجوة نفسها، لأنها بتخليك تقرا نص الليل. قرر النهاردة: الخمسة دول مقفولين، والاتنين دول مخاطر مقبولة."
    },
    {
+    "h": "Stopping is a decision with a date on it",
+    "en": "The last repair day is not for learning anything new, it is for deciding what you will stop carrying. Every remaining gap has to be sorted into one of three: closed tonight because it is one sentence, parked because it needs a day you do not have, or dropped because it is one question in a hundred and the cost of learning it is a day. How to sort: take the gap list, put a number next to each gap equal to how many questions it cost you across both mocks, then close everything that cost three or more, park everything that cost one or two and needs reading, and drop the rest. Why this is the right use of the last day: the exam is marked out of the whole paper, and a day spent on a single-question topic is a day not spent on the six that cost you four questions each. Example with numbers: a gap list of eleven, four closed in an hour, five parked, two dropped, and the four closed were worth eight questions across the two mocks.",
+    "ar": "آخر يوم تصليح مش لتعلم حاجة جديدة، هو لتقرير إيه اللي هتبطّل تشيله. كل فجوة باقية لازم تتصنف في واحد من تلاتة: مقفولة النهاردة لأنها جملة واحدة، أو مركونة لأنها محتاجة يوم مش عندك، أو مسيبة لأنها سؤال واحد في مية وتكلفة تعلمها يوم. وإزاي تصنف: خد ليستة الفجوات، وحط جنب كل فجوة رقم بيساوي كام سؤال كلّفتك في الامتحانين، وبعدها اقفل كل حاجة كلّفت تلاتة أو أكتر، واركن كل حاجة كلّفت واحد أو اتنين ومحتاجة قراية، وسيب الباقي. وليه ده الاستخدام الصح لآخر يوم: الامتحان بيتصحح على الورقة كلها، واليوم اللي بيتصرف على موضوع سؤال واحد يوم مش بيتصرف على الستة اللي كلّفوك أربع أسئلة كل واحد. مثال بالأرقام: ليستة حداشر فجوة، أربعة اتقفلوا في ساعة، وخمسة اتركنوا، واتنين اتسابوا، والأربعة اللي اتقفلوا كانوا بيساووا تمانية أسئلة في الامتحانين."
+   },
+   {
     "kind": "table",
     "h": "What to do with each kind of remaining gap",
     "en": "Four kinds, four different actions, and only one of them is more studying.",
@@ -21444,7 +21678,34 @@ var DAYCONTENT = {
       "Do five of that type, timed",
       "The problem is reading, not knowledge"
      ]
+    ],
+    "rowsAr": [
+     [
+      "اسم حقل بتنساه",
+      "اكتبه على كارت واحد واقراه تلات مرات",
+      "دي ذاكرة مش فهم"
+     ],
+     [
+      "عملية مش قادر تعيدها",
+      "أعدها مرة واحدة، بالراحة، في المنتج",
+      "التعرّف فشل معاك مرتين خلاص"
+     ],
+     [
+      "موديول بالكاد لمسته",
+      "اقبله كمخاطرة وكمّل",
+      "ساعة مش هتبني مهارة 11 أسبوع مابنوها"
+     ],
+     [
+      "نوع سؤال بيلخبطك",
+      "اعمل خمسة منه بوقت",
+      "المشكلة في القراية مش في المعرفة"
+     ]
     ]
+   },
+   {
+    "h": "What the night before should look like",
+    "en": "The night before is a logistics evening, not a study evening. Check the appointment time and the time zone, the identification the test centre asks for, the connection and the room if you are sitting it at home, and the one-page sheet you are allowed to look at before you start. Then stop. Reading a new topic the night before costs you confidence and buys you almost nothing, because a fact learned at midnight is not available at nine in the morning under time pressure. Why the logistics matter more than they sound: a candidate who arrives late or fights with a webcam has already spent the attention the first ten questions needed. Example with numbers: forty minutes of logistics and an early night is worth more than the four hours of reading that most candidates do and then regret.",
+    "ar": "الليلة اللي قبل الامتحان مسائية لوجستيات، مش مسائية مذاكرة. اتأكد من ميعاد الموعد والمنطقة الزمنية، والهوية اللي مركز الاختبار بيطلبها، والاتصال والأوضة لو هتقعد في البيت، والصفحة الواحدة اللي مسموح تبص عليها قبل ما تبدأ. وبعدها وقّف. قراية موضوع جديد الليلة اللي قبل بتكلّفك ثقة ومبتجيبلكش حاجة تقريبًا، لأن حقيقة اتعلمتها نص الليل مش موجودة الساعة تسعة الصبح تحت ضغط وقت. وليه اللوجستيات أهم مما بتبان: المرشح اللي بيوصل متأخر أو بيتخانق مع كاميرا الكمبيوتر صرف خلاص الانتباه اللي العشر أسئلة الأولى كانت محتاجاه. مثال بالأرقام: أربعين دقيقة لوجستيات وليلة بدري بتساوي أكتر من الأربع ساعات قراية اللي معظم المرشحين بيعملوها وبعدها يندموا."
    },
    {
     "kind": "steps",
@@ -21476,6 +21737,11 @@ var DAYCONTENT = {
       "ar": "اقفل المذاكرة في ساعة محددة الليلة، واكتب الساعة دي دلوقتي."
      }
     ]
+   },
+   {
+    "h": "The three sentences you say before you start",
+    "en": "Say these three out loud in the minute before the timer starts. One: every question is worth the same, so the hard one is not worth more time than the easy one. Two: if I do not know it in forty seconds, I mark it and move, and I come back with whatever time is left. Three: the first answer is usually right, so I only change one when I can name the reason. Why saying them out loud works: the exam measures attention as much as knowledge, and the three sentences are the cheapest way to arrive with your attention pointed at the paper instead of at your nerves.",
+    "ar": "قول التلات جمل دول بصوت عالي في الدقيقة اللي قبل ما المؤقت يبدأ. واحد: كل سؤال بيساوي نفس الدرجة، فالسؤال الصعب مش بيساوي وقت أكتر من السهل. اتنين: لو مش عارفه في أربعين ثانية، بعلّمه وأكمّل، وأرجعله بالوقت اللي فاضل. تلاتة: الإجابة الأولى عادة صح، فمش بغيّرها غير لما أقدر أسمّي السبب. وليه قولهم بصوت عالي بيشتغل: الامتحان بيقيس الانتباه زي ما بيقيس المعرفة، والتلات جمل دول أرخص طريقة توصل بيها وانتباهك على الورقة مش على أعصابك."
    },
    {
     "kind": "list",
