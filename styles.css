@@ -1604,3 +1604,8 @@ html { scroll-padding-top: 130px; }
   .mtable td[data-label]::before { content: attr(data-label); color: var(--ink-3); font-size: 13px; font-weight: 500; text-align: left; }
   .mtable td:first-child { font-size: 16px; padding: 0 0 6px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
 }
+
+/* the one late line under today's queue: quiet, and gone as soon as it is cleared */
+.latebar { display: block; margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #FBF3E4;
+  border: 1px solid #EBD9B8; color: #6B4E12; font-size: 13.5px; text-decoration: none; }
+.latebar:hover { background: #F8EDD9; }

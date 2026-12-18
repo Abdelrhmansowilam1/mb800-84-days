@@ -2457,6 +2457,12 @@
         return String.fromCharCode(65 + q.answer) + '. ' + q.options[q.answer];
     }
 
+    /* the same number the board shows: how many days of the plan are finished */
+    function daysDoneText() {
+        var n = (state.done || []).length + (state.tdone || []).length + (state.mdone || []).length;
+        return n + (n === 1 ? ' day' : ' days');
+    }
+
     function viewMock(key) {
         key = key || 'mb800';
         var cfg = MOCKS[key];
@@ -2467,7 +2473,7 @@
             var h = '<p class="switchrow"><a href="#/mock"' + (key === 'mb800' ? ' class="on"' : '') + '>MB-800 mock' + (state.mock && state.mock.mb800 ? ' \u2713' : '') + '</a>' +
                 '<a href="#/mock820"' + (key === 'mb820' ? ' class="on"' : '') + '>MB-820 mock' + (state.mock && state.mock.mb820 ? ' \u2713' : '') + '</a></p>' +
                 '<h1>' + esc(cfg.title) + '</h1>' +
-                (state.mock && state.mock[key] ? '<div class="chiprow"><span class="mk ok">\u2713 Practice exam passed \u00b7 ' + state.mock[key].scaled + '/1000</span><span class="badge-note">Practice paper on this site, not the Microsoft exam.</span></div>' : '') +
+                (state.mock && state.mock[key] ? '<div class="chiprow"><span class="mk ok">\u2713 Practice exam passed \u00b7 ' + daysDoneText() + '</span><span class="mk">' + state.mock[key].scaled + '/1000</span><span class="badge-note">Practice paper on this site, not the Microsoft exam.</span></div>' : '') +
                 '<p class="meta accent">' + total + ' questions \u00b7 ' + cfg.minutes + ' minutes \u00b7 pass 700 out of 1000</p>' +
                 '<p>' + esc(cfg.blurb) + ' This paper is written to the skill areas Microsoft publishes for the exam, in the question shapes the exam uses. It is not a real paper and nothing in it is copied from one.</p>' +
                 '<p>Give yourself the full ' + cfg.minutes + ' minutes, no notes, and mark every guess on paper as you go. A correct guess is still a gap.</p>' +

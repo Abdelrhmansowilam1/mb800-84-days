@@ -336,7 +336,13 @@
         h += '<a class="todayitem' + (d ? ' hot' : '') + '" href="#/review"><b>' + d + '</b><span>due for review</span></a>';
         h += '<a class="todayitem" href="#/practice"><b>' + bank().length + '</b><span>practice questions</span></a>';
         h += '<a class="todayitem" href="#/report"><b>' + streak + '</b><span>day streak</span></a>';
-        return h + '</div></div>';
+        h += '</div>';
+        /* one quiet line, only while something has been waiting longer than a week */
+        var late = 0, m = reviewMap(), cut = now() - 7 * DAY;
+        var dl = due();
+        for (var i = 0; i < dl.length; i++) if ((m[dl[i].id].due || 0) < cut) late++;
+        if (late) h += '<a class="latebar" href="#/review">' + late + (late === 1 ? ' question has' : ' questions have') + ' been waiting more than a week. Clear ' + (late === 1 ? 'it' : 'them') + ' first.</a>';
+        return h + '</div>';
     }
 
     window.STUDY = {
