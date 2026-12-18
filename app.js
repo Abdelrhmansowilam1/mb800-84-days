@@ -588,16 +588,26 @@
         for (i = 0; i < c.blocks.length; i++) {
             var b = c.blocks[i];
             /* a long block shows its first sentence and opens on click, so the day stays readable */
-            var longBlock = b.en && b.en.split(/\s+/).length > 110;
+            /* the first view of a day stays short: prose over 70 words, a six-row table or an eight-item
+               list opens on click. Nothing is removed; the body is one tap away. */
+            var longBlock = (b.en && b.en.split(/\s+/).length > 70) ||
+                (b.rows && b.rows.length >= 5) || (b.items && b.items.length >= 6);
             var lead = '', rest = '';
             if (longBlock) {
-                var cut = b.en.indexOf('. ');
-                if (cut > 0) { lead = b.en.slice(0, cut + 1); rest = b.en.slice(cut + 2); } else { lead = b.en; }
+                if (b.en) {
+                    var cut = b.en.indexOf('. ');
+                    if (cut > 0) { lead = b.en.slice(0, cut + 1); rest = b.en.slice(cut + 2); } else { lead = b.en; }
+                } else if (b.rows && b.rows.length) {
+                    lead = b.rows.length + ' rows. Open to read the table.';
+                } else if (b.items) {
+                    lead = b.items.length + ' points. Open to read them.';
+                }
             }
             h += '<div class="cblock' + (longBlock ? ' clong' : '') + '"><h4>' + esc(b.h) + '</h4>';
             if (longBlock) h += '<p class="csum">' + esc(lead) + '</p><div class="cfull">';
             if (b.en && (!longBlock || rest)) h += '<p>' + esc(longBlock ? rest : b.en) + '</p>';
             if (b.cols && b.rows) {
+                var rowsAr = b.rowsAr || null;
                 h += '<div class="ctablewrap"><table class="ctable"><thead><tr>';
                 for (k = 0; k < b.cols.length; k++) h += '<th>' + esc(b.cols[k]) + '</th>';
                 h += '</tr></thead><tbody>';
@@ -605,6 +615,11 @@
                     h += '<tr>';
                     for (k = 0; k < b.rows[j].length; k++) h += '<td>' + esc(b.rows[j][k]) + '</td>';
                     h += '</tr>';
+                    if (rowsAr && rowsAr[j] && rowsAr[j].length) {
+                        h += '<tr class="ctar">';
+                        for (k = 0; k < b.rows[j].length; k++) h += '<td>' + esc(rowsAr[j][k] || '') + '</td>';
+                        h += '</tr>';
+                    }
                 }
                 h += '</tbody></table></div>';
             }

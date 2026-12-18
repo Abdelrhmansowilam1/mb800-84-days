@@ -1726,3 +1726,23 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   #nav::-webkit-scrollbar { display: none; }
   #nav > *, #nav a, .navtab { flex: 0 0 auto; white-space: nowrap; }
 }
+
+/* --- Arabic row under each English table row: quieter, RTL, numbers stay Latin --- */
+.ctable tr.ctar td {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  color: var(--ink-3);
+  font-size:var(--fs-13);
+  line-height: 1.5;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+  padding-top: 6px;
+  padding-bottom: 8px;
+}
+.ctable tr.ctar td:first-child { white-space: normal; font-weight: 600; color: var(--ink-2); }
+.ctable tr.ctar + tr td { border-top: 1px solid var(--line-2); }
+@media (max-width: 719px) {
+  .ctable tr.ctar { border-top: 0; background: var(--page); }
+  .ctable tr.ctar td { background: transparent; }
+}
