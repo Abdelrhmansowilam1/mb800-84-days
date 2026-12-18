@@ -1609,3 +1609,15 @@ html { scroll-padding-top: 130px; }
 .latebar { display: block; margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #FBF3E4;
   border: 1px solid #EBD9B8; color: #6B4E12; font-size: 13.5px; text-decoration: none; }
 .latebar:hover { background: #F8EDD9; }
+
+/* the one recommended video per day: additive, quiet, and it fits a phone */
+.watchblock { margin: 6px 0 4px; }
+.watchrow { display: flex; gap: 11px; align-items: flex-start; padding: 10px 12px; margin: 0 0 8px;
+  border: 1px solid var(--line); border-radius: 11px; background: #fff; text-decoration: none; color: inherit; }
+.watchrow:hover { background: #FCFBF8; border-color: var(--line-strong); }
+.watchrow .watchplay { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #B3261E; color: #fff;
+  font-size: 10px; line-height: 24px; text-align: center; margin-top: 1px; }
+.watchmeta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.watchmeta strong { font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+.watchmeta span { font-size: 12.5px; color: var(--ink-3); }
+.watchrow.ar .watchmeta { direction: rtl; text-align: right; }

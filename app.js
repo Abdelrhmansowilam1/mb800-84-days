@@ -477,6 +477,26 @@
         return out + '</ul>';
     }
 
+    /* A recommended video for the day, added under the sources. Nothing else on the page changes. */
+    function watchBlock(key) {
+        var W = window.WATCH || {};
+        var w = W[key];
+        if (!w || !w.en) return '';
+        var h = '<div class="watchblock">' +
+            '<p class="kicker">Watch it done</p>' +
+            '<a class="watchrow" href="https://youtu.be/' + esc(w.en.id) + '" target="_blank" rel="noopener">' +
+            '<span class="watchplay" aria-hidden="true">\u25b6</span>' +
+            '<span class="watchmeta"><strong>' + esc(w.en.title) + '</strong>' +
+            '<span>' + esc(w.en.ch) + (w.en.len ? ' \u00b7 ' + esc(w.en.len) : '') + ' \u00b7 English</span></span></a>';
+        if (w.ar) {
+            h += '<a class="watchrow ar" href="https://youtu.be/' + esc(w.ar.id) + '" target="_blank" rel="noopener">' +
+                '<span class="watchplay" aria-hidden="true">\u25b6</span>' +
+                '<span class="watchmeta"><strong>' + esc(w.ar.title) + '</strong>' +
+                '<span>' + esc(w.ar.ch) + (w.ar.len ? ' \u00b7 ' + esc(w.ar.len) : '') + ' \u00b7 \u0639\u0631\u0628\u064a</span></span></a>';
+        }
+        return h + '<p class="small">Chosen and checked on YouTube for this day. Watching is optional; the lab is not.</p></div>';
+    }
+
     function videoBlock(day) {
         var v = VIDEOS[day.n];
         if (!v) return '';
@@ -1914,6 +1934,10 @@
             var v = VIDEOS[n];
             steps.push({ label: 'Watch', hint: v && v.channel ? esc(v.channel) : 'video', body: vid });
         }
+        else {
+            var wb = watchBlock('d' + n);
+            if (wb) steps.push({ label: 'Watch it done', hint: 'one video for this day', body: wb });
+        }
         if (lesson.ar) {
             steps.push({
                 label: 'Arabic note',
@@ -2080,6 +2104,8 @@
         if (t.ar) {
             steps.push({ label: 'Arabic note', hint: 'لو النقطة دي صعبة', body: '<div class="ar">' + esc(t.ar) + '</div>' });
         }
+        var wb2 = watchBlock(pfx + t.n);
+        if (wb2) steps.push({ label: 'Watch it done', hint: 'one video for this day', body: wb2 });
         steps.push({
             label: 'Microsoft Learn links for today',
             hint: (t.links || []).length + ' pages',
