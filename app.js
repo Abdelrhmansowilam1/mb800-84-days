@@ -968,19 +968,7 @@
     }
     function syncBlock() {
         if (!window.SYNC) return '';
-        setTimeout(function () {
-            if (window.SYNC && SYNC.googleConfig && document.getElementById('gbtn')) {
-                SYNC.googleConfig(function (id) {
-                    if (id && SYNC.googleInit) {
-                        SYNC.googleInit(id);
-                        setTimeout(function () { if (SYNC.googleRender) SYNC.googleRender(); }, 600);
-                        return;
-                    }
-                    var g = document.querySelector('.syncgoogle');
-                    if (g) g.style.display = 'none';
-                });
-            }
-        }, 0);
+        setTimeout(mountGoogle, 0);
         return '<section class="block syncblock"><h2>Keep your progress</h2>' +
             '<p class="secnote">Everything you do stays in this browser. These three steps are how you put a name on it and carry it to another device.</p>' + SYNC.view() + '</section>';
     }
@@ -1044,6 +1032,24 @@
             '<p class="small boardnote">Ranks and badges on this board belong to this site: they are not Microsoft certifications, and a pass on the practice paper here is not a passed exam. ' +
             '<span dir="rtl">\u0627\u0644\u0623\u0644\u0642\u0627\u0628 \u0648\u0627\u0644\u0634\u0627\u0631\u0627\u062a \u0647\u0646\u0627 \u0645\u0646 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0645\u0634 \u0634\u0647\u0627\u062f\u0627\u062a \u0645\u0627\u064a\u0643\u0631\u0648\u0633\u0648\u0641\u062a\u060c \u0648\u0627\u0644\u0646\u062c\u0627\u062d \u0641\u064a \u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0647\u0646\u0627 \u0645\u0634 \u0646\u062c\u0627\u062d \u0641\u064a \u0627\u0645\u062a\u062d\u0627\u0646 \u0645\u0627\u064a\u0643\u0631\u0648\u0633\u0648\u0641\u062a.</span></p>';
     }
+    /* One line, and the button, on the board itself: this is where the question comes up. */
+    function boardSigninLine() {
+        if (!window.SYNC) return '';
+        if (SYNC.signedIn && SYNC.signedIn()) {
+            return '<p class="small boardsync ok">Signed in as <strong>' + esc(SYNC.email()) + '</strong>. Your name, your row and your progress follow this account on every device you sign in on.</p>';
+        }
+        return '<div class="boardsync"><p class="small"><strong>Your row is saved in this browser.</strong> Sign in with Google here, and on your phone, and the same row and progress follow you to both.</p><div data-gbtn></div></div>';
+    }
+    function mountGoogle() {
+        if (!window.SYNC || !SYNC.googleConfig) return;
+        if (!document.querySelector('[data-gbtn]')) return;
+        SYNC.googleConfig(function (id) {
+            if (id && SYNC.googleInit) {
+                SYNC.googleInit(id);
+                setTimeout(function () { if (SYNC.googleRender) SYNC.googleRender(); }, 400);
+            }
+        });
+    }
     function viewLeaderboard() {
         if (lbPoll) clearInterval(lbPoll);
         lbPoll = setInterval(function () {
@@ -1052,7 +1058,7 @@
         }, 25000);
         return '<h1>The board</h1>' +
             '<p class="meta">Ranked by points, worked out from what each person marked done</p>' +
-            '<p class="secnote">Your row belongs to this device: it does not follow you to another one by itself. Sign in with Google and the same row follows you there, and Leave the board removes it.</p>' +
+            boardSigninLine() +
             lbLegend() + lbInner();
     }
     /* The "someone passed you" banner sits under the header on every page, so it
@@ -3106,6 +3112,26 @@
     }
 
     var pendingScroll = null;
+    /* Scroll memory, per page, for this tab. A route change still opens at the top,
+       but going Back, or reloading, puts the reader back where they were. */
+    var scrollMem = {};
+    try { scrollMem = JSON.parse(sessionStorage.getItem('mb800.scroll') || '{}') || {}; } catch (e) { scrollMem = {}; }
+    var scrollT = null;
+    function rememberScroll() {
+        clearTimeout(scrollT);
+        scrollT = setTimeout(function () {
+            try { scrollMem[currentPath()] = window.scrollY || 0; sessionStorage.setItem('mb800.scroll', JSON.stringify(scrollMem)); } catch (e) {}
+        }, 120);
+    }
+    var backNav = false;
+    window.addEventListener('popstate', function () { backNav = true; });
+    /* the sticky header is as tall as its content: anchored jumps must clear it */
+    function syncScrollPadding() {
+        var h = document.querySelector('header.topbar');
+        if (!h) return;
+        var pad = Math.round(h.getBoundingClientRect().height) + 10;
+        if (document.documentElement.style.scrollPaddingTop !== pad + 'px') document.documentElement.style.scrollPaddingTop = pad + 'px';
+    }
     /* One jump to the top, once, when the route changes. Nothing scrolls after that. */
     function jumpToTop() {
         var de = document.documentElement;
@@ -3283,12 +3309,20 @@
             pendingScroll = null;
             if (target) { target.scrollIntoView({ block: 'start' }); return; }
         }
-        if (!routeChanged && window.scrollY !== keepY) restoreScroll(keepY);
+        syncScrollPadding();
+        if (routeChanged) {
+            if (backNav) {
+                var back = scrollMem[path] || 0;
+                if (back) restoreScroll(back);
+            }
+            backNav = false;
+        } else if (window.scrollY !== keepY) restoreScroll(keepY);
         paintBanner();
         if (window.LB) {
             if (path === '/leaderboard') { if (LB.opened) LB.opened(); LB.refresh(); }
             LB.sync();
         }
+        mountGoogle();
         if (window.SYNC && SYNC.pending && SYNC.pending() && app) {
             app.insertAdjacentHTML('afterbegin', syncPromptBlock());
         }
@@ -3333,6 +3367,16 @@
         save(); flushSave();
     })();
     render();
+    (function afterReload() {
+        try {
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (nav && nav.type === 'reload') {
+                var y = scrollMem[currentPath()] || 0;
+                if (y) setTimeout(function () { restoreScroll(y); }, 60);
+            }
+        } catch (e) {}
+    })();
+    window.addEventListener('scroll', rememberScroll, { passive: true });
     updateClock();
     updatePauseBtn();
     setInterval(tickTime, 15000);

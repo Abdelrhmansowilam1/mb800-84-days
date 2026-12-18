@@ -202,6 +202,7 @@
         track: function () { return state.track; },
         applyRemote: function (name, track, id) {
             if (state.left) name = '';
+            var oldId = state.id;
             var changed = false;
             if (id && id !== state.id) { state.id = id; changed = true; }
             if (name && name !== state.name) { state.name = name; changed = true; }
@@ -209,7 +210,16 @@
             if (!changed) return Promise.resolve();
             state.asked = !!state.name;
             save(); state.last = '';
-            return push().then(fetchRows);
+            var p = push().then(fetchRows);
+            /* The row from the other device wins. The row this browser published under
+               its own id is now a duplicate, so it goes: one name, one row, every device. */
+            if (oldId && oldId !== state.id && state.name) {
+                fetch('/api/leaderboard', {
+                    method: 'DELETE', headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify({ id: oldId })
+                }).catch(function () {});
+            }
+            return p;
         },
         hasName: function () { return !!state.name; },
         asked: function () { return state.asked; },
@@ -275,7 +285,7 @@
     function rankTag(r) {
         var k = (window.MBRANK && window.MBRANK.ofRow) ? window.MBRANK.ofRow(r) : null;
         if (!k) return '';
-        return '<span class="lbrank' + (k.cooled ? ' cooled' : '') + '" dir="rtl">' + escapeHtml(k.name) + (k.cooled ? ' \u00b7 \u0646\u0627\u0632\u0644' : '') + '</span>';
+        return '<span class="lbrank' + (k.cooled ? ' cooled' : '') + '">' + escapeHtml(k.name) + (k.cooled ? ' \u00b7 cooling' : '') + '</span>';
     }
     function escapeHtml(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

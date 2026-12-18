@@ -77,12 +77,15 @@
     }
     var gClientId = '';
     function googleRender() {
-        var box = document.getElementById('gbtn');
-        if (!box || !window.google || !google.accounts || !google.accounts.id || !gClientId) return;
-        box.innerHTML = '';
-        try {
-            google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', locale: 'en', width: 260 });
-        } catch (e) {}
+        var boxes = document.querySelectorAll('[data-gbtn]');
+        if (!boxes.length || !window.google || !google.accounts || !google.accounts.id || !gClientId) return;
+        for (var i = 0; i < boxes.length; i++) {
+            var box = boxes[i];
+            box.innerHTML = '';
+            try {
+                google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', locale: 'en', width: 260 });
+            } catch (e) {}
+        }
     }
     function googleInit(clientId) {
         if (clientId) gClientId = clientId;
@@ -196,6 +199,8 @@
         timer = setTimeout(function () { push(true); }, 2500);
     }
     window.SYNC = {
+        signedIn: function () { return !!(st.gEmail && googleUsable()); },
+        email: function () { return st.gEmail || ''; },
         boot: function (g, a, r) {
             load(); getState = g; applyState = a; rerender = r;
             var k = linkCode();
@@ -260,7 +265,7 @@
             h += '<div class="syncgoogle">' +
                 (st.gEmail && googleUsable()
                     ? '<p class="small"><strong>Signed in with Google as ' + esc(st.gEmail) + '.</strong> Your progress is saved to that account, so any device you sign in on has it.</p>'
-                    : '<h3>Or keep it with your Google account</h3><p class="small">Sign in once, and every device that signs in with the same account has your progress, your name and your board row.</p><div id="gbtn"></div>') +
+                    : '<h3>Or keep it with your Google account</h3><p class="small">Sign in once, and every device that signs in with the same account has your progress, your name and your board row.</p><div data-gbtn></div>') +
                 '</div>';
             if (st.error) h += '<p class="small syncerr">' + esc(friendly(st.error)) + '</p>';
             h += '</div>';

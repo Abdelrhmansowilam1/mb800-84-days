@@ -1541,3 +1541,9 @@ button, .btn{ border-radius:10px; }
 .titleitem { display: inline-flex; flex-direction: column; gap: 2px; }
 .rc-note { display: block; font-size: 10.5px; line-height: 1.35; color: var(--ink-3); margin: -4px 0 8px; }
 .boardnote { margin-top: 6px; }
+
+/* the board says, in one line, how the row follows the account */
+.boardsync { margin: 4px 0 10px; }
+.boardsync p { margin: 0 0 8px; }
+.boardsync.ok { color: #2c6b57; }
+html { scroll-padding-top: 130px; }
