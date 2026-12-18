@@ -1654,3 +1654,28 @@ html { scroll-padding-top: 130px; }
   .homecard, .examcard { padding: 18px 16px; margin-bottom: 16px; }
 }
 .watchseen input:focus-visible { outline: 2px solid #1f6f43; outline-offset: 2px; }
+
+
+/* Keyboard focus must be visible on every control, not only the watched tick. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #008089;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  a:focus-visible, button:focus-visible { transition: none; }
+}
+
+/* Print: the day, the question and the links. No chrome. */
+@media print {
+  .topbar, .navpanel, #lbbanner, .foot, .pbar, .pausebtn, .examprompt,
+  .labs, .celebrate, .copylink, .tocrail, .railcard { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11.5pt; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
+  .card, .panel, .note, .box { border: 1px solid #bbb !important; box-shadow: none !important; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .ar, .car, .mar { color: #000 !important; }
+}

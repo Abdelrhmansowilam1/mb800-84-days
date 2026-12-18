@@ -2414,6 +2414,7 @@
         return '<h1>Coverage</h1>' +
             '<p class="meta accent">Every published objective, read from Microsoft\'s live study guides on 17 December 2026</p>' +
             '<p>This page is the audit, not the plan. Each objective Microsoft publishes is listed under the day that teaches it, and anything with no day is named as a gap instead of being quietly left out.</p>' +
+            '<p class="small"><a href="coverage.html">Open the full skill-by-skill table</a> \u2014 every published skill with its exam weight and the days that teach it, on one page you can print or read on a phone.</p>' +
             covExam('mb800', 'MB-800 \u00b7 the 84 days', function (d) { return '#/day/' + d; }, v800) +
             covExam('mb820', 'MB-820 \u00b7 the 49 days', function (d) { return '#/mb820/' + d; }, v820) +
             '<section class="block"><h2>What is not in either table</h2>' +
@@ -3431,6 +3432,15 @@
         return h;
     }
 
+    /* Screen readers read Arabic with an English voice unless the block says so. */
+    function markArabic() {
+        var nodes = document.querySelectorAll('#app .ar, #app .car, #app .mar, #app .badge-ar, #app .watchar, #app .cool-ar');
+        for (var i = 0; i < nodes.length; i++) {
+            if (!nodes[i].getAttribute('lang')) nodes[i].setAttribute('lang', 'ar');
+            if (!nodes[i].getAttribute('dir')) nodes[i].setAttribute('dir', 'rtl');
+        }
+    }
+
     function render() {
         var path = currentPath();
         var routeChanged = (path !== lastRenderedPath);
@@ -3464,6 +3474,7 @@
         else if (path === '/map') app.innerHTML = viewMap();
         else if (window.STUDY && STUDY.has(path)) app.innerHTML = STUDY.view(path);
         else app.innerHTML = '<h1>Not found</h1><p><a href="#/">Start here</a></p>';
+        markArabic();
         renderNamePrompt(path);
         renderExamPrompt(path);
         if (routeChanged && app) { app.className = 'wrap route-in'; setTimeout(function () { if (app) app.className = 'wrap'; }, 260); }

@@ -1,12 +1,12 @@
 /* Offline shell. The site is static, so the shell is cached once and every
    page keeps working without a connection. Pages are network-first: a new
    deploy lands on the next load, and the cache only answers when offline. */
-var CACHE = 'mb800-v2';
+var CACHE = 'mb800-v3';
 var SHELL = [
     './', 'index.html', 'styles.css', 'study.js', 'app.js', 'sync.js', 'leaderboard.js',
     'data.js', 'content.js', 'covdata.js', 'labs.js', 'mb820.js', 'mb820ext.js', 'quiz.js',
     'external.js', 'mock800ext.js', 'mock820.js', 'why800.js', 'why800b.js', 'why820ext.js', 'whymore.js',
-    'logo.svg', 'logo-dark.svg', 'favicon.svg', 'icon-16.png', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'og.png', 'manifest.webmanifest', 'privacy.html', 'terms.html'
+    'logo.svg', 'logo-dark.svg', 'favicon.svg', 'icon-16.png', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'apple-touch-icon.png', 'og.png', 'manifest.webmanifest', 'privacy.html', 'terms.html', 'coverage.html', '404.html'
 ];
 self.addEventListener('install', function (e) {
     e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL).catch(function () {}); }).then(function () { return self.skipWaiting(); }));
