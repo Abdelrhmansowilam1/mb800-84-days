@@ -26922,6 +26922,28 @@ var DAYCONTENT = {
       "Code already published once",
       "You changed nothing but a breakpoint position; if you changed code, breakpoints may map to the wrong lines"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Launch (F5)",
+      "التطبيق منشور من مشروعك، وجلسة بتبدأها في المتصفح",
+      "إنت بتكتب الكود وتقدر تعيد المشكلة بنفسك"
+     ],
+     [
+      "Attach",
+      "جلسة شغالة، وconfiguration بـrequest على attach",
+      "web service أو job queue أو إجراء مستخدم تاني بيبدأ الكود، ومش قادر تشغّله من متصفحك"
+     ],
+     [
+      "Snapshot",
+      "الـpermission set D365 Snapshot Debug للمستخدم، وsymbols مطابقة، وsnappoint",
+      "المشكلة في بيئة إنتاج سحابية، أو المستخدم مش قادر يستنى، أو بتحصل مرة في الأسبوع الساعة 3 الفجر"
+     ],
+     [
+      "Debug من غير نشر (Ctrl+Shift+F5)",
+      "كود منشور مرة خلاص",
+      "ماغيّرتش حاجة غير مكان breakpoint؛ ولو غيّرت كود، الـbreakpoints ينفع تتطبق على سطور غلط"
+     ]
     ]
    },
    {
@@ -26994,6 +27016,28 @@ var DAYCONTENT = {
       "longRunningSqlStatementsThreshold",
       "500 ms by default",
       "Sets what counts as a long-running statement, so a query that is slow for the customer is flagged while you are on the line"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "breakOnError",
+      "All وNone وExcludeTry",
+      "All بيقف على كل خطأ بما فيهم اللي try function اتعمل عشان يبلعه؛ وExcludeTry هو الإعداد اللي بيخليك تنقّح لوب إعادة محاولة"
+     ],
+     [
+      "breakOnRecordWrite",
+      "All وNone وExcludeTemporary",
+      "All بيقف قبل كل Insert وModify وModifyAll وRename وDelete وDeleteAll؛ وعلى روتين ترحيل ده مش ينفع، وExcludeTemporary بيتجاهل الكتابة على السجلات المؤقتة"
+     ],
+     [
+      "enableSqlInformationDebugger",
+      "true (افتراضي) وfalse",
+      "بيشغّل ويقفل عقدة إحصاءات قاعدة البيانات؛ وقفلها بيخلّي الـstepping أسرع ويخفي الأرقام اللي جيت عشانها"
+     ],
+     [
+      "longRunningSqlStatementsThreshold",
+      "500 مللي ثانية افتراضيًا",
+      "بيحدد إيه اللي بيتحسب statement طويل، فالاستعلام البطيء عند العميل بيتعلّم وإنت على الخط"
      ]
     ]
    },
@@ -27101,6 +27145,38 @@ var DAYCONTENT = {
       "Start, list, finish a snapshot session",
       "A production problem you cannot sit in front of"
      ]
+    ],
+    "rowsAr": [
+     [
+      "F5",
+      "انشر وابدأ التنقيح",
+      "كل مرة تغيّر كود وعايز تقف جواه"
+     ],
+     [
+      "Ctrl+F5",
+      "انشر من غير تنقيح",
+      "محتاج التطبيق على البيئة بس، مش جلسة"
+     ],
+     [
+      "Ctrl+Shift+F5",
+      "نقّح من غير نشر",
+      "بس لما الكود ماغيرش من آخر نشر"
+     ],
+     [
+      "Shift+F5",
+      "وقّف التنقيح",
+      "قبل ما تختبر نفس المسار من غير debugger"
+     ],
+     [
+      "F10 / F11 / Shift+F11",
+      "تخطّي، ادخل، اخرج",
+      "تتبع نداء جوه إجراء بتاعك، والخروج من كود مايكروسوفت"
+     ],
+     [
+      "F7 / Shift+F7 / Alt+F7",
+      "ابدأ، اسرد، خلّص جلسة snapshot",
+      "مشكلة إنتاج مش قادر تقعد قدامها"
+     ]
     ]
    }
   ],
@@ -27190,6 +27266,38 @@ var DAYCONTENT = {
       "Nothing ships to a customer without one, even in week one",
       "A change the customer cannot see in writing is a change they will not believe happened"
      ]
+    ],
+    "rowsAr": [
+     [
+      "جدول 50100 NorthwindSetup",
+      "بيشيل حدود الولاء عشان الكونسلتنت يغيّر السلوك من غير مطوّر",
+      "كل حد بيبقى ثابت في الكود، وكل تغيير يبقى إصدار"
+     ],
+     [
+      "table extension 50110 على Item",
+      "بيخزّن فئة الولاء لكل صنف، وبيرفض فئة برّه 0 لـ3",
+      "الفئة ملهاش مكان تعيش فيه، والتحقق بيختفي معاها"
+     ],
+     [
+      "صفحة 50101 NorthwindSetupCard",
+      "الشاشة الوحيدة اللي المستخدم عنده لسجل الإعداد",
+      "السجل موجود ومش ينفع المستخدم يعدّله؛ مطوّر بس هو اللي يغيّر حد"
+     ],
+     [
+      "page extension 50111 على Item Card",
+      "بتحط الفئة حيث المستخدم اللي بيشتغل على صنف هيشوفها",
+      "الحقل متخزن ومش ظاهر، وده بيتقرا كأن «الميزة ماتعملتش»"
+     ],
+     [
+      "app.json وlaunch.json",
+      "الهوية وعقد الترجمة والبيئة اللي بتنشر عليها",
+      "مفيش حاجة بتتبني، أو كل حاجة بتتبني لـtenant غلط"
+     ],
+     [
+      "release note الأسبوع الأول",
+      "مفيش حاجة بتتشحن لعميل من غيرها، حتى في الأسبوع الأول",
+      "تغيير العميل مش شايفه مكتوب هو تغيير مش هيصدق إنه حصل"
+     ]
     ]
    },
    {
@@ -27260,6 +27368,38 @@ var DAYCONTENT = {
       "Codeunit",
       "OnRun, and the install and upgrade triggers",
       "Is this the entry point, and is it safe to run twice?"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Table",
+      "OnInsert وOnModify وOnDelete وOnRename وOnValidate (على الحقول)",
+      "ده لازم يحصل على كل كتابة، ولا بس لما المستخدم يكتب قيمة؟"
+     ],
+     [
+      "Table extension",
+      "نفس الـtriggers، لحقولك ومفاتيحك",
+      "أنا بتفاعل مع حدث أساسي، ولا بغطي على سلوك التطبيق الأساسي بيعتمد عليه؟"
+     ],
+     [
+      "Page",
+      "OnOpenPage وOnAfterGetRecord وOnQueryClosePage",
+      "ده منطق عرض، ولا منطق بيزنس مختبي في صفحة؟"
+     ],
+     [
+      "Page extension",
+      "نفسهم، زائد triggers على الكونترولات والإجراءات اللي تضيفها",
+      "ده مكانه في الصفحة أصلاً، ولا في codeunit الصفحة بتناديه؟"
+     ],
+     [
+      "Report",
+      "OnInitReport وOnPreReport وOnPostReport وtriggers عناصر البيانات",
+      "ده تقرير، ولا شغل معالجة المفروض يكون تقرير من غير layout؟"
+     ],
+     [
+      "Codeunit",
+      "OnRun، وtriggers التركيب والترقية",
+      "ده نقطة الدخول، وأمن يشتغل مرتين؟"
      ]
     ]
    },
@@ -27373,6 +27513,33 @@ var DAYCONTENT = {
       "A source control history",
       "Why each change happened",
       "A codebase with no reasons, which is the definition of legacy"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "app.json",
+      "الهوية والـidRanges والإصدارات والميزات والـdependencies",
+      "تطبيق محدش يعرف يحدده ولا يرقّيه"
+     ],
+     [
+      "launch.json",
+      "البيئة اللي بتنشر عليها وكائن البداية",
+      "النشر في أنهي tenant آخر مطوّر استخدمه"
+     ],
+     [
+      "README.md",
+      "التطبيق بيعمل إيه وإزاي تشغّله",
+      "مطوّر جديد بيصرف يوم يعيد بناء اللي إنت عارفه"
+     ],
+     [
+      "notes/ أو docs/",
+      "الحصر والقرارات وrelease notes",
+      "كل إجابة عايشة في ذاكرة شخص واحد، والشخص في أجازة"
+     ],
+     [
+      "تاريخ source control",
+      "ليه كل تغيير حصل",
+      "كودبيس من غير أسباب، وده تعريف الكود القديم"
      ]
     ]
    }
@@ -30357,6 +30524,73 @@ var DAYCONTENT = {
       "Label",
       "A translatable string constant",
       "A hard-coded message is a message your Arabic customer will read in English"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Text",
+      "أي حروف، لحد الطول اللي تعلنه",
+      "بيحفظ المسافات في الأول والآخر، وبيقارن من غير حساسية لحالة الحروف في الفلاتر، وده مش اللي مفتاح عايزه"
+     ],
+     [
+      "Code",
+      "نص بيتحول لحروف كبيرة وتتشال مسافاته، بحد أقصى 2048 حرف، ومش ينفع يكون null",
+      "قيمتين شكلهم مختلف للمستخدم هما نفس المفتاح، والمستخدم كتب كود بحروف صغيرة بيرجعله كبير"
+     ],
+     [
+      "Integer",
+      "رقم صحيح",
+      "overflow صامت في إجمالي؛ استخدم Decimal للفلوس، وعمرك ما تستخدم Integer"
+     ],
+     [
+      "BigInteger",
+      "رقم صحيح أبعد بكتير من Integer، من حوالي سالب 9.2 كوينتيليون لموجب 9.2 كوينتيليون",
+      "تحويل حقل Integer لـBigInteger مسموح وقت الترقية من Business Central 2026 release wave 2 (runtime 18.0)، ومش حقل تضيفه بسهولة"
+     ],
+     [
+      "Decimal",
+      "أرقام عشرية من -999,999,999,999,999.99 لـ+999,999,999,999,999.99",
+      "النطاق الآمن هو ده، مش نطاق الحساب الـ28 رقم؛ وإسناد قيمة محسوبة أكبر لحقل أو تنسيقها لنص بيفشل"
+     ],
+     [
+      "Boolean",
+      "صح أو غلط",
+      "Boolean افتراضيًا false قرار إنت ماخدتهوش؛ حط InitValue على الحقل واعنيه"
+     ],
+     [
+      "Date",
+      "تاريخ من 1 يناير 1753 لـ31 ديسمبر 9999",
+      "التاريخ غير المحدد 0D، والمقارنة مع 0D هي «ليه السجل ده بيتخطى» الكلاسيكية"
+     ],
+     [
+      "DateTime",
+      "تاريخ ووقت؛ وغير المحدد 0DT",
+      "تخزّن UTC وتعرض التوقيت المحلي شغلك إنت، مش شغل المنصة"
+     ],
+     [
+      "Option",
+      "ليستة قيم ثابتة معلنة inline",
+      "Option بتوسّعه بعدين بيغيّر معنى الأرقام المخزنة لو حشرت في النص"
+     ],
+     [
+      "Enum",
+      "ليستة مسمّاة، يقدر تطبيق تاني يوسّعها",
+      "الاختيار الصح لأي حاجة تطبيق تاني ممكن يحتاج يوسّعها، وعشان كده يوم 24 بيستخدمه"
+     ],
+     [
+      "Record",
+      "سطر في جدول معيّن",
+      "متغير Record من غير Get أو Find شايل قيم افتراضية، مش السجل اللي قصدته"
+     ],
+     [
+      "RecordRef",
+      "سطر في جدول بيتحدد وقت التشغيل",
+      "مفيش أسماء حقول وقت الترجمة، فغلطة كتابة بتتحول لخطأ وقت تشغيل"
+     ],
+     [
+      "Label",
+      "ثابت نصي قابل للترجمة",
+      "رسالة متكتبة في الكود رسالة عميلك العربي هيقراها بالإنجليزي"
      ]
     ]
    },
