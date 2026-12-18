@@ -4349,13 +4349,40 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Allocation splits one line; deferral moves it in time",
-    "en": "Two different problems that people solve with the same word. Allocation distributes an amount across several G/L accounts, through a fixed or variable distribution: it splits a general journal line into the lines defined on the Allocation Account page. Deferral recognises revenue or expense in a later period than the transaction posted in, using a schedule built from a deferral template. Northwind's rent split across warehouse, assembly and office is allocation. A 12-month insurance premium paid in January is deferral. The two work together, and allocation accounts also work with deferrals.",
-    "ar": "مشكلتين مختلفتين والناس بتحلهم بنفس الكلمة. الـallocation بتوزّع مبلغ على أكتر من حساب، بتوزيع ثابت أو متغير: بتقسّم سطر يومية لسطور معرّفة في صفحة Allocation Account. والـdeferral بيعترف بالإيراد أو المصروف في فترة لاحقة للفترة اللي اتـرحّل فيها، بجدول مبني من deferral template. تقسيم إيجار نورث ويند على المخزن والتجميع والمكتب ده allocation. وبوليصة تأمين 12 شهر مدفوعة في يناير دي deferral. والاتنين بيشتغلوا مع بعض، وحسابات التوزيع بتشتغل مع الـdeferrals كمان."
+    "en": "Two different problems that people solve with the same word. Allocation distributes an amount across several G/L accounts, through a fixed or variable distribution: it splits a general journal line into the lines defined on the Allocation Account page. Deferral recognises revenue or expense in a later period than the transaction posted in, using a schedule built from a deferral template. Northwind's rent split across warehouse, assembly and office is allocation. A 12-month insurance premium paid in January is deferral. The two work together, and allocation accounts also work with deferrals. The sentence to keep: allocation splits a line across accounts, deferral moves a line across time, and no page in the product does both.",
+    "ar": "مشكلتين مختلفتين والناس بتحلهم بنفس الكلمة. الـallocation بتوزّع مبلغ على أكتر من حساب، بتوزيع ثابت أو متغير: بتقسّم سطر يومية لسطور معرّفة في صفحة Allocation Account. والـdeferral بيعترف بالإيراد أو المصروف في فترة لاحقة للفترة اللي اتـرحّل فيها، بجدول مبني من deferral template. تقسيم إيجار نورث ويند على المخزن والتجميع والمكتب ده allocation. وبوليصة تأمين 12 شهر مدفوعة في يناير دي deferral. والاتنين بيشتغلوا مع بعض، وحسابات التوزيع بتشتغل مع الـdeferrals كمان. والجملة اللي تفتكرها: الـallocation بتقسّم السطر على حسابات، والـdeferral بتنقل السطر عبر الوقت، ومفيش صفحة في المنتج بتعمل الاتنين."
+   },
+   {
+    "h": "Which one the client actually needs, in one question",
+    "en": "Ask what problem the line is causing. If the answer is 'one invoice covers three departments and we want each to carry its share', it is allocation: one amount, several accounts, same period. If the answer is 'we were paid in January for a service we deliver until June', it is deferral: one amount, one account, spread over periods. The two are often requested together by the same client, and implementing the wrong one produces a working feature that answers nobody's question. How you set up an allocation, in order: decide fixed or variable, create the Allocation Account with the source account type, add one destination line per account with its share or percent, then post a journal line against it and read the resulting entries. How you set up a deferral: pick the deferral template, choose the calculation method and the number of periods, then post the invoice and check that the schedule lines carry the dates you expected. Example with numbers: rent of 12,000 a month split 40/35/25 across three departments is a fixed allocation producing three G/L lines; an annual support contract of 60,000 invoiced in January is a deferral over 12 months producing 5,000 of revenue a month, and the two never need the same setup.",
+    "ar": "اسأل المشكلة اللي السطر بيعملها إيه. لو الإجابة «فاتورة واحدة بتغطي تلات إدارات وعايزين كل واحدة تشيل نصيبها»، دي allocation: مبلغ واحد وحسابات كتير ونفس الفترة. ولو الإجابة «اتدفعنا في يناير على خدمة بنقدمها لحد يونيو»، دي deferral: مبلغ واحد وحساب واحد موزّع على فترات. والاتنين العميل نفسه بيطلبهم مع بعض، وتنفيذ الغلط بيديك فيتشر شغال مش بيجاوب على سؤال حد. وإزاي تظبط allocation بالترتيب: قرر fixed ولا variable، واعمل Allocation Account بنوع الحساب المصدر، وضيف سطر لكل حساب هدف بنصيبه أو نسبته، وبعدها رحّل سطر يومية عليه واقرا القيود الناتجة. وإزاي تظبط deferral: اختار الـtemplate، واختار طريقة الحساب وعدد الفترات، وبعدها رحّل الفاتورة واتأكد إن سطور الجدول شايلة التواريخ اللي توقعتها. مثال بالأرقام: إيجار 12,000 في الشهر مقسوم 40/35/25 على تلات إدارات هو allocation ثابت بيطلّع تلات سطور أستاذ؛ وعقد دعم سنوي بـ60,000 مفوتر في يناير هو deferral على 12 شهر بيطلّع 5,000 إيراد في الشهر، والاتنين عمرهم ما يحتاجوا نفس الإعداد.",
+    "rowsAr": [
+     [
+      "Fixed",
+      "إنت بتحدد التقسيم في صفحة Allocation Account؛ ومش بيتغير غير لما تغيّر الإعداد.",
+      "تقسيم متكرر لفترة طويلة: إيجار، عقد خدمة مشترك، أتعاب إدارة ثابتة."
+     ],
+     [
+      "Variable",
+      "النسب بتتحسب من مصادر بتتغير مع الوقت، بالأبعاد والحسابات الإحصائية.",
+      "تكاليف الموظفين مقسومة على عدد الأفراد لكل إدارة، والإيجار مقسوم على مساحة الإنتاج لكل خط."
+     ],
+     [
+      "Fixed بنسبة أو percent",
+      "خانات Share وPercent على سطور الهدف بتقرر كل حساب بياخد قد إيه.",
+      "تلات حسابات بنسب 40 و35 و25 في المية."
+     ],
+     [
+      "نتيجة التقسيم",
+      "سطر يومية واحد بيتحول لكذا سطر أستاذ، ستة أو أكتر لو فيه ضريبة.",
+      "تقدر تعكس سطر مخصص لوحده بدل ما تعكس التخصيص كله، وده سبب إن السطور الزيادة تستاهل."
+     ]
+    ]
    },
    {
     "kind": "table",
     "h": "Fixed versus variable allocation",
-    "en": "Pick by asking whether the split changes without anybody editing a setup page.",
+    "en": "Pick by asking whether the split changes without anybody editing a setup page. The order of the lines matters only for reading, not for posting: the share and percent decide the amounts.",
     "cols": [
      "Method",
      "How the split is decided",
@@ -4382,12 +4409,13 @@ var DAYCONTENT = {
       "One journal line becomes several G/L lines, six or more if VAT applies.",
       "You can reverse an individual allocated line instead of the whole allocation, which is the reason the extra lines are worth it."
      ]
-    ]
+    ],
+    "ar": "undefined ترتيب السطور بيفرق في القراية مش في الترحيل: النسبة والحصة هما اللي بيقرروا المبالغ."
    },
    {
     "kind": "steps",
     "h": "Set up a fixed allocation account",
-    "en": "The fields are few, and every one of them changes where money lands.",
+    "en": "The fields are few, and every one of them changes where money lands. And write the number of periods on the template, because the invoice does not ask again.",
     "items": [
      {
       "en": "Search for Allocation Account (Alt+Q), then New. Fill No. and Name so the accountant recognises it on a report.",
@@ -4413,12 +4441,13 @@ var DAYCONTENT = {
       "en": "Post one test journal line and count the resulting G/L entries. If you expected three and got six, that is VAT doing its job, not a bug.",
       "ar": "رحّل سطر يومية تجريبي وعدّ قيود الـG/L الناتجة. لو كنت متوقع تلاتة وطلعوا ستة، دي الضريبة بتعمل شغلها مش عيب."
      }
-    ]
+    ],
+    "ar": "undefined واكتب عدد الفترات على الـtemplate، لأن الفاتورة مش هتسأل تاني."
    },
    {
     "kind": "steps",
     "h": "Set up a deferral template",
-    "en": "Deferral needs two G/L accounts first, then a template, then a document that uses it.",
+    "en": "Five mistakes, and what each one costs in a close that never ties:",
     "items": [
      {
       "en": "Create the balance sheet accounts: one for deferred revenue, one for deferred expense, both with Type set to Balance Sheet, named so nobody confuses them with income. Unearned Income and Unpaid Expenses are the documented examples.",
@@ -4444,7 +4473,8 @@ var DAYCONTENT = {
       "en": "Read the deferral schedule after posting, before you tell the client it is done. A schedule that starts in the wrong period is a report that lies for a year.",
       "ar": "اقرا جدول الـdeferral بعد الترحيل قبل ما تقول للعميل خلص. جدول بيبدأ في الفترة الغلط = تقرير بيكذب سنة."
      }
-    ]
+    ],
+    "ar": "خمس أخطاء، وكل واحدة بتكلف إيه في قفل مش بيتطابق:"
    },
    {
     "kind": "list",
@@ -4470,13 +4500,15 @@ var DAYCONTENT = {
       "en": "Not telling the accountant which balance sheet accounts carry the deferrals. Cost: the deferred balance is treated as free money in the cash forecast.",
       "ar": "ماتقولش للمحاسب أنهي حسابات ميزانية شايلة الـdeferrals. التكلفة: الرصيد المؤجل يتعامل كفلوس زيادة في توقعات الكاش."
      }
-    ]
+    ],
+    "en": "undefined Northwind defers support contracts over 12 months and allocates rent across three departments, and the two live on different pages.",
+    "ar": "undefined نورث ويند بتؤجل عقود الدعم على 12 شهر وبتوزّع الإيجار على تلات إدارات، والاتنين عايشين في صفحات مختلفة."
    },
    {
     "kind": "text",
     "h": "The same job in a real project (Northwind)",
-    "en": "Northwind pays EGP 60,000 rent a month for a building that holds the warehouse, the assembly line and the office, and the split is 50, 30, 20. One allocation account, three destination lines, dimensions on each line so the analysis works, and the monthly journal entry becomes six G/L lines once VAT is included. The prepaid insurance is EGP 24,000 for 12 months, so it gets a deferral template on Straight-Line with 12 periods, and the balance sits in Unpaid Expenses until each month releases 2,000. The proof at the end of the session is two numbers: the rent split adds to 60,000 and the deferral schedule adds to 24,000. If either does not add up, the setup is wrong, not the posting.",
-    "ar": "نورث ويند بتدفع 60,000 جنيه إيجار شهري لمبنى فيه المخزن وخط التجميع والمكتب، والتقسيم 50 و30 و20. حساب توزيع واحد، وتلات سطور وجهة، وdimensions على كل سطر عشان التحليل يشتغل، وسطر اليومية الشهري يبقى ستة سطور G/L بعد الضريبة. والتأمين المدفوع مقدماً 24,000 جنيه لـ12 شهر، فبياخد deferral template بـStraight-Line على 12 فترة، والرصيد يقعد في Unpaid Expenses لحد ما كل شهر يفرج 2,000. الإثبات آخر الجلسة رقمين: تقسيم الإيجار يجمع 60,000 وجدول التأمين يجمع 24,000. لو أي واحد مش جامع، الإعداد غلط مش الترحيل."
+    "en": "Northwind pays EGP 60,000 rent a month for a building that holds the warehouse, the assembly line and the office, and the split is 50, 30, 20. One allocation account, three destination lines, dimensions on each line so the analysis works, and the monthly journal entry becomes six G/L lines once VAT is included. The prepaid insurance is EGP 24,000 for 12 months, so it gets a deferral template on Straight-Line with 12 periods, and the balance sits in Unpaid Expenses until each month releases 2,000. The proof at the end of the session is two numbers: the rent split adds to 60,000 and the deferral schedule adds to 24,000. If either does not add up, the setup is wrong, not the posting. The two pages are different, and the request usually names only one of them.",
+    "ar": "نورث ويند بتدفع 60,000 جنيه إيجار شهري لمبنى فيه المخزن وخط التجميع والمكتب، والتقسيم 50 و30 و20. حساب توزيع واحد، وتلات سطور وجهة، وdimensions على كل سطر عشان التحليل يشتغل، وسطر اليومية الشهري يبقى ستة سطور G/L بعد الضريبة. والتأمين المدفوع مقدماً 24,000 جنيه لـ12 شهر، فبياخد deferral template بـStraight-Line على 12 فترة، والرصيد يقعد في Unpaid Expenses لحد ما كل شهر يفرج 2,000. الإثبات آخر الجلسة رقمين: تقسيم الإيجار يجمع 60,000 وجدول التأمين يجمع 24,000. لو أي واحد مش جامع، الإعداد غلط مش الترحيل.الصفحتين مختلفتين، والطلب غالبًا بيسمّي واحدة منهم بس."
    }
   ],
   "exercises": [
@@ -4518,13 +4550,45 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Posting groups are the mapping layer, and there are three umbrellas",
-    "en": "Posting groups map entities to general ledger accounts: customers, vendors, items, resources, sales and purchase documents. The transaction values go to the accounts specified in the posting group for that entity, and the only requirement is that you have a chart of accounts. Microsoft groups them under three umbrellas. General defines who you sell to and buy from and what you sell and buy, and combines the two to pick accounts. Specific handles the subledgers, sales and purchase documents, so customer ledger entries produce the matching general ledger entries. Tax defines the percentages and calculation types that apply to who you sell to and what you sell.",
-    "ar": "الـposting groups هي طبقة الـmapping بين الكيانات وحسابات الـgeneral ledger: عملاء، موردين، أصناف، موارد، مستندات بيع وشراء. قيم العملية بتروح للحسابات المحددة في مجموعة الترحيل بتاعة الكيان ده، والشرط الوحيد إن عندك دليل حسابات. مايكروسوفت بتقسّمها تحت تلات مظلات. الـGeneral بتحدد مين بتبيع له وبتبيع إيه، وبتجمع الاتنين تختار الحسابات. والـSpecific بتتعامل مع الدفاتر الفرعية ومستندات البيع والشراء، فقيود دفتر العملاء بتطلّع قيود الـgeneral ledger المطابقة. والـTax بتحدد النسب وأنواع الحساب اللي تنطبق على مين بتبيع له وبتبيع إيه."
+    "en": "Posting groups map entities to general ledger accounts: customers, vendors, items, resources, sales and purchase documents. The transaction values go to the accounts specified in the posting group for that entity, and the only requirement is that you have a chart of accounts. Microsoft groups them under three umbrellas. General defines who you sell to and buy from and what you sell and buy, and combines the two to pick accounts. Specific handles the subledgers, sales and purchase documents, so customer ledger entries produce the matching general ledger entries. Tax defines the percentages and calculation types that apply to who you sell to and what you sell. The point of the three umbrellas is that each answers a different question, and a project that collapses them into one set of groups answers none of them properly. Every group you create is a question the setup page will ask you again for each combination.",
+    "ar": "الـposting groups هي طبقة الـmapping بين الكيانات وحسابات الـgeneral ledger: عملاء، موردين، أصناف، موارد، مستندات بيع وشراء. قيم العملية بتروح للحسابات المحددة في مجموعة الترحيل بتاعة الكيان ده، والشرط الوحيد إن عندك دليل حسابات. مايكروسوفت بتقسّمها تحت تلات مظلات. الـGeneral بتحدد مين بتبيع له وبتبيع إيه، وبتجمع الاتنين تختار الحسابات. والـSpecific بتتعامل مع الدفاتر الفرعية ومستندات البيع والشراء، فقيود دفتر العملاء بتطلّع قيود الـgeneral ledger المطابقة. والـTax بتحدد النسب وأنواع الحساب اللي تنطبق على مين بتبيع له وبتبيع إيه.المقصود بالتلات مظلات إن كل واحدة بتجاوب على سؤال مختلف، والمشروع اللي بيلخّطهم في مجموعة واحدة مش بيجاوب على ولا واحد صح.كل مجموعة بتعملها هي سؤال صفحة الإعداد هتسألهولك تاني لكل تركيبة."
+   },
+   {
+    "h": "How many groups, decided by one report",
+    "en": "The number of posting groups is not a matter of taste: it is decided by the reports the client will ask for. If the sales report must split by channel, the business posting group has to be the channel. If it must split by product line, the product posting group has to be the product line. Each additional group multiplies the rows in General Posting Setup, and each row is a decision someone has to make and maintain, so a group that no report reads is a permanent maintenance cost for nothing. The test: write the two reports the finance team runs most often, and name the group each one filters on. Then build only those groups, plus one for the case the auditor asks about. Example with numbers: 4 business groups and 3 product groups give 12 rows in General Posting Setup; a client who wanted 9 and 6 would have had 54 rows, and the extra 42 exist only to satisfy a report nobody has asked for.",
+    "ar": "عدد مجموعات الترحيل مش مسألة ذوق: بتقرره التقارير اللي العميل هيطلبها. لو تقرير المبيعات لازم يتقسم بالقناة، فمجموعة ترحيل الأعمال لازم تكون القناة. ولو لازم يتقسم بخط المنتج، فمجموعة ترحيل المنتج لازم تكون خط المنتج. وكل مجموعة زيادة بتضرب سطور General Posting Setup، وكل سطر قرار حد لازم ياخده ويصونه، فالمجموعة اللي مفيش تقرير بيقراها تبقى تكلفة صيانة دايمة على الفاضي. والاختبار: اكتب التقريرين اللي فريق المالية بيشغّلهم أكتر، وسمّي المجموعة اللي كل واحد بيفلتر بيها. وبعدها ابني المجموعات دي بس، زائد واحدة للحالة اللي المراجع بيسأل عنها. مثال بالأرقام: 4 مجموعات أعمال و3 مجموعات منتجات بيدّوا 12 سطر في General Posting Setup؛ وعميل كان عايز 9 و6 كان هيبقى عنده 54 سطر، والـ42 الزيادة موجودين بس عشان يرضوا تقرير محدش طلبه.",
+    "rowsAr": [
+     [
+      "General",
+      "Gen. Business Posting Groups وGen. Product Posting Groups وGeneral Posting Setup",
+      "إنت بتبيع لمين وبتشتري من مين، وبتبيع إيه وبتشتري إيه، والحسابات لكل تركيبة. فكر كام مجموعة محتاج تقسّم بيها المبيعات: بالجغرافيا، بنوع النشاط، بخام مقابل تجزئة."
+     ],
+     [
+      "Specific",
+      "Customer Posting Groups وVendor Posting Groups ومجموعات المخزون والبنك",
+      "جانب المدينين والدائنين: أنهي حسابات مدينين ودائنين العميل أو المورد بيرحّل عليها، منفصلة عن حسابات الإيراد."
+     ],
+     [
+      "Tax",
+      "مجموعات ترحيل الضريبة: الأعمال والمنتج وVAT Posting Setup",
+      "النسب وأنواع الحساب اللي بتنطبق على تركيبة مين بتبيع له وبتَبيع إيه."
+     ],
+     [
+      "قاعدة التركيبة",
+      "General Posting Setup",
+      "لكل تركيبة من مجموعة أعمال ومجموعة منتج بتحدد مجموعة حسابات، وعشان كده نفس الصنف يقدر يرحّل على حسابات مختلفة لعملاء مختلفين."
+     ],
+     [
+      "الفخ",
+      "مجموعة واحدة لكل حاجة",
+      "مش هتقدر تقسّم تقرير بعد كده من غير مشروع داتا، لأن المعلومة عمرها ما اتسجلت."
+     ]
+    ]
    },
    {
     "kind": "table",
     "h": "The three umbrellas, and the pages behind them",
-    "en": "Each row is a page you will open in the first week, and a question the client will ask.",
+    "en": "Each row is a page you will open in the first week, and a question the client will ask. Build in this order and the mapping stays small: general groups first, then specific, then tax, and only then the setup rows.",
     "cols": [
      "Umbrella",
      "The groups",
@@ -4556,12 +4620,13 @@ var DAYCONTENT = {
       "One group for everything",
       "You cannot split a report later without a data project, because the information was never captured."
      ]
-    ]
+    ],
+    "ar": "undefined ابني بالترتيب ده والمابنج يفضل صغير: المجموعات العامة الأول، وبعدها المحددة، وبعدها الضريبة، وبعد كده بس سطور الإعداد."
    },
    {
     "kind": "steps",
     "h": "Define the groups in the order that keeps the mapping sane",
-    "en": "Business groups first, then product groups, then the setup that joins them, then the specific groups, then tax.",
+    "en": "Five mistakes, and what each one costs in a mapping nobody can fix later:",
     "items": [
      {
       "en": "Gen. Business Posting Groups: group customers and vendors by something the business actually reports on, such as geographical area or type of business. Every group is a column in every report that follows.",
@@ -4591,7 +4656,8 @@ var DAYCONTENT = {
       "en": "Test with one invoice and read the G/L entries against the combination you configured. The page can look right and the entry still land somewhere else, because a specific group or a VAT setup intervened.",
       "ar": "اختبر بفاتورة واحدة واقرا قيود الـG/L مقابل التركيبة اللي ظبطتها. الصفحة ممكن تبان صح والقيد يروح مكان تاني، لأن مجموعة خاصة أو إعداد ضريبة اتدخّل."
      }
-    ]
+    ],
+    "ar": "خمس أخطاء، وكل واحدة بتكلف إيه في مابنج محدش يقدر يصلحه بعدين:"
    },
    {
     "kind": "list",
@@ -4617,7 +4683,9 @@ var DAYCONTENT = {
       "en": "Never documenting the combination table. Cost: nobody can add an item or a customer without guessing, and guessing wrong posts to a wrong account quietly.",
       "ar": "ماتوثّقش جدول التركيبات. التكلفة: محدش يقدر يضيف صنف أو عميل من غير تخمين، والتخمين الغلط بيرحّل على حساب غلط في صمت."
      }
-    ]
+    ],
+    "en": "undefined The Northwind numbers below are the argument: four and three, not nine and six. Four business groups, three product groups, twelve setup rows, and every row read by a report.",
+    "ar": "undefined أرقام نورث ويند تحت هي الحجة: أربعة وتلاتة، مش تسعة وستة.أربع مجموعات أعمال وتلات مجموعات منتجات و12 سطر إعداد، وكل سطر تقرير بيقراه."
    },
    {
     "kind": "text",
@@ -4665,13 +4733,56 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "One part, two prices, eight accounts",
-    "en": "The exercise everybody should do once: buy a part for EGP 1,000 and sell it for EGP 1,500, then account for every line. It forces you to name the inventory account, the COGS account, the income account, the receivables account, the payables account, and the VAT accounts on both sides. When you can trace it, a posting-group question stops being a memory test: you are reading a map you drew yourself.",
-    "ar": "التمرين اللي كل واحد لازم يعمله مرة: اشتري قطعة بـ1,000 جنيه وبيعها بـ1,500، وبعدين حاسب على كل سطر. ده بيجبرك تسمّي حساب المخزون، وحساب تكلفة المبيعات، وحساب الإيراد، وحساب المدينين، وحساب الدائنين، وحسابات الضريبة على الجهتين. لما تقدر تتتبّع، سؤال الـposting groups يبطّل اختبار حفظ: انت بتقرا خريطة رسمتها بنفسك."
+    "en": "The exercise everybody should do once: buy a part for EGP 1,000 and sell it for EGP 1,500, then account for every line. It forces you to name the inventory account, the COGS account, the income account, the receivables account, the payables account, and the VAT accounts on both sides. When you can trace it, a posting-group question stops being a memory test: you are reading a map you drew yourself. It is the single best hour in the finance half of this course, because it turns a page of setup into eight lines you can predict before you post them.",
+    "ar": "التمرين اللي كل واحد لازم يعمله مرة: اشتري قطعة بـ1,000 جنيه وبيعها بـ1,500، وبعدين حاسب على كل سطر. ده بيجبرك تسمّي حساب المخزون، وحساب تكلفة المبيعات، وحساب الإيراد، وحساب المدينين، وحساب الدائنين، وحسابات الضريبة على الجهتين. لما تقدر تتتبّع، سؤال الـposting groups يبطّل اختبار حفظ: انت بتقرا خريطة رسمتها بنفسك. دي أحسن ساعة في النص المالي من الكورس، لأنها بتحوّل صفحة إعداد لتمانية سطور تقدر تتوقعها قبل ما ترحّلها."
+   },
+   {
+    "h": "Why this one exercise is worth an hour",
+    "en": "Because every posting-group question in the exam, and every 'the account is wrong' call in a live project, is a variant of this trace. Once you have posted one part at 1,000 and sold it at 1,500 and read the eight lines it produced, the mapping stops being a table and becomes a chain you can walk in your head. The order to walk it: the purchase receipt creates the inventory movement and the interim account; the purchase invoice moves the interim balance to payables; the sales invoice creates the receivable and the income; the inventory cost posting creates the COGS and takes the value out of inventory; the VAT setup adds its two lines on each side. Do it once by hand in a sandbox, print the G/L entries, and write next to each line which posting group decided it. That sheet is the answer to half the exam's finance questions. Read the table as a chain, not as rows: each line is caused by the one above it.",
+    "ar": "لأن كل سؤال عن مجموعات الترحيل في الامتحان، وكل مكالمة «الحساب غلط» في مشروع شغّال، هي نسخة من التتبع ده. لما ترحّل صنف بـ1,000 وتبيعه بـ1,500 وتقرا التمانية سطور اللي طلعت، المابنج بيبطّل جدول ويبقى سلسلة تقدر تمشيها في دماغك. والترتيب اللي تمشي بيه: استلام الشراء بيعمل حركة المخزون والحساب المؤقت؛ وفاتورة الشراء بتنقل رصيد المؤقت للدائنين؛ وفاتورة البيع بتعمل المدين والإيراد؛ وترحيل تكلفة المخزون بيعمل تكلفة المبيعات وبيطلّع القيمة من المخزون؛ وإعداد الضريبة بيضيف سطريه على كل جانب. اعملها مرة بالإيد في sandbox، واطبع قيود الأستاذ، واكتب جنب كل سطر أنهي مجموعة ترحيل قررته. والشيت ده هو إجابة نص أسئلة المالية في الامتحان.اقرا الجدول كسلسلة مش كسطور: كل سطر سببه اللي فوقه.",
+    "rowsAr": [
+     [
+      "اشتري الصنف واستلم الفاتورة",
+      "مخزون 1,000",
+      "دائنون 1,000",
+      "مجموعة ترحيل المورد للدائنين، ومجموعة ترحيل المنتج للمخزون."
+     ],
+     [
+      "بيع الصنف",
+      "مدينون 1,500",
+      "إيراد 1,500",
+      "مجموعة ترحيل العميل للمدينين، ومجموعة الأعمال × المنتج للإيراد."
+     ],
+     [
+      "إثبات التكلفة",
+      "تكلفة مبيعات 1,000",
+      "مخزون 1,000",
+      "Inventory Posting Setup، في اللحظة اللي المنتج بيقرر فيها."
+     ],
+     [
+      "ضريبة الشراء",
+      "ضريبة مدخلات",
+      "دائنون",
+      "مجموعة ضريبة الأعمال والمنتج مع VAT Posting Setup."
+     ],
+     [
+      "ضريبة البيع",
+      "مدينون",
+      "ضريبة مخرجات",
+      "نفس إعداد الضريبة، اتجاه مختلف."
+     ],
+     [
+      "اللي العميل بيشوفه",
+      "ربح إجمالي 500",
+      "",
+      "الإيراد ناقص تكلفة المبيعات، وعشان كده الاتنين لازم ييجوا من إعدادين مختلفين والاتنين صح."
+     ]
+    ]
    },
    {
     "kind": "table",
     "h": "The trace: EGP 1,000 in, EGP 1,500 out",
-    "en": "Amounts exclude VAT to keep the trace readable. Each row is a posting, and each posting needs a setup that produced it.",
+    "en": "Amounts exclude VAT to keep the trace readable. Each row is a posting, and each posting needs a setup that produced it. Post the purchase, then the sale, and read the entries between them: the order teaches you which setup fires when. And do it with the VAT posting groups already set, otherwise the trace is four lines and you learn half the lesson.",
     "cols": [
      "The posting",
      "Debit",
@@ -4715,12 +4826,13 @@ var DAYCONTENT = {
       "",
       "Income minus COGS, which is why the two must come from different setups and both be right."
      ]
-    ]
+    ],
+    "ar": "undefined رحّل الشراء، وبعدها البيع، واقرا القيود بينهم: الترتيب بيعلّمك أنهي إعداد بيشتغل إمتى. واعملها ومجموعات ضريبة الترحيل متظبطة، وإلا التتبع يبقى أربع سطور وتتعلم نص الدرس."
    },
    {
     "kind": "steps",
     "h": "Post it and read every entry",
-    "en": "The reading is the exercise. Posting without reading teaches nothing.",
+    "en": "Five mistakes, and what each one costs in a P&L nobody can explain: And each of the five below shows up as a wrong gross margin before it shows up as a wrong account.",
     "items": [
      {
       "en": "Set the item up with the product posting group and the inventory posting group, and check the costing method. The cost that reaches COGS depends on it.",
@@ -4746,7 +4858,8 @@ var DAYCONTENT = {
       "en": "Write the four sources on one page for the client, with the page name for each. That page is what turns a support ticket into a five-minute fix.",
       "ar": "اكتب المصادر الأربعة في صفحة للعميل، باسم الصفحة لكل واحد. الصفحة دي هي اللي بتحوّل تذكرة دعم لإصلاح خمس دقايق."
      }
-    ]
+    ],
+    "ar": "خمس أخطاء، وكل واحدة بتكلف إيه في قائمة دخل محدش يقدر يفسّرها: وكل واحدة من الخمسة تحت بتبان كهامش ربح غلط قبل ما تبان كحساب غلط."
    },
    {
     "kind": "list",
@@ -4772,7 +4885,9 @@ var DAYCONTENT = {
       "en": "No documentation of the trace. Cost: every new consultant relearns it in production, at the client's expense.",
       "ar": "مفيش توثيق للتتبع. التكلفة: كل كونسلتنت جديد يتعلمه من الأول على الإنتاج، وعلى حساب العميل."
      }
-    ]
+    ],
+    "en": "undefined Northwind runs this trace on the first day of every implementation, with the accountant in the room. The trace below is the whole day: 1,000 in, 1,500 out, eight lines, and every line has an owner in the setup.",
+    "ar": "undefinedنورث ويند بتعمل التتبع ده في أول يوم من كل تنفيذ، والمحاسب في القاعة.التتبع اللي تحت هو اليوم كله: 1,000 داخل و1,500 خارج وتمانية سطور، وكل سطر له مسؤول في الإعداد."
    },
    {
     "kind": "text",
@@ -4824,6 +4939,31 @@ var DAYCONTENT = {
     "ar": "كل حركة مخزون بتتسجل حاجتين مختلفين. سطر كمية في item ledger بيقول كام وحدة اتحركت، وسطر قيمة في value entries بيقول الحركة كلفت كام. استلام 10 وحدات = حركة كمية واحدة وحركة قيمة واحدة، والقيمة ممكن تتقسم على أكتر من value entry. الـitem ledger عمره ما بيذكر حساب G/L، والـG/L عمره ما بيعرض وحدة."
    },
    {
+    "h": "Follow 10 units from receipt to COGS",
+    "en": "The clearest way to hold this day is one movement, followed all the way. Receive and invoice 10 units at a direct unit cost of 7 plus an overhead rate of 1: the item ledger gets one entry for quantity 10, the value entries get two, direct cost 70 and indirect cost 10, and the G/L gets inventory debited 70 and 10 against two applied accounts. Sell the same 10 units: a quantity entry of minus 10, a value entry of minus 80, and the G/L moves 80 out of inventory into cost of goods. Then, at period end, Post Inventory Cost to G/L fills the cost-posted-to-G/L field, which is the field that tells you whether the ledger has caught up with the value entries. Read those three layers in that order and the exam's inventory questions become arithmetic rather than memory: quantity, value, then ledger.",
+    "ar": "أوضح طريقة تمسك بيها اليوم ده هي حركة واحدة تمشي وراها للآخر. استلم وفوتر 10 وحدات بتكلفة وحدة مباشرة 7 زائد overhead rate 1: قيد الأصناف بياخد سطر واحد للكمية 10، وقيود القيمة بتاخد اتنين، تكلفة مباشرة 70 وتكلفة غير مباشرة 10، والأستاذ بياخد مخزون مدين 70 و10 مقابل حسابين مطبّقين. وبيع نفس الـ10 وحدات: سطر كمية بـ-10، وقيد قيمة بـ-80، والأستاذ بيطلّع 80 من المخزون لتكلفة المبيعات. وبعدها آخر الفترة، Post Inventory Cost to G/L بيملا خانة Cost Posted to G/L، وهي الخانة اللي بتقولك إذا كان الأستاذ لحق قيود القيمة ولا لأ. اقرا التلات طبقات بالترتيب ده وأسئلة المخزون في الامتحان تبقى حساب مش حفظ: كمية، وقيمة، وبعدها أستاذ.",
+    "rowsAr": [
+     [
+      "الكمية",
+      "قيود أصناف",
+      "كام وحدة اتحركت، داخل ولا خارج، لكل صنف وموقع",
+      "أنهي حساب أستاذ اتلمس، ولا التكلفة كانت كام"
+     ],
+     [
+      "القيمة",
+      "قيود قيمة، واحد أو أكتر لكل قيد صنف",
+      "الحركة كلفت كام، مقسومة تكلفة مباشرة وغير مباشرة",
+      "كام وحدة اتحركت"
+     ],
+     [
+      "التطبيق",
+      "قيود تطبيق الأصناف",
+      "أنهي زيادة داخلة دفعت الانخفاض الخارج ده",
+      "أي حاجة عن الحسابات"
+     ]
+    ]
+   },
+   {
     "kind": "table",
     "h": "Where each entry lives, and what it cannot tell you",
     "en": "The three tables are created by the same posting, but each one answers a different question. Read the last column before you go looking for an answer in the wrong table.",
@@ -4858,7 +4998,44 @@ var DAYCONTENT = {
     "kind": "text",
     "h": "The setup that picks the accounts: Inventory Posting Setup",
     "en": "Inventory Posting Setup is a matrix, not a single form. Every row is one combination of Location Code and Invt. Posting Group Code, and that row carries the G/L accounts for that combination. The same item in two locations can therefore hit two different inventory accounts, which is normal and is how you keep a warehouse and a showroom on separate lines of the balance sheet.",
-    "ar": "الـInventory Posting Setup مش شاشة واحدة، ده matrix: كل سطر = تركيبة Location Code مع Invt. Posting Group Code، والسطر ده هو اللي شايل حسابات الـG/L للتركيبة دي. يعني نفس الصنف في مخزنين مختلفين ممكن يروح لحسابين مخزون مختلفين، وده طبيعي وبيخليك تفصل المخزن عن المعرض في الميزانية."
+    "ar": "الـInventory Posting Setup مش شاشة واحدة، ده matrix: كل سطر = تركيبة Location Code مع Invt. Posting Group Code، والسطر ده هو اللي شايل حسابات الـG/L للتركيبة دي. يعني نفس الصنف في مخزنين مختلفين ممكن يروح لحسابين مخزون مختلفين، وده طبيعي وبيخليك تفصل المخزن عن المعرض في الميزانية.",
+    "rowsAr": [
+     [
+      "كود الموقع",
+      "الموقع اللي المخزون قاعد فيه",
+      "صفحة Locations، خانة Code"
+     ],
+     [
+      "كود مجموعة ترحيل المخزون",
+      "مجموعة ترحيل المخزون بتاعة الصنف",
+      "كارت الصنف، خانة Invt. Posting Group"
+     ],
+     [
+      "حساب المخزون",
+      "حساب الميزانية لقيمة المخزون",
+      "حساب أستاذ من نوع Inventory"
+     ],
+     [
+      "حساب المخزون (مؤقت)",
+      "الحساب الوسيط لما الاستلام والفاتورة يبقوا منفصلين",
+      "حساب أستاذ"
+     ],
+     [
+      "حساب الإنتاج تحت التشغيل",
+      "شغل تحت التشغيل للإنتاج والتجميع",
+      "حساب أستاذ"
+     ],
+     [
+      "حسابات المواد والقدرة والتكاليف غير المباشرة والفروقات",
+      "فين بيسجل الفرق بين التكلفة المتوقعة والفعلية",
+      "حسابات أستاذ"
+     ],
+     [
+      "View All Accounts on Lookup",
+      "هل البحث بيعرض كل الحسابات ولا حسابات فئة الحساب بس",
+      "خانة اختيار"
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -4946,7 +5123,27 @@ var DAYCONTENT = {
     "kind": "text",
     "h": "When COGS is recognised, exactly",
     "en": "Two moments, and people mix them up. The cost of the sale is known the moment you post the shipment: a value entry of -80.00 is created against the item. That cost reaches the general ledger only when the Post Inventory Cost to G/L batch job runs, usually at period end. So a P&L read in the middle of the month can show the revenue and no cost of goods sold at all, and that is not a bug.",
-    "ar": "فيه لحظتين والناس بتخلط بينهم. تكلفة البيع بتتعرف لحظة ترحيل الشحنة: بيتعمل value entry بـ -80.00 على الصنف. لكن التكلفة دي بتوصل للـgeneral ledger بس لما تشغّل batch job اسمه Post Inventory Cost to G/L، وده عادة آخر الفترة. فلو قريت P&L في نص الشهر ممكن تلاقي الإيراد من غير أي cost of goods sold، وده مش bug."
+    "ar": "فيه لحظتين والناس بتخلط بينهم. تكلفة البيع بتتعرف لحظة ترحيل الشحنة: بيتعمل value entry بـ -80.00 على الصنف. لكن التكلفة دي بتوصل للـgeneral ledger بس لما تشغّل batch job اسمه Post Inventory Cost to G/L، وده عادة آخر الفترة. فلو قريت P&L في نص الشهر ممكن تلاقي الإيراد من غير أي cost of goods sold، وده مش bug.",
+    "rowsAr": [
+     [
+      "استلم وفوتر 10 وحدات، تكلفة وحدة مباشرة 7 زائد overhead rate 1",
+      "شراء، كمية 10، مبلغ التكلفة 80.00",
+      "تكلفة مباشرة 70.00 وتكلفة غير مباشرة 10.00",
+      "مخزون 2130 +70.00، وDirect Cost Applied 7291 -70.00، ومخزون 2130 +10.00، وOverhead Applied 7292 -10.00"
+     ],
+     [
+      "بيع الـ10 وحدات",
+      "بيع، كمية -10، مبلغ التكلفة -80.00",
+      "تكلفة مباشرة -80.00",
+      "مخزون 2130 -80.00، وتكلفة مبيعات 7290 +80.00"
+     ],
+     [
+      "آخر الفترة: شغّل Post Inventory Cost to G/L",
+      "من غير تغيير",
+      "خانة Cost Posted to G/L بتتملا",
+      "القيود اللي فوق، بتاريخ قيود القيمة بتاعتها"
+     ]
+    ]
    },
    {
     "kind": "table",
