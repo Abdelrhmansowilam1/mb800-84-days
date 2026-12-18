@@ -1430,13 +1430,8 @@ button, .btn{ border-radius:10px; }
 .stephead .sh{ min-width:0; }
 /* mobile: every section visible, no hidden horizontal scroller */
 @media (max-width: 640px) {
-  #nav {
-    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 2px;
-    margin: 0 -14px; padding: 0 14px; scrollbar-width: none; -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  #nav::-webkit-scrollbar { display: none; }
-  #nav > a, #nav > .navtab { flex: 0 0 auto; min-height: 34px; padding: 0 11px; font-size: 13.5px; white-space: nowrap; }
+  #nav { flex-wrap: wrap; overflow-x: visible; gap: 2px; }
+  #nav > a, #nav > .navtab { min-height: 32px; padding: 0 9px; font-size: 13px; }
 }
 
 /* ---------- the name step + one short beat on every win ---------- */
