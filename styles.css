@@ -1336,3 +1336,100 @@ h2 { font-size: 23px; line-height: 1.28; letter-spacing: -0.02em; }
 /* motion: no bounce, no long entrances */
 .celebrate, .route-in { animation-duration: 180ms !important; }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; animation-duration: 1ms !important; } }
+
+/* ---------- learning-workspace pass: editorial page, hairline study steps, one clear next action ---------- */
+:root { --page: #f7f6f3; --card: #ffffff; --r-md: 12px; }
+body { font-size: 16.5px; line-height: 1.62; }
+.wrap { max-width: 820px; }
+h1 { font-size: 34px; line-height: 1.1; letter-spacing: -0.03em; }
+@media (max-width: 640px) { h1 { font-size: 28px; } }
+
+/* day steps: a numbered reading flow, not a stack of boxes */
+.step { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; box-shadow: none; }
+.step:first-of-type { border-top: 0; }
+.stephead { padding: 16px 0; gap: 12px; align-items: baseline; }
+.stephead .sn, .stephead .num, .stephead .stepnum {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent);
+  font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.step.open { background: none; }
+.step.open .stepbody { padding: 2px 0 22px; }
+.step.done .stephead { color: var(--ink-2); }
+.step.done .stephead::after { content: "\2713"; color: var(--accent); font-weight: 700; }
+
+/* the one next action on the report should read as the next action */
+.nextblock { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-md); padding: 18px 20px; }
+.nextblock h2 { margin-top: 0; }
+.nextblock .note { font-size: 17px; }
+
+/* map cards: quiet by default, the current one carries the accent */
+.mapcard { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+.mapcard.current, .mapcard.here { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.mapcard.done { background: #f2f7f4; }
+
+/* a slimmer, calmer rhythm between sections */
+.block { margin: 0 0 34px; }
+
+/* step head: keep the title wide, the hint quiet */
+.stephead { align-items: center; }
+.stephead .sn { flex: 0 0 26px; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 700; }
+.stephead .sl { flex: 1 1 auto; min-width: 0; font-size: 16.5px; font-weight: 620; line-height: 1.35; }
+.stephead .sh { flex: 0 1 auto; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+@media (max-width: 640px) { .stephead .sh { max-width: 40%; } }
+@media (max-width: 640px) {
+  .stephead { flex-wrap: wrap; row-gap: 4px; }
+  .stephead .sl { flex: 1 1 auto; }
+  .stephead .sh { flex: 1 1 100%; max-width: none; padding-left: 38px; white-space: normal; overflow: visible; text-overflow: clip; }
+}
+
+/* ---------- final look: warm paper, forest ink, editorial type, steps that open into a card ---------- */
+:root{
+  --page:#f5f4ef; --card:#ffffff;
+  --ink:#18251f; --ink-2:#5f6a63; --ink-3:#8d968f;
+  --line:#e4e6dd; --line-2:#d3dad0;
+  --accent:#24765a; --accent-ink:#195b43; --accent-soft:#e8f2eb;
+  --radius:16px;
+}
+body{ background:var(--page); color:var(--ink); font-size:16.5px; line-height:1.62; }
+@media (min-width:760px){ main.wrap{ max-width:900px; padding-inline:32px; } }
+
+h1{ font-size:clamp(32px,4vw,42px); line-height:1.12; letter-spacing:-0.042em; font-weight:750; margin:26px 0 12px; }
+h2{ font-size:24px; line-height:1.25; letter-spacing:-0.025em; font-weight:720; margin:32px 0 12px; }
+h3{ font-size:16.5px; font-weight:700; letter-spacing:-0.01em; }
+.lead{ font-size:18px; line-height:1.62; }
+
+/* sections sit on the paper; a hairline does the separating */
+.block{ background:transparent; border:0; box-shadow:none; padding:0; margin:0 0 44px; }
+.block + .block{ border-top:1px solid var(--line); padding-top:30px; }
+
+/* nav: a real product tab row */
+#nav{ gap:5px; padding:6px 0 8px; }
+#nav > a, #nav > .navtab{ min-height:40px; display:inline-flex; align-items:center; padding:0 14px; border:0; border-radius:10px;
+  font-size:14px; color:var(--ink-2); transition:background .16s ease, color .16s ease; }
+#nav > a:hover, #nav > .navtab:hover{ background:#eceee7; color:var(--ink); }
+#nav > a.active, #nav > .navtab.active{ color:var(--accent-ink); background:var(--accent-soft); font-weight:700; border-bottom-color:transparent; }
+
+/* steps: closed rows on the paper, the open one becomes the card you are reading */
+.step{ border:0; border-top:1px solid var(--line); border-radius:0; background:transparent; box-shadow:none; margin:0; }
+.step:first-of-type{ border-top:0; }
+.stephead{ padding:16px 8px; border-radius:12px; transition:background .16s ease; }
+.stephead:hover{ background:#eceee7; }
+.step.open{ background:var(--card); border:1px solid var(--line-2); border-radius:14px; box-shadow:0 6px 22px rgba(24,37,31,.05); margin:6px 0 12px; }
+.step.open .stephead{ border-bottom:1px solid var(--line); border-radius:14px 14px 0 0; }
+.step.open .stepbody{ padding:18px 18px 22px; }
+
+/* interactive surfaces keep their card, nothing else does */
+.q, .model, .musts, .whybox, .note, .syncblock, .nextblock, .examcard{ background:var(--card); border:1px solid var(--line-2); border-radius:14px; }
+.nextblock{ border-left:3px solid var(--accent); }
+.stat{ background:var(--card); border:1px solid var(--line); }
+.mapcard{ border-radius:14px; }
+button, .btn{ border-radius:10px; }
+.stephead{ padding:16px 14px; }
+.stephead .sh{ min-width:0; }
+/* mobile: every section visible, no hidden horizontal scroller */
+@media (max-width: 640px) {
+  #nav { flex-wrap: wrap; overflow-x: visible; gap: 4px; }
+  #nav > a, #nav > .navtab { min-height: 34px; padding: 0 11px; font-size: 13.5px; }
+}

@@ -921,7 +921,7 @@
         h += '</section>';
 
         /* tomorrow */
-        h += '<section class="block"><h2>What to do tomorrow</h2><p class="secnote">The weakest area you have measured, and the exact questions to redo first.</p>';
+        h += '<section class="block nextblock"><h2>What to do tomorrow</h2><p class="secnote">The weakest area you have measured, and the exact questions to redo first.</p>';
         if (!scored.length) {
             h += '<p class="note">Nothing marked yet, so there is no weak area to name. Start with ' + (nt ? '<a href="' + nt.href + '">' + esc(nt.label) + '</a>' : 'the next day') +
                 ' and answer the check at the end of it. One marked day is enough for this page to say something true.</p>';
