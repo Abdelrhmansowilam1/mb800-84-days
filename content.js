@@ -8230,6 +8230,11 @@ var DAYCONTENT = {
     "ar": "الـfixed assets في Business Central موديول صغير بأربع طبقات: الإعداد العام والـnumber series في Fixed Assets Setup، والـposting groups اللي بتسمّي حسابات الـG/L، وهيكل التصنيف من classes وsubclasses، والـdepreciation books اللي فيها قواعد الإهلاك. وبعدها كارد الأصل بيشاور على posting group واحد وclass وsubclass وdepreciation book واحد على الأقل. لو ظبطتهم بترتيب مختلف، كارد الأصل مش هيتحفظ، لأن حقل مطلوب تبع طبقة لسه مابنيتهاش. اختبار عملي: لو الكارد رافض يتحفظ والرسالة بتسمّي حقل عمرك ماشفتهوش، يبقى ناقصك طبقة، مش permission."
    },
    {
+    "h": "Why the depreciation book comes before the asset",
+    "en": "The order is the whole lesson: an asset card cannot exist without a depreciation book, because the book is what holds the depreciation method, the useful life and the posting accounts for that asset. So the sequence is setup, posting groups, classes, book, then asset. If you create the asset first and try to attach a book afterwards, you get an asset that has no depreciation and nobody notices until the first month end. How to build it, in order: Fixed Assets Setup for the number series and the toggles, the FA posting groups that name the accounts, one or two FA classes and subclasses that decide the default accounts for a group of assets, then the depreciation book with its method and life, then the asset card that points at the book. Example with numbers: a forklift at 480,000 over 5 years straight-line depreciates 8,000 a month, and the book is what carries that 5 and that method; a second book for tax with a different life is the normal reason a company has two.",
+    "ar": "الترتيب هو الدرس كله: كارت أصل مش ينفع يوجد من غير depreciation book، لأن الدفتر هو اللي شايل طريقة الإهلاك والعمر والقيود. فالترتيب: الإعداد، ومجموعات الترحيل، والفئات، والدفتر، وبعدها الأصل. ولو عملت الأصل الأول وحاولت تلزق دفتر بعده، تطلع أصل من غير إهلاك ومحدش ياخد باله غير في أول قفل شهر. وإزاي تبنيها بالترتيب: Fixed Assets Setup للأرقام المسلسلة والمفاتيح، ومجموعات ترحيل الأصول اللي بتسمّي الحسابات، وفئة وفئة فرعية أو اتنين بيقرروا الحسابات الافتراضية لمجموعة أصول، وبعدها الدفتر بطريقته وعمره، وبعدها الكارت اللي بيشاور على الدفتر. مثال بالأرقام: رافعة شوكية بـ480,000 على 5 سنين بالقسط الثابت بتهلك 8,000 في الشهر، والدفتر هو اللي شايل الـ5 والطريقة دي؛ ودفتر تاني للضريبة بعمر مختلف هو السبب الطبيعي إن الشركة يكون عندها اتنين."
+   },
+   {
     "kind": "table",
     "h": "The setup pages, and what each one really decides",
     "en": "The exam asks which page a setting lives on more often than it asks for the setting itself.",
@@ -8288,6 +8293,58 @@ var DAYCONTENT = {
       "Purchase order line, Type Fixed Asset",
       "Acquiring an asset through a purchase document instead of the FA journal",
       "The asset is created but never acquired, so depreciation never starts"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Fixed Assets Setup",
+      "السلوك العام للموديول والأرقام المسلسلة للأصول",
+      "أصول بترقيم يدوي، وتكرار من أول أسبوع"
+     ],
+     [
+      "FA Posting Groups",
+      "أنهي حسابات أستاذ الاقتناء والإهلاك والشطب والاستبعاد بترحّل عليها، زائد حساب الموازنة",
+      "الإهلاك بيقع في حساب الاقتناء، والميزانية بتوري أصل بيكبر وعمره ما بيتهلك"
+     ],
+     [
+      "FA Classes وFA Subclasses",
+      "هرمية تصنيف بمستويين. فئة وفئة فرعية واحدة على الأقل إلزامية",
+      "مفيش كارت ينفع يتحفظ أصلاً، والتقرير بنوع الأصل يبقى مستحيل"
+     ],
+     [
+      "Depreciation Books",
+      "قواعد الإهلاك لكل غرض: الطريقة، والسنين، والنسب، والقيمة المتبقية، وهل الدفتر بيرحّل للأستاذ",
+      "دفتر واحد للضريبة والتقارير المالية، وولا واحد فيهم صح"
+     ],
+     [
+      "FA Journal Templates والـbatches",
+      "اليومية اللي بتستخدم للاقتناء والإهلاك والاستبعاد، بأرقامها المسلسلة",
+      "أصول بترحّل من اليومية العامة، فمفيش قيود أصول والكارت يفضل فاضي"
+     ],
+     [
+      "FA Locations",
+      "مكان الأصل فعليًا، للتأمين والجرد",
+      "مطالبة تأمين بتسرد أصول محدش يعرف مكانها"
+     ],
+     [
+      "Allocation keys",
+      "إزاي التكلفة بتتقسّم على الإدارات أو المشاريع، مثلاً 35% إدارة و65% مبيعات",
+      "إهلاك بيتحمّل بالكامل على مركز تكلفة واحد، وخناقة آخر الشهر"
+     ],
+     [
+      "Fixed Asset Card، تاب Depreciation Book",
+      "الدفتر المخصص للأصل ده، بتاريخ بدايته وطريقته وسنينه",
+      "الأصل بيهلك من تاريخ غلط، وأول سنة تبقى ناقصة أو زيادة بشهور"
+     ],
+     [
+      "Fixed Asset Card، تاب General",
+      "الأصل نفسه: الفئة، والفئة الفرعية، ومجموعة الترحيل، والموقع، والرقم المسلسل",
+      "كارت من غير فئة مش بيتحفظ، وكارت من غير مجموعة ترحيل مش بيرحّل في أي مكان"
+     ],
+     [
+      "سطر أمر شراء، Type Fixed Asset",
+      "اقتناء أصل من مستند شراء بدل يومية الأصول",
+      "الأصل بيتعمل وعمره ما بيتقتنى، فالإهلاك عمره ما يبدأ"
      ]
     ]
    },
@@ -8502,6 +8559,11 @@ var DAYCONTENT = {
     "ar": "Business Central بتدعم 8 طرق إهلاك، ومفيش واحدة فيهم هي الإجابة الصح افتراضيًا. الـStraight-Line هي اللي معظم الشركات بتستخدمها للقوائم المالية؛ والـdeclining balance هي اللي قواعد ضريبية كتير بتطلبها؛ والـmanual موجودة للأراضي وللأصول اللي مش بتستهلك أصلًا. شغلك إنك تخلي الحقل مطابق لسياسة المحاسب، وبعدين تثبت الرقم بحسابة، مش إنك تختار الطريقة اللي تعجبك. والشغل التاني إنك تكتب القرار، لأن الحقل لوحده مش هيقول للاستشاري اللي بعدك ليه الكلارك على straight-line والسيرفرات على DB1/SL."
    },
    {
+    "h": "The formula, written out once",
+    "en": "Depreciation is arithmetic before it is a page. Straight-line over life in months: (acquisition cost minus salvage) divided by the number of depreciation months, which is why a 480,000 asset with 5 years of life depreciates 8,000 a month and 96,000 a year. Straight-line over a fixed number of years: the same thing expressed in years, and the field on the book is what decides which of the two the run uses. Declining balance: a fixed percentage of the book value, so the charge is bigger in year one and smaller later, and the percentage is the setting that matters. Whatever the method, the run produces a journal line and the book value falls by that amount; the exam asks which field decides the amount, not the arithmetic itself. Example with numbers: 100,000 over 8 years, run twice a year, is 6,250 a run, and the documented example in the product uses exactly those numbers, which is why the day repeats them.",
+    "ar": "الإهلاك حساب قبل ما يبقى صفحة. القسط الثابت على العمر بالأشهر: (تكلفة الاقتناء ناقص القيمة المتبقية) مقسومة على عدد شهور الإهلاك، وعشان كده أصل بـ480,000 وعمره 5 سنين بتهلك 8,000 في الشهر و96,000 في السنة. والقسط الثابت على عدد سنين ثابت: نفس الحكاية معبّر عنها بالسنين، والخانة في الدفتر هي اللي بتقرر التشغيل بيستخدم أنهي واحدة. والقسط المتناقص: نسبة ثابتة من القيمة الدفترية، فالمصروف أكبر في السنة الأولى وأقل بعدها، والنسبة هي الإعداد المهم. وأياً كانت الطريقة، التشغيل بيعمل سطر يومية والقيمة الدفترية بتقل بالمبلغ ده؛ والامتحان بيسأل أنهي خانة بتقرر المبلغ، مش الحساب نفسه. مثال بالأرقام: 100,000 على 8 سنين، بيتشغّل مرتين في السنة، يبقى 6,250 في المرة، والمثال الموثّق في المنتج بيستخدم الأرقام دي بالظبط، وعشان كده اليوم بيكررها."
+   },
+   {
     "kind": "table",
     "h": "The eight methods, and what each one needs on the book",
     "en": "The requirement column is the part the exam tests, because a method without its field cannot run.",
@@ -8550,6 +8612,48 @@ var DAYCONTENT = {
       "User-defined",
       "Your own table of depreciation percentages per year",
       "A depreciation table set up for the asset"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Straight-Line",
+      "إهلاك متساوي على العمر، إما بالفترة أو بنسبة أو بمبلغ ثابت",
+      "واحد من: فترة الإهلاك (سنين أو شهور) أو تاريخ النهاية، أو نسبة قسط ثابت، أو مبلغ سنوي ثابت"
+     ],
+     [
+      "Declining-Balance 1",
+      "أكبر إهلاك في السنين الأولى، ونفس المبلغ جوه السنة",
+      "نسبة Declining-Balance % سنوية ثابتة"
+     ],
+     [
+      "Declining-Balance 2",
+      "أكبر إهلاك في السنين الأولى، والمبلغ بيقل جوه السنة كمان",
+      "نسبة Declining-Balance % سنوية ثابتة"
+     ],
+     [
+      "DB1/SL",
+      "بيحسب الاتنين ويرحّل الأكبر، فبيبدأ متناقص وبعدها بيحوّل للقسط الثابت",
+      "نسبة التناقص وعدد سنين الإهلاك"
+     ],
+     [
+      "DB2/SL",
+      "نفس الفكرة مبنية على DB2",
+      "نسبة التناقص وعدد سنين الإهلاك"
+     ],
+     [
+      "Half-Year Convention",
+      "ست شهور إهلاك في أول سنة مالية مهما كان تاريخ البداية",
+      "مفتاح Use Half-Year Convention على الكارت، وتاريخ نهاية إهلاك قبل آخر سنة مالية بست شهور بالظبط"
+     ],
+     [
+      "Manual",
+      "مفيش حساب خالص. Calculate Depreciation بيتخطى الأصل وإنت بترحّل بالإيد",
+      "مفيش حاجة على الدفتر؛ والقيود بتمشي من يومية أصول الأستاذ العام"
+     ],
+     [
+      "User-defined",
+      "جدول نسب إهلاك بتاعك لكل سنة",
+      "جدول إهلاك متظبط للأصل"
      ]
     ]
    },
@@ -8642,6 +8746,50 @@ var DAYCONTENT = {
       "-6,250.00",
       "6,250.00",
       "DB1/SL switches to straight-line here"
+     ],
+     [
+      "12/31/27",
+      "-6,250.00",
+      "0",
+      "0"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "01/01/20",
+      "اقتناء 100,000",
+      "100,000.00",
+      "اقتناء 100,000"
+     ],
+     [
+      "06/30/20",
+      "-6,250.00",
+      "93,750.00",
+      "-12,500.00"
+     ],
+     [
+      "12/31/20",
+      "-6,250.00",
+      "87,500.00",
+      "-12,500.00"
+     ],
+     [
+      "06/30/21",
+      "-6,250.00",
+      "81,250.00",
+      "-9,375.00"
+     ],
+     [
+      "12/31/21",
+      "-6,250.00",
+      "75,000.00",
+      "-9,375.00"
+     ],
+     [
+      "06/30/25",
+      "-6,250.00",
+      "6,250.00",
+      "DB1/SL بيحوّل للقسط الثابت هنا"
      ],
      [
       "12/31/27",
@@ -8792,8 +8940,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Inventory Setup is a costing decision wearing a setup page's clothes",
-    "en": "Most of the fields on Inventory Setup do not change what the warehouse does, they change what the general ledger sees and when. Three toggles decide whether cost posts automatically, whether it adjusts itself, and whether an expected cost appears before the invoice arrives. Get them wrong and the inventory account on the balance sheet disagrees with the stock valuation report, which is the single most common month-end argument in a Business Central project. The good news is that the page is short: nine or ten fields decide almost everything, and four of them are the ones a client will argue with you about in the first month.",
-    "ar": "معظم حقول Inventory Setup مش بتغيّر شغل المخزن، هي بتغيّر الـG/L بيشوف إيه وإمتى. تلات toggles بتحدد إذا التكلفة تتعمل post لوحدها، وإذا تتعدّل لوحدها، وإذا تكلفة متوقعة تظهر قبل ما الفاتورة توصل. لو ظبطتهم غلط، حساب المخزون في الـbalance sheet يختلف مع تقرير تقييم المخزون، وده أشهر خلاف آخر شهر في أي مشروع Business Central. والخبر الحلو إن الصفحة قصيرة: تسعة أو عشرة حقول بيحددوا كل حاجة تقريبًا، وأربعة منهم هما اللي العميل هيتجادل معاك فيهم في أول شهر."
+    "en": "Most of the fields on Inventory Setup do not change what the warehouse does, they change what the general ledger sees and when. Three toggles decide whether cost posts automatically, whether it adjusts itself, and whether an expected cost appears before the invoice arrives. Get them wrong and the inventory account on the balance sheet disagrees with the stock valuation report, which is the single most common month-end argument in a Business Central project. The good news is that the page is short: nine or ten fields decide almost everything, and four of them are the ones a client will argue with you about in the first month. The page looks like plumbing and behaves like a policy: it decides when the ledger learns about stock, not how the warehouse moves it.",
+    "ar": "معظم حقول Inventory Setup مش بتغيّر شغل المخزن، هي بتغيّر الـG/L بيشوف إيه وإمتى. تلات toggles بتحدد إذا التكلفة تتعمل post لوحدها، وإذا تتعدّل لوحدها، وإذا تكلفة متوقعة تظهر قبل ما الفاتورة توصل. لو ظبطتهم غلط، حساب المخزون في الـbalance sheet يختلف مع تقرير تقييم المخزون، وده أشهر خلاف آخر شهر في أي مشروع Business Central. والخبر الحلو إن الصفحة قصيرة: تسعة أو عشرة حقول بيحددوا كل حاجة تقريبًا، وأربعة منهم هما اللي العميل هيتجادل معاك فيهم في أول شهر.الصفحة شكلها سباكة وسلوكها سياسة: هي بتقرر الأستاذ بيعرف عن المخزون إمتى، مش المخزن بيتحرك إزاي."
+   },
+   {
+    "h": "Three toggles, and the one that changes the ledger date",
+    "en": "Automatic Cost Posting decides whether the cost of a movement reaches the general ledger automatically or waits for the Post Inventory Cost to G/L batch job. Automatic Cost Adjustment decides whether the cost of a posted movement is corrected when a later invoice changes the real cost. Expected Cost Posting decides whether an expected cost is booked at receipt, before the invoice arrives. The three are independent, and the combination is what the client's accountant is really choosing: post automatically and the ledger is current but the batch job is unnecessary; post manually and the ledger lags by a period, which is fine only if someone runs the job every month. Example with numbers: 12 units at 500 is 6,000 of inventory either way; with automatic posting the G/L shows it on the receipt date, and with manual posting it shows on the date the batch job runs, which is the difference an auditor asks about.",
+    "ar": "Automatic Cost Posting بتقرر هل تكلفة الحركة توصل الأستاذ العام أوتوماتيك ولا تستنى الـbatch job بتاع Post Inventory Cost to G/L. وAutomatic Cost Adjustment بتقرر هل تكلفة حركة مرحّلة بتتصحح لما فاتورة بعدها تغيّر التكلفة الحقيقية. وExpected Cost Posting بتقرر هل تكلفة متوقعة بتتسجل عند الاستلام قبل ما الفاتورة تيجي. والتلاتة مستقلين، والتركيبة هي اللي محاسب العميل بيختارها فعلاً: ترحيل أوتوماتيك والأستاذ محدّث بس الـbatch job يبقى بلا لزوم؛ وترحيل يدوي والأستاذ متأخر فترة، وده مقبول بس لو فيه حد بيشغّل الجوب كل شهر. مثال بالأرقام: 12 وحدة بـ500 يعني 6,000 مخزون في الحالتين؛ بالترحيل الأوتوماتيك الأستاذ بيوريها بتاريخ الاستلام، وبالترحيل اليدوي بيوريها بتاريخ تشغيل الـbatch، وده الفرق اللي المراجع بيسأل عنه."
    },
    {
     "kind": "table",
@@ -8849,6 +9002,53 @@ var DAYCONTENT = {
       "Allow Inventory Adjustment",
       "Whether the item card can be adjusted by hand",
       "Off when the client counts stock monthly: the physical inventory journal has nowhere to post"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Automatic Cost Posting",
+      "بيرحّل قيود القيمة على حسابات المخزون والتعديل وتكلفة المبيعات أول ما حركة الصنف تترحّل. مقفول معناها إنك تشغّل Post Inventory Cost to G/L بنفسك على فترات",
+      "مقفول ومحدش بيشغّل الـbatch: حساب المخزون فاضي والميزانية ناقصة المخزون سنة كاملة"
+     ],
+     [
+      "Automatic Cost Adjustment",
+      "Always أو Never أو نافذة وقت. بتمرّر تغييرات التكلفة من القيود الداخلة على القيود الخارجة المرحّلة",
+      "Never في بيزنس أسعاره بتتغير: تكلفة المبيعات غلط في كل بيعة قبل ما الفاتورة تيجي، والتصليح هو Adjust Cost - Item Entries"
+     ],
+     [
+      "Expected Cost Posting to G/L",
+      "بيرحّل تقدير على حسابات مؤقتة للاستلامات والشحنات اللي لسه مفتوترة",
+      "مقفول والاستلام والفواتير في شهور مختلفة: حساب المخزون بينط فقط لما الفاتورة تيجي، وقيمة المخزون آخر الشهر تبقى غلط في النص"
+     ],
+     [
+      "Default Costing Method",
+      "الطريقة اللي بتتقترح للأصناف الجديدة. كارت الصنف يقدر يغيّرها",
+      "تتغير بعد ما الأصناف موجودة: كل صنف بيفضل بطريقته، فتغيير الافتراضي مش بيعمل حاجة ومحدش بياخد باله"
+     ],
+     [
+      "Average Cost Calc. Type",
+      "Item، أو Item and Location and Variant، للأصناف اللي بتستخدم المتوسط",
+      "متوسط واحد للشركة كلها والعميل بيسعّر بالموقع: مخزنين بتكاليف مختلفة بيورّوا رقم مخلوط"
+     ],
+     [
+      "Average Cost Period",
+      "النافذة المستخدمة للمتوسط المرجّح",
+      "يوم بدل شهر على صنف سريع الحركة: المتوسط بيتأرجح يوميًا وكل عرض سعر بيطلع قديم قبل الضهر"
+     ],
+     [
+      "Invt. Cost Jnl. Template Name وBatch Name",
+      "اليومية المستخدمة للترحيل الأوتوماتيكي والمتوقع",
+      "batch مشترك مع المستخدمين: قيود التكلفة تظهر في نص يومية حد يدوية"
+     ],
+     [
+      "Location Mandatory",
+      "هل حركة الصنف لازم تسمّي موقع",
+      "متشغّل على شركة عمرها ما استخدمت مواقع: كل ترحيل قديم بيفشل لحد ما حد يملا الخانة"
+     ],
+     [
+      "Allow Inventory Adjustment",
+      "هل كارت الصنف ينفع يتعدّل بالإيد",
+      "مقفول والعميل بيجرد شهريًا: يومية الجرد الفعلي ملهاش مكان ترحّل فيه"
      ]
     ]
    },
@@ -8918,6 +9118,28 @@ var DAYCONTENT = {
       "Automatic Cost Adjustment Always",
       "A later price change on a second receipt adjusts the value entries of the first sale",
       "COGS on the earlier sale is corrected without a manual journal"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Expected Cost Posting مقفول",
+      "مفيش حاجة في حساب المخزون. قيد القيمة موجود بس الأستاذ ما اتلمسش",
+      "حساب المخزون بيتحرك بـ6,000 في تاريخ الفاتورة"
+     ],
+     [
+      "Expected Cost Posting متشغّل",
+      "حساب المستلم-غير-المفوتر المؤقت وحساب المخزون المؤقت الاتنين بيتحركوا بـ6,000",
+      "الحسابات المؤقتة بتتعكس وحساب المخزون الحقيقي بياخد الـ6,000"
+     ],
+     [
+      "Automatic Cost Posting مقفول",
+      "مفيش قيود أستاذ خالص لحد ما Post Inventory Cost to G/L يتشغّل",
+      "نفس الحكاية، لحد ما الـbatch job يشتغل"
+     ],
+     [
+      "Automatic Cost Adjustment Always",
+      "تغيير سعر بعدها على استلام تاني بيعدّل قيود القيمة بتاعة أول بيعة",
+      "تكلفة المبيعات في البيعة الأولى بتتصحح من غير يومية يدوية"
      ]
     ]
    },
@@ -9064,8 +9286,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The item card is a costing record with a name attached",
-    "en": "Everything downstream of an item card is decided on the card: which accounts a sale posts to, how the unit cost is calculated, what quantity the warehouse stores, and whether the item exists at all. The three fields people fill too fast are Gen. Prod. Posting Group, Inventory Posting Group and Base Unit of Measure. Each of them is expensive to change later, because posted entries inherit it and cannot be rewritten. A useful test before you save any card: name the account each of the three fields points at, out loud. If you cannot, the card is not finished.",
-    "ar": "كل حاجة بعد كارد الصنف بتتحدد على الكارد: أنهي حسابات البيعة تنزل عليها، وإزاي تكلفة الوحدة بتتحسب، والمخزن بيخزّن بأنهي كمية، وهل الصنف موجود أصلًا. التلات حقول اللي الناس بتملاها بسرعة زيادة هي Gen. Prod. Posting Group وInventory Posting Group وBase Unit of Measure. كل واحد فيهم تغييره بعدين مكلف، لأن الـposted entries بتورثه ومش ممكن تتكتب تاني. اختبار مفيد قبل ما تحفظ أي كارد: سمّي الحساب اللي كل حقل من التلاتة بيشاور عليه، بصوت عالي. لو مش قادر، الكارد مش خلص."
+    "en": "Everything downstream of an item card is decided on the card: which accounts a sale posts to, how the unit cost is calculated, what quantity the warehouse stores, and whether the item exists at all. The three fields people fill too fast are Gen. Prod. Posting Group, Inventory Posting Group and Base Unit of Measure. Each of them is expensive to change later, because posted entries inherit it and cannot be rewritten. A useful test before you save any card: name the account each of the three fields points at, out loud. If you cannot, the card is not finished. The card is also where a wrong decision becomes permanent, because the costing method is fixed once entries exist.",
+    "ar": "كل حاجة بعد كارد الصنف بتتحدد على الكارد: أنهي حسابات البيعة تنزل عليها، وإزاي تكلفة الوحدة بتتحسب، والمخزن بيخزّن بأنهي كمية، وهل الصنف موجود أصلًا. التلات حقول اللي الناس بتملاها بسرعة زيادة هي Gen. Prod. Posting Group وInventory Posting Group وBase Unit of Measure. كل واحد فيهم تغييره بعدين مكلف، لأن الـposted entries بتورثه ومش ممكن تتكتب تاني. اختبار مفيد قبل ما تحفظ أي كارد: سمّي الحساب اللي كل حقل من التلاتة بيشاور عليه، بصوت عالي. لو مش قادر، الكارد مش خلص.والكارت كمان هو اللي فيه القرار الغلط بيبقى دائم، لأن طريقة التكلفة بتتثبت بعد وجود القيود."
+   },
+   {
+    "h": "Three fields on the item card decide the money",
+    "en": "An item card has forty fields and three of them decide what the ledger sees. Gen. Prod. Posting Group, combined with the customer or vendor business group, picks the income, cost and inventory accounts. Inventory Posting Group decides which inventory account and which interim accounts the item uses at each location. Costing Method decides how the unit cost is calculated when units leave, and it cannot be changed after entries exist. The test: create the item, buy 10 at 500, sell 4, and read the entries. Inventory must move by 5,000 in and 2,000 out, cost of goods must take 2,000, and the income account must be the one the posting setup row names. Example with numbers: the same part sold to a retail and to a wholesale customer posts to two income accounts because the business posting group differs, and that is the design working, not a bug.",
+    "ar": "كارت الصنف فيه أربعين خانة وتلاتة منهم بيقرروا الأستاذ بيشوف إيه. مجموعة ترحيل المنتج، مع مجموعة أعمال العميل أو المورد، بتختار حسابات الإيراد والتكلفة والمخزون. ومجموعة ترحيل المخزون بتقرر أنهي حساب مخزون وأنهي حسابات مؤقتة الصنف بيستخدمها في كل موقع. وطريقة التكلفة بتقرر إزاي تكلفة الوحدة بتتحسب لما الوحدات تخرج، ومينفعش تتغير بعد ما القيود توجد. والاختبار: اعمل الصنف، واشتري 10 بـ500، وبيع 4، واقرا القيود. المخزون لازم يتحرك 5,000 داخل و2,000 خارج، وتكلفة المبيعات تاخد 2,000، وحساب الإيراد يبقى اللي سطر إعداد الترحيل بيسمّيه. مثال بالأرقام: نفس القطعة المبيعة لعميل تجزئة ولعميل جملة بترحّل على حسابين إيراد لأن مجموعة الأعمال مختلفة، وده التصميم شغال مش باج."
    },
    {
     "kind": "table",
@@ -9117,12 +9344,54 @@ var DAYCONTENT = {
       "What planning suggests and when",
       "Planning orders stock the client does not want, or nothing at all when the shelf is empty"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Gen. Prod. Posting Group",
+      "مع مجموعة أعمال العميل بتختار حسابات الإيراد وتكلفة المبيعات",
+      "الصنف بيبيع على الحسابات الصح لمجموعة عملاء وغلط لمجموعة تانية، وتقرير الهامش بيتقسم نصين"
+     ],
+     [
+      "Inventory Posting Group",
+      "مع الموقع بتسمّي حساب المخزون في الميزانية",
+      "مخزنين بيتحسبوا في حساب مخزون واحد والعميل عايزهم منفصلين، وتقرير المخزون مش بيتطابق لكل موقع"
+     ],
+     [
+      "وحدة القياس الأساسية",
+      "إزاي الصنف بيتخزن، والمرجع لكل وحدة بديلة",
+      "تغييرها بعد وجود قيود بيعيد معنى كل كمية اترحّلت"
+     ],
+     [
+      "طريقة التكلفة",
+      "هل تكلفة الوحدة هي التكلفة الفعلية للاستلام ولا قياسي متظبط",
+      "مينفعش تتغير بعد وجود قيود أصناف، فالصنف يعلق بطريقة المحاسب ماختارهاش"
+     ],
+     [
+      "النوع",
+      "مخزون أو غير مخزون أو خدمة",
+      "صنف مخزون كان المفروض يبقى غير مخزون بيخلق مخزون العميل مش بيملكه، وكل جرد يبقى غلط"
+     ],
+     [
+      "كود فئة الصنف",
+      "تقارير وفلترة، مش ترحيل",
+      "تقارير الفئات تبقى فاضية، وبحث العميل عن الأصناف بيقف"
+     ],
+     [
+      "سعر الوحدة وتكلفة الوحدة",
+      "الافتراضيات اللي بتتقترح على سطور البيع والشراء",
+      "تكلفة وحدة صفر على قطعة مشترية بتخلّي كل بيعة شكلها ربح صافي لحد ما الفاتورة تيجي"
+     ],
+     [
+      "سياسة إعادة الطلب وحد الطلب والمخزون الآمن",
+      "التخطيط بيقترح إيه وإمتى",
+      "التخطيط بيطلب مخزون العميل مش عايزه، أو مبيطلبش حاجة والرف فاضي"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Create the purchased part and the kit",
-    "en": "Today's case: a brake kit bought in boxes of six and sold as single pieces, plus an assembled kit made of three parts.",
+    "en": "Today's case: a brake kit bought in boxes of six and sold as single pieces, plus an assembled kit made of three parts. A template is a set of defaults, and a default nobody reviews is a decision made by whoever built the template first.",
     "items": [
      {
       "en": "Search for Items, choose New, and pick an item template if more than one exists. The template carries the posting groups and the costing method, which is why the template matters more than the typing.",
@@ -9152,7 +9421,8 @@ var DAYCONTENT = {
       "en": "Set Item Category Code and add two attributes, for example Colour GREEN and Size 12, then create a variant for each colour you actually stock.",
       "ar": "حدّد Item Category Code وضيف اتنين attributes، مثل Colour = GREEN وSize = 12، وبعدين اعمل variant لكل لون بتخزّنه فعلًا."
      }
-    ]
+    ],
+    "ar": "undefinedالـtemplate مجموعة افتراضيات، والافتراضي اللي محدش بيراجعه قرار خده اللي بنى الـtemplate الأول."
    },
    {
     "kind": "text",
@@ -9223,12 +9493,34 @@ var DAYCONTENT = {
       "Item Units of Measure",
       "Two separate item numbers would break the cost flow"
      ]
+    ],
+    "rowsAr": [
+     [
+      "تقرير إيراد بعائلة المنتج",
+      "كود فئة الصنف",
+      "الـattributes نص حر والمتغيرات بتقسّم الصنف لكذا واحد"
+     ],
+     [
+      "فلتر للأصناف الحمرا في أمر بيع",
+      "Attributes",
+      "المتغير كان هيعمل صنف مخزون جديد لكل لون"
+     ],
+     [
+      "مخزون وإتاحة منفصلين لكل لون",
+      "Variants",
+      "الـattribute مفيهاش كمية وراها"
+     ],
+     [
+      "شراء بالكرتونة وبيع بالقطعة",
+      "Item Units of Measure",
+      "رقمين صنف منفصلين كانوا هيكسروا تدفق التكلفة"
+     ]
     ]
    },
    {
     "kind": "list",
     "h": "Mistakes with a price on them",
-    "en": "Item mistakes are paid for at the stock count, months later.",
+    "en": "Item mistakes are paid for at the stock count, months later. And the item card is the cheapest place in the product to be careful.",
     "items": [
      {
       "en": "Changing the base unit of measure after postings. Cost: every posted quantity now means something else, the cost per unit is wrong, and the correction needs a new item and a stock transfer.",
@@ -9270,7 +9562,8 @@ var DAYCONTENT = {
       "en": "Item attributes typed freely by three different people. Cost: the attribute filter returns GREEN, Green and green as three different values, and the report the client asked for cannot be built without cleaning the master data first.",
       "ar": "attributes مكتوبة بحرية من تلات أشخاص مختلفين. التكلفة: فلتر الـattribute يرجّع GREEN وGreen وgreen كتلات قيم مختلفة، والتقرير اللي العميل طلبه مش ممكن يتبني غير بعد تنظيف الـmaster data."
      }
-    ]
+    ],
+    "ar": "undefinedوكارت الصنف أرخص مكان في المنتج تبقى فيه حريص."
    },
    {
     "kind": "list",
@@ -9347,6 +9640,11 @@ var DAYCONTENT = {
     "ar": "طرق التكلفة موجودة لأن الشركة محتاجة قاعدة تحدّد تكلفة أنهي استلام هي اللي تخرج من المخزون لما بيعة تحصل. الـFIFO بتفترض إن الأقدم بيخرج الأول، والـLIFO إن الأحدث، والـAverage إن كله بيتباع مرة واحدة بتكلفة مخلوطة، والـSpecific بيستخدم الوحدة بالظبط، والـStandard بيستخدم تكلفة الشركة حددتها مقدمًا. والطريقة كمان بتحدد إذا التكلفة المرسملة قيمة فعلية ولا مقدّرة، وعشان كده القرار ده للمحاسب مش للمخزن. حاجة كمان بتأثر فيها: تاريخ الـposting وترتيب الـentries. استلامين اتعملهم post بترتيب مختلف بيغيّروا أنهي وحدة الـFIFO بيعتبرها الأقدم، فالطريقة مش المدخل الوحيد للرقم."
    },
    {
+    "h": "Pick the method by the business, not by the exam",
+    "en": "The five methods are five assumptions, and the client's business picks one: FIFO for goods with a shelf life or a price that rises steadily, LIFO where tax rules allow it, Average for items bought and sold in bulk where nobody can tell which unit was which, Standard for manufactured items where a variance is the number management wants to see, and Specific for anything individually tracked. The decision is day one because the method is stamped on the item when it is created and the entries after that assume it. How to decide in one sitting: ask what the controller wants to see when prices move, ask whether the tax authority has an opinion, and ask whether the warehouse can tell one unit from another. Example with numbers: three receipts at 10, 20 and 30 units then three sales give FIFO 60, LIFO 90 and Average 60 on the same transactions, which is the arithmetic the exam expects and the reason the choice has to be written down.",
+    "ar": "الخمس طرق خمس افتراضات، وبيزنس العميل هو اللي بيختار واحدة: FIFO للبضاعة اللي ليها صلاحية أو سعرها بيزيد بثبات، وLIFO حيث قواعد الضريبة بتسمح، والمتوسط للأصناف المشترية والمبيعة بالجملة ومحدش يعرف أنهي وحدة هي، والقياسي للمصنّعات حيث الفرق هو الرقم اللي الإدارة عايزة تشوفه، والمحدد لأي حاجة متتبعة بالقطعة. والقرار يوم أول لأن الطريقة بتتختم على الصنف وقت إنشائه والقيود بعدها بتفترضها. وإزاي تقرر في جلسة واحدة: اسأل المحاسب عايز يشوف إيه لما الأسعار تتحرك، واسأل هيئة الضريبة ليها رأي ولا لأ، واسأل المخزن يقدر يفرّق وحدة من وحدة ولا لأ. مثال بالأرقام: تلات استلامات بـ10 و20 و30 وحدة وبعدهم تلات بيعات بيدّوا FIFO 60 وLIFO 90 والمتوسط 60 على نفس الحركات، وده الحساب اللي الامتحان متوقعه وسبب إن الاختيار لازم يتكتب."
+   },
+   {
     "kind": "table",
     "h": "The five methods, and when each one is the right answer",
     "en": "This table is the Learn page's own guidance, compressed.",
@@ -9380,6 +9678,33 @@ var DAYCONTENT = {
       "Standard",
       "A preset cost, with variances posted when the actual cost is known",
       "Cost control matters, repetitive manufacturing, and the client has the discipline to maintain standards"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "FIFO",
+      "القيمة الفعلية لاستلام، مختارة بقاعدة الأول يدخل أول يخرج",
+      "تكلفة منتج ثابتة، أو أصناف ليها صلاحية، أو لما قيمة ميزانية أعلى تفيد في الاقتراض"
+     ],
+     [
+      "LIFO",
+      "القيمة الفعلية لاستلام، مختارة بقاعدة آخر يدخل أول يخرج",
+      "نادرًا، وممنوعة في بلاد كتير لأنها بتقلل الربح"
+     ],
+     [
+      "Average",
+      "متوسط تكلفة الوحدة في كل لحظة بعد الشراء، محسوب لكل فترة",
+      "تكلفة منتج متقلبة، أو مخزون مخلوط ومينفعش يتفرّق زي الكيماويات"
+     ],
+     [
+      "Specific",
+      "التكلفة بالظبط للوحدة دي، عن طريق تطبيق ثابت",
+      "أصناف معرّفة عالية القيمة، وأصناف منظّمة، وأي حاجة بالسيريال"
+     ],
+     [
+      "Standard",
+      "تكلفة متظبطة مقدماً، والفروقات بتترحّل لما التكلفة الفعلية تتعرف",
+      "لما التحكم في التكلفة يهم، والتصنيع المتكرر، والعميل عنده انضباط يحافظ على المعايير"
      ]
     ]
    },
@@ -9417,6 +9742,38 @@ var DAYCONTENT = {
       "All applications are fixed",
       "Revalues the invoiced quantity only",
       "The cost follows the fixed application, not the date"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "",
+      "التطبيق والتعديل",
+      "إعادة التقييم",
+      "التاريخ بأثر رجعي"
+     ],
+     [
+      "FIFO",
+      "التطبيق بيتابع الكمية المتبقية، والتعديل بيمرّر التكاليف بالكمية",
+      "بيعيد تقييم الكمية المفوترة بس، لكل صنف أو لكل قيد، وينفع يرجع بالتاريخ لورا",
+      "الانخفاض بتاريخ قديم مش بيعيد تطبيق القيود الموجودة، فتدفق FIFO مش صحيح"
+     ],
+     [
+      "Average",
+      "التطبيق بيتابع الكمية المتبقية، والتكاليف بتتمرّر لكل تاريخ تقييم",
+      "بيعيد تقييم الكمية المفوترة بس، لكل صنف بس",
+      "الزيادة أو النقصان بتاريخ قديم بيعيد حساب المتوسط ويعدّل كل قيد متأثر"
+     ],
+     [
+      "Standard",
+      "التطبيق مبني على FIFO فوق تكلفة قياسية",
+      "بيعيد تقييم الكميات المفوترة وغير المفوترة",
+      "مفيش سجلات تاريخية للتكلفة القياسية، فالتاريخ يبقى لقطة"
+     ],
+     [
+      "Specific",
+      "كل التطبيقات ثابتة",
+      "بيعيد تقييم الكمية المفوترة بس",
+      "التكلفة بتتبع التطبيق الثابت، مش التاريخ"
      ]
     ]
    },
@@ -9474,6 +9831,50 @@ var DAYCONTENT = {
      ],
      [
       "Specific (fixed applications to entries 2, 1, 3)",
+      "-20.00",
+      "-10.00",
+      "-30.00",
+      "-60.00"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الطريقة",
+      "بيعة 1 (02-01)",
+      "بيعة 2 (03-01)",
+      "بيعة 3 (04-01)",
+      "إجمالي تكلفة المبيعات"
+     ],
+     [
+      "FIFO",
+      "-10.00",
+      "-20.00",
+      "-30.00",
+      "-60.00"
+     ],
+     [
+      "LIFO",
+      "-30.00",
+      "-20.00",
+      "-10.00",
+      "-60.00"
+     ],
+     [
+      "Average",
+      "-20.00",
+      "-20.00",
+      "-20.00",
+      "-60.00"
+     ],
+     [
+      "Standard (تكلفة قياسية 15)",
+      "-15.00",
+      "-15.00",
+      "-15.00",
+      "-45.00 مع فرق"
+     ],
+     [
+      "Specific (تطبيقات ثابتة على القيود 2 و1 و3)",
       "-20.00",
       "-10.00",
       "-30.00",
@@ -9638,8 +10039,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Every inventory transaction posts two different things",
-    "en": "A receipt or a shipment posts a quantity entry and a value entry, always. The quantity lives in item ledger entries, and item application entries link an increase to the decrease that consumed it. The value lives in value entries, and one item ledger entry can have several of them, for example a direct cost and an indirect cost. The general ledger is a third step, done by a batch job or by automatic cost posting, and it is the step that makes the balance sheet agree with the stock. One consequence to hold on to: the same physical movement appears three times, in three tables, with three different numbers, and all three are correct.",
-    "ar": "أي استلام أو شحن بيعمل post لحاجتين مختلفتين، دايمًا. الكمية بتعيش في item ledger entries، والـitem application entries بتربط الزيادة بالنقص اللي استهلكها. والقيمة بتعيش في value entries، والـitem ledger entry الواحدة ممكن يكون ليها كذا value entry، مثل direct cost وindirect cost. والـgeneral ledger خطوة تالتة، بتتعمل بـbatch job أو بـautomatic cost posting، وهي الخطوة اللي بتخلي الميزانية تتفق مع المخزون. نتيجة تستحق التثبيت: نفس الحركة الفيزيائية بتظهر تلات مرات، في تلات جداول، بتلات أرقام مختلفة، والتلاتة صح."
+    "en": "A receipt or a shipment posts a quantity entry and a value entry, always. The quantity lives in item ledger entries, and item application entries link an increase to the decrease that consumed it. The value lives in value entries, and one item ledger entry can have several of them, for example a direct cost and an indirect cost. The general ledger is a third step, done by a batch job or by automatic cost posting, and it is the step that makes the balance sheet agree with the stock. One consequence to hold on to: the same physical movement appears three times, in three tables, with three different numbers, and all three are correct. And the quantity side is the one the warehouse talks about, while the value side is the one the accountant argues about, which is why a single shipment can be right for one and wrong for the other. One invoice, five tables, and every question about inventory cost is answered in one of them.",
+    "ar": "أي استلام أو شحن بيعمل post لحاجتين مختلفتين، دايمًا. الكمية بتعيش في item ledger entries، والـitem application entries بتربط الزيادة بالنقص اللي استهلكها. والقيمة بتعيش في value entries، والـitem ledger entry الواحدة ممكن يكون ليها كذا value entry، مثل direct cost وindirect cost. والـgeneral ledger خطوة تالتة، بتتعمل بـbatch job أو بـautomatic cost posting، وهي الخطوة اللي بتخلي الميزانية تتفق مع المخزون. نتيجة تستحق التثبيت: نفس الحركة الفيزيائية بتظهر تلات مرات، في تلات جداول، بتلات أرقام مختلفة، والتلاتة صح.وناحية الكمية هي اللي المخزن بيتكلم عنها، وناحية القيمة هي اللي المحاسب بيتخانق عليها، وعشان كده شحنة واحدة تقدر تبقى صح لواحد وغلط للتاني.فاتورة واحدة وخمس جداول، وكل سؤال عن تكلفة المخزون بيتجاوب في واحد منهم."
+   },
+   {
+    "h": "Read one value entry and the whole module opens",
+    "en": "A value entry has a cost amount, a cost amount actual, an item ledger entry number, a quantity, and a cost component breakdown. The cost amount is what the system used at the time; the actual is what it turned out to be after adjustments. Reading those two columns next to each other is how you find out whether a cost problem is a setup problem or an adjustment that has not run. The habit: open the item ledger entry, then the value entries for it, then the G/L entries filtered by the document number, and check that the three agree in amount and in date. Example with numbers: a receipt of 10 units at 80 gives a value entry of 80.00 direct cost and 10.00 indirect, and the G/L shows inventory debited twice; a later invoice that changes the direct cost to 7.50 creates an adjustment of 5.00 that lands on the same value entries, not on a new document.",
+    "ar": "قيد القيمة فيه مبلغ تكلفة، ومبلغ تكلفة فعلي، ورقم قيد صنف، وكمية، وتفصيل مكونات التكلفة. مبلغ التكلفة هو اللي النظام استخدمه ساعتها؛ والفعلي هو اللي طلع بعد التعديلات. وقراية العمودين جنب بعض هي الطريقة اللي تعرف بيها إذا كانت مشكلة التكلفة مشكلة إعداد ولا تعديل مشتغلش. والعادة: افتح قيد الصنف، وبعدها قيود القيمة بتاعته، وبعدها قيود الأستاذ مفلترة برقم المستند، واتأكد إن التلاتة متفقين في المبلغ والتاريخ. مثال بالأرقام: استلام 10 وحدات بـ80 بيدّي قيد قيمة بتكلفة مباشرة 80.00 وغير مباشرة 10.00، والأستاذ بيوري مخزون مدين مرتين؛ وفاتورة بعدها بتغيّر التكلفة المباشرة لـ7.50 بتعمل تعديل 5.00 بيقع على نفس قيود القيمة، مش على مستند جديد."
    },
    {
     "kind": "table",
@@ -9675,6 +10081,33 @@ var DAYCONTENT = {
       "G/L - Item Ledger Relation",
       "The pairs of G/L entry and value entry that belong together",
       "Which ledger entry came from which value entry, when the auditor asks?"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "قيود أصناف",
+      "ناحية الكمية: نوع القيد والكمية ومبلغ التكلفة الفعلي والرابط بالمستند",
+      "البضاعة اتحركت، وبأي تكلفة إجمالية؟"
+     ],
+     [
+      "قيود تطبيق الأصناف",
+      "الرابط بين قيد داخل وقيد خارج، بالكمية المطبقة",
+      "أنهي استلام دفع أنهي بيعة؟"
+     ],
+     [
+      "قيود القيمة",
+      "ناحية القيمة، واحد أو أكتر لكل قيد صنف: تكلفة مباشرة وغير مباشرة والتكلفة المرحّلة للأستاذ",
+      "التكلفة اتبنت إزاي، ووصلت الأستاذ ولا لأ؟"
+     ],
+     [
+      "قيود الأستاذ العام",
+      "النتيجة المحاسبية، بحسابات المخزون والمطبّق وتكلفة المبيعات",
+      "أنهي حسابات اتحركت، وبكام؟"
+     ],
+     [
+      "G/L - Item Ledger Relation",
+      "الأزواج من قيد أستاذ وقيد قيمة اللي بيمشوا مع بعض",
+      "أنهي قيد أستاذ جه من أنهي قيد قيمة، لما المراجع يسأل؟"
      ]
     ]
    },
@@ -9718,6 +10151,38 @@ var DAYCONTENT = {
       "Inventory Account 2130 debit, Overhead Applied 7292 credit",
       "10.00"
      ]
+    ],
+    "rowsAr": [
+     [
+      "قيود أصناف",
+      "نوع القيد شراء، الكمية 10",
+      "مبلغ التكلفة الفعلي 80.00"
+     ],
+     [
+      "قيود القيمة",
+      "تكلفة مباشرة، قيد صنف 1",
+      "70.00"
+     ],
+     [
+      "قيود القيمة",
+      "تكلفة غير مباشرة، قيد صنف 1",
+      "10.00"
+     ],
+     [
+      "قيود تطبيق الأصناف",
+      "قيد داخل 1، الكمية 10",
+      "بيربط الاستلام بأي حاجة بتستهلكه"
+     ],
+     [
+      "قيود الأستاذ بعد ترحيل التكلفة",
+      "حساب المخزون 2130 مدين، وDirect Cost Applied 7291 دائن",
+      "70.00"
+     ],
+     [
+      "قيود الأستاذ بعد ترحيل التكلفة",
+      "حساب المخزون 2130 مدين، وOverhead Applied 7292 دائن",
+      "10.00"
+     ]
     ]
    },
    {
@@ -9754,7 +10219,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Read a value entry like an accountant",
-    "en": "Five fields on one line, and each one answers a different question.",
+    "en": "Five fields on one line, and each one answers a different question. The adjustment is not an error correction: it is the system telling the truth late.",
     "items": [
      {
       "en": "Entry Type tells you what kind of cost it is: Direct Cost, Indirect Cost, Variance, Revaluation, or Rounding. Two entries of the same type on one item ledger entry usually mean two adjustments.",
@@ -9776,7 +10241,8 @@ var DAYCONTENT = {
       "en": "The Document Type and Document No. fields tell you what created it. An adjustment has no document, which is exactly how you tell an adjustment from a posting you made by hand.",
       "ar": "حقول Document Type وDocument No. بتقولك إيه اللي عملها. الـadjustment ملهاش مستند، وبكده تفرّق بين adjustment وposting عملته بإيدك."
      }
-    ]
+    ],
+    "ar": "undefinedالتعديل مش تصحيح خطأ: هو النظام بيقول الحقيقة متأخر."
    },
    {
     "kind": "text",
@@ -9814,7 +10280,7 @@ var DAYCONTENT = {
    {
     "kind": "list",
     "h": "Mistakes with a price on them",
-    "en": "These six explain most of the tickets that start with the inventory account does not match.",
+    "en": "These six explain most of the tickets that start with the inventory account does not match. The five tables below are the map, and the rest of the day walks one movement through all of them.",
     "items": [
      {
       "en": "Reading the item ledger and expecting the G/L to agree immediately. Cost: an afternoon spent on a difference that is only the unposted cost, and a client who now believes the system is inconsistent.",
@@ -9848,7 +10314,8 @@ var DAYCONTENT = {
       "en": "Fixing a cost difference with a manual general journal line. Cost: the balance sheet agrees for one day, the relation between value entries and G/L entries is broken, and the next reconciliation has to start from zero.",
       "ar": "تصليح فرق تكلفة بسطر general journal يدوي. التكلفة: الميزانية تتفق ليوم واحد، والعلاقة بين الـvalue entries والـG/L entries تتكسر، والـreconciliation اللي بعدها تبدأ من الصفر."
      }
-    ]
+    ],
+    "ar": "undefinedالجداول الخمسة اللي تحت هي الخريطة، وباقي اليوم بيمشي حركة واحدة في كلهم."
    },
    {
     "kind": "list",
