@@ -13881,6 +13881,11 @@ var DAYCONTENT = {
     "ar": "Open in Excel بيديك السطور والأعمدة اللي شايفها على الصفحة في ملف تقدر تعدّله بحرية، ومفيش حاجة بترجع لـBusiness Central. وEdit in Excel بيديك نفس الليستة ومعاها Excel add-in، والـpublish بيكتب تغييراتك في السجلات. والـanalysis mode بيعمل التجميع جوه Business Central، فمش بتسيب الصفحة. اختيار الأداة الغلط بيكلفك تصدير ضايع أو حقل باظ، والاتنين ممكن تتجنبهم."
    },
    {
+    "h": "One page, three doors out of it, and only one writes back",
+    "en": "Open in Excel reads the page and gives you a file you can filter and pivot; nothing you do in that file comes back. Edit in Excel takes the same rows, lets you change them, and publishes the changes back into Business Central when you click Publish, which is the only one of the three that changes data. Analysis mode is a pivot you build on top of the same data inside the browser, and it also writes nothing. The question that decides which door you use is not which is faster, it is whether the job is read or write, and whether the write is worth the risk. How to do a bulk price change in order: filter the list to exactly the rows you mean, add the column you will edit so it is visible before you export, choose Edit in Excel, change the values, then read the whole file back before publishing, and publish once. Why the read-back matters: a filtered list of 4,000 items where 40 rows are wrong publishes all 40, and there is no undo button on the page. Example with numbers: five item prices, 120.00 to 132.00, published in one pass, then the sales price list checked line by line, because the item card price and the price list price are two different numbers and only one of them is what the customer is charged.",
+    "ar": "Open in Excel بيقرا الصفحة ويديك ملف تقدر تفلتره وتعمل فيه pivot؛ وأي حاجة تعملها في الملف ده مش بترجع. Edit in Excel بياخد نفس السطور، ويخليك تعدّلهم، وينشر التعديلات على بيزنس سنترال لما تدوس Publish، وهو الوحيد من التلاتة اللي بيغيّر بيانات. وAnalysis mode عبارة عن pivot بتتبناه على نفس البيانات جوه المتصفح، وهو كمان مش بيكتب حاجة. والسؤال اللي بيحدد تدخل من أنهي باب مش أنهي أسرع، هو الشغل قراءة ولا كتابة، والكتابة تستاهل المخاطرة ولا لأ. وإزاي تعمل تغيير أسعار جماعي بالترتيب: فلتر الليستة على السطور اللي تقصدها بالظبط، وضيف العمود اللي هتعدّله وخلّيه ظاهر قبل التصدير، واختار Edit in Excel، وغيّر القيم، وبعدها اقرا الملف كله تاني قبل النشر، وانشر مرة واحدة. وليه القراءة التانية مهمة: ليستة مفلترة فيها 4,000 صنف و40 سطر غلط بتنشر الأربعين كلهم، ومفيش زرار undo على الصفحة. مثال بالأرقام: خمس أسعار أصناف من 120.00 لـ132.00 اتنشروا مرة واحدة، وبعدها قائمة أسعار البيع اتفحصت سطر بسطر، لأن سعر كارت الصنف وسعر قائمة الأسعار رقمين مختلفين وواحد بس منهم هو اللي بيتحصّل من العميل."
+   },
+   {
     "kind": "table",
     "h": "Which tool for which job",
     "en": "The middle column is the one that decides whether you can break something.",
@@ -13920,6 +13925,38 @@ var DAYCONTENT = {
       "Reading, sharing, pivoting a list you already filtered",
       "Changing many records at once, such as a price list",
       "Questions you would otherwise answer with three reports"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "بتاخد إيه",
+      "السطور والأعمدة اللي على الصفحة، في ملف إكسل",
+      "نفس الليستة، متوصلة من خلال إضافة إكسل",
+      "نفس الليستة، متجمّعة ومتعمول عليها pivot جوه بيزنس سنترال"
+     ],
+     [
+      "بتغيّر بيانات؟",
+      "لأ. التغييرات تفضل في الملف",
+      "أيوه. Publish بيكتبها راجع على السجلات",
+      "لأ. مش بتغيّر البيانات الأصلية ولا تخطيط الصفحة"
+     ],
+     [
+      "الفلاتر",
+      "بتحترم الفلاتر اللي على الصفحة",
+      "بتحترم معظم الفلاتر اللي على الصفحة",
+      "بتبدأ من الفلاتر أو الـviews اللي على صفحة الليستة"
+     ],
+     [
+      "محتاجة إيه",
+      "ولا حاجة غير إكسل",
+      "إضافة بيزنس سنترال متثبتة ومتسجّلة",
+      "الـpermission set DATA ANALYSIS - EXEC، أو تنفيذ على الـdata analysis system object"
+     ],
+     [
+      "أحسن في إيه",
+      "القراءة والمشاركة وعمل pivot لليستة إنت فلترتها",
+      "تغيير سجلات كتير مرة واحدة، زي قائمة أسعار",
+      "أسئلة كنت هتجاوبها بتلات تقارير"
      ]
     ]
    },
@@ -14026,6 +14063,28 @@ var DAYCONTENT = {
       "Find why a price looks wrong",
       "None of these",
       "Page inspection and the price list pages answer it; Excel only shows the symptom"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "تحديث 60 سعر قبل عرض سعر",
+      "Edit in Excel",
+      "Analysis mode مش بيكتب، وOpen in Excel مش بينشر"
+     ],
+     [
+      "تعرف كل عميل اشترى قد إيه الربع اللي فات",
+      "Analysis mode",
+      "التقرير محتاج تلات خيارات وفلتر، والـview بيفضل محفوظ"
+     ],
+     [
+      "تبعت ليستة المتأخرات لزميل",
+      "Open in Excel",
+      "Edit in Excel محتاج الإضافة، والملف للقراءة بس أأمن للمشاركة"
+     ],
+     [
+      "تعرف ليه السعر شكله غلط",
+      "ولا واحدة منهم",
+      "فحص الصفحة وصفحات قائمة الأسعار بترد؛ إكسل بيوري العرض بس"
      ]
     ]
    },
@@ -14147,6 +14206,11 @@ var DAYCONTENT = {
     "ar": "عرض السعر بيسجّل عرض، وبيتغيّر ويتبعت تاني قد ما التفاوض يحتاج، وبعدين يبقى أمر بيع أو فاتورة بيع. ومابيعملش post لأي حاجة: لا entry ولا حركة مخزون ولا receivable. ده الهدف منه، وهو كمان السبب إن عرض السعر هو المكان اللي الأوردر ديسك يقدر يوعد فيه بأي حاجة والنظام مايوقفهوش. قراءة الإتاحة قبل التحويل هي اللي بتحوّل الوعد لالتزام المخزن يقدر ينفذه."
    },
    {
+    "h": "A quote is a commitment with a date on it, not a draft order",
+    "en": "A sales quote carries prices, discounts, quantities and a valid-until date, and it does not touch inventory, the ledger or the customer balance until someone turns it into an order. That is the whole point: it is the one document you can send to a customer without moving anything. What it carries into the order when you make it: customer, lines, quantities, unit prices, line discounts, payment terms and the quote date. What it does not carry: the availability you saw when you wrote it, because that number was true for the moment you looked at it and nothing more. How to work a quote properly: write it with the customer's real requested date on each line, check availability once, put the valid-until date on the header, and when the customer calls back, make the order and check availability again before you promise a date. Why the second check matters more than the first: between the quote and the order, someone else sold the same stock. Example with numbers: a quote for 50 brake kits on the 3rd, with 60 on hand, is fine. On the 12th the customer confirms, and now 35 are on hand and 20 are promised to another order, so the honest answer is a shipment of 15 this week and 35 on the 19th, not a promise of 50.",
+    "ar": "عرض السعر مستند فيه أسعار وخصومات وكميات وتاريخ صلاحية، ومش بيلمس المخزون ولا الأستاذ ولا رصيد العميل لحد ما حد يحوّله أوردر. وده كل المعنى: هو المستند الوحيد اللي تقدر تبعته لعميل من غير ما تحرّك أي حاجة. وبيشيل إيه معاه للأوردر لما تعمله: العميل والسطور والكميات وأسعار الوحدة وخصومات السطور وشروط الدفع وتاريخ العرض. ومش بيشيل: الإتاحة اللي شفتها وقت ما كتبته، لأن الرقم ده كان صح في اللحظة اللي بصيت فيها وبس. وإزاي تشتغل على عرض سعر صح: اكتبه بتاريخ العميل المطلوب على كل سطر، وافحص الإتاحة مرة، وحط تاريخ الصلاحية على الرأس، ولما العميل يرجع، اعمل الأوردر وافحص الإتاحة تاني قبل ما توعد بتاريخ. وليه الفحص التاني أهم من الأول: بين العرض والأوردر حد تاني باع نفس المخزون. مثال بالأرقام: عرض لـ50 طقم فرامل يوم 3 والمتاح 60، تمام. ويوم 12 العميل أكّد، وبقى المتاح 35 و20 موعودين لأوردر تاني، فالإجابة الأمينة شحنة 15 الأسبوع ده و35 يوم 19، مش وعد بـ50."
+   },
+   {
     "kind": "table",
     "h": "What a quote can become",
     "en": "The middle column decides whether a shipment exists, and that decides what you can invoice later.",
@@ -14176,12 +14240,34 @@ var DAYCONTENT = {
       "Nothing posts, and the quote ages",
       "The customer is still deciding, and the quote has an expiry date you agreed with them"
      ]
+    ],
+    "rowsAr": [
+     [
+      "عرض سعر لأوردر بيع",
+      "العرض بيتحوّل أوردر، والسطور بتتنسخ، والأوردر هو اللي بيتشحن ويتفوتر",
+      "العميل وافق والبضاعة لسه محتاجة تتلم وتتشحن وتتفوتر"
+     ],
+     [
+      "عرض سعر لفاتورة بيع بـMake Invoice",
+      "فاتورة بتتعمل من غير شحنة",
+      "العميل بيشتري خدمة، أو البضاعة خرجت قبل ما بيزنس سنترال يعرف"
+     ],
+     [
+      "عرض لأوردر، وبعدها شحن جزئي",
+      "Qty. to Ship بياخد جزء من السطر، والباقي يفضل مفتوح",
+      "المخزن عنده جزء من الأوردر والعميل محتاج الباقي بعدين"
+     ],
+     [
+      "عرض سعر سايب مفتوح",
+      "ولا حاجة بتترحّل، والعرض بيعتق",
+      "العميل لسه بيقرر، والعرض له تاريخ صلاحية اتفقت عليه معاه"
+     ]
     ]
    },
    {
     "kind": "table",
     "h": "What the quote carries into the order, and what it does not",
-    "en": "A quote is a copy, and a copy can carry more than you expect or less than you need.",
+    "en": "A quote is a copy, and a copy can carry more than you expect or less than you need. The quote is a promise about price, and a question about stock. And the expiry date is the only thing that stops an old promise being quoted as today.",
     "cols": [
      "Field",
      "Carries to the order",
@@ -14212,6 +14298,34 @@ var DAYCONTENT = {
       "Validity date",
       "No. It stays on the quote",
       "The order has no memory of the promise the quote made"
+     ]
+    ],
+    "ar": "undefinedالعرض وعد في السعر، وسؤال في المخزون.وتاريخ الصلاحية هو الحاجة الوحيدة اللي بتمنع وعد قديم يتقال إنه النهاردة.",
+    "rowsAr": [
+     [
+      "العميل وجهة الاتصال",
+      "أيوه، وجهة الاتصال بتتحوّل عميل باستخدام Customer Template Code",
+      "عميل محتمل اتحوّل من غير template بييجي بمجموعات ترحيل غلط"
+     ],
+     [
+      "سعر الوحدة والخصومات",
+      "أيوه، بس محسوبة من جديد وقت التحويل، مش مجمّدة زي ما كانت في العرض",
+      "قائمة أسعار اتغيرت بين العرض والأوردر بتغيّر السعر اللي العميل شافه"
+     ],
+     [
+      "تاريخ التسليم",
+      "أيوه، كطلب",
+      "الإتاحة مش بتتفحص تاني وقت التحويل، فوعد قديم بيفضل ماشي"
+     ],
+     [
+      "شروط الدفع",
+      "أيوه، من العميل أو من رأس العرض",
+      "عرض بشروط خاصة محتاج الشروط تتغيّر على الأوردر كمان"
+     ],
+     [
+      "تاريخ الصلاحية",
+      "لأ. بيفضل على العرض",
+      "الأوردر مش فاكر الوعد اللي العرض وعده"
      ]
     ]
    },
@@ -14424,6 +14538,11 @@ var DAYCONTENT = {
     "ar": "أمر البيع ممكن يعمل شحنة أو فاتورة أو الاتنين، والاتنين مستقلين. الـQuantity to Ship والـQuantity to Invoice حقول على كل سطر، وبكده الشحنة الجزئية بتحصل من غير أي ميزة خاصة. والقاعدة اللي بتوقّع الناس إنك مش قادر تفوتر من صفحة sales orders حاجة ماتشحنتش: إما تشحن الأول، أو تشحن وتفوتر في نفس الوقت، أو تفوتر من غير شحنة من صفحة sales invoices."
    },
    {
+    "h": "Post, ship, invoice: three steps, three sets of entries",
+    "en": "Posting an order only records that it exists and reserves the stock; it does not move inventory value or revenue. Posting a shipment moves the stock out, writes the item ledger entries and the cost of goods sold, and creates an invoice line you have not posted yet. Posting the invoice writes the customer ledger entry and the revenue, and it is the step that changes what the customer owes. The reason to keep them separate is that the warehouse and the billing desk are not the same event: goods leave on Tuesday and the invoice goes out on the 30th, and both facts need their own date. How to ship 25 of 50 and invoice only what shipped: on the order lines, set Qty. to Ship to 25 and leave Qty. to Invoice alone, post the shipment, then post the invoice with the same quantity, and the order stays open with 25 remaining. Why you never post the invoice first to save a click: an invoiced line with no shipment leaves the stock in the warehouse and the cost in the wrong period, and fixing it needs a credit memo and a new shipment. Example with numbers: 50 kits at 240 cost and 400 price, ship 25, and the item ledger shows 25 out at 6,000 cost, the G/L shows 6,000 in cost of goods sold, and the invoice posts 10,000 of revenue against a customer balance of 10,000, with 25 kits and no revenue left on the order.",
+    "ar": "ترحيل الأوردر بيسجّل إنه موجود ويحجز المخزون؛ مش بيحرّك قيمة مخزون ولا إيراد. وترحيل الشحنة بيطلّع المخزون، ويكتب قيود الأصناف وتكلفة البضاعة المباعة، ويعمل سطر فاتورة لسه ما ترحّلش. وترحيل الفاتورة بيكتب قيد العميل والإيراد، وهو الخطوة اللي بتغيّر اللي العميل عليه. وسبب فصلهم إن المخزن والحسابات مش نفس الحدث: البضاعة بتخرج الثلاثاء والفاتورة بتطلع يوم 30، والاتنين محتاجين تاريخهم. وإزاي تشحن 25 من 50 وتفوتر اللي اتشحن بس: على سطور الأوردر، خلّي Qty. to Ship بـ25 وسيب Qty. to Invoice زي ما هو، ورحّل الشحنة، وبعدها رحّل الفاتورة بنفس الكمية، والأوردر يفضل مفتوح بـ25 باقيين. وليه عمرك ما ترحّل الفاتورة الأول عشان توفّر كليك: سطر مفوتر من غير شحنة بيسيب المخزون في المخزن والتكلفة في الفترة الغلط، وتصليحها محتاج إشعار دائن وشحنة جديدة. مثال بالأرقام: 50 طقم بتكلفة 240 وسعر 400، اشحن 25، وقيود الأصناف بتوري 25 خارجين بتكلفة 6,000، والأستاذ بيوري 6,000 في تكلفة البضاعة المباعة، والفاتورة بترحّل 10,000 إيراد مقابل رصيد عميل 10,000، ويفضل 25 طقم ومن غير إيراد على الأوردر."
+   },
+   {
     "kind": "table",
     "h": "The posting actions, and what each one leaves behind",
     "en": "Preview Posting is the one nobody uses and everybody should.",
@@ -14462,6 +14581,38 @@ var DAYCONTENT = {
       "Test Report",
       "Runs the report version of the document without posting",
       "Checking what the customer will see before it is final"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Post",
+      "بيعمل الشحنة والفاتورة حسب الكميات اللي على السطور",
+      "الحالة العادية، لما السطور تكون صح"
+     ],
+     [
+      "Post and New",
+      "بيرحّل ويفتح على طول مستند جديد من نفس النوع",
+      "دفعة أوردرات متشابهة بيدخلها شخص واحد"
+     ],
+     [
+      "Post and Send",
+      "بيرحّل ويعمل PDF تقدر تبعته، ونص الإيميل من document sending profile",
+      "لما العميل مستني المستند في نفس لحظة الترحيل"
+     ],
+     [
+      "Preview Posting",
+      "بيوري إيه اللي هيترحّل من غير ما يترحّل",
+      "قبل أول ترحيل لإعداد جديد، وقبل أي أوردر كبير"
+     ],
+     [
+      "Post Batch",
+      "بيرحّل كذا مستند مرة واحدة",
+      "آخر اليوم، لما الأوردرات تتفحص والمخزن يكون شحن"
+     ],
+     [
+      "Test Report",
+      "بيشغّل نسخة التقرير من المستند من غير ترحيل",
+      "تشوف العميل هيشوف إيه قبل ما يبقى نهائي"
      ]
     ]
    },
@@ -14676,9 +14827,14 @@ var DAYCONTENT = {
     "ar": "أمر شهري للمستهلكات، واتفاق سنوي بيتسلّم على أربع شحنات، وخدمة 12 شهر بتتفوتر مقدمًا: تلات مشاكل مختلفة، وBusiness Central بتحلهم بتلات ميزات مختلفة. الـrecurring sales lines بتكرر السطور. والـblanket order بيمسك الاتفاق ويطلّق عليه أوامر. والـdeferral template بيوزّع الإيراد أو التكلفة على فترات بعد الـposting. استخدام واحدة في شغل التانية هو الغلطة اللي اليوم ده موجود عشانها."
    },
    {
+    "h": "Repeating a sale: three different problems wearing one name",
+    "en": "Recurring lines are for the same lines on a schedule, like monthly consumables, and they generate orders without anyone retyping them. A blanket order is for an agreed total quantity or amount over a period, taken in shipments, and it exists so both sides can see how much is left. A deferral is for money you invoice now and recognise over time, and it changes the revenue dates, not the invoice. Choosing wrong is the expensive mistake: putting a yearly service on recurring lines invoices it twelve times, and putting a monthly supply on a deferral leaves the revenue in the wrong year. How to set up recurring lines: on the order, select the lines and create the recurring line codes, then on each code set the frequency, the start date and the end date, and check the next invoice date before you save. Why the end date matters: without it the schedule runs forever, and the client's first surprise is a year of invoices nobody agreed to. Example with numbers: 12 months of support at 500 a month on a recurring code starting the 1st gives 12 orders of 500, 6,000 in total, and the deferral on the invoice spreads that 6,000 across the same 12 months so the monthly revenue report shows 500, not 6,000 in January.",
+    "ar": "السطور المتكررة للأسطر نفسها بجدول، زي المستلزمات الشهرية، وبتولّد أوردرات من غير ما حد يعيد كتابتها. والـblanket order لكمية أو مبلغ متفق عليه خلال فترة، بيتاخد على شحنات، وموجود عشان الطرفين يشوفوا فاضل قد إيه. والـdeferral لفلوس بتفوترها الآن وبتتعرّف عليها على مدار الوقت، وبيغيّر تواريخ الإيراد مش الفاتورة. والاختيار الغلط هو الغلطة الغالية: خدمة سنوية على سطور متكررة بتتفوتر 12 مرة، ومستلزمات شهرية على deferral بتسيب الإيراد في السنة الغلط. وإزاي تظبط السطور المتكررة: على الأوردر، اختار السطور واعمل أكواد السطور المتكررة، وبعدها على كل كود حط التكرار وتاريخ البداية وتاريخ النهاية، وافحص تاريخ الفاتورة الجاية قبل ما تحفظ. وليه تاريخ النهاية مهم: من غيره الجدول بيمشي للأبد، وأول مفاجأة للعميل سنة فواتير محدش وافق عليها. مثال بالأرقام: 12 شهر دعم بـ500 في الشهر على كود متكرر بيبدأ يوم 1 بيديك 12 أوردر بـ500، إجمالي 6,000، والـdeferral على الفاتورة بيوزّع الـ6,000 على نفس الـ12 شهر فتقرير الإيراد الشهري بيوري 500، مش 6,000 في يناير."
+   },
+   {
     "kind": "table",
     "h": "Which tool for which job",
-    "en": "The middle column is the one that decides whether the stock and the ledger behave the way the client expects.",
+    "en": "The middle column is the one that decides whether the stock and the ledger behave the way the client expects. Three tools, three different commitments, and the client buys exactly one of them at a time.",
     "cols": [
      "Tool",
      "What it does",
@@ -14700,12 +14856,30 @@ var DAYCONTENT = {
       "Splits a line's revenue or cost across periods from the posting date, using a schedule you can read and edit",
       "It does not change when the invoice posts, and it does not change the customer's obligation to pay now"
      ]
+    ],
+    "ar": "undefinedتلات أدوات، تلات التزامات مختلفة، والعميل بيشتري واحدة منهم بس في المرة.",
+    "rowsAr": [
+     [
+      "سطور بيع متكررة",
+      "بتخزّن مجموعة سطور بتدخلها على مستند بيع، متعيّنة لعميل، واختياريًا بتواريخ صلاحية وتفويض خصم مباشر",
+      "مش بتحفظ أسعار: الأسعار والخصومات بتتحسب على المستند الفعلي بعد ما تدخل السطور"
+     ],
+     [
+      "Blanket sales order",
+      "بيمسك اتفاق طويل الأجل بسطر لكل شحنة، وبيطلع أوردرات بـMake Order لما كل شحنة تستحق",
+      "كمياته مش بتأثر على إتاحة الأصناف، فهو أداة تخطيط ومتابعة، مش التزام بمخزون"
+     ],
+     [
+      "Deferral template",
+      "بيقسّم إيراد أو تكلفة السطر على فترات من تاريخ الترحيل، بجدول تقدر تقراه وتعدّله",
+      "مش بيغيّر وقت ترحيل الفاتورة، ومش بيغيّر التزام العميل إنه يدفع الآن"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Set up the monthly consumables as recurring lines",
-    "en": "Today's case: the workshop orders the same six consumables on the first of every month.",
+    "en": "Today's case: the workshop orders the same six consumables on the first of every month. Pick the tool by asking which of the three the customer actually bought: a habit, a quantity, or a period of revenue.",
     "items": [
      {
       "en": "Search for Recurring Sales Lines and choose New. Fill the header, then the lines with the item, the quantity and the unit of measure the customer actually buys.",
@@ -14731,7 +14905,8 @@ var DAYCONTENT = {
       "en": "Create one invoice manually and use Get Recurring Sales Lines, then compare the price that arrived with the price list. That comparison is the proof the setup works.",
       "ar": "اعمل فاتورة واحدة بالإيد واستخدم Get Recurring Sales Lines، وبعدين قارن السعر اللي جه بالـprice list. المقارنة دي هي الإثبات إن الإعداد شغال."
      }
-    ]
+    ],
+    "ar": "undefinedاختار الأداة بسؤال: العميل اشترى إيه فعلاً: عادة، ولا كمية، ولا فترة إيراد."
    },
    {
     "kind": "steps",
@@ -14799,6 +14974,28 @@ var DAYCONTENT = {
       "User-Defined",
       "Nothing is calculated; you fill the Amount field for each period yourself",
       "A schedule negotiated with the customer, or a ramp-up where the first months are free"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Straight-Line",
+      "حسب عدد الفترات، موزّعة على طول الفترة",
+      "شهور مش متساوية، لما فترة 30 يوم وفترة 31 يوم ماياخدوش نفس المبلغ"
+     ],
+     [
+      "Equal per Period",
+      "حسب عدد الفترات، موزّعة بالتساوي",
+      "خدمة 12 شهر بسيطة والعميل عايز نفس الرقم كل شهر"
+     ],
+     [
+      "Days per Period",
+      "حسب عدد الأيام في كل فترة",
+      "عقود بسعر يومي، أو فترة بتبدأ في نص الشهر"
+     ],
+     [
+      "User-Defined",
+      "مفيش حاجة بتتحسب؛ إنت بتملا خانة Amount لكل فترة بنفسك",
+      "جدول متفق عليه مع العميل، أو ramp-up أول شهوره مجانية"
      ]
     ]
    },
@@ -14935,8 +15132,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Ten complaints from the order desk",
-    "en": "Days 51 to 55 covered the workspace, Excel, availability, quoting, shipping and the tools that repeat a sale. Today the phone rings from the people who use all of it every hour. Each complaint below is a document that did something the client did not expect, and the answer is always a field, a document type or a posting. Write your answer before you read mine.",
-    "ar": "أيام 51-55 غطّت مساحة الشغل، وإكسل، والإتاحة، وعرض السعر، والشحن، والأدوات اللي بتكرر البيعة. النهارده التليفون بيرن من الناس اللي بيستخدموا ده كله كل ساعة. كل شكوى تحت مستند عمل حاجة العميل ماكانش متوقعها، والإجابة دايمًا حقل أو نوع مستند أو posting. اكتب إجابتك قبل ما تقرا إجابتي."
+    "en": "Days 51 to 55 covered the workspace, Excel, availability, quoting, shipping and the tools that repeat a sale. Today the phone rings from the people who use all of it every hour. Each complaint below is a document that did something the client did not expect, and the answer is always a field, a document type or a posting. Write your answer before you read mine. All ten come from the same desk, and the first question on each is whether the document posted at all.",
+    "ar": "أيام 51-55 غطّت مساحة الشغل، وإكسل، والإتاحة، وعرض السعر، والشحن، والأدوات اللي بتكرر البيعة. النهارده التليفون بيرن من الناس اللي بيستخدموا ده كله كل ساعة. كل شكوى تحت مستند عمل حاجة العميل ماكانش متوقعها، والإجابة دايمًا حقل أو نوع مستند أو posting. اكتب إجابتك قبل ما تقرا إجابتي.العشرة كلهم جايين من نفس الديسك، وأول سؤال في كل واحد هو المستند اترحّل أصلاً ولا لأ."
    },
    {
     "kind": "table",
@@ -14998,6 +15195,58 @@ var DAYCONTENT = {
       "The Excel update changed records in another company.",
       "The Excel add-in's Environment and Company fields"
      ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "صفحة أوردرات البيع عند مستخدم واحد شكلها مختلف خالص عن ملف التدريب.",
+      "Profiles (Roles) والـpersonalization بتاع المستخدم"
+     ],
+     [
+      "2",
+      "تحديث الأسعار 4% موصلش للعروض.",
+      "قائمة الأسعار اللي العميل بيسعّر منها"
+     ],
+     [
+      "3",
+      "وعدنا بـ50 وشحنا 25.",
+      "Item Availability by Event في تاريخ الوعد"
+     ],
+     [
+      "4",
+      "العميل خد فاتورتين لتسليم واحد.",
+      "Posted sales shipments وتاريخ الفواتير"
+     ],
+     [
+      "5",
+      "بعد إلغاء شحنة المخزون شكله أسوأ مش أحسن.",
+      "قيود الأصناف للشحنة والترحيل العكسي"
+     ],
+     [
+      "6",
+      "إيراد دعم السنة كلها نزل في يناير.",
+      "الـdeferral template على الصنف أو حساب الأستاذ"
+     ],
+     [
+      "7",
+      "سعر الفاتورة المتكررة اتغير من غير ما حد يلمسه.",
+      "قائمة الأسعار، وبعدها السطور المتكررة"
+     ],
+     [
+      "8",
+      "التخطيط مش شايف طلب مع إن العميل وقّع على 1,000.",
+      "الـblanket sales order وسطوره"
+     ],
+     [
+      "9",
+      "سعر الأوردر أعلى من العرض اللي العميل وافق عليه.",
+      "العرض وتواريخ صلاحية قائمة الأسعار"
+     ],
+     [
+      "10",
+      "تحديث إكسل غيّر سجلات في شركة تانية.",
+      "خانات Environment وCompany في إضافة إكسل"
+     ]
     ]
    },
    {
@@ -15058,6 +15307,58 @@ var DAYCONTENT = {
      [
       "10",
       "Environment and Company in the Excel add-in",
+      "Excel Add-in pane options"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "Personalization مقابل تخصيص الـprofile",
+      "Personalize، أو Customize pages على الـprofile"
+     ],
+     [
+      "2",
+      "سطور قائمة الأسعار، وحالة قائمة الأسعار",
+      "Sales Price Lists"
+     ],
+     [
+      "3",
+      "Quantity on Hand مقابل Projected Available Balance",
+      "Item Availability by Event"
+     ],
+     [
+      "4",
+      "دمج الشحنات: Get Shipment Lines أو الـbatch job",
+      "Sales Invoices وCombine Shipments"
+     ],
+     [
+      "5",
+      "قيد عكسي، بالإضافة لإشعار دائن لو اتعملت فاتورة",
+      "Posted sales shipment"
+     ],
+     [
+      "6",
+      "Deferral Template Code وجدول الـdeferral",
+      "Deferral Templates والفاتورة المرحّلة"
+     ],
+     [
+      "7",
+      "الأسعار بتتحسب على المستند، وعمرها ما بتتخزن على السطر المتكرر",
+      "Recurring Sales Lines"
+     ],
+     [
+      "8",
+      "كميات الـblanket order مش بتأثر على الإتاحة بالتصميم",
+      "Blanket Sales Orders"
+     ],
+     [
+      "9",
+      "السعر بيتحسب من جديد وقت التحويل، مش مجمّد على العرض",
+      "Sales quote وMake Order"
+     ],
+     [
+      "10",
+      "Environment وCompany في إضافة إكسل",
       "Excel Add-in pane options"
      ]
     ]
@@ -15138,6 +15439,16 @@ var DAYCONTENT = {
       "ar": "10. حقل Environment كان فاضي في الـadd-in، فالـpublish راح للشركة المختارة. املاه، ومتعملش publish قبل ما يتملا، وراجع أنهي سجلات اتغيرت في الشركة التانية."
      }
     ]
+   },
+   {
+    "h": "The sentence under every complaint on this desk",
+    "en": "Every one of the ten is a document that stopped in the wrong place, or a field that was filled on the wrong record. Before you open a page, say which of the three you are looking at: the document did not post, the document posted with the wrong value, or the document posted correctly and someone is reading a different report. That sentence decides the page, and it also decides whether you are fixing data or explaining a number. The order-desk habit worth copying: one screenshot of the posted document, one of the ledger entry, and one line saying what will change. That is the reply that ends the ticket, because the next person can check it without calling you. Example with numbers: a 10,000 invoice the customer says is 9,500 is usually a 5 percent line discount applied on the order and not on the invoice, and the fix is a credit memo for 500, not an edit to a posted invoice.",
+    "ar": "كل واحدة من العشرة مستند وقف في المكان الغلط، أو حقل اتملى على السجل الغلط. قبل ما تفتح صفحة، قول إنت شايف أنهي واحد من التلاتة: المستند مارحّلش، أو اترحّل بقيمة غلط، أو اترحّل صح وحد بيقرا تقرير تاني. الجملة دي بتحدد الصفحة، وبتحدد كمان إنت بتصلّح بيانات ولا بتفسّر رقم. والعادة اللي تستاهل تتقلد في الديسك: سكرين شوت للمستند المرحّل، وواحد لقيد الدفتر، وسطر واحد بيقول هيتغيّر إيه. ده الرد اللي بيقفل التكت، لأن اللي بعده يقدر يتأكد من غير ما يكلمك. مثال بالأرقام: فاتورة 10,000 والعميل بيقول 9,500 غالبًا خصم سطر 5% اتطبق على الأوردر مش على الفاتورة، والتصليح إشعار دائن بـ500، مش تعديل في فاتورة مرحّلة."
+   },
+   {
+    "h": "What to write down after this week",
+    "en": "Write three lines the client can keep: the two settings that caused most of the ten, the report they should look at before calling you, and the one number that proves the fix worked. The first line is usually a discount setting and a price list status, and those two are worth a paragraph in the handover. The second is the customer ledger entries page, because it answers half of what an order desk asks. The third is a total, because a total is the only thing a client can check alone, and the client who can check alone stops calling. Example with numbers: after one such week, calls to the consultant went from eleven to three, and the eight that stopped were the ones answered by the customer ledger entries page the desk could open itself.",
+    "ar": "اكتب تلات سطور العميل يقدر يحتفظ بيهم: الإعدادين اللي عملوا معظم العشرة، والتقرير اللي لازم يبص عليه قبل ما يكلمك، والرقم الواحد اللي بيثبت إن التصليح اشتغل. السطر الأول غالبًا إعداد خصم وحالة قائمة أسعار، والاتنين يستاهلوا فقرة في التسليم. والتاني صفحة قيود العملاء، لأنها بترد على نص اللي ديسك الأوردرات بيسأله. والتالت إجمالي، لأن الإجمالي هو الحاجة الوحيدة اللي العميل يقدر يتأكد منها لوحده، والعميل اللي يقدر يتأكد لوحده بيبطّل يكلم. مثال بالأرقام: بعد أسبوع زي ده، المكالمات للكونسلتنت نزلت من حداشر لتلاتة، والتمانية اللي وقفت هي اللي اتردت عليها صفحة قيود العملاء اللي الديسك يقدر يفتحها بنفسه."
    },
    {
     "kind": "text",
@@ -15229,6 +15540,28 @@ var DAYCONTENT = {
       "Below 5",
       "The week did not land",
       "Go back to day 51 and work forward one day at a time"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "9 لـ10",
+      "تقدر تقعد مع ديسك أوردرات وتعدّي",
+      "كمّل، وخلي الطريقة هي سكريبت الدعم بتاعك"
+     ],
+     [
+      "7 لـ8",
+      "انت عارف الميكانيزم، مش الحقل",
+      "اقرا جدول الحقول في أيام 53 لـ55 تاني، وبعدها أعد"
+     ],
+     [
+      "5 لـ6",
+      "إنت بتستنتج من العرض",
+      "أعد يوم 54 ويوم 55 في الـsandbox قبل يوم 57"
+     ],
+     [
+      "أقل من 5",
+      "الأسبوع مادخلش",
+      "ارجع ليوم 51 وامشي يوم بيوم"
      ]
     ]
    }
