@@ -4046,7 +4046,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Ten scenarios: answer, then read",
-    "en": "Cover the second half of each line and answer out loud first.",
+    "en": "Cover the second half of each line and answer out loud first. Ten scenarios, and the answers are hidden for a reason: reading an answer and recognising it is not the same skill the exam tests.",
     "items": [
      {
       "en": "The client's fiscal year ends 30 June and they already created a January-December year. Delete it and create the real one, monthly periods from 1 July, with New Fiscal Year on the first line only. A calendar year for a June year-end puts every comparative report six months out, and the error survives until the first audit.",
@@ -4088,12 +4088,13 @@ var DAYCONTENT = {
       "en": "A posted invoice carries the wrong posting date and the month is closed. Do not edit it. Post a correcting entry in the open period, and write the reason next to it. The closed period's numbers stay as they were reported, and the correction has an owner and a date.",
       "ar": "ماتعدّلهوش. رحّل قيد تصحيح في الفترة المفتوحة، واكتب السبب جنبه. أرقام الفترة المقفولة تفضل زي ما اتبلّغ بيها، والتصحيح له صاحب وتاريخ."
      }
-    ]
+    ],
+    "ar": "undefined عشرة سيناريوهات، والإجابات مخفية لسبب: قراية الإجابة والتعرّف عليها مش نفس المهارة اللي الامتحان بيقيسها."
    },
    {
     "h": "The seven things week 3 must leave you with",
-    "en": "One: two pages run every posting, General Ledger Setup and General Posting Setup, and a wrong account is almost always a missing row for a pair of posting groups. Two: accounting periods do not control posting dates, Allow Posting From and Allow Posting To do. Three: Close Year moves the income statement to retained earnings and marks the year closed, and it does not stop posting into that year. Four: a payment term is a date formula evaluated at posting, so 1M and 30D are different dates and 2%10D has a discount date that is stored on the entry. Five: a realized currency gain lands on the account on the Currency Card, and an unrealized one comes from the revaluation, with its own two accounts. Six: a chart of accounts is a directory, and its posting/heading/total types decide whether the statement balances. Seven: account categories are what turn accounts into a statement, and an account with no category disappears from the generated report. Say each one in one sentence, out loud, without opening anything.",
-    "ar": "واحد: صفحتين بيديروا كل ترحيل، General Ledger Setup وGeneral Posting Setup، والحساب الغلط تقريبًا دايمًا سطر ناقص لزوج من مجموعات الترحيل. اتنين: الفترات المحاسبية مش هي اللي بتحكم تواريخ الترحيل، اللي بيحكمها Allow Posting From وAllow Posting To. تلاتة: Close Year بينقل قائمة الدخل للأرباح المحتجزة وبيعلّم السنة مقفولة، ومش بيمنع الترحيل في السنة دي. أربعة: شرط الدفع date formula بتتحسب وقت الترحيل، فـ1M و30D تاريخين مختلفين، و2%10D ليه تاريخ خصم متخزن على القيد. خمسة: ربح العملة المحقق بيقع على الحساب اللي في كارت العملة، وغير المحقق بييجي من إعادة التقييم وليه حسابين. ستة: شجرة الحسابات دليل، وأنواع posting/heading/total فيها هي اللي بتقرر إذا كانت القائمة بتوازن. سبعة: فئات الحسابات هي اللي بتحوّل الحسابات لقائمة، والحساب اللي من غير فئة بيختفي من التقرير المولّد. قول كل واحدة في جملة واحدة، بصوت عالي، من غير ما تفتح حاجة."
+    "en": "One: two pages run every posting, General Ledger Setup and General Posting Setup, and a wrong account is almost always a missing row for a pair of posting groups. Two: accounting periods do not control posting dates, Allow Posting From and Allow Posting To do. Three: Close Year moves the income statement to retained earnings and marks the year closed, and it does not stop posting into that year. Four: a payment term is a date formula evaluated at posting, so 1M and 30D are different dates and 2%10D has a discount date that is stored on the entry. Five: a realized currency gain lands on the account on the Currency Card, and an unrealized one comes from the revaluation, with its own two accounts. Six: a chart of accounts is a directory, and its posting/heading/total types decide whether the statement balances. Seven: account categories are what turn accounts into a statement, and an account with no category disappears from the generated report. Say each one in one sentence, out loud, without opening anything. The seven, and each one is a sentence you should be able to finish without opening the product.",
+    "ar": "واحد: صفحتين بيديروا كل ترحيل، General Ledger Setup وGeneral Posting Setup، والحساب الغلط تقريبًا دايمًا سطر ناقص لزوج من مجموعات الترحيل. اتنين: الفترات المحاسبية مش هي اللي بتحكم تواريخ الترحيل، اللي بيحكمها Allow Posting From وAllow Posting To. تلاتة: Close Year بينقل قائمة الدخل للأرباح المحتجزة وبيعلّم السنة مقفولة، ومش بيمنع الترحيل في السنة دي. أربعة: شرط الدفع date formula بتتحسب وقت الترحيل، فـ1M و30D تاريخين مختلفين، و2%10D ليه تاريخ خصم متخزن على القيد. خمسة: ربح العملة المحقق بيقع على الحساب اللي في كارت العملة، وغير المحقق بييجي من إعادة التقييم وليه حسابين. ستة: شجرة الحسابات دليل، وأنواع posting/heading/total فيها هي اللي بتقرر إذا كانت القائمة بتوازن. سبعة: فئات الحسابات هي اللي بتحوّل الحسابات لقائمة، والحساب اللي من غير فئة بيختفي من التقرير المولّد. قول كل واحدة في جملة واحدة، بصوت عالي، من غير ما تفتح حاجة. السبعة، وكل واحدة جملة المفروض تقدر تكمّلها من غير ما تفتح المنتج."
    },
    {
     "kind": "list",
@@ -4119,7 +4120,9 @@ var DAYCONTENT = {
       "en": "Answering a balance-sheet difference with a new account. The first check is uncategorized accounts, not a new line in the chart.",
       "ar": "تجاوب على فرق في الميزانية بحساب جديد. أول فحص هو الحسابات غير المصنّفة مش سطر جديد في الدليل."
      }
-    ]
+    ],
+    "en": "Five traps that lose marks here, and every one of them is a habit rather than a missing fact:",
+    "ar": "خمس فخاخ بتضيّع درجات هنا، وكل واحدة عادة مش معلومة ناقصة:"
    },
    {
     "kind": "text",
@@ -4173,7 +4176,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The three prerequisites, and what happens if you skip one",
-    "en": "Microsoft lists them, and they are the same three things week 3 taught.",
+    "en": "Three prerequisites and two definitions, and the exam asks which one is missing when a number looks wrong:",
     "cols": [
      "Prerequisite",
      "Why the report needs it",
@@ -4232,17 +4235,18 @@ var DAYCONTENT = {
       "أنهي فترة، وأنهي مقارنة، وأنهي موازنة، صافي التغيير ولا الرصيد.",
       "فترة واحدة في التقرير، والعميل يفضل يصدّر لإكسل."
      ]
-    ]
+    ],
+    "ar": "تلات prerequisites وتعريفين، والامتحان بيسأل أنهي واحد ناقص لما رقم يبان غلط:"
    },
    {
     "h": "Row definition first, column definition second, and why",
-    "en": "The order is not cosmetic: rows decide what the report says, columns decide what it compares, and a report built the other way round is a spreadsheet with a title. Start with rows: one row per category you actually report, then the accounts under it, then the subtotal rows the chart cannot express (gross margin is income minus cost of goods, and no account holds it). Set the totalling type on each row, because that is what makes the subtotal add the rows above it rather than the whole chart. Then columns: this month, year to date, and the same two for last year, which is four column definitions that reference periods, not four copies of the report. Then the comparison column that turns amounts into percentages of budget, and only if the client has budgets. Example with numbers: 14 rows and 4 columns covered the whole monthly P&L, and the CFO's first question (how did we do against last year) is one column, not a second report. And prove the report against the trial balance on the same date before the client sees it: a financial report that does not tie to the ledger is a drawing.",
-    "ar": "الترتيب مش شكليات: السطور بتقرر التقرير بيقول إيه، والأعمدة بتقرر بيقارن إيه، وتقرير مبني بالعكس يبقى شيت إكسل بعنوان. ابدأ بالسطور: سطر لكل فئة بتقارر عنها فعلاً، وبعدها الحسابات تحتها، وبعدها سطور الإجماليات اللي الشجرة مش تقدر تعبّر عنها (هامش الربح الإجمالي = الإيراد ناقص تكلفة المبيعات، ومفيش حساب شايله). وظبّط نوع التجميع على كل سطر، لأن ده اللي بيخلّي الإجمالي يجمع السطور اللي فوقه مش الشجرة كلها. وبعدها الأعمدة: الشهر ده، والسنة حتى تاريخه، ونفس الاتنين للسنة اللي فاتت، يعني أربع تعريفات أعمدة بتشاور على فترات، مش أربع نسخ من التقرير. وبعدها عمود المقارنة اللي بيحوّل المبالغ لنسب من الموازنة، وبس لو العميل عنده موازنات. مثال بالأرقام: 14 سطر و4 أعمدة غطّوا قائمة الأرباح والخسائر الشهرية كلها، وأول سؤال للمدير المالي (إحنا عملنا إيه مقابل السنة اللي فاتت) بقى عمود واحد مش تقرير تاني. وأثبت التقرير على ميزان المراجعة في نفس التاريخ قبل ما العميل يشوفه: تقرير مالي مش مطابق للأستاذ يبقى رسمة."
+    "en": "The order is not cosmetic: rows decide what the report says, columns decide what it compares, and a report built the other way round is a spreadsheet with a title. Start with rows: one row per category you actually report, then the accounts under it, then the subtotal rows the chart cannot express (gross margin is income minus cost of goods, and no account holds it). Set the totalling type on each row, because that is what makes the subtotal add the rows above it rather than the whole chart. Then columns: this month, year to date, and the same two for last year, which is four column definitions that reference periods, not four copies of the report. Then the comparison column that turns amounts into percentages of budget, and only if the client has budgets. Example with numbers: 14 rows and 4 columns covered the whole monthly P&L, and the CFO's first question (how did we do against last year) is one column, not a second report. And prove the report against the trial balance on the same date before the client sees it: a financial report that does not tie to the ledger is a drawing. Build it in a sandbox, print it, and read the numbers against the trial balance before anyone else sees it: that five-minute check is what makes the report trusted rather than tolerated.",
+    "ar": "الترتيب مش شكليات: السطور بتقرر التقرير بيقول إيه، والأعمدة بتقرر بيقارن إيه، وتقرير مبني بالعكس يبقى شيت إكسل بعنوان. ابدأ بالسطور: سطر لكل فئة بتقارر عنها فعلاً، وبعدها الحسابات تحتها، وبعدها سطور الإجماليات اللي الشجرة مش تقدر تعبّر عنها (هامش الربح الإجمالي = الإيراد ناقص تكلفة المبيعات، ومفيش حساب شايله). وظبّط نوع التجميع على كل سطر، لأن ده اللي بيخلّي الإجمالي يجمع السطور اللي فوقه مش الشجرة كلها. وبعدها الأعمدة: الشهر ده، والسنة حتى تاريخه، ونفس الاتنين للسنة اللي فاتت، يعني أربع تعريفات أعمدة بتشاور على فترات، مش أربع نسخ من التقرير. وبعدها عمود المقارنة اللي بيحوّل المبالغ لنسب من الموازنة، وبس لو العميل عنده موازنات. مثال بالأرقام: 14 سطر و4 أعمدة غطّوا قائمة الأرباح والخسائر الشهرية كلها، وأول سؤال للمدير المالي (إحنا عملنا إيه مقابل السنة اللي فاتت) بقى عمود واحد مش تقرير تاني. وأثبت التقرير على ميزان المراجعة في نفس التاريخ قبل ما العميل يشوفه: تقرير مالي مش مطابق للأستاذ يبقى رسمة. اعمله في sandbox، واطبعه، واقرا الأرقام على ميزان المراجعة قبل ما حد يشوفه: فحص الخمس دقايق ده هو اللي بيخلّي التقرير محل ثقة مش مجرد حاجة متقبولة."
    },
    {
     "kind": "steps",
     "h": "Build Northwind's monthly P&L",
-    "en": "One report, two definitions, and a proof against the ledger.",
+    "en": "Five mistakes, and what each one costs in a report nobody trusts:",
     "items": [
      {
       "en": "Decide the rows from the categories, not from account numbers: Income, Cost of Goods, gross margin, then each Expense subcategory, then the result. If a row needs a calculation the chart cannot do, that is what a financial report is for.",
@@ -4268,7 +4272,8 @@ var DAYCONTENT = {
       "en": "Keep the sample reports as templates and never overwrite the client's edited copy: regenerate and keep the original, creating copies with the new mapping.",
       "ar": "سيب التقارير النموذجية كقوالب وماتكتبش فوق النسخة اللي العميل عدّلها: ولّد واحتفظ بالأصل، واعمل نسخ بالـmapping الجديد."
      }
-    ]
+    ],
+    "ar": "خمس أخطاء، وكل واحدة بتكلف إيه في تقرير محدش بيثق فيه:"
    },
    {
     "kind": "list",
@@ -4295,8 +4300,8 @@ var DAYCONTENT = {
       "ar": "تكتب فوق القوائم القياسية. التكلفة: الشكل اللي العميل وافق عليه يتغير من غير كلام، وأثر التغيير يبقى مجرد هز كتف."
      }
     ],
-    "en": "undefined Two definitions, one report, and a proof line the accountant signs.",
-    "ar": "undefined تعريفين وتقرير واحد وسطر إثبات المحاسب بيمضيه."
+    "en": "undefined Two definitions, one report, and a proof line the accountant signs. Northwind's monthly P&L is one financial report with 14 rows and 4 columns, and the proof is the trial balance line it ties to.",
+    "ar": "undefined تعريفين وتقرير واحد وسطر إثبات المحاسب بيمضيه. قائمة الأرباح والخسائر الشهرية في نورث ويند تقرير مالي واحد بـ14 سطر و4 أعمدة، والإثبات هو سطر ميزان المراجعة اللي بيطابقه."
    },
    {
     "kind": "text",
