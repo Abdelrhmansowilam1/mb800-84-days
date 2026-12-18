@@ -21,12 +21,21 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mb800-84-days.vercel.app/og.png">
-<link rel="stylesheet" href="styles.css?v=71">
+<link rel="stylesheet" href="styles.css?v=72">
+<script>
+/* Theme: the light theme is the default for everyone. A saved choice wins; the OS setting is never read. */
+(function () {
+  try {
+    var t = localStorage.getItem('bc-theme');
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <div class="brandrow"><a class="brand" href="#/"><img class="brandmark" src="logo.svg" alt="" width="28" height="28">BC study · MB-800 + MB-820</a><span class="clockwrap"><span class="examchip" id="examchip" hidden></span><button class="pausebtn" id="pausebtn" type="button" aria-pressed="false">Pause</button><span class="clock" id="clock">0m today</span></span></div>
+    <div class="brandrow"><a class="brand" href="#/"><img class="brandmark" src="logo.svg" alt="" width="28" height="28">BC study · MB-800 + MB-820</a><span class="clockwrap"><span class="examchip" id="examchip" hidden></span><button class="pausebtn themebtn" id="themetoggle" type="button" aria-pressed="false" aria-label="Switch to the dark theme" title="Light or dark">Dark</button><button class="pausebtn" id="pausebtn" type="button" aria-pressed="false">Pause</button><span class="clock" id="clock">0m today</span></span></div>
     <nav id="nav" aria-label="Sections"></nav>
     <div id="navpanel" class="navpanel"></div>
     <div class="pbar" aria-hidden="true"><span id="pbarfill"></span></div>
@@ -57,6 +66,6 @@
 <script src="watch.js?v=2"></script>
 <script src="sync.js?v=19"></script>
 <script src="study.js?v=3"></script>
-  <script src="app.js?v=61"></script>
+  <script src="app.js?v=62"></script>
 </body>
 </html>

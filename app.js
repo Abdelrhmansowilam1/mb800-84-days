@@ -3441,6 +3441,34 @@
         }
     }
 
+    /* ---------- light / dark: default light, the choice is remembered, the OS is ignored ---------- */
+    function applyTheme(theme) {
+        var root = document.documentElement;
+        if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        var btn = el('themetoggle');
+        if (btn) {
+            btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+            btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme');
+        }
+    }
+    function currentTheme() {
+        try { return localStorage.getItem('bc-theme') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
+    }
+    function wireTheme() {
+        applyTheme(currentTheme());
+        var btn = el('themetoggle');
+        if (btn && !btn.__wired) {
+            btn.__wired = true;
+            btn.addEventListener('click', function () {
+                var next = currentTheme() === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('bc-theme', next); } catch (e) {}
+                applyTheme(next);
+            });
+        }
+    }
+
     function render() {
         var path = currentPath();
         var routeChanged = (path !== lastRenderedPath);
@@ -3475,6 +3503,7 @@
         else if (window.STUDY && STUDY.has(path)) app.innerHTML = STUDY.view(path);
         else app.innerHTML = '<h1>Not found</h1><p><a href="#/">Start here</a></p>';
         markArabic();
+        wireTheme();
         renderNamePrompt(path);
         renderExamPrompt(path);
         if (routeChanged && app) { app.className = 'wrap route-in'; setTimeout(function () { if (app) app.className = 'wrap'; }, 260); }
