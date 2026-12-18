@@ -1286,8 +1286,17 @@
             }
         }
         var T = ensureTime();
-        return '<h1>MB-800, day by day</h1>' +
-            '<p class="lead">One hour a day for twelve weeks, then a second track for MB-820. Everything is in this browser.</p>' +
+        var done = state.done.length + state.tdone.length + state.mdone.length;
+        var cta = last ? 'Continue where I stopped' : 'Start Day 1';
+        return '<header class="hero">' +
+            '<p class="kicker">MB-800 \u00b7 MB-820 \u00b7 Business Central</p>' +
+            '<h1>Learn Business Central by building it, one hour a day.</h1>' +
+            '<p class="herosub">84 days of short lessons, each with a lab you do in your own sandbox and a question that tells you what you actually know. Then a technical track and MB-820.</p>' +
+            '<div class="herocta"><a class="btn primary-link" href="' + href + '">' + cta + '</a>' +
+            '<a class="btn ghostbtn" href="#/plan">See the 84 days</a></div>' +
+            '<p class="herosmall">' + (done ? done + ' of 157 days done on this device' : 'No account needed. Your progress stays in this browser.') + '</p>' +
+            '</header>' +
+            '<div class="examprompt" id="exampromptinline" hidden></div>' +
             paceBlock() +
 
             mapHtml(false) +
@@ -1295,7 +1304,6 @@
             '<div class="resume"><p class="kicker">' + kicker + '</p>' +
             '<p class="rl">' + label + '</p>' +
             (note ? '<p class="small" style="margin:-4px 0 12px">' + note + '</p>' : '') +
-            '<a class="btn btnlink primary-link" href="' + href + '">' + (last ? 'Continue from here' : 'Start Day 1') + '</a>' +
             '</div>' +
 
             '<div class="homecards">' +
@@ -1471,6 +1479,24 @@
         setTimeout(function () { wrap.className = 'celebrate ' + kind + ' out'; }, 1600);
         setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 2300);
     }
+    /* One small line when a day lands: the day, and the streak it makes.
+       Shown once per streak number, so a reload cannot repeat it. */
+    function streakChip(what) {
+        var streak = lbStreakDays();
+        if (state.streakSeen === streak) return;
+        state.streakSeen = streak;
+        save();
+        var old = document.querySelector('.streakchip');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var el2 = document.createElement('div');
+        el2.className = 'streakchip';
+        el2.setAttribute('role', 'status');
+        el2.innerHTML = '<span class="scdot" aria-hidden="true"></span>' +
+            '<span class="sctext"><b>' + esc(what) + ' done</b> \u00b7 streak ' + streak + (streak === 1 ? ' day' : ' days') + '</span>';
+        document.body.appendChild(el2);
+        setTimeout(function () { el2.className = 'streakchip out'; }, 3200);
+        setTimeout(function () { if (el2.parentNode) el2.parentNode.removeChild(el2); }, 3800);
+    }
     function weekOfDay(n) {
         for (var i = 0; i < WEEKS.length; i++) if (n >= WEEKS[i].from && n <= WEEKS[i].to) return WEEKS[i];
         return null;
@@ -1482,7 +1508,7 @@
             var allWeek = sameWeek.every(function (x) { return state.mdone.indexOf(x.n) !== -1; });
             if (state.mdone.length === M820.length) { celebrate('all', 'MB-820 track complete', 'Forty-two days of AL. Book the developer exam.'); return true; }
             if (allWeek) { celebrate('week', 'Week ' + mt.w + ' of MB-820 done', 'Every AL day in that week behind you.'); return true; }
-            celebrate('day', 'MB-820 day ' + n + ' done', 'One more object you can build from scratch.');
+            streakChip('MB-820 day ' + n);
             return true;
         }
         if (isTech) {
@@ -1491,7 +1517,7 @@
             var allWeek = sameWeek.every(function (x) { return state.tdone.indexOf(x.n) !== -1; });
             if (state.tdone.length === TECHDAYS.length) { celebrate('all', 'Technical track complete', 'Twenty-four builds, all of them yours.'); return true; }
             if (allWeek) { celebrate('week', 'Week ' + t.w + ' of the build done', 'All ' + sameWeek.length + ' technical days in that week.'); return true; }
-            celebrate('day', 'Technical day ' + n + ' done', 'Something of yours is published to the sandbox.');
+            streakChip('Technical day ' + n);
             return true;
         }
         var w = weekOfDay(n);
@@ -1501,7 +1527,7 @@
             var all = daysInWeek.every(function (d) { return state.done.indexOf(d.n) !== -1; });
             if (all) { celebrate('week', 'Week ' + w.w + ' done', esc(w.heading) + '. ' + daysInWeek.length + ' days behind you.'); return true; }
         }
-        celebrate('day', 'Day ' + n + ' done', 'One hour, one topic. That is the whole method.');
+        streakChip('Day ' + n);
         return true;
     }
     function toast(msg) {
@@ -2904,19 +2930,23 @@
         chip.className = 'examchip' + (n <= 7 && n >= 0 ? ' soon' : '') + (n < 0 ? ' past' : '');
         chip.innerHTML = '<a href="#/report">' + esc(examPhrase()) + '</a>';
     }
-    function renderExamPrompt(path) {
-        var box = el('examprompt');
-        if (!box) return;
-        /* the question sits on the home page only, so every other page opens on its own title */
-        var home = (path === '/' || path === '' || path === undefined);
-        var show = home && !state.examDate && !state.examAsked;
-        if (!show) { box.hidden = true; box.innerHTML = ''; return; }
-        box.hidden = false;
-        box.innerHTML = '<div class="examcard"><p class="kicker">One question, then never again</p>' +
+    function examCardHtml() {
+        return '<div class="examcard"><p class="kicker">One question, then never again</p>' +
             '<p><strong>When is your exam?</strong> The site counts the days down in the header and on your report. It stays on this device, no account and nothing sent anywhere.</p>' +
             '<div class="row"><input type="date" id="examdate" aria-label="Exam date">' +
             '<button type="button" data-examsave="1">Save the date</button>' +
             '<button type="button" class="ghostbtn" data-examskip="1">Not decided yet</button></div></div>';
+    }
+    /* The one-time question sits under the home hero, never above a page's own title. */
+    function renderExamPrompt(path) {
+        var outside = el('examprompt');
+        if (outside) { outside.hidden = true; outside.innerHTML = ''; }
+        var slot = el('exampromptinline');
+        if (!slot) return;
+        var home = (path === '/' || path === '' || path === undefined);
+        var show = home && !state.examDate && !state.examAsked;
+        slot.innerHTML = show ? examCardHtml() : '';
+        slot.hidden = !show;
     }
     function examReportBlock() {
         var n = daysToExam();
@@ -2959,7 +2989,6 @@
         recordPlace();
         renderNav(path);
         updateExamChip();
-        renderExamPrompt(path);
         updatePauseBtn();
         var app = el('app');
         if (path === '/' || path === '') app.innerHTML = viewStart();
@@ -2978,6 +3007,7 @@
         else if (path === '/report') app.innerHTML = viewReport();
         else if (path === '/map') app.innerHTML = viewMap();
         else app.innerHTML = '<h1>Not found</h1><p><a href="#/">Start here</a></p>';
+        renderExamPrompt(path);
         if (routeChanged && app) { app.className = 'wrap route-in'; setTimeout(function () { if (app) app.className = 'wrap'; }, 260); }
         if (el('scoreline') && typeof window.__score === 'number') { countUp(el('scoreline'), window.__score); window.__score = null; }
         if (pendingScroll) {

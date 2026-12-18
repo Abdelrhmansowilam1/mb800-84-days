@@ -1283,3 +1283,36 @@ input[type="date"] { width: auto; min-width: 190px; }
   .syncblock .syncrow { gap: 8px; }
   .syncblock .syncrow > .small { flex: 1 1 100%; }
 }
+
+/* ---------- home hero ---------- */
+.hero { padding: 22px 0 8px; }
+.hero .kicker { margin-bottom: 14px; }
+.hero h1 { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 14px; max-width: 20ch; }
+.herosub { font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; margin: 0 0 22px; }
+.herocta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.herocta .btn { min-height: 46px; display: inline-flex; align-items: center; }
+.herocta .ghostbtn { border: 1px solid var(--line-2); background: #fff; }
+.herosmall { font-size: 13.5px; color: var(--ink-3); margin: 14px 0 4px; }
+@media (max-width: 640px) {
+  .hero { padding: 14px 0 4px; }
+  .hero h1 { font-size: 30px; max-width: none; }
+  .herosub { font-size: 16.5px; margin-bottom: 18px; }
+  .herocta .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ---------- streak chip: small, once per streak ---------- */
+.streakchip {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%);
+  z-index: 70; display: flex; align-items: center; gap: 10px;
+  background: #14211d; color: #f2faf7; border-radius: 999px;
+  padding: 10px 16px; box-shadow: 0 10px 30px rgba(12, 30, 25, 0.28);
+  font-size: 14.5px; letter-spacing: 0.01em;
+  animation: chipIn 260ms cubic-bezier(.2,.9,.3,1.1) both;
+}
+.streakchip.out { animation: chipOut 380ms ease both; }
+.streakchip .scdot { width: 8px; height: 8px; border-radius: 50%; background: #35d39a; box-shadow: 0 0 0 4px rgba(53,211,154,.22); }
+.streakchip b { font-weight: 650; }
+@keyframes chipIn { from { opacity: 0; transform: translate(-50%, -8px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes chipOut { to { opacity: 0; transform: translate(-50%, -6px); } }
+@media (prefers-reduced-motion: reduce) { .streakchip, .streakchip.out { animation: none; } }
+@media (max-width: 640px) { .streakchip { font-size: 13.5px; padding: 9px 14px; max-width: calc(100% - 24px); } }
