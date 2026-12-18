@@ -2133,7 +2133,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The three combination settings, and the value level",
-    "en": "Set the pair on Dimension Combinations, then the detail on Dimension Value Combination when you choose Limited.",
+    "en": "Set the pair on Dimension Combinations, then the detail on Dimension Combinations when you choose Limited.",
     "cols": [
      "Setting",
      "What you allow",
@@ -2148,7 +2148,7 @@ var DAYCONTENT = {
      [
       "Limited",
       "Both dimensions may appear, but only for the value combinations you define.",
-      "Dimension Value Combination page: one line per allowed pair of values."
+      "Dimension Combinations page: one line per allowed pair of values."
      ],
      [
       "Blocked",
@@ -2158,7 +2158,7 @@ var DAYCONTENT = {
      [
       "A blocked value combination",
       "Specific value pairs that cannot appear together, even though the dimensions themselves are allowed.",
-      "Dimension Value Combination, and the error names both pairs: 'Dimension combinations %1 - %2 and %3 - %4 can't be used concurrently.'"
+      "Dimension Combinations, and the error names both pairs: 'Dimension combinations %1 - %2 and %3 - %4 can't be used concurrently.'"
      ],
      [
       "The order of the pair",
@@ -2246,8 +2246,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The same job in a real project (Northwind)",
-    "en": "Northwind asks for two rules in one sentence each, and they land on different pages. 'A project always belongs to one department' is Limited: PROJECT-01 only with DEP-20, PROJECT-02 only with DEP-21, one line per allowed pair on Dimension Value Combination. 'A cost centre never appears with a salesperson' is Blocked: the pair is forbidden at dimension level and no value list can rescue it. The expense rule from yesterday is Code Mandatory on the G/L Account type. Then the honest part of the meeting: the team found 34 posted entries with the wrong department last quarter, and correcting them will change a report the CFO has already presented. The decision is a written one, taken by the accountant, and the correction runs once with a Reset ready if it fails. Total 1.5 hours, and 40 minutes of it is the conversation about the 34 entries.",
-    "ar": "نورث ويند طلبت قاعدتين كل واحدة في جملة، وكل واحدة بتقع في صفحة مختلفة. «المشروع دايماً تابع لإدارة واحدة» دي Limited: PROJECT-01 مع DEP-20 بس، وPROJECT-02 مع DEP-21 بس، سطر لكل تركيبة مسموحة في Dimension Value Combination. «مركز التكلفة مايظهرش مع مندوب بيع» دي Blocked: التركيبة ممنوعة على مستوى الـdimension ومفيش قائمة قيم تنقذها. وقاعدة المصروفات من امبارح هي Code Mandatory على نوع G/L Account. وبعدين الجزء الأمين من الاجتماع: الفريق لقى 34 قيد مرحّل بإدارة غلط الربع اللي فات، وتصحيحهم هيغيّر تقرير المدير المالي عرضه خلاص. القرار مكتوب، والمحاسب هو اللي بياخده، والتصحيح بيتشغّل مرة واحدة وReset جاهز لو فشل. الإجمالي ساعة ونص، منهم 40 دقيقة في الكلام عن الـ34 قيد."
+    "en": "Northwind asks for two rules in one sentence each, and they land on different pages. 'A project always belongs to one department' is Limited: PROJECT-01 only with DEP-20, PROJECT-02 only with DEP-21, one line per allowed pair on Dimension Combinations. 'A cost centre never appears with a salesperson' is Blocked: the pair is forbidden at dimension level and no value list can rescue it. The expense rule from yesterday is Code Mandatory on the G/L Account type. Then the honest part of the meeting: the team found 34 posted entries with the wrong department last quarter, and correcting them will change a report the CFO has already presented. The decision is a written one, taken by the accountant, and the correction runs once with a Reset ready if it fails. Total 1.5 hours, and 40 minutes of it is the conversation about the 34 entries.",
+    "ar": "نورث ويند طلبت قاعدتين كل واحدة في جملة، وكل واحدة بتقع في صفحة مختلفة. «المشروع دايماً تابع لإدارة واحدة» دي Limited: PROJECT-01 مع DEP-20 بس، وPROJECT-02 مع DEP-21 بس، سطر لكل تركيبة مسموحة في Dimension Combinations. «مركز التكلفة مايظهرش مع مندوب بيع» دي Blocked: التركيبة ممنوعة على مستوى الـdimension ومفيش قائمة قيم تنقذها. وقاعدة المصروفات من امبارح هي Code Mandatory على نوع G/L Account. وبعدين الجزء الأمين من الاجتماع: الفريق لقى 34 قيد مرحّل بإدارة غلط الربع اللي فات، وتصحيحهم هيغيّر تقرير المدير المالي عرضه خلاص. القرار مكتوب، والمحاسب هو اللي بياخده، والتصحيح بيتشغّل مرة واحدة وReset جاهز لو فشل. الإجمالي ساعة ونص، منهم 40 دقيقة في الكلام عن الـ34 قيد."
    }
   ],
   "exercises": [
@@ -2326,8 +2326,8 @@ var DAYCONTENT = {
       "ar": "Blocked في صفحة Dimension Combinations. الـLimited هتسمح ببعض تركيبات القيم، والمستخدمين هيتعلموا إن القاعدة «ساعات» بتنطبق."
      },
      {
-      "en": "PROJECT-01 may only ever be used with DEP-20. Limited, with one allowed line on the Dimension Value Combination page. The pair of dimensions is allowed; only the value combinations are restricted.",
-      "ar": "Limited، بسطر واحد مسموح في صفحة Dimension Value Combination. الاتنين مسموحين كـdimensions؛ اللي متقيّد هو تركيبات القيم."
+      "en": "PROJECT-01 may only ever be used with DEP-20. Limited, with one allowed line on the Dimension Combinations page. The pair of dimensions is allowed; only the value combinations are restricted.",
+      "ar": "Limited، بسطر واحد مسموح في صفحة Dimension Combinations. الاتنين مسموحين كـdimensions؛ اللي متقيّد هو تركيبات القيم."
      },
      {
       "en": "A dimension was used on a test line and now cannot be deleted. Expected: the moment a dimension is used in any entry, even unposted, Business Central creates a dimension set and the dimension cannot be deleted. The wrong fix is to block it, which stops postings. The right fix is to leave it and stop using it.",
@@ -7854,8 +7854,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Standard cost is the only method that creates variance",
-    "en": "Under Standard, the item is received and sold at a preset cost, and when the real invoice arrives the difference is posted as a variance instead of changing the inventory value. That is the whole point: cost control means the standard stays still and the variance tells you how well purchasing did. It also means the balance sheet value is only as good as the last standard cost roll-up, and the Standard Worksheet is the page where that roll-up happens. That is also why Standard is the only method where the inventory value can be wrong without anyone making a mistake: the standard was simply set last year.",
-    "ar": "تحت Standard، الصنف بيتستلم ويتباع بتكلفة مقدّمة، ولما الفاتورة الحقيقية توصل الفرق يتعمل post كـvariance بدل ما يغيّر قيمة المخزون. ده الهدف كله: ضبط التكلفة معناه إن المعيار يفضل ثابت والـvariance يقولك المشتريات عملت إيه. ومعناه كمان إن قيمة الميزانية بصحتها بقدر آخر roll-up للتكلفة المعيارية، وصفحة Standard Worksheet هي مكان الـroll-up ده. وعشان كده Standard هي الطريقة الوحيدة اللي قيمة المخزون فيها ممكن تبقى غلط من غير ما حد يغلط: المعيار ببساطة اتحط السنة اللي فاتت."
+    "en": "Under Standard, the item is received and sold at a preset cost, and when the real invoice arrives the difference is posted as a variance instead of changing the inventory value. That is the whole point: cost control means the standard stays still and the variance tells you how well purchasing did. It also means the balance sheet value is only as good as the last standard cost roll-up, and the Standard Cost Worksheet is the page where that roll-up happens. That is also why Standard is the only method where the inventory value can be wrong without anyone making a mistake: the standard was simply set last year.",
+    "ar": "تحت Standard، الصنف بيتستلم ويتباع بتكلفة مقدّمة، ولما الفاتورة الحقيقية توصل الفرق يتعمل post كـvariance بدل ما يغيّر قيمة المخزون. ده الهدف كله: ضبط التكلفة معناه إن المعيار يفضل ثابت والـvariance يقولك المشتريات عملت إيه. ومعناه كمان إن قيمة الميزانية بصحتها بقدر آخر roll-up للتكلفة المعيارية، وصفحة Standard Cost Worksheet هي مكان الـroll-up ده. وعشان كده Standard هي الطريقة الوحيدة اللي قيمة المخزون فيها ممكن تبقى غلط من غير ما حد يغلط: المعيار ببساطة اتحط السنة اللي فاتت."
    },
    {
     "kind": "text",
