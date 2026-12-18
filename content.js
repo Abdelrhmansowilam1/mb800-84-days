@@ -21820,6 +21820,11 @@ var DAYCONTENT = {
     "ar": "مش هتقدر تفتح Business Central أثناء الامتحان. اللي تقدر تعمله إنك تقرا سيناريو وتعرف الإجابة ساكنة في أنهي صفحة. عشان كده التمرين على التنقل لسه بيجيب درجات في المرحلة دي: Tell Me في المنتج بيدرّب نفس الفهرس اللي في دماغك والامتحان بيطلب منك تستخدمه."
    },
    {
+    "h": "Where the marks actually leak in the last week",
+    "en": "By now you know more than the score shows, and the gap is almost never a topic. It is four leaks: reading the question faster than the options, answering the option that is true but not asked, spending three minutes on a one-mark question, and changing an answer without a reason. Each leak has a drill, and the drills take ten minutes each, which is why this week is practice and not study. How to run the four drills today: take twenty questions, answer them with a pencil under the verb, then score them and write next to each miss which of the four leaks it was. Why naming the leak matters more than the score: a leak you can name is a leak you can watch for in the exam, and a score you cannot explain is just a mood. Example with numbers: twenty questions, fifteen right, and of the five misses three were the true-but-not-asked option and two were the same question read too fast, which means tomorrow is options practice and nothing else. And the leak you can name is the only one you can watch for on the day.",
+    "ar": "لحد دلوقتي إنت عارف أكتر من اللي الدرجة بتوريه، والفجوة تقريبًا عمرها ما بتكون موضوع. هي أربع تسريبات: إنك تقرا السؤال أسرع من الاختيارات، وتجاوب الاختيار الصح بس مش المطلوب، وتصرف تلات دقايق على سؤال بدرجة واحدة، وتغيّر إجابة من غير سبب. وكل تسريب ليه تمرين، والتمارين عشر دقايق كل واحد، وعشان كده الأسبوع ده تمرين مش مذاكرة. وإزاي تشغّل الأربع تمارين النهاردة: خد عشرين سؤال، وجاوبهم وقلم تحت الفعل، وبعدها صحّح واكتب جنب كل غلطة هي أنهي تسريب من الأربعة. وليه تسمية التسريب أهم من الدرجة: التسريب اللي تقدر تسمّيه تسريب تقدر تراقبه في الامتحان، والدرجة اللي مش قادر تفسّرها مجرد مزاج. مثال بالأرقام: عشرين سؤال، خمستاشر صح، ومن الخمسة الغلط تلاتة كانوا اختيار صح-مش-مطلوب واتنين نفس السؤال اتقرا بسرعة، فبكرة تمرين اختيارات ومفيش حاجة تانية.والتسريب اللي تقدر تسمّيه هو الوحيد اللي تقدر تراقبه يوم الامتحان."
+   },
+   {
     "kind": "steps",
     "h": "Tell Me, and why it is the only search you need",
     "en": "Tell Me is the in-product search behind the Search icon or Alt+Q. It finds actions, pages and reports, searches data on a list or across Business Central, and finds documentation about a subject.",
@@ -21881,7 +21886,39 @@ var DAYCONTENT = {
       "Ninety seconds, then flag it and go",
       "One question eating eight minutes"
      ]
+    ],
+    "rowsAr": [
+     [
+      "اقرا آخر سطر الأول",
+      "لاقي المطلوب فعلاً، وبعدها اقرا السيناريو",
+      "تجاوب سؤال مش متسأل"
+     ],
+     [
+      "سمّي المنطقة",
+      "قول مالية أو عمليات أو إعداد أو سياق قبل ما تختار",
+      "تنجرف لموديولك المفضل"
+     ],
+     [
+      "استبعد اتنين",
+      "اشطب الاختيارين اللي بيكسروا قاعدة إنت عارفها",
+      "تختار بين اختيارين غلط معقولين"
+     ],
+     [
+      "خد بالك من القيد",
+      "كلمات زي first وalways وcannot وbefore بتغيّر الإجابة",
+      "الاختيار اللي شبه صح"
+     ],
+     [
+      "علّم وكمّل",
+      "تسعين ثانية، وبعدها علّمه وامشي",
+      "سؤال واحد ياكل تمانية دقايق"
+     ]
     ]
+   },
+   {
+    "h": "The sandbox is part of the reading test",
+    "en": "The exam environment has a product inside it, and the product has a search box. Practising with that search box for ten minutes changes how you read a question about where a setting lives, because you stop trying to recall the path and start trying to recognise the name. That is the whole reason the sandbox exists, and candidates who skip it lose marks on questions they actually know.",
+    "ar": "بيئة الامتحان جواها منتج، والمنتج فيه خانة بحث. التمرين على خانة البحث دي عشر دقايق بيغيّر طريقة قرايتك لسؤال عن مكان إعداد، لأنك تبطّل تحاول تفتكر المسار وتبدأ تعرف الاسم. وده كل سبب وجود الـsandbox، والمرشحين اللي بيتخطوه بيخسروا درجات في أسئلة هما عارفينها فعلاً."
    },
    {
     "kind": "steps",
@@ -21905,6 +21942,11 @@ var DAYCONTENT = {
       "ar": "اعمل ده على الجهاز والمتصفح اللي هتستخدمهم فعلاً، مش على موبايل."
      }
     ]
+   },
+   {
+    "h": "The two-minute habit that replaces re-reading",
+    "en": "Instead of re-reading a question you got wrong, write the question in your own words in one line, then write what it was asking for. The two lines take two minutes and they tell you whether you did not know the fact or did not read the ask, which is the only distinction that matters now. Do that for every miss in the twenty questions and you have a list of five to eight lines that is your actual revision plan for the week. Why it beats a topic list: a topic list tells you what to study, and these lines tell you what to do differently while answering, and only the second one changes a score in seven days.",
+    "ar": "بدل ما تعيد قراية سؤال غلطت فيه، اكتب السؤال بكلامك في سطر، وبعدها اكتب كان بيطلب إيه. السطرين بياخدوا دقيقتين وبيقولاك إنت مكنتش عارف الحقيقة ولا ماقريتش المطلوب، وده الفرق الوحيد المهم دلوقتي. اعمل كده في كل غلطة في العشرين سؤال ويبقى عندك ليستة خمسة لتمانية سطور هي خطة مراجعتك الحقيقية للأسبوع. وليه ده أحسن من ليستة مواضيع: ليستة المواضيع بتقولك تذاكر إيه، والسطور دي بتقولك تعمل إيه بشكل مختلف وإنت بتجاوب، والتاني بس هو اللي بيغيّر درجة في سبعة أيام."
    },
    {
     "kind": "list",
@@ -21979,8 +22021,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Logistics fail exams more often than knowledge does",
-    "en": "A profile that is not linked, a name that does not match the ID, a webcam that will not start, a language version you did not expect. None of these is a knowledge problem, and any one of them can cost the whole attempt.",
-    "ar": "بروفايل مش مربوط، أو اسم مش مطابق للهوية، أو كاميرا مش بتفتح، أو نسخة لغة مش متوقعة. ولا واحدة من دول مشكلة معرفة، وأي واحدة فيهم تقدر تكلف المحاولة كلها."
+    "en": "A profile that is not linked, a name that does not match the ID, a webcam that will not start, a language version you did not expect. None of these is a knowledge problem, and any one of them can cost the whole attempt. And every one of them is cheaper to remove today than to explain tomorrow.",
+    "ar": "بروفايل مش مربوط، أو اسم مش مطابق للهوية، أو كاميرا مش بتفتح، أو نسخة لغة مش متوقعة. ولا واحدة من دول مشكلة معرفة، وأي واحدة فيهم تقدر تكلف المحاولة كلها.وكل واحدة فيهم أرخص تشيلها النهاردة من إنك تشرحها بكرة."
+   },
+   {
+    "h": "The setup that decides the day, in the order it matters",
+    "en": "Before knowledge, four things decide whether the attempt works: the identification the centre accepts, the appointment in the right time zone, a stable connection and a room nobody walks into, and the browser and camera check the proctor runs. Each one has a failure mode that ends the attempt before question one, and each one takes five minutes to remove. How to do it today: read the centre's identification list and put the document on the desk now, confirm the appointment time against your own clock, run the system test twice on the machine you will actually use, and tell the people in the house the hour. Why twice: the first run proves the camera works and the second proves it still works after a restart, and it is the restart that usually breaks the microphone.",
+    "ar": "قبل المعرفة، أربع حاجات بتحدد إذا كانت المحاولة هتنجح: الهوية اللي المركز بيقبلها، والموعد في المنطقة الزمنية الصح، واتصال ثابت وأوضة محدش بيخشها، وفحص المتصفح والكاميرا اللي المراقب بيعمله. وكل واحدة ليها طريقة فشل بتنهي المحاولة قبل أول سؤال، وكل واحدة بتاخد خمس دقايق عشان تشيلها. وإزاي تعملها النهاردة: اقرا ليستة هويات المركز وحط المستند على المكتب دلوقتي، واتأكد من ميعاد الموعد على ساعتك، وشغّل اختبار النظام مرتين على الجهاز اللي هتستخدمه فعلاً، وقول للناس في البيت الساعة. وليه مرتين: الأولى بتثبت إن الكاميرا شغالة والتانية بتثبت إنها لسه شغالة بعد restart، والـrestart هو اللي عادة بيكسر المايك."
    },
    {
     "kind": "table",
@@ -22032,7 +22079,54 @@ var DAYCONTENT = {
       "Associate certifications expire annually and renew by passing a free online assessment on Microsoft Learn",
       "Put the renewal date in your calendar the day you pass"
      ]
+    ],
+    "rowsAr": [
+     [
+      "بروفايل Microsoft Learn",
+      "ربط بروفايل الشهادة بـMicrosoft Learn بيخليك تحجز وتجدّد الامتحانات وتشارك وتطبع الشهادات",
+      "اربطه واتأكد إن الاسم مطابق للهوية بالظبط"
+     ],
+     [
+      "الحجز",
+      "بتحجز من بروفايل الشهادة",
+      "افتح تدفق الحجز لحد صفحة التأكيد ووقّف قبل الدفع"
+     ],
+     [
+      "درجة النجاح",
+      "درجة 700 أو أكتر مطلوبة للنجاح",
+      "اكتب 700 على نفس الورقة اللي فيها درجاتك التجريبية"
+     ],
+     [
+      "اللغة",
+      "النسخة الإنجليزية بتتحدث الأول، والنسخ المترجمة بتتبع بعد حوالي 8 أسابيع",
+      "اتأكد من اللغات المتاحة للامتحان اللي بتحجزه"
+     ],
+     [
+      "لغة ناقصة",
+      "لو الامتحان مش متاح باللغة اللي تفضلها، ينفع تطلب 30 دقيقة إضافية",
+      "قرر دلوقتي لو محتاج الطلب ده، واطلبه قبل الحجز"
+     ],
+     [
+      "التسهيلات",
+      "ينفع تطلب تسهيلات لأجهزة مساعدة أو وقت إضافي أو أي تعديل في تجربة الامتحان",
+      "اطلب بدري لو ينطبق عليك؛ مش قرار يوم الامتحان"
+     ],
+     [
+      "بيئة الامتحان",
+      "ينفع تستكشف الـexam sandbox قبل اليوم",
+      "اعملها مرة، على الجهاز اللي هتستخدمه"
+     ],
+     [
+      "التجديد",
+      "شهادات Associate بتنتهي سنويًا وبتتجدد بامتحان تقييم مجاني على Microsoft Learn",
+      "حط تاريخ التجديد في التقويم يوم ما تنجح"
+     ]
     ]
+   },
+   {
+    "h": "The three checks that must pass today, and how to run each",
+    "en": "Check one: log in to the certification profile and confirm the appointment is there, because an appointment booked under a different email is the failure nobody expects. Check two: run the system test on the machine you will sit at, and keep the report it gives you, because the proctor will ask for the same things. Check three: rehearse the opening three minutes, the identification, the room scan and the agreement, so the first thing you do under pressure is something you have already done twice. Why the rehearsal is a check and not a comfort: the opening takes attention, and attention is the only resource the first ten questions actually need.",
+    "ar": "الفحص الأول: ادخل على بروفايل الشهادة واتأكد إن الموعد موجود، لأن موعد محجوز بإيميل تاني هو الفشل اللي محدش مستنيه. الفحص التاني: شغّل اختبار النظام على الجهاز اللي هتقعد عليه، واحتفظ بالتقرير اللي بيطلّعه، لأن المراقب هيطلب نفس الحاجات. الفحص التالت: اتمرن على أول تلات دقايق، الهوية ومسح الأوضة والموافقة، عشان أول حاجة تعملها تحت ضغط تكون عملتها مرتين قبل كده. وليه التمرين فحص مش تطمين: الافتتاحية بتاخد انتباه، والانتباه هو المورد الوحيد اللي العشر أسئلة الأولى محتاجاه فعلاً."
    },
    {
     "kind": "steps",
@@ -22060,6 +22154,16 @@ var DAYCONTENT = {
       "ar": "حدد الأوضة والمكتب والتلاتين دقيقة اللي قبل البداية. المراقبة الأونلاين بتعاقب الارتجال."
      }
     ]
+   },
+   {
+    "h": "The one thing not to do today",
+    "en": "Do not open a topic you have never studied. Today is for removing the failures that have nothing to do with knowledge, and a new topic at this hour produces two feelings, neither useful: that everything is missing, and that one more hour would fix it. Both are wrong, and both cost the calm the logistics work is meant to buy.",
+    "ar": "ماتفتحش موضوع عمرك ما ذاكرته. النهاردة لشيل حالات الفشل اللي ملهاش علاقة بالمعرفة، وموضوع جديد في الساعة دي بينتج إحساسين ملهومش فايدة: إن كل حاجة ناقصة، وإن ساعة كمان كانت هتصلّحها. الاتنين غلط، والاتنين بيكلّفوك الهدوء اللي شغل اللوجستيات المفروض يشتريه."
+   },
+   {
+    "h": "What to put on the one page you are allowed",
+    "en": "Many centres allow a page of notes for the first minutes, and the page is worth more than an hour of reading if it holds the things you cannot reconstruct: the six posting group combinations, the four deferral calc methods, the five warehouse configurations, the three ways a payment enters the ledger, and the four questions you use to diagnose a complaint. Write it as triggers, not as prose: a trigger is a word that pulls the whole answer when you see it in a question. Why triggers beat sentences: under time you do not read a page, you scan it, and a scanned page only works if every line starts with the word that will appear in the question.",
+    "ar": "مراكز كتير بتسمح بصفحة ملاحظات في أول دقايق، والصفحة دي بتساوي أكتر من ساعة قراية لو شايلة الحاجات اللي مش قادر تعيد بناءها: تركيبات مجموعات الترحيل الستة، وطرق حساب التأجيل الأربعة، وإعدادات المخزن الخمسة، والتلات طرق اللي الدفعة بتدخل بيها الدفاتر، والأربع أسئلة اللي بتشخّص بيها شكوى. اكتبها triggers مش نثر: الـtrigger كلمة بتسحب الإجابة كلها لما تشوفها في سؤال. وليه الـtriggers أحسن من الجمل: تحت الوقت إنت مش بتقرا صفحة، إنت بتمسحها بعينك، والصفحة الممسوحة بتشتغل بس لو كل سطر بيبدأ بالكلمة اللي هتظهر في السؤال."
    },
    {
     "kind": "list",
@@ -22134,13 +22238,18 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Nothing new today",
-    "en": "No new topic, no new page, no last-minute reading. Today you rehearse behaviour: how you open the exam, how you spend the first five minutes, and what you do when a question refuses to resolve. Knowledge is fixed by now; behaviour is still improvable.",
-    "ar": "مفيش موضوع جديد النهاردة، ولا صفحة جديدة، ولا قراءة آخر لحظة. النهاردة بتدرّب سلوك: إزاي تفتح الامتحان، وإزاي تصرف أول خمس دقايق، وإيه تعمله لما سؤال يرفض يتحدد. المعرفة ثبتت خلاص؛ السلوك لسه ينفع يتحسّن."
+    "en": "No new topic, no new page, no last-minute reading. Today you rehearse behaviour: how you open the exam, how you spend the first five minutes, and what you do when a question refuses to resolve. Knowledge is fixed by now; behaviour is still improvable. The routine is short on purpose, because the last day is about arriving steady rather than arriving full. Everything on this page is a routine, and a routine is the only thing that survives a bad night.",
+    "ar": "مفيش موضوع جديد النهاردة، ولا صفحة جديدة، ولا قراءة آخر لحظة. النهاردة بتدرّب سلوك: إزاي تفتح الامتحان، وإزاي تصرف أول خمس دقايق، وإيه تعمله لما سؤال يرفض يتحدد. المعرفة ثبتت خلاص؛ السلوك لسه ينفع يتحسّن.الروتين قصير بقصد، لأن آخر يوم هدفه توصل ثابت مش توصل مليان.كل حاجة في الصفحة دي روتين، والروتين هو الحاجة الوحيدة اللي بتعيش بعد ليلة وحشة."
+   },
+   {
+    "h": "The routine that replaces last-minute revision",
+    "en": "The night before and the morning of, do the same three things in the same order: the logistics list, the four drills for ten minutes each, and then stop. The routine exists because the alternative, reading a new topic, produces anxiety that costs more marks than the topic could ever earn. How to hold the routine when you feel unprepared: write the three sentences you will say before the timer starts, say them out loud, and put the page away. Why this works: the exam measures what you produce in the room, and everything you do in the last twelve hours either protects that production or interferes with it.",
+    "ar": "الليلة اللي قبل وصباح الامتحان، اعمل نفس التلات حاجات بنفس الترتيب: ليستة اللوجستيات، والأربع تمارين عشر دقايق كل واحد، وبعدها وقّف. الروتين موجود لأن البديل، قراية موضوع جديد، بينتج قلق بيكلّف درجات أكتر من اللي الموضوع يقدر يجيبه. وإزاي تحافظ على الروتين وإنت حاسس إنك مش جاهز: اكتب التلات جمل اللي هتقولهم قبل ما المؤقت يبدأ، وقولهم بصوت عالي، وحط الصفحة بعيد. وليه ده بيشتغل: الامتحان بيقيس اللي بتطلّعه في الأوضة، وكل حاجة بتعملها في الاتناشر ساعة الأخيرة يا بتحمي اللي بتطلّعه يا بتعارضه."
    },
    {
     "kind": "steps",
     "h": "The first five minutes",
-    "en": "Five steps, in this order, before you answer anything.",
+    "en": "Five steps, in this order, before you answer anything. Each rule exists because a candidate who broke it lost marks they had already earned, and none of the three needs any new knowledge.",
     "items": [
      {
       "en": "Read the instructions and the number of questions, and write the count on your scratch paper.",
@@ -22162,7 +22271,13 @@ var DAYCONTENT = {
       "en": "If a case study appears, read the scenario once and keep it in mind: its questions share it.",
       "ar": "لو ظهر case study، اقرا السيناريو مرة وخليه في دماغك: أسئلته بتشترك فيه."
      }
-    ]
+    ],
+    "ar": "undefinedكل قاعدة موجودة لأن مرشح كسرها خسر درجات كان كسبها خلاص، ومفيش واحدة من التلاتة محتاجة معرفة جديدة."
+   },
+   {
+    "h": "The two outcomes, and what each one actually means",
+    "en": "Pass means the product knowledge is certified and the next step is applying it, not studying more. Fail means one number was short on one day, and the useful response is to look at the section report rather than the total, because the section report names the area and the total does not. How to read either outcome: write down the score, the section breakdown, and the two areas that were weakest, then decide within a week whether to re-sit, because a gap of more than a week turns a near miss into a re-learn. Why the section report is the whole value of the attempt: a pass tells you to stop, and a fail with sections tells you exactly what to do, and the total alone tells you neither.",
+    "ar": "النجاح معناه إن معرفة المنتج اتشهدت والخطوة اللي بعدها تطبيقها مش مذاكرة أكتر. والرسوب معناه إن رقم واحد كان قليل في يوم واحد، والرد المفيد إنك تبص على تقرير الأقسام مش الإجمالي، لأن تقرير الأقسام بيسمّي المنطقة والإجمالي مابيسّميش. وإزاي تقرا أي نتيجة: اكتب الدرجة وتفصيل الأقسام وأضعف منطقتين، وقرر في خلال أسبوع إذا كنت هتعيد، لأن فجوة أكتر من أسبوع بتحوّل قرب-من-النجاح لإعادة تعلّم. وليه تقرير الأقسام هو كل قيمة المحاولة: النجاح بيقولك وقّف، والرسوب بتفصيل بيقولك تعمل إيه بالظبط، والإجمالي لوحده مابيقولش لا ده ولا ده."
    },
    {
     "kind": "table",
@@ -22189,12 +22304,29 @@ var DAYCONTENT = {
       "Stop reading carefully and answer in one pass",
       "Unanswered questions are certain losses"
      ]
+    ],
+    "rowsAr": [
+     [
+      "سؤال بياخد أكتر من تسعين ثانية",
+      "علّمه وامشي",
+      "سؤال واحد عمره ما يساوي تمانية دقايق"
+     ],
+     [
+      "مش قادر تختار بين إجابتين",
+      "اختار اللي مش كاسر أي قاعدة إنت عارفها، وامشي",
+      "التردد بعد نقطة معينة تخمين بخطوات زيادة"
+     ],
+     [
+      "إنت في نص الوقت وأقل من نص الورقة متجاوب",
+      "بطّل القراية المتأنية وجاوب في مرة واحدة",
+      "الأسئلة الفاضية خسارة مؤكدة"
+     ]
     ]
    },
    {
     "kind": "list",
     "h": "Day-of mistakes",
-    "en": "All of them are avoidable, and all of them happen.",
+    "en": "All of them are avoidable, and all of them happen. And the only preparation that still helps in the last hour is the one page of triggers and the three sentences.",
     "items": [
      {
       "en": "Studying in the last hour: it raises anxiety and changes nothing.",
@@ -22216,7 +22348,13 @@ var DAYCONTENT = {
       "en": "Skipping the score report: it tells you which area to fix if you have to sit it again.",
       "ar": "تتجاهل تقرير الدرجة: بيقولك تصلّح أنهي منطقة لو احتجت تعيد."
      }
-    ]
+    ],
+    "ar": "undefinedوالتحضير الوحيد اللي لسه بيساعد في الساعة الأخيرة هو صفحة الـtriggers والتلات جمل."
+   },
+   {
+    "h": "What to do in the ten minutes after you finish",
+    "en": "Write the score, the section breakdown and the two weakest areas before you leave the building or close the laptop, while the detail is still there. Then close everything and do not open the material for the rest of the day. The note is for the next decision; the rest of the day is for the person who spent eleven weeks on it. And the honest measure of eleven weeks is not the score alone, it is whether you can now explain a posting chain to the person who signs the cheque.",
+    "ar": "اكتب الدرجة وتفصيل الأقسام وأضعف منطقتين قبل ما تسيب المكان أو تقفل اللابتوب، والتفاصيل لسه موجودة. وبعدها اقفل كل حاجة وماتفتحش المادة باقي اليوم. الملاحظة للقرار اللي بعده؛ وباقي اليوم للشخص اللي صرف حداشر أسبوع عليها.والقياس الأمين لحداشر أسبوع مش الدرجة لوحدها، هو إذا كنت دلوقتي تقدر تشرح سلسلة ترحيل للشخص اللي بيوقّع الشيك."
    },
    {
     "kind": "table",
@@ -22242,6 +22380,23 @@ var DAYCONTENT = {
       "Passed, and you work on a project",
       "The exam is behind you, the job is in front",
       "Take the gap list to work and use it as your own checklist for the first month"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "700 أو أكتر",
+      "إنت نجحت؛ والشهادة شهادة associate بتنتهي سنويًا وبتتجدد بامتحان تقييم مجاني على Microsoft Learn",
+      "حط تاريخ التجديد في التقويم، واطبع الشهادة، وخد يوم راحة قبل اللي بعده"
+     ],
+     [
+      "أقل من 700",
+      "عندك تقرير درجة بتفصيل المناطق",
+      "اقرا التفصيل، وخد يومين راحة، وبعدها شغّل يوم 79 ويوم 80 في المنطقة الضعيفة بس، وأعد الحجز في خلال أسبوعين"
+     ],
+     [
+      "نجحت وإنت على مشروع",
+      "الامتحان بقى وراك، والشغل قدامك",
+      "خد ليستة الفجوات للشغل واستخدمها كـchecklist لأول شهر"
      ]
     ]
    },
