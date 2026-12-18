@@ -35514,6 +35514,53 @@ var DAYCONTENT = {
       "part(PartName; PartPage) plus the properties that link host and part records",
       "A part that shows the first record of a table instead of the selected one"
      ]
+    ],
+    "rowsAr": [
+     [
+      "CardPart page",
+      "PageType = CardPart، وSourceTable متظبط، وسجل واحد",
+      "تبني Card page وتحشرها: نوع غلط، وقيود التخطيط بتبان على طول"
+     ],
+     [
+      "ListPart page",
+      "PageType = ListPart، وSourceTable متظبط، وسجلات كتير",
+      "ListPart من غير فلتر، فبيقرا الجدول كله مع كل اختيار"
+     ],
+     [
+      "كونترول part",
+      "الكونترول في الصفحة المضيفة اللي بتحشر صفحة الجزء",
+      "تحط الـpart في area(Content) وهو مكانه area(FactBoxes)، وده بيغيّر طريقة قراية المستخدم للصفحة"
+     ],
+     [
+      "area(FactBoxes)",
+      "المنطقة اليمين في Card أو Document page",
+      "عشر FactBoxes على كارت واحد: المستخدم بيقفلهم كلهم وعمره ما بيفتحهم تاني"
+     ],
+     [
+      "RoleCenter page",
+      "PageType = RoleCenter، بإجراءات تنقّل وأجزاء محتوى",
+      "Role Center من غير profile، فمحدش بيشوفه"
+     ],
+     [
+      "CueGroup",
+      "مجموعة cues على Role Center أو صفحة، كل واحد عدد ولينك",
+      "cue بيعدّ حاجة المستخدم مش قادر يتصرف عليها"
+     ],
+     [
+      "HeadlinePart",
+      "جزء بيوري عناوين متغيرة على Role Center",
+      "عنوان بيكرر cue المستخدم شايفه خلاص"
+     ],
+     [
+      "Profile page",
+      "نوع Profile، وProfileDescription، والـRoleCenter اللي بيشاور عليه",
+      "Role Center محدش متعيّن عليه، وده صفحة موجودة للمطوّر بس"
+     ],
+     [
+      "كونترول part بلينك",
+      "part(PartName; PartPage) زائد الخصائص اللي بتربط سجل المضيف بالجزء",
+      "جزء بيوري أول سجل في الجدول بدل السجل المختار"
+     ]
     ]
    },
    {
@@ -35628,6 +35675,36 @@ var DAYCONTENT = {
      [
       "A cue with a drill-down behind it",
       "A number the user cannot get behind, which they stop trusting within a week"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "cue بيعدّ شغل المستخدم لازم يتصرف عليه",
+      "cue بيعدّ تاريخ المستخدم مش قادر يغيّره: رقم عمره ما بينزل هو رقم الناس بتبطّل تقراه"
+     ],
+     [
+      "ليستة شغل المستخدم المفتوح",
+      "ليستة كل حاجة في الشركة، مفلترة بمفيش"
+     ],
+     [
+      "تنقّل للخمس صفحات اللي الدور بيستخدمها يوميًا",
+      "تنقّل لكل صفحة في التطبيق، وده منيو محدش بيقراه"
+     ],
+     [
+      "عنوان واحد بيتغير مع اليوم",
+      "خمس عناوين بتكرر الـcues اللي فوقهم"
+     ],
+     [
+      "chart بمحور زمن",
+      "chart من غير محور، وده صورة مش معلومة"
+     ],
+     [
+      "جزء بيظهر لمستخدمين معينين بس",
+      "جزء فيه if في trigger بيخفيه بعد ما البيانات اتحمّلت خلاص"
+     ],
+     [
+      "cue وراها drill-down",
+      "رقم المستخدم مش قادر يشوف تفاصيله، فبيبطل يثق فيه في خلال أسبوع"
      ]
     ]
    },
@@ -35767,6 +35844,43 @@ var DAYCONTENT = {
       "profileextension",
       "Overrides a Microsoft profile's caption or RoleCenter, adds customizations",
       "Editing the base profile object, which reverts on the next update"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "profile",
+      "ProfileDescription وRoleCenter وCustomizations وCaption",
+      "profile من غير RoleCenter: دور من غير صفحة رئيسية"
+     ],
+     [
+      "profileextension",
+      "بيغطي على profile من امتداد تاني، وبيضيف customizations",
+      "تعدّل كائن profile مايكروسوفت مباشرة، وده بيتكسر في التحديث الجاي"
+     ],
+     [
+      "pagecustomization",
+      "تغييرات تخطيط وإجراءات لصفحة واحدة، بكلمات التحديد",
+      "customization محدش بيشاور عليه، وده كود ميت المترجم بيقبله"
+     ],
+     [
+      "view (على صفحة أو page extension)",
+      "Caption وFilters وOrderBy، متاحة في لوحة الفلتر",
+      "تبني view لـprofile واحد وview في page extension كانت هتخدم الكل"
+     ],
+     [
+      "pagecustomization view",
+      "view موجود بس للـprofiles اللي بتستخدم الـcustomization دي",
+      "view المستخدم مش لاقيه لأن الـprofile بتاعه مش شايله"
+     ],
+     [
+      "NavigatePage",
+      "إعداد موجّه بخطوات وسجلات مؤقتة وFinish",
+      "wizard لحقل واحد، بيكلّف في الصيانة أكتر من صفحة"
+     ],
+     [
+      "profileextension",
+      "بيغطي على caption أو RoleCenter بتاع profile مايكروسوفت، وبيضيف customizations",
+      "تعدّل كائن الـprofile الأساسي، وده بيرجع في التحديث الجاي"
      ]
     ]
    },
