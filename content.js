@@ -3640,8 +3640,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A chart of accounts is a directory, and its shape is a management decision",
-    "en": "The chart of accounts is the directory of the accounts you post general ledger entries to. Balance sheet accounts track assets, debts and net worth, split into asset, liability and equity; income statement accounts record revenue and expenses. Business Central ships a standard chart that is ready to support a business, and the composition beyond that is a strategic decision made by management or by country regulation: a retailer emphasises inventory and receivables, a technology company intangibles, a manufacturer fixed assets and supplies. You are not designing a filing system, you are deciding what the financial statements will be able to say.",
-    "ar": "دليل الحسابات هو الدليل اللي بترحّل عليه قيود الـgeneral ledger. حسابات الميزانية بتتابع الأصول والالتزامات وصافي القيمة، ومقسومة أصول والتزامات وحقوق ملكية؛ وحسابات قائمة الدخل بتسجّل الإيرادات والمصروفات. بيزنس سنترال بيجي بدليل قياسي جاهز، والتكوين اللي بعده قرار استراتيجي من الإدارة أو من تنظيم البلد: تاجر تجزئة بيركز على المخزون والمدينين، وشركة تقنية على الأصول غير الملموسة، ومصنع على الأصول الثابتة والمستلزمات. انت مش بتصمم نظام أرشفة، انت بتقرر التقارير المالية هتقدر تقول إيه."
+    "en": "The chart of accounts is the directory of the accounts you post general ledger entries to. Balance sheet accounts track assets, debts and net worth, split into asset, liability and equity; income statement accounts record revenue and expenses. Business Central ships a standard chart that is ready to support a business, and the composition beyond that is a strategic decision made by management or by country regulation: a retailer emphasises inventory and receivables, a technology company intangibles, a manufacturer fixed assets and supplies. You are not designing a filing system, you are deciding what the financial statements will be able to say. The directory metaphor is worth keeping in mind: a directory with 900 entries is not more useful than one with 200, it is one nobody uses.",
+    "ar": "دليل الحسابات هو الدليل اللي بترحّل عليه قيود الـgeneral ledger. حسابات الميزانية بتتابع الأصول والالتزامات وصافي القيمة، ومقسومة أصول والتزامات وحقوق ملكية؛ وحسابات قائمة الدخل بتسجّل الإيرادات والمصروفات. بيزنس سنترال بيجي بدليل قياسي جاهز، والتكوين اللي بعده قرار استراتيجي من الإدارة أو من تنظيم البلد: تاجر تجزئة بيركز على المخزون والمدينين، وشركة تقنية على الأصول غير الملموسة، ومصنع على الأصول الثابتة والمستلزمات. انت مش بتصمم نظام أرشفة، انت بتقرر التقارير المالية هتقدر تقول إيه. وتشبيه الدليل يستاهل يفضل في دماغك: دليل فيه 900 مدخل مش أنفع من واحد فيه 200، هو دليل محدش بيستخدمه."
    },
    {
     "h": "How many accounts is too many, and how you prove it",
@@ -3715,7 +3715,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Read your own chart before you change it",
-    "en": "The chart of accounts page is a working page, not just a list. Do these five reads before you add anything.",
+    "en": "The chart of accounts page is a working page, not just a list. Do these five reads before you add anything. And map by meaning, not by name: two accounts called Miscellaneous in the old chart usually belong in two different places in the new one.",
     "items": [
      {
       "en": "Open the chart of accounts and check the code hierarchy: assets starting with 1, equity with 3, and so on. Define headings and subtotals so users do not need to know the internal code structure.",
@@ -3737,7 +3737,8 @@ var DAYCONTENT = {
       "en": "Find the accounts that are not categorized before you promise a report: the chart has views for uncategorized accounts and for missing subcategory. An uncategorized account silently drops out of the financial statements.",
       "ar": "لاقي الحسابات اللي مش متصنّفة قبل ما توعد بتقرير: الدليل فيه views لحسابات غير مصنّفة وللحسابات الناقصة تصنيف فرعي. حساب غير مصنّف بيسقط من التقارير المالية في صمت."
      }
-    ]
+    ],
+    "ar": "undefined واعمل المابنج بالمعنى مش بالاسم: حسابين اسمهم Miscellaneous في الشجرة القديمة غالبًا مكانهم مختلف في الجديدة."
    },
    {
     "kind": "steps",
@@ -3838,8 +3839,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Categories are how a chart of accounts becomes a financial statement",
-    "en": "The G/L Account Categories page lets you create simple financial reports from your chart of accounts by giving every account a category, a subcategory and a mapping. If you are starting out with financial reporting, the standard reports are a good option until you know better, and the reason is the mapping: the mapping between G/L accounts and account categories is the most important feature of the reports Business Central provides. The rule that follows from it is absolute: every account in the chart of accounts must be listed in a selected category and subcategory, otherwise the report you generate leaves it out.",
-    "ar": "صفحة G/L Account Categories بتخليك تعمل تقارير مالية بسيطة من دليل الحسابات بأنك تدي كل حساب category وsubcategory وmapping. لو لسه بتبدأ في التقارير المالية، التقارير القياسية اختيار كويس لحد ما تعرف أكتر، والسبب هو الـmapping: الربط بين حسابات الـG/L وفئات الحسابات هو أهم خصيصة في التقارير اللي بيزنس سنترال بيوفرها. والقاعدة اللي بتتبعها مطلقة: كل حساب في الدليل لازم يكون مسجّل في category وsubcategory مختارة، وإلا التقرير اللي بتولّده بيسيبه بره."
+    "en": "The G/L Account Categories page lets you create simple financial reports from your chart of accounts by giving every account a category, a subcategory and a mapping. If you are starting out with financial reporting, the standard reports are a good option until you know better, and the reason is the mapping: the mapping between G/L accounts and account categories is the most important feature of the reports Business Central provides. The rule that follows from it is absolute: every account in the chart of accounts must be listed in a selected category and subcategory, otherwise the report you generate leaves it out. The practical consequence: if the categories are wrong, no report design can save the statement, because the design reads the categories, not the accounts.",
+    "ar": "صفحة G/L Account Categories بتخليك تعمل تقارير مالية بسيطة من دليل الحسابات بأنك تدي كل حساب category وsubcategory وmapping. لو لسه بتبدأ في التقارير المالية، التقارير القياسية اختيار كويس لحد ما تعرف أكتر، والسبب هو الـmapping: الربط بين حسابات الـG/L وفئات الحسابات هو أهم خصيصة في التقارير اللي بيزنس سنترال بيوفرها. والقاعدة اللي بتتبعها مطلقة: كل حساب في الدليل لازم يكون مسجّل في category وsubcategory مختارة، وإلا التقرير اللي بتولّده بيسيبه بره. والنتيجة العملية: لو الفئات غلط، مفيش تصميم تقرير ينقذ القائمة، لأن التصميم بيقرا الفئات مش الحسابات."
    },
    {
     "h": "From account to statement, in one pass",
@@ -3881,7 +3882,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The six categories, and what each one is the section of",
-    "en": "There are six, no more. They identify the major sections of the primary statements, the balance sheet and the income statement.",
+    "en": "There are six, no more. They identify the major sections of the primary statements, the balance sheet and the income statement. And prove it against the trial balance, not against the previous month: a generated statement that ties to the ledger is the only version anyone should sign.",
     "cols": [
      "Category",
      "Which statement it feeds",
@@ -3918,7 +3919,8 @@ var DAYCONTENT = {
       "Income statement",
       "Operating costs: rent, salaries, administration, marketing."
      ]
-    ]
+    ],
+    "ar": "undefined وأثبته على ميزان المراجعة مش على الشهر اللي فات: القائمة المولّدة اللي بتطابق الأستاذ هي النسخة الوحيدة اللي حد يمضيها."
    },
    {
     "kind": "steps",
