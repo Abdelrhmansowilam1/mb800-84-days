@@ -541,7 +541,7 @@
         var h = '<div class="watchblock"><p class="kicker">Watch it done</p>' + watchPlayer(w.en, 'English', false);
         if (w.ar) h += '<p class="kicker watchar">\u0628\u0627\u0644\u0639\u0631\u0628\u064a</p>' + watchPlayer(w.ar, '\u0639\u0631\u0628\u064a', true);
         var seen = !!(state.watched && state.watched[key]);
-        h += '<label class="watchseen' + (seen ? ' on' : '') + '"><input type="checkbox" data-watched="' + esc(key) + '"' + (seen ? ' checked' : '') + '> ' +
+        h += '<label class="watchseen' + (seen ? ' on' : '') + '"><input type="checkbox" data-watched="' + esc(key) + '" aria-label="' + esc('\u0634\u0641\u062a \u0627\u0644\u0641\u064a\u062f\u064a\u0648: ' + (w.en.title || '')) + '"' + (seen ? ' checked' : '') + '> ' +
             '<span>\u0634\u0641\u062a \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u062f\u0647</span></label>';
         return h + '<p class="small">Plays here, nothing loads until you press play. Watching is optional; the lab is not. The tick is yours only: no points, no effect on the day.</p></div>';
     }

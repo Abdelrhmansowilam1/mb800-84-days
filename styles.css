@@ -1653,3 +1653,4 @@ html { scroll-padding-top: 130px; }
   .block { margin: 0 0 26px; padding: 18px 16px; }
   .homecard, .examcard { padding: 18px 16px; margin-bottom: 16px; }
 }
+.watchseen input:focus-visible { outline: 2px solid #1f6f43; outline-offset: 2px; }
