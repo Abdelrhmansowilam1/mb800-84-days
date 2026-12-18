@@ -41873,6 +41873,43 @@ var DAYCONTENT = {
       "The name and value pairs for the overload that avoids a dictionary",
       "The same customDimensions map, same al prefix"
      ]
+    ],
+    "rowsAr": [
+     [
+      "EventId",
+      "معرّف للإشارة. حروف وأرقام ورموز خاصة؛ خلّيه فريد بثمانية حروف على الأقل أو ببادئة زي Cronus-0001",
+      "بُعد eventId، وAL بتتضاف من المنصة، فـCronus-0001 يظهر ALCronus-0001"
+     ],
+     [
+      "Message",
+      "النص الوصفي اللي إنسان هيقراه",
+      "بُعد message"
+     ],
+     [
+      "Verbosity",
+      "Critical أو Error أو Warning أو Normal أو Verbose",
+      "severityLevel، بـ4 و3 و2 و1 و0 على الترتيب"
+     ],
+     [
+      "DataClassification",
+      "تصنيف البيانات اللي في الإشارة",
+      "alDataClassification. مطلوب، والمراجعة هتقراه"
+     ],
+     [
+      "TelemetryScope",
+      "ExtensionPublisher بيبعت لمواردك في app.json بس؛ وAll بيبعت لمواردك وللبيئة",
+      "مش بيتسجل كبُعد خالص؛ بيتحكم في التوجيه بس"
+     ],
+     [
+      "CustomDimensions",
+      "Dictionary من Text لـText، أو لحد اتنين name وvalue",
+      "customDimensions، وكل مفتاح ببادئة al، فبُعد اسمه Result يظهر alResult"
+     ],
+     [
+      "Dimension1 وValue1 وDimension2 وValue2",
+      "الاسم والقيمة للـoverload اللي بيستغنى عن الـdictionary",
+      "نفس خريطة customDimensions، ونفس بادئة al"
+     ]
     ]
    },
    {
@@ -41906,7 +41943,29 @@ var DAYCONTENT = {
       "An alert exists, or the verbosity says Warning so it can be filtered"
      ]
     ],
-    "ar": "undefinedأربع أسئلة قبل أول LogMessage: مين هيقرا ده، هيعمل إيه مختلف، إيه تاني هيشتغل معاه، وأعرف إزاي إنه وقف."
+    "ar": "undefinedأربع أسئلة قبل أول LogMessage: مين هيقرا ده، هيعمل إيه مختلف، إيه تاني هيشتغل معاه، وأعرف إزاي إنه وقف.",
+    "rowsAr": [
+     [
+      "السؤال ده هيجاوب إيه؟",
+      "ممكن يكون مفيد",
+      "الـsync عدّى سجلات، وكام واحد"
+     ],
+     [
+      "مين هيقراه، وإمتى؟",
+      "مطوّر، في وقت ما",
+      "شخص الدعم، لما العميل يقول الـfeed ماعملش حاجة"
+     ],
+     [
+      "هيجمعوا بيه إيه؟",
+      "ولا حاجة، هيقروا الرسالة",
+      "بُعد العدد، وكود الصنف، وكود الحالة"
+     ],
+     [
+      "يحصل إيه لو اشتغلت مية مرة في اليوم؟",
+      "ولا حاجة، بنتجاهلها",
+      "فيه alert، أو الـverbosity Warning عشان تتفلتر"
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -41949,7 +42008,39 @@ var DAYCONTENT = {
       "The pair that answers whether errors started with your release or with a dependency's"
      ]
     ],
-    "ar": "undefinedوالبُعد اللي مش قادر تجمّع بيه بعد ست شهور هو بُعد هتبطّل تستخدمه بعد أول حادثة."
+    "ar": "undefinedوالبُعد اللي مش قادر تجمّع بيه بعد ست شهور هو بُعد هتبطّل تستخدمه بعد أول حادثة.",
+    "rowsAr": [
+     [
+      "aadTenantId",
+      "معرّف Microsoft Entra tenant، لما يكون متظبط",
+      "ماتضيفش بُعد tenant بنفسك؛ فلتر بالبُعد ده"
+     ],
+     [
+      "alCallerAppName",
+      "اسم الامتداد اللي بعت الإشارة",
+      "دي طريقة تفصل إشارات تطبيقك عن أي حاجة تانية في مورد مشترك"
+     ],
+     [
+      "alCallerPublisher",
+      "ناشر الامتداد ده",
+      "مفيد لما العميل عنده كذا تطبيق من ناشرين مختلفين"
+     ],
+     [
+      "alCallerVersion",
+      "إصدار الامتداد اللي بعت",
+      "البُعد اللي يقولك إذا كانت الأخطاء بدأت مع آخر release بتاعك"
+     ],
+     [
+      "alEnvironmentName وalEnvironmentType",
+      "البيئة اللي الإشارة جاية منها",
+      "السبب إن مورد واحد يخدم sandbox وإنتاج من غير لبس"
+     ],
+     [
+      "alCallerVersion مع alCallerPublisher",
+      "أنهي إصدار من تطبيق أنهي ناشر بعت الإشارة",
+      "الزوج اللي بيجاوب إذا كانت الأخطاء بدأت مع release بتاعك ولا مع dependency"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -42063,6 +42154,33 @@ var DAYCONTENT = {
       "Verbose",
       "0",
       "Development only: values you need for one afternoon and would never want in production"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Critical",
+      "4",
+      "التطبيق مش قادر يكمّل: مشكلة ترخيص أو داتابيز العميل لازم يتصرف فيها النهاردة"
+     ],
+     [
+      "Error",
+      "3",
+      "تشغيل فشل وشخص محتاج يصلّح حاجة: المورد رجّع 401، أو السجل مش قادر يتكتب"
+     ],
+     [
+      "Warning",
+      "2",
+      "التشغيل نجح بس عدّى حاجة: تمانية أصناف من غير سعر، وتلات سجلات كانت مقفولة"
+     ],
+     [
+      "Normal",
+      "1",
+      "حدث بيزنس عادي عايزه يتعدّ: حساب اشتغل على أربعين صنف وحدّث اتناشر"
+     ],
+     [
+      "Verbose",
+      "0",
+      "تطوير بس: قيم محتاجها عصرية واحدة وعمرك ما تحبها في الإنتاج"
      ]
     ]
    },
