@@ -204,7 +204,7 @@ var QUIZ = {
   /* ---- MB-820 week 7: multilanguage, Copilot, agents ---- */
   'm43': [
     {"type": "mc", "q": "Which line in app.json makes the build produce translation files?", "options": ["\"features\": [\"TranslationFile\"]", "\"translation\": true", "\"dependencies\": [\"XLIFF\"]", "\"runtime\": \"translation\""], "answer": 0, "why": "The TranslationFile feature turns XLIFF generation on. Incremental build and RAD publishing ignore translations even with the flag set, which is the second thing people trip on."},
-    {"type": "tf", "q": "The ML versions of properties such as CaptionML and ToolTipML are exported into the .xlf file.", "answer": false, "why": "They are not. Caption, ToolTip and labels are exported; the ML variants and TextConst are excluded, which is why the newer label style is what you should write."},
+    {"type": "tf", "q": "The ML versions of properties such as CaptionML and ToolTipML are exported into the .xlf file.", "answer": true, "why": "Microsoft's translation docs say the generated XLIFF holds the strings in properties such as Caption, CaptionML and ToolTip, and lists CaptionML, OptionCaptionML and ToolTipML. Labels are still the better habit in new code, but the ML properties are not left out of the file."},
   ],
   'm44': [
     {"type": "mc", "q": "The Arabic user runs a translated report and the column headings are still English. What is the cause?", "options": ["The headings are typed into the RDLC or Word layout, so they are not in the .xlf", "The user has no Arabic language pack", "The report needs a number series", "The labels were locked"], "answer": 0, "why": "Only labels and captions are translated. Layout text is static, so it prints as written in every language."},
@@ -558,7 +558,7 @@ var QUIZ = {
   ],
   't7': [
     {"type": "mc", "q": "What does an event subscriber let you do without touching Microsoft's code?", "options": ["React to something the product does, in your own procedure", "Change the base object", "Skip the licence", "Rewrite the posting routine"], "answer": 0, "why": "A subscriber is a procedure with the EventSubscriber attribute naming the object and event. It runs alongside the base code, which keeps receiving Microsoft's updates."},
-    {"type": "tf", "q": "An event subscriber can stop the base posting from happening.", "answer": true, "why": "Raising an error in the subscriber rolls the transaction back. That is a real control and a real hazard, which is the next day's lesson."},
+    {"type": "tf", "q": "A subscriber on a Before event can stop the posting by raising an error.", "answer": true, "why": "Raising an error inside the subscriber rolls the transaction back, so a Before event is a real control point. It is also a real hazard: the base code never sees a chance to clean up. After events cannot stop anything."},
   ],
   't8': [
     {"type": "mc", "q": "Your log write throws an error inside a subscriber on posting. What happens to the invoice?", "options": ["The whole transaction rolls back, so the invoice is not posted either", "The invoice posts and the log is skipped", "The invoice posts twice", "Nothing: subscribers cannot fail"], "answer": 0, "why": "One transaction. A log write that throws takes the document with it, which is why logging inside a subscriber has to be defensive."},
@@ -581,11 +581,11 @@ var QUIZ = {
     {"type": "tf", "q": "Changing the dataset is enough to change what prints.", "answer": false, "why": "Nothing prints from the dataset directly. Layout first, then the selection, then the proof on a real posted document."},
   ],
   't13': [
-    {"type": "mc", "q": "A lookup on a table with no matching key becomes what?", "options": ["A scan of the whole table", "An error", "A FlowField calculation", "A cached read"], "answer": 0, "why": "Keys decide how the database finds data. A scan is fine on 100 rows and fatal on a million, which is why you measure before and after."},
+    {"type": "mc", "q": "A filter on a field that has no matching key on the table usually costs what?", "options": ["A scan of the table instead of a key lookup", "A compile error", "A FlowField calculation", "A cached read"], "answer": 0, "why": "Keys decide how the database finds rows. Without one that matches the filter, the engine reads the table. On 100 rows that is invisible; on a million it is the whole problem, which is why you measure before and after."},
     {"type": "tf", "q": "SumIndexFields on a key let the database answer a total without reading every row.", "answer": true, "why": "That is what SIFT is for. It is the difference between a card that opens instantly and one that makes the user wait."},
   ],
   't14': [
-    {"type": "mc", "q": "A FlowField is fine on a card and expensive on a list of a thousand rows. Why?", "options": ["It is calculated when read, so a list asks the database a thousand times", "It stores a copy of the data", "It needs a licence", "It only works on pages"], "answer": 0, "why": "Calculated on read, per row. On one card that is free; on a list it is a thousand questions, which is why the page crawls."},
+    {"type": "mc", "q": "A FlowField is fine on a card and expensive on a list of a thousand rows. Why?", "options": ["It is calculated on demand, so a list repeats the calculation for every row unless the page is set up to avoid it", "It stores a copy of the data", "It needs a licence", "It only works on pages"], "answer": 0, "why": "Calculated when read. On one card that is one calculation; on a list it is one per row, unless the page or the code fetches the set in one go, which is the fix the next question is about."},
     {"type": "tf", "q": "Replacing a FlowField on a list with a query can make the page faster.", "answer": true, "why": "One set-based read instead of a thousand per-row calculations. That is the usual fix, and it is why queries are taught before performance."},
   ],
   't15': [
@@ -594,7 +594,7 @@ var QUIZ = {
   ],
   't16': [
     {"type": "mc", "q": "A consumer reads your endpoint. You rename a field. What happens?", "options": ["The consumer breaks: the field names and the key are a contract", "Nothing, the API adapts", "The page recompiles", "The extension uninstalls"], "answer": 0, "why": "Once somebody reads it, names are a contract. The safe change is additive: add the new field, migrate the consumer, then retire the old one."},
-    {"type": "tf", "q": "Adding a new required field to an existing API endpoint is a safe change.", "answer": false, "why": "A required field breaks every writer that does not send it. Additive and optional is safe; required is a breaking change."},
+    {"type": "tf", "q": "Adding a new field marked as required to an existing API endpoint is a safe change.", "answer": false, "why": "A required field breaks every writer that does not send it. Additive and optional is safe; required is a breaking change that needs a version or a coordinated rollout."},
   ],
   't17': [
     {"type": "mc", "q": "What makes a cue worth putting on a role centre?", "options": ["It answers a question the role acts on today, and it loads fast enough to be seen", "It looks good", "It counts every record in a table", "It is a FlowField"], "answer": 0, "why": "A cue is a count from a query. If nobody acts on the number it is decoration, and if it takes seconds it makes the home page feel broken."},
@@ -613,7 +613,7 @@ var QUIZ = {
     {"type": "tf", "q": "You need an Azure subscription to know which telemetry signals exist.", "answer": false, "why": "The catalogue is documentation. You can write the query before you have anywhere to run it, which is what the day asks for."},
   ],
   't21': [
-    {"type": "mc", "q": "Where do you attach the debugger?", "options": ["A sandbox, never production", "Production, with permission", "Either, it makes no difference", "Only on-premises"], "answer": 0, "why": "Breaking in production stops real users mid-transaction. Sandbox is the only place the debugger belongs."},
+    {"type": "mc", "q": "Where does the debugger belong for day-to-day work?", "options": ["A sandbox, because a breakpoint in production stops real users mid-transaction", "Production, whenever it is technically possible", "Either one, it makes no difference", "Only on-premises installations"], "answer": 0, "why": "Production debugging exists as a controlled exception, not as a habit. A breakpoint holds a live session, and on a busy tenant that is a user waiting."},
     {"type": "tf", "q": "The call stack tells you who called the code you are stopped in.", "answer": true, "why": "Breakpoints, step over, step into and the call stack are the three tools you need. Everything else is convenience."},
   ],
   't22': [
@@ -621,7 +621,7 @@ var QUIZ = {
     {"type": "tf", "q": "A half-posted document is a normal outcome when something fails mid-posting.", "answer": false, "why": "The transaction is all or nothing. A half-written document would mean somebody committed part of the work outside the transaction."},
   ],
   't23': [
-    {"type": "mc", "q": "You republish without changing the version. What happens?", "options": ["Nothing installs, which looks exactly like a failed deploy", "It upgrades in place", "It uninstalls the old version", "It creates a second app"], "answer": 0, "why": "An upgrade only installs when the new version is higher. Bumping the version is the step people forget, and then they debug a deploy that never happened."},
+    {"type": "mc", "q": "You publish the same version again with no version change. What happens to the installed app?", "options": ["Nothing installs, which looks exactly like a failed deploy", "It upgrades in place", "It uninstalls the old version", "It creates a second app"], "answer": 0, "why": "An upgrade only installs when the incoming version is higher. Bumping the version is the step people forget, and then they debug a deploy that never happened."},
     {"type": "tf", "q": "A higher version number is what makes an upgrade install over the previous build.", "answer": true, "why": "Version is the trigger. That is why shipping 1.0.0.1 and proving the upgrade path is part of the day."},
   ],
   't24': [
