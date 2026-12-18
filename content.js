@@ -3644,6 +3644,38 @@ var DAYCONTENT = {
     "ar": "دليل الحسابات هو الدليل اللي بترحّل عليه قيود الـgeneral ledger. حسابات الميزانية بتتابع الأصول والالتزامات وصافي القيمة، ومقسومة أصول والتزامات وحقوق ملكية؛ وحسابات قائمة الدخل بتسجّل الإيرادات والمصروفات. بيزنس سنترال بيجي بدليل قياسي جاهز، والتكوين اللي بعده قرار استراتيجي من الإدارة أو من تنظيم البلد: تاجر تجزئة بيركز على المخزون والمدينين، وشركة تقنية على الأصول غير الملموسة، ومصنع على الأصول الثابتة والمستلزمات. انت مش بتصمم نظام أرشفة، انت بتقرر التقارير المالية هتقدر تقول إيه."
    },
    {
+    "h": "How many accounts is too many, and how you prove it",
+    "en": "Every chart of accounts argument is really about one number: how many posting accounts a person has to choose from. A chart with 900 accounts is not more precise, it is a chart where the clerk picks the fifth option that sounds right, and the difference shows up as a report nobody trusts. The test that settles it is the report the business actually reads at month end: print the P&L and the balance sheet, and for every line ask who reads it and what decision it supports. A line nobody reads is an account that should be a dimension, or should not exist. Then count: the standard chart plus the client's real additions, minus the ones that are only there because the old system had them. Example with numbers: a client arrived with 640 accounts, the month-end pack printed 34 lines, and after the mapping exercise the chart was 210 posting accounts with two dimensions carrying the rest, which is roughly a third of the original and exactly the same report.",
+    "ar": "أي خلاف على شجرة الحسابات هو في الحقيقة على رقم واحد: كام حساب ترحيل الشخص بيختار منهم. شجرة بـ900 حساب مش أدق، هي شجرة الموظف بيختار فيها خامس اختيار شكله صح، والفرق بيبان في تقرير محدش بيثق فيه. والاختبار اللي بيحسمها هو التقرير اللي البيزنس بيقراه فعلاً آخر الشهر: اطبع قائمة الأرباح والخسائر والميزانية، ولكل سطر اسأل مين بيقراه وأنهي قرار بيدعمه. السطر اللي محدش بيقراه يبقى حساب المفروض يبقى بُعد، أو مالوش لازمة. وبعدها عُدّ: الشجرة القياسية زائد إضافات العميل الحقيقية، ناقص اللي موجود بس لأن النظام القديم كان فيه. مثال بالأرقام: عميل وصل بـ640 حساب، وحزمة آخر الشهر بتتطبع في 34 سطر، وبعد تمرين المابنج الشجرة بقت 210 حساب ترحيل وبُعدين شايلين الباقي، يعني حوالي التلت، ونفس التقرير بالظبط.",
+    "rowsAr": [
+     [
+      "Posting",
+      "اليوميات تقدر ترحّل سطور على الحساب ده.",
+      "حساب ترحيل مستخدم كعنوان بيتحط فيه قيود على سطر إجمالي، والتقرير بيعدّ مرتين."
+     ],
+     [
+      "Heading",
+      "بيعمل عنوان عام في شجرة الحسابات.",
+      "العنوان اللي كنت متوقع منه إجمالي بيطلع من غير رقم، وحد بيضيف إجمالي بيتقاطع مع تاني."
+     ],
+     [
+      "Total",
+      "بيعمل فورمولا لإجمالي فرعي.",
+      "الإجماليات المتقاطعة بتجمع نفس الحسابات مرتين، والميزانية مش بتوازن."
+     ],
+     [
+      "Begin-Total",
+      "بيعمل عنوان بداية إجمالي فرعي؛ وكل سطر بعده بيتزحزح لحد End-Total.",
+      "الإزاحة بتتكسر والقائمة بتتقري كليستة مسطحة."
+     ],
+     [
+      "End-Total",
+      "بيعمل عنوان النهاية وفورمولا الإجمالي الفرعي؛ والسطور بعده بترجع لبرّه.",
+      "الإجمالي بيقفل بدري أو متأخر، وقسم بيشيل حسابات تبع مكان تاني."
+     ]
+    ]
+   },
+   {
     "kind": "table",
     "h": "The five account types, and what each one is for",
     "en": "Every line in the chart of accounts is one of these. A minimalist chart is posting accounts only; the other four exist so the same page can also show a financial statement.",
@@ -3808,6 +3840,43 @@ var DAYCONTENT = {
     "h": "Categories are how a chart of accounts becomes a financial statement",
     "en": "The G/L Account Categories page lets you create simple financial reports from your chart of accounts by giving every account a category, a subcategory and a mapping. If you are starting out with financial reporting, the standard reports are a good option until you know better, and the reason is the mapping: the mapping between G/L accounts and account categories is the most important feature of the reports Business Central provides. The rule that follows from it is absolute: every account in the chart of accounts must be listed in a selected category and subcategory, otherwise the report you generate leaves it out.",
     "ar": "صفحة G/L Account Categories بتخليك تعمل تقارير مالية بسيطة من دليل الحسابات بأنك تدي كل حساب category وsubcategory وmapping. لو لسه بتبدأ في التقارير المالية، التقارير القياسية اختيار كويس لحد ما تعرف أكتر، والسبب هو الـmapping: الربط بين حسابات الـG/L وفئات الحسابات هو أهم خصيصة في التقارير اللي بيزنس سنترال بيوفرها. والقاعدة اللي بتتبعها مطلقة: كل حساب في الدليل لازم يكون مسجّل في category وsubcategory مختارة، وإلا التقرير اللي بتولّده بيسيبه بره."
+   },
+   {
+    "h": "From account to statement, in one pass",
+    "en": "The mechanism is a chain of four things, and a break anywhere in it produces a report that is wrong without looking wrong. First, every posting account needs an account category; an uncategorised account simply disappears from the generated statement, which is the failure people find last. Second, the category decides which statement and which section the account lands in. Third, the mapping row decides where inside that section, and whether the account rolls up into a subtotal or stands alone. Fourth, the generated report is only a draft until someone adds the totals that the category page cannot know: gross margin, operating profit, the lines a lender asks for. Example with numbers: a chart of 210 posting accounts across 6 categories generated a P&L of 18 lines and a balance sheet of 14 in about 40 minutes, and the only account that went missing was the one created two weeks earlier without a category, which is the check to run before every generation: filter the chart for a blank category.",
+    "ar": "الميكانيزم سلسلة من أربع حاجات، وأي كسر فيها بطلّع تقرير غلط من غير ما يبان غلط. الأول: كل حساب ترحيل محتاج فئة حساب؛ والحساب اللي من غير فئة بيختفي من التقرير المولّد، وده الفشل اللي الناس بتكتشفه آخر حاجة. التاني: الفئة بتقرر التقرير وأنهي قسم الحساب بيقع فيه. التالت: سطر المابنج بيقرر فين جوه القسم، وهل الحساب بيتجمع في إجمالي فرعي ولا بيقف لوحده. الرابع: التقرير المولّد مسودة لحد ما حد يضيف الإجماليات اللي صفحة الفئات مش تقدر تعرفها: هامش الربح الإجمالي، والربح التشغيلي، والسطور اللي البنك بيطلبها. مثال بالأرقام: شجرة 210 حساب ترحيل على 6 فئات ولّدت قائمة أرباح وخسائر في 18 سطر وميزانية في 14 سطر في حوالي 40 دقيقة، والحساب الوحيد اللي ضاع هو اللي اتعمل قبلها بأسبوعين من غير فئة، وده الفحص اللي تعمله قبل كل توليد: فلتر الشجرة على فئة فاضية.",
+    "rowsAr": [
+     [
+      "Assets",
+      "الميزانية",
+      "النقدية، والمدينون، والمخزون، والأصول الثابتة."
+     ],
+     [
+      "Liabilities",
+      "الميزانية",
+      "الدائنون، والالتزامات الضريبية، والقروض."
+     ],
+     [
+      "Equity",
+      "الميزانية",
+      "رأس المال، والأرباح المحتجزة، ونتيجة السنة الحالية."
+     ],
+     [
+      "Income",
+      "قائمة الدخل",
+      "إيرادات المبيعات، وأي سطر إيراد تاني."
+     ],
+     [
+      "Cost of Goods",
+      "قائمة الدخل",
+      "التكلفة المباشرة لللي اتباع، منفصلة عن مصاريف التشغيل عشان هامش الربح الإجمالي يبقى موجود."
+     ],
+     [
+      "Expense",
+      "قائمة الدخل",
+      "تكاليف التشغيل: إيجار، ورواتب، وإدارة، وتسويق."
+     ]
+    ]
    },
    {
     "kind": "table",
