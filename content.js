@@ -41031,8 +41031,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A test page is a page, driven from code",
-    "en": "Yesterday's tests called codeunits directly. But a lot of what goes wrong in a Business Central app only happens when a page is involved: a field that does not validate, an action that stays enabled when it should not, a subpage that never refreshes. A test page lets a test method drive a page the way a user would: open it, read and write fields, look at page parts, filter, invoke actions and navigate between records. The part people do not expect is that all of it runs on the Business Central Server, not on a client. There is no browser and no mouse in the loop, which is exactly why it can run in a pipeline at 3am. What you give up is anything that only a real client does, and what you gain is a test that catches the page-level defects that unit tests of codeunits never see. One warning worth having now: a page test is not a UI test. It cannot tell you that a field is invisible because of a bad layout, or that the caption is cut off at 390 pixels. It tells you the page behaves, and a human still has to look at the page.",
-    "ar": "اختبارات امبارح كانت بتنادي codeunits مباشرة. لكن كتير من اللي بيبوظ في app Business Central بيحصل بس لما صفحة تكون في اللعبة: حقل مش بيتحقق، أو action فاضل مفعّل وهو المفروض مش مفعّل، أو subpage عمرها ما اتحدثت. الـtest page بيخلي test method تسوق الصفحة زي المستخدم: تفتحها، تقرا وتكتب حقول، تبص على page parts، تفلتر، تنادي actions وتتنقل بين السجلات. الجزء اللي الناس مش متوقعاه إن ده كله بيشتغل على Business Central Server، مش على client. مفيش متصفح ولا ماوس في الحلقة، وده بالظبط سبب إنه يقدر يشتغل في pipeline الساعة 3 الصبح. اللي بتخسره أي حاجة بيعملها client حقيقي بس، واللي بتكسبه اختبار بيمسك عيوب الصفحة اللي اختبارات الـcodeunits عمرها ما شافتها. تحذير يستاهل تعرفه من دلوقتي: اختبار الصفحة مش UI test. مش هيقولك إن حقل مش ظاهر بسبب layout غلط، ولا إن الـcaption مقطوع عند 390 بكسل. بيقولك الصفحة بتتصرف إزاي، ولسه لازم إنسان يبص على الصفحة."
+    "en": "Yesterday's tests called codeunits directly. But a lot of what goes wrong in a Business Central app only happens when a page is involved: a field that does not validate, an action that stays enabled when it should not, a subpage that never refreshes. A test page lets a test method drive a page the way a user would: open it, read and write fields, look at page parts, filter, invoke actions and navigate between records. The part people do not expect is that all of it runs on the Business Central Server, not on a client. There is no browser and no mouse in the loop, which is exactly why it can run in a pipeline at 3am. What you give up is anything that only a real client does, and what you gain is a test that catches the page-level defects that unit tests of codeunits never see. One warning worth having now: a page test is not a UI test. It cannot tell you that a field is invisible because of a bad layout, or that the caption is cut off at 390 pixels. It tells you the page behaves, and a human still has to look at the page. And the assertion is always about what a person would see, never about what the code did internally.",
+    "ar": "اختبارات امبارح كانت بتنادي codeunits مباشرة. لكن كتير من اللي بيبوظ في app Business Central بيحصل بس لما صفحة تكون في اللعبة: حقل مش بيتحقق، أو action فاضل مفعّل وهو المفروض مش مفعّل، أو subpage عمرها ما اتحدثت. الـtest page بيخلي test method تسوق الصفحة زي المستخدم: تفتحها، تقرا وتكتب حقول، تبص على page parts، تفلتر، تنادي actions وتتنقل بين السجلات. الجزء اللي الناس مش متوقعاه إن ده كله بيشتغل على Business Central Server، مش على client. مفيش متصفح ولا ماوس في الحلقة، وده بالظبط سبب إنه يقدر يشتغل في pipeline الساعة 3 الصبح. اللي بتخسره أي حاجة بيعملها client حقيقي بس، واللي بتكسبه اختبار بيمسك عيوب الصفحة اللي اختبارات الـcodeunits عمرها ما شافتها. تحذير يستاهل تعرفه من دلوقتي: اختبار الصفحة مش UI test. مش هيقولك إن حقل مش ظاهر بسبب layout غلط، ولا إن الـcaption مقطوع عند 390 بكسل. بيقولك الصفحة بتتصرف إزاي، ولسه لازم إنسان يبص على الصفحة.والتحقق دايمًا عن اللي الشخص هيشوفه، وعمره ما بيكون عن اللي الكود عمله من جوه."
    },
    {
     "kind": "table",
@@ -41078,6 +41078,43 @@ var DAYCONTENT = {
       "Move between fields",
       "FindFirstField, FindNextField, FindPreviousField",
       "A page where focus lands on the wrong field after a validation error"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "اقرا أو غيّر حقل",
+      "Card.Name.Value := 'Northwind'، وبعدها اقراه راجع",
+      "حقل تحققه عمره ما اشتغل، أو اشتغل ورجع بصمت"
+     ],
+     [
+      "شوف بيانات على جزء صفحة",
+      "اقرا حقل الجزء بالـdot notation، باسم كونترول الجزء",
+      "FactBox بيوري بيانات قديمة لأن مفيش حاجة عملت refresh"
+     ],
+     [
+      "شوف أو غيّر حقل subpage",
+      "dot notation عبر الجزء، زي الحقل",
+      "subpage بيفتح على السجل الغلط"
+     ],
+     [
+      "فلتر البيانات",
+      "Page.Filter.SetFilter(Page.Filter.\"No.\", '20000..30000')",
+      "ليستة بتوري سجلات المستخدم عمره ما المفروض يشوفها"
+     ],
+     [
+      "شغّل إجراء صفحة",
+      "Page.SomeAction.Invoke()، بعد فحص Enabled()",
+      "إجراء بيشتغل وهو المفروض متقفل، أو متقفل وهو المفروض يشتغل"
+     ],
+     [
+      "تنقّل بين السجلات",
+      "Next وPrevious وFirst وLast وGoToRecord وGoToKey",
+      "منطق بيتكسر بس على تاني سجل في الليستة"
+     ],
+     [
+      "تنقّل بين الحقول",
+      "FindFirstField وFindNextField وFindPreviousField",
+      "صفحة الفوكس بينزل على الحقل الغلط بعد خطأ تحقق"
      ]
     ]
    },
@@ -41137,12 +41174,29 @@ var DAYCONTENT = {
       "The next matching page attached to your variable when it opens",
       "The code under test opens a page you cannot predict the identity of in advance"
      ]
+    ],
+    "rowsAr": [
+     [
+      "OpenNew وOpenEdit وOpenView",
+      "test page إنت فتحته بنفسك، وواقف حيث ما الـmethod بتقول",
+      "الاختبار عن الصفحة نفسها: حقل، إجراء، فلتر"
+     ],
+     [
+      "PageHandler أو ModalPageHandler ببارامتر test-page، متسجلين في HandlerFunctions attribute بتاعة الـmethod",
+      "الصفحة اللي كود التطبيق فتحها أثناء الاختبار",
+      "الاختبار بينادي codeunit بيفتح صفحة، وعايز تتحقق الصفحة بتوري إيه"
+     ],
+     [
+      "Trap، بيتنادى قبل ما كود التطبيق يفتح الصفحة غير الـmodal المقابلة",
+      "أول صفحة مطابقة بتتربط بمتغيرك لما تفتح",
+      "الكود اللي بيتختبر بيفتح صفحة مش قادر تتوقع هويتها مقدّمًا"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Catch a page your code opens: the handler route",
-    "en": "The most useful page test in a real app is not the one you open yourself. It is the one your codeunit opens, because that is the page a user sees when they click the action.",
+    "en": "The most useful page test in a real app is not the one you open yourself. It is the one your codeunit opens, because that is the page a user sees when they click the action. And the handler you register is the only place a test can see a page it did not open itself.",
     "items": [
      {
       "en": "Write a handler method with a test-page parameter, for example a PageHandler for the setup card, and declare it in the test method's HandlerFunctions attribute. When the code under test opens that page, your handler runs instead.",
@@ -41164,7 +41218,8 @@ var DAYCONTENT = {
       "en": "Keep one handler method per page per test. A handler that serves three tests has to guess which one is running, and it will guess wrong the day the tests change order.",
       "ar": "خلي handler method واحدة لكل صفحة لكل اختبار. handler بتخدم تلات اختبارات لازم تخمّن أنهي واحد شغال، وهتخمّن غلط اليوم اللي ترتيب الاختبارات يتغير."
      }
-    ]
+    ],
+    "ar": "undefinedوالـhandler اللي بتسجله هو المكان الوحيد اللي اختبار يقدر يشوف فيه صفحة هو مافتحهاش بنفسه."
    },
    {
     "kind": "table",
@@ -41206,12 +41261,44 @@ var DAYCONTENT = {
       "One page test plus codeunit tests for each step",
       "A single giant page test hides which step broke"
      ]
+    ],
+    "rowsAr": [
+     [
+      "حساب بيرجّع الرقم الصح",
+      "اختبار codeunit",
+      "اختبار صفحة محتاج صفحة وسجل وفلتر عشان يثبت حساب"
+     ],
+     [
+      "تحقق بيرفض إدخال غلط برسالة مفيدة",
+      "اختبار codeunit",
+      "الرسالة بتطلع من الكود مش من الصفحة"
+     ],
+     [
+      "حقل على الكارت مربوط بجدول الحقل الصح",
+      "اختبار صفحة",
+      "اختبار codeunit عمره ما بيلمس الربط"
+     ],
+     [
+      "إجراء متاح بس في الحالة الصح",
+      "اختبار صفحة بـEnabled()",
+      "الحالة مفهوم صفحة؛ الـcodeunit مش عارفها"
+     ],
+     [
+      "الصفحة بتفتح على السجل اللي المستخدم داس عليه",
+      "اختبار صفحة بـhandler",
+      "الصفحة بس اللي عارفة اتبعتت بأيه"
+     ],
+     [
+      "سلسلة كاملة من الكليك للمستند المرحّل",
+      "اختبار صفحة واحد + اختبار codeunit لكل خطوة",
+      "اختبار صفحة واحد عملاق بيخفي أنهي خطوة اتكسرت"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Invoke an action and navigate, without a mouse",
-    "en": "Two more capabilities that turn a page test from a field check into a workflow test. Both are where the real defects live.",
+    "en": "Two more capabilities that turn a page test from a field check into a workflow test. Both are where the real defects live. And a test that navigates is worth ten that only check a value, because navigation is where the permissions and the page state actually meet.",
     "items": [
      {
       "en": "Check Enabled() and Visible() on the action before you invoke it. Invoking a disabled action does not execute it, so a test that invokes blindly can pass while proving nothing.",
@@ -41241,7 +41328,8 @@ var DAYCONTENT = {
       "en": "Move between fields with FindFirstField, FindNextField and FindPreviousField when the test is about the order a user tabs through. That is a real defect class: a page where focus jumps to the wrong field after a validation.",
       "ar": "اتنقل بين الحقول بـFindFirstField وFindNextField وFindPreviousField لما الاختبار يبقى عن الترتيب اللي المستخدم بيمشي بيه. دي فئة عيوب حقيقية: صفحة التركيز بيقفز فيها لحقل غلط بعد تحقق."
      }
-    ]
+    ],
+    "ar": "undefinedوالاختبار اللي بيتنقّل بيساوي عشرة بيقيسوا قيمة بس، لأن التنقّل هو اللي الصلاحيات وحالة الصفحة بيتقابلوا فيه فعلاً."
    },
    {
     "kind": "list",
@@ -41331,8 +41419,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Telemetry is the app telling on itself, after the fact",
-    "en": "Yesterday's tests answer the question you asked. Telemetry answers the question a user asked at 4pm yesterday, which is a different problem: nobody was watching, nobody can reproduce it, and the only evidence is what the platform wrote down. Business Central emits telemetry for activities and operations on environments and apps, and it sends that data to Azure Application Insights, whether the environment is online or on-premises. The Learn overview splits it into two levels, and that split is the first thing to understand because it decides who sees what. Environment-level telemetry is emitted to an Application Insights resource for everything that happens on the environment. App or extension-level telemetry is enabled per extension by putting an Application Insights connection string in the app's manifest, and it is aimed at publishers of per-tenant extensions and Marketplace apps, so they can see usage, errors and performance problems before a partner or customer reports them. And the sentence that keeps expectations honest: telemetry tells you what happened, never why. The why is still your job, and it starts when you open the code the trace points at.",
-    "ar": "اختبارات امبارح بتجاوب على السؤال اللي إنت سألته. التليمتري بتجاوب على سؤال مستخدم سأله الساعة 4 امبارح، ودي مشكلة تانية: محدش كان بيبص، ومحدش يقدر يعيدها، والدليل الوحيد هو اللي المنصة كتبته. Business Central بيطلع تليمتري للأنشطة والعمليات على البيئات والـapps، وبيبعت البيانات دي لـAzure Application Insights، سواء البيئة أونلاين أو on-premises. صفحة الـoverview بتقسمها مستويين، والتقسيم ده أول حاجة تفهمها لأنه بيقرر مين يشوف إيه. تليمتري مستوى البيئة بتتبعت لـApplication Insights resource لكل اللي بيحصل على البيئة. وتليمتري مستوى الـapp أو الـextension بتتفعّل لكل extension بوضع connection string لـApplication Insights في manifest الـapp، وهي موجهة لناشري per-tenant extensions وتطبيقات Marketplace، عشان يشوفوا الاستخدام والأخطاء ومشاكل الأداء قبل ما شريك أو عميل يبلّغ عنها. والجملة اللي بتخلي التوقعات أمينة: التليمتري بتقولك حصل إيه، مش ليه. الـ\"ليه\" لسه شغلك، وبيبدأ لما تفتح الكود اللي الـtrace بتشير له."
+    "en": "Yesterday's tests answer the question you asked. Telemetry answers the question a user asked at 4pm yesterday, which is a different problem: nobody was watching, nobody can reproduce it, and the only evidence is what the platform wrote down. Business Central emits telemetry for activities and operations on environments and apps, and it sends that data to Azure Application Insights, whether the environment is online or on-premises. The Learn overview splits it into two levels, and that split is the first thing to understand because it decides who sees what. Environment-level telemetry is emitted to an Application Insights resource for everything that happens on the environment. App or extension-level telemetry is enabled per extension by putting an Application Insights connection string in the app's manifest, and it is aimed at publishers of per-tenant extensions and Marketplace apps, so they can see usage, errors and performance problems before a partner or customer reports them. And the sentence that keeps expectations honest: telemetry tells you what happened, never why. The why is still your job, and it starts when you open the code the trace points at. And the question a signal answers is not what happened, it is what changed for the person using the app.",
+    "ar": "اختبارات امبارح بتجاوب على السؤال اللي إنت سألته. التليمتري بتجاوب على سؤال مستخدم سأله الساعة 4 امبارح، ودي مشكلة تانية: محدش كان بيبص، ومحدش يقدر يعيدها، والدليل الوحيد هو اللي المنصة كتبته. Business Central بيطلع تليمتري للأنشطة والعمليات على البيئات والـapps، وبيبعت البيانات دي لـAzure Application Insights، سواء البيئة أونلاين أو on-premises. صفحة الـoverview بتقسمها مستويين، والتقسيم ده أول حاجة تفهمها لأنه بيقرر مين يشوف إيه. تليمتري مستوى البيئة بتتبعت لـApplication Insights resource لكل اللي بيحصل على البيئة. وتليمتري مستوى الـapp أو الـextension بتتفعّل لكل extension بوضع connection string لـApplication Insights في manifest الـapp، وهي موجهة لناشري per-tenant extensions وتطبيقات Marketplace، عشان يشوفوا الاستخدام والأخطاء ومشاكل الأداء قبل ما شريك أو عميل يبلّغ عنها. والجملة اللي بتخلي التوقعات أمينة: التليمتري بتقولك حصل إيه، مش ليه. الـ\"ليه\" لسه شغلك، وبيبدأ لما تفتح الكود اللي الـtrace بتشير له.والسؤال اللي الإشارة بتجاوبه مش إيه اللي حصل، هو إيه اللي اتغير للشخص اللي بيستخدم التطبيق."
    },
    {
     "kind": "table",
@@ -41465,7 +41553,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Turn it on, then run the first query",
-    "en": "This is the documented path, and the detail that catches people is the restart and the connection string length.",
+    "en": "This is the documented path, and the detail that catches people is the restart and the connection string length. Turn it on before the complaint arrives, because a signal you enable after the incident only tells you the incident is over.",
     "items": [
      {
       "en": "Create an Azure Application Insights resource in a subscription you control. The resource can live in any Azure tenant that your organization can reach, which is how a reselling partner analyzes telemetry without access to the customer's Azure subscription.",
@@ -41495,7 +41583,8 @@ var DAYCONTENT = {
       "en": "Know the event ID of the failure you look for most often and write it on a sticky note. The long running SQL query event, for example, is RT0005, and its executionTime dimension is what lets you compute when the query started rather than when it ended.",
       "ar": "اعرف الـevent ID للفشل اللي بتدور عليه أكتر من غيره واكتبه على ورقة. حدث الـlong running SQL query مثلًا هو RT0005، وdimension اسمه executionTime هو اللي بيخليك تحسب بداية الاستعلام مش نهايته."
      }
-    ]
+    ],
+    "ar": "undefinedشغّله قبل ما الشكوى توصل، لأن إشارة بتفعّلها بعد الحادثة بتقولك بس إن الحادثة خلصت."
    },
    {
     "kind": "table",
@@ -41592,8 +41681,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What is missing from the picture",
-    "en": "Everything above is what the platform already emits. The half that is missing is the half only you know: how many items your loyalty recalculation processed, which supplier feed failed, how long the partner's API took. That is custom telemetry, and it is tomorrow: Session.LogMessage, the dimensions you choose, the verbosity levels, the data classification you must set, and the scope that decides whether your signal goes only to your own Application Insights resource or to the customer's as well. The discipline is the same one you learned on day 30 about JSON: the value of a signal is decided by the name you give it. One habit that pays for itself: put the query in the ticket, not the answer. Answers expire with the next deployment; queries keep working. And when a customer asks whether they can see their own telemetry, the answer is yes and it is their resource, not yours: that is a scoping conversation, not a technical one.",
-    "ar": "كل اللي فوق هو اللي المنصة بتطلعه خلاص. النص الناقص هو النص اللي إنت بس عارفه: إعادة حساب الـloyalty عالجت كام صنف، وأنهي feed مورد فشل، والـAPI بتاع الشريك خد وقت قد إيه. دي التليمتري المخصصة، وهي بكرة: Session.LogMessage، والـdimensions اللي تختارها، ومستويات الـverbosity، وDataClassification اللي لازم تظبطها، والـscope اللي بيقرر إشارتك تروح للـresource بتاعتك بس ولا للعميل كمان. الانضباط هو نفسه اللي اتعلمته يوم 30 عن JSON: قيمة الإشارة بتتقرر بالاسم اللي بتديها. عادة بتدفع تمنها: حط الاستعلام في الـticket مش الإجابة. الإجابات بتموت مع النشر الجاي؛ الاستعلامات بتفضل شغالة. ولما العميل يسأل إذا كان يقدر يشوف التليمتري بتاعته، الإجابة أيوة وهي الـresource بتاعته مش بتاعتك: دي محادثة نطاق، مش محادثة تقنية."
+    "en": "Everything above is what the platform already emits. The half that is missing is the half only you know: how many items your loyalty recalculation processed, which supplier feed failed, how long the partner's API took. That is custom telemetry, and it is tomorrow: Session.LogMessage, the dimensions you choose, the verbosity levels, the data classification you must set, and the scope that decides whether your signal goes only to your own Application Insights resource or to the customer's as well. The discipline is the same one you learned on day 30 about JSON: the value of a signal is decided by the name you give it. One habit that pays for itself: put the query in the ticket, not the answer. Answers expire with the next deployment; queries keep working. And when a customer asks whether they can see their own telemetry, the answer is yes and it is their resource, not yours: that is a scoping conversation, not a technical one. And the picture is incomplete until someone can answer a complaint without opening a debugger.",
+    "ar": "كل اللي فوق هو اللي المنصة بتطلعه خلاص. النص الناقص هو النص اللي إنت بس عارفه: إعادة حساب الـloyalty عالجت كام صنف، وأنهي feed مورد فشل، والـAPI بتاع الشريك خد وقت قد إيه. دي التليمتري المخصصة، وهي بكرة: Session.LogMessage، والـdimensions اللي تختارها، ومستويات الـverbosity، وDataClassification اللي لازم تظبطها، والـscope اللي بيقرر إشارتك تروح للـresource بتاعتك بس ولا للعميل كمان. الانضباط هو نفسه اللي اتعلمته يوم 30 عن JSON: قيمة الإشارة بتتقرر بالاسم اللي بتديها. عادة بتدفع تمنها: حط الاستعلام في الـticket مش الإجابة. الإجابات بتموت مع النشر الجاي؛ الاستعلامات بتفضل شغالة. ولما العميل يسأل إذا كان يقدر يشوف التليمتري بتاعته، الإجابة أيوة وهي الـresource بتاعته مش بتاعتك: دي محادثة نطاق، مش محادثة تقنية.والصورة ناقصة لحد ما حد يقدر يرد على شكوى من غير ما يفتح debugger."
    }
   ],
   "exercises": [
@@ -41688,7 +41777,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Designing a signal: four questions before the first LogMessage",
-    "en": "A trace costs almost nothing to write and a lot to live with. These four questions are the difference between a signal and noise.",
+    "en": "A trace costs almost nothing to write and a lot to live with. These four questions are the difference between a signal and noise. Four questions before the first LogMessage: who reads this, what will they do differently, what else will fire with it, and how will I know it stopped.",
     "cols": [
      "Question",
      "The bad answer",
@@ -41715,12 +41804,13 @@ var DAYCONTENT = {
       "Nothing, we ignore it",
       "An alert exists, or the verbosity says Warning so it can be filtered"
      ]
-    ]
+    ],
+    "ar": "undefinedأربع أسئلة قبل أول LogMessage: مين هيقرا ده، هيعمل إيه مختلف، إيه تاني هيشتغل معاه، وأعرف إزاي إنه وقف."
    },
    {
     "kind": "table",
     "h": "The dimensions you get without asking, and the naming habit that keeps them usable",
-    "en": "These arrive on every trace your AL code emits, which is why you should not duplicate them in your own dimension names.",
+    "en": "These arrive on every trace your AL code emits, which is why you should not duplicate them in your own dimension names. And a dimension you cannot group by six months later is a dimension you will stop using after the first incident.",
     "cols": [
      "Default dimension",
      "What it tells you",
@@ -41757,7 +41847,8 @@ var DAYCONTENT = {
       "Which version of which publisher's app emitted the signal",
       "The pair that answers whether errors started with your release or with a dependency's"
      ]
-    ]
+    ],
+    "ar": "undefinedوالبُعد اللي مش قادر تجمّع بيه بعد ست شهور هو بُعد هتبطّل تستخدمه بعد أول حادثة."
    },
    {
     "kind": "steps",
@@ -41935,8 +42026,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "From signals to a habit",
-    "en": "Custom telemetry is easy to add and hard to keep useful, and the difference is a decision you make before the first call: what question will this signal answer, and who will read it. If the answer is 'nobody yet', do not add it. If the answer is 'the support person when a sync skips records', name the dimensions after the words they will search for. Tomorrow we close the developer loop: source control, a build pipeline that runs the tests you wrote on days 36 and 37, and the code analyzers that catch the mistakes before a reviewer does. The honest measure of a telemetry design is whether a stranger, given your event ID list and nothing else, could answer the question a customer is about to ask.",
-    "ar": "التليمتري المخصصة سهلة الإضافة وصعبة إنها تفضل مفيدة، والفرق قرار بتخده قبل أول نداء: الإشارة دي هتجاوب على أنهي سؤال، ومين هيقراها. لو الإجابة \"محدش لسه\"، متضيفهاش. لو الإجابة \"حد الدعم لما التزامن يتخطى سجلات\"، سمّي الـdimensions بالكلمات اللي هيدوّر بيها. بكرة نقفل حلقة المطوّر: source control، وbuild pipeline بيشغّل الاختبارات اللي كتبتها يوم 36 و37، والـcode analyzers اللي بتمسك الغلطات قبل المراجع. المقياس الأمين لتصميم التليمتري هو إذا كان غريب، معاه قائمة event IDs بتاعتك ومش معاه أي حاجة تانية، يقدر يجاوب على السؤال اللي العميل على وشك يسأله."
+    "en": "Custom telemetry is easy to add and hard to keep useful, and the difference is a decision you make before the first call: what question will this signal answer, and who will read it. If the answer is 'nobody yet', do not add it. If the answer is 'the support person when a sync skips records', name the dimensions after the words they will search for. Tomorrow we close the developer loop: source control, a build pipeline that runs the tests you wrote on days 36 and 37, and the code analyzers that catch the mistakes before a reviewer does. The honest measure of a telemetry design is whether a stranger, given your event ID list and nothing else, could answer the question a customer is about to ask. And the habit that keeps telemetry useful is deleting the signals nobody acted on in three months.",
+    "ar": "التليمتري المخصصة سهلة الإضافة وصعبة إنها تفضل مفيدة، والفرق قرار بتخده قبل أول نداء: الإشارة دي هتجاوب على أنهي سؤال، ومين هيقراها. لو الإجابة \"محدش لسه\"، متضيفهاش. لو الإجابة \"حد الدعم لما التزامن يتخطى سجلات\"، سمّي الـdimensions بالكلمات اللي هيدوّر بيها. بكرة نقفل حلقة المطوّر: source control، وbuild pipeline بيشغّل الاختبارات اللي كتبتها يوم 36 و37، والـcode analyzers اللي بتمسك الغلطات قبل المراجع. المقياس الأمين لتصميم التليمتري هو إذا كان غريب، معاه قائمة event IDs بتاعتك ومش معاه أي حاجة تانية، يقدر يجاوب على السؤال اللي العميل على وشك يسأله.والعادة اللي بتخلّي الـtelemetry مفيدة هي مسح الإشارات اللي محدش تصرف عليها في تلات شهور."
    }
   ],
   "exercises": [
