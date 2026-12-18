@@ -487,6 +487,52 @@
             esc(v.ch) + (v.len ? ' \u00b7 ' + esc(v.len) : '') + ' \u00b7 ' + esc(label) + '</span></span></button></div>' +
             '<p class="watchopen"><a href="https://youtu.be/' + esc(v.id) + '" target="_blank" rel="noopener">Open on YouTube</a></p>';
     }
+    /* Play a recommended video with the YouTube API, and fall back to the thumbnail plus a
+       direct link if the owner does not allow embedding (or nothing plays within four seconds). */
+    var ytLoading = false, ytWaiters = [];
+    function loadYT(cb) {
+        if (window.YT && window.YT.Player) { cb(); return; }
+        ytWaiters.push(cb);
+        if (ytLoading) return;
+        ytLoading = true;
+        window.onYouTubeIframeAPIReady = function () {
+            for (var i = 0; i < ytWaiters.length; i++) { try { ytWaiters[i](); } catch (e) {} }
+            ytWaiters = [];
+        };
+        var sc = document.createElement('script');
+        sc.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(sc);
+    }
+    function watchFallback(video, id, title) {
+        video.innerHTML = '<a class="vfallback" href="https://youtu.be/' + esc(id) + '" target="_blank" rel="noopener" ' +
+            'style="background-image:url(https://i.ytimg.com/vi/' + esc(id) + '/hqdefault.jpg)" ' +
+            'aria-label="Watch on YouTube: ' + esc(title) + '">' +
+            '<span class="play"><span class="tri"></span><span><strong>' + esc(title) + '</strong><br>Watch on YouTube</span></span></a>';
+    }
+    function playWatch(video) {
+        var id = video.getAttribute('data-video');
+        var title = video.getAttribute('data-title') || '';
+        if (!id) return;
+        var started = false, timer;
+        video.innerHTML = '<div class="ytplayer"></div>';
+        var holder = video.firstChild;
+        function ok() { started = true; clearTimeout(timer); }
+        loadYT(function () {
+            timer = setTimeout(function () { if (!started) watchFallback(video, id, title); }, 4000);
+            try {
+                new window.YT.Player(holder, {
+                    videoId: id,
+                    playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+                    events: {
+                        onReady: ok,
+                        onStateChange: function (e) { if (e.data === 1 || e.data === 3) ok(); },
+                        onError: function () { clearTimeout(timer); watchFallback(video, id, title); }
+                    }
+                });
+            } catch (e) { clearTimeout(timer); watchFallback(video, id, title); }
+        });
+    }
+
     function watchBlock(key) {
         var W = window.WATCH || {};
         var w = W[key];
@@ -2939,6 +2985,10 @@
             return;
         }
         var video = t.closest ? t.closest('.video') : null;
+        if (video && t.classList.contains('vposter') && video.closest && video.closest('.watchblock')) {
+            playWatch(video);
+            return;
+        }
         if (video && t.classList.contains('vposter')) {
             var id = video.getAttribute('data-video');
             video.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' +
