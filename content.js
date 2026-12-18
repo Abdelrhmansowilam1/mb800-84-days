@@ -43473,6 +43473,33 @@ var DAYCONTENT = {
       "The generated ID for a page caption changes from Page 1066360047 - Property 2879900210 to Namespace MyNamespace.MyProductArea - Page SamplePage - Property Caption",
       "Business Central 2026 release wave 2 and later with runtime 18 or later. If the readable ID would exceed 400 characters, the compiler falls back to a namespace-aware hashed ID"
      ]
+    ],
+    "rowsAr": [
+     [
+      "TranslationFile",
+      "بيفعّل توليد ملف .xlf في فولدر Translations وقت الـbuild",
+      "مطلوب لـMarketplace. لو Incremental Build مفعّل في AL Language extension، كل الترجمات بتتجاهل حتى مع تفعيل الخاصية؛ ونفس الكلام مع RAD publishing"
+     ],
+     [
+      "GenerateCaptions",
+      "بيولّد Captions من اسم الكائن للصفحات والجداول والتقارير والـXMLports وصفحات الطلب، باستخدام الـCaption الموجود لو متظبط، وOptionCaption لحقول الجداول",
+      "افتراضي مريح بيتحول بصمت للنص اللي المستخدمين بيقروه، فراجع اللي بيطلّعه بدل ما تقبله"
+     ],
+     [
+      "GenerateLockedTranslations",
+      "بيولّد عناصر trans-unit للـlabels المقفولة في ملف XLIFF؛ وافتراضيًا مش بتتولد",
+      "متاح من Business Central 2020 release wave 2. مفيد لما المراجع محتاج يشوف إن نص اتستبعد بقصد"
+     ],
+     [
+      "TranslationsWithNamespaces",
+      "بيشيل namespace الكائن في معرّفات الترجمة المولّدة ويستخدم أسماء مقروءة لما المعرّف يكون 400 حرف أو أقل",
+      "Business Central 2026 release wave 2 وطالع، runtime 18 أو أحدث، ومحتاج TranslationFile. بيغيّر المعرّفات في الملفات المولّدة جديدة، والـcompiler لسه بياخد المعرّفات القديمة"
+     ],
+     [
+      "TranslationsWithNamespaces، بمثال واحد",
+      "معرّف caption صفحة بيتغير من Page 1066360047 - Property 2879900210 لـNamespace MyNamespace.MyProductArea - Page SamplePage - Property Caption",
+      "Business Central 2026 release wave 2 وطالع مع runtime 18 أو أحدث. ولو المعرّف المقروء هيعدّي 400 حرف، الـcompiler بيرجع لمعرّف hashed واعي بالـnamespace"
+     ]
     ]
    },
    {
@@ -43553,6 +43580,33 @@ var DAYCONTENT = {
       "The pipeline",
       "The build that ships contains the translations, and a language you promised is not silently missing"
      ]
+    ],
+    "rowsAr": [
+     [
+      "التوليد",
+      "الـbuild، على جهاز المطوّر",
+      "خاصية TranslationFile متظبطة، والـIncremental Build مقفول، والملف اتغيّر اسمه بعيد عن الـbuild الجاي"
+     ],
+     [
+      "الترجمة",
+      "مترجم أو مراجع لغة، شغال على الملف اللي اتغيّر اسمه",
+      "كل label له Comment بيشرح الـplaceholders، والـlabels المقفولة مستبعدة خلاص"
+     ],
+     [
+      "المراجعة في السياق",
+      "مطوّر ومتحدث للغة، بيبصوا على التطبيق",
+      "بناء مترجم بيشتغل باللغة الهدف، والأعمدة الضيقة اتشافت"
+     ],
+     [
+      "Source control",
+      "المطوّر، بيعمل commit للـ.xlf المترجم",
+      "الملف في الريبو جنب الكود، والـbuild الجاي مش بيكتب فوقه"
+     ],
+     [
+      "الإصدار",
+      "الـpipeline",
+      "البناء اللي بيتشحن فيه الترجمات، ولغة وعدت بيها مش ناقصة بصمت"
+     ]
     ]
    },
    {
@@ -43617,6 +43671,33 @@ var DAYCONTENT = {
       "The generated file itself",
       "Overwritten by the next build",
       "Rename it before translating, and keep the renamed file in source control"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "النسخ الـML من الخصائص، زي CaptionML وToolTipML وOptionCaptionML وInstructionalTextML وPromotedActionCategoriesML وRequestFilterHeadingML وAboutTitleML وAboutTextML",
+      "مش داخلة في ملف .xlf خالص",
+      "استخدم الخاصية غير الـML، زي Caption، وسيب ملف الترجمة يشيل اللغات"
+     ],
+     [
+      "TextConst",
+      "مش داخل في ملف .xlf",
+      "استخدم نوع Label، وهو اللي تدفق الترجمة بيفهمه"
+     ],
+     [
+      "نص مبني بـconcatenation أو literal متكتب في Message",
+      "عمره ما بيظهر في الملف",
+      "خلّيه label، بـComment بيشرح الـplaceholders"
+     ],
+     [
+      "النصوص لما Incremental Build مفعّل، أو تحت RAD publishing",
+      "كل الترجمات بتتجاهل، حتى مع تفعيل الخاصية",
+      "اقفل Incremental Build لبناءات الترجمة، وماتحكمش على الترجمة من RAD publish"
+     ],
+     [
+      "الملف المولّد نفسه",
+      "بيتكتب فوقه في الـbuild الجاي",
+      "غيّر اسمه قبل الترجمة، وسيب الملف باسمه الجديد في source control"
      ]
     ]
    },
@@ -43795,6 +43876,38 @@ var DAYCONTENT = {
       "A developer debugging",
       "The user's request page still wins, so reproduce the complaint with that user's settings and not your own"
      ]
+    ],
+    "rowsAr": [
+     [
+      "تعريف الكائن، FormatRegion",
+      "المطوّر",
+      "بيظبط منطقة التنسيق الافتراضية للتقرير ده بدل إعداد المستخدم الإقليمي. ومش بيظبط اللغة"
+     ],
+     [
+      "صفحة Report Limits and Settings",
+      "أدمن الـtenant أو الشركة",
+      "بتوفر افتراضيات tenant وشركة بتتغلب على إعداد المستخدم وتعريف الكائن، للغة وللـFormatRegion"
+     ],
+     [
+      "كود trigger التقرير، مثلاً currReport.Language := 1033",
+      "المطوّر",
+      "بيظبط القيمة في الكود، ودي طريقة تثبّت تقرير على لغة واحدة لطباعة قانونية"
+     ],
+     [
+      "نسخة التقرير، مثلاً myReportInstance.Language := 1033",
+      "المطوّر",
+      "نفس أثر الـtrigger، من الكائن اللي بيشغّله"
+     ],
+     [
+      "صفحة الطلب، مجموعة Advanced",
+      "المستخدم",
+      "بتتغلب على صفحة الحدود وعلى النسخة، وعشان كده اختيار المستخدم هو اللي بيظهر في المخرجات"
+     ],
+     [
+      "كل حاجة مرة واحدة",
+      "مطوّر بيصلّح",
+      "صفحة طلب المستخدم لسه بتكسب، فاستنسخ الشكوى بإعدادات المستخدم ده مش بإعداداتك"
+     ]
     ]
    },
    {
@@ -43889,6 +44002,38 @@ var DAYCONTENT = {
       "The report label exists but the translated .xlf was not rebuilt into the app",
       "Run the report in the target language from a build that contains the translation, not from your development build"
      ]
+    ],
+    "rowsAr": [
+     [
+      "اسم التقرير ووصفه",
+      "خاصية Caption بتاعة كائن التقرير",
+      "بيظهر في الكلاينت وفي صفحة الطلب"
+     ],
+     [
+      "caption حقل جوه الـdataset",
+      "report label، والـlayout بيشاور عليه",
+      "هو اللي الـlayout بيطبعه جنب القيمة"
+     ],
+     [
+      "عنوان كتبه مصمم الـlayout",
+      "report label، وبعدها وجّه الـlayout عليه",
+      "عنوان متكتب عمره ما بيدخل ملف .xlf"
+     ],
+     [
+      "عنوان عمود مبني بمعادلة",
+      "report label بـComment بيشرح المعادلة",
+      "معادلة بتبني نص مش ينفع تترجم"
+     ],
+     [
+      "رمز عملة أو نسبة",
+      "الـFormatRegion، أو دالة format في AL",
+      "الرموز بتتبع التنسيق مش اللغة"
+     ],
+     [
+      "caption صح بالإنجليزي وغلط بلغة تانية",
+      "الـreport label موجود بس الـ.xlf المترجم ماتبناش في التطبيق",
+      "شغّل التقرير باللغة الهدف من بناء فيه الترجمة، مش من بناء التطوير بتاعك"
+     ]
     ]
    },
    {
@@ -43956,6 +44101,28 @@ var DAYCONTENT = {
       "A label on the layout is still English",
       "It was typed into the layout instead of being a report label",
       "Move it into a report label so it enters the translation file"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "عمود تاريخ في الـlayout بيستخدم تنسيق الـlayout",
+      "إعداد FormatRegion بيحدد التنسيق لخصائص RDLC النظامية في التواريخ والأوقات والأرقام العشرية",
+      "ظبط FormatRegion بقصد؛ لغة التطبيق مش هتساعد هنا"
+     ],
+     [
+      "عمود متنسق في AL قبل ما الـlayout يشوفه",
+      "دالة format في AL طلّعت نص خلاص، فالـlayout بيطبع اللي اداوله",
+      "نسّق في AL لما تحتاج لغة التطبيق، وسيب الـlayout ينسّق لما تحتاج المنطقة"
+     ],
+     [
+      "اسم شهر بيتطبع بلغة غلط",
+      "دوال تنسيق محرك RDLC مش بتقدر تستخدم لغة التطبيق، فأسماء الفترات بتتبع FormatRegion",
+      "اختار الـFormatRegion اللي بيطلّع أسماء الفترات اللي المستلم متوقعها"
+     ],
+     [
+      "label على الـlayout لسه بالإنجليزي",
+      "اتكتب في الـlayout بدل ما يكون report label",
+      "انقله لـreport label عشان يدخل ملف الترجمة"
      ]
     ]
    },
