@@ -590,8 +590,8 @@
             /* a long block shows its first sentence and opens on click, so the day stays readable */
             /* the first view of a day stays short: prose over 70 words, a six-row table or an eight-item
                list opens on click. Nothing is removed; the body is one tap away. */
-            var longBlock = (b.en && b.en.split(/\s+/).length > 70) ||
-                (b.rows && b.rows.length >= 5) || (b.items && b.items.length >= 6);
+            var longBlock = (b.en && b.en.split(/\s+/).length > 60) ||
+                (b.rows && b.rows.length >= 4) || (b.items && b.items.length >= 5);
             var lead = '', rest = '';
             if (longBlock) {
                 if (b.en) {

@@ -3243,8 +3243,45 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Terms decide two dates, and both are calculated at posting",
-    "en": "Payment terms determine how you manage due dates and payment discounts, and they are built from date formulas. When you post an invoice, Business Central calculates the payment discount and the payment discount date: the last date on which the customer can still take the discount. The same terms are used for sales and purchase documents, and when you assign them to a customer or a vendor they are the default on every document you create for that party. The one sentence that matters in an argument with a customer: due dates are calculated from the document dates, not from the posting dates.",
-    "ar": "الـpayment terms بتحدد إزاي بتدير تواريخ الاستحقاق وخصومات الدفع، وبتتبني من date formulas. لما ترحّل فاتورة، بيزنس سنترال بيحسب خصم الدفع وتاريخ آخر يوم للخصم: آخر تاريخ العميل لسه يقدر ياخد فيه الخصم. نفس الشروط بتتستخدم في مستندات البيع والشراء، ولما تربطها بعميل أو مورد بتبقى الافتراضي على كل مستند بتعمله للطرف ده. الجملة اللي تهمك في أي جدال مع عميل: تواريخ الاستحقاق بتتحسب من تواريخ المستند مش من تواريخ الترحيل."
+    "en": "Payment terms determine how you manage due dates and payment discounts, and they are built from date formulas. When you post an invoice, Business Central calculates the payment discount and the payment discount date: the last date on which the customer can still take the discount. The same terms are used for sales and purchase documents, and when you assign them to a customer or a vendor they are the default on every document you create for that party. The one sentence that matters in an argument with a customer: due dates are calculated from the document dates, not from the posting dates. One more consequence worth writing on the whiteboard: because the dates are calculated at posting, changing a payment term never moves a document that is already posted, and the fix for that is a new document, not an edit.",
+    "ar": "الـpayment terms بتحدد إزاي بتدير تواريخ الاستحقاق وخصومات الدفع، وبتتبني من date formulas. لما ترحّل فاتورة، بيزنس سنترال بيحسب خصم الدفع وتاريخ آخر يوم للخصم: آخر تاريخ العميل لسه يقدر ياخد فيه الخصم. نفس الشروط بتتستخدم في مستندات البيع والشراء، ولما تربطها بعميل أو مورد بتبقى الافتراضي على كل مستند بتعمله للطرف ده. الجملة اللي تهمك في أي جدال مع عميل: تواريخ الاستحقاق بتتحسب من تواريخ المستند مش من تواريخ الترحيل. ونتيجة كمان تستاهل تتكتب على السبورة: لأن التواريخ بتتحسب وقت الترحيل، تغيير شرط الدفع مش بيحرّك مستند مرحّل خلاص، والتصليح بيبقى مستند جديد مش تعديل."
+   },
+   {
+    "h": "Two dates, one formula, and why the formula matters",
+    "en": "A payment term is not a sentence, it is a date formula, and Business Central evaluates it at the moment of posting, not when the order was created. 30D means the due date is the posting date plus 30 days. 1M means the same day next month, not 30 days later, which is why the two produce different dates in February. 2%10D means the customer gets a 2 percent discount if the payment arrives within ten days of the posting date, and the discount date is calculated then and stored on the entry. Why it matters in practice: the discount is money, and a wrong formula quietly gives away 2 percent of every invoice for a year. How you check a term before you assign it: write the formula on paper, write the posting date, work out the due date and the discount date by hand, then create one invoice in the sandbox and compare the three dates on the posted entry. Example with numbers: an invoice of 25,000 posted on 28 January with 2%10D is due 27 February, the discount date is 7 February, and the discount is 500, which is the number the finance manager will ask about if the customer takes it.",
+    "ar": "شروط الدفع مش جملة، هي date formula، وبيزنس سنترال بيحسبها لحظة الترحيل مش لحظة إنشاء الأوردر. 30D معناها إن تاريخ الاستحقاق هو تاريخ الترحيل زائد 30 يوم. و1M معناها نفس اليوم في الشهر اللي بعده، مش 30 يوم بعده، وعشان كده الاتنين بيدّوا تاريخين مختلفين في فبراير. و2%10D معناها إن العميل بياخد خصم 2% لو الدفع وصل في خلال عشرة أيام من تاريخ الترحيل، وتاريخ الخصم بيتحسب ساعتها ويتخزن على القيد. وليه مهم عمليًا: الخصم فلوس، وفورمولا غلط بتدي 2% من كل فاتورة ببلاش لسنة. وإزاي تتأكد من شرط قبل ما تعيّنه: اكتب الفورمولا على ورق، واكتب تاريخ الترحيل، واحسب تاريخ الاستحقاق وتاريخ الخصم بالإيد، وبعدها اعمل فاتورة واحدة في الـsandbox وقارن التلات تواريخ على القيد المرحّل. مثال بالأرقام: فاتورة 25,000 مرحّلة في 28 يناير بـ2%10D تستحق 27 فبراير، وتاريخ الخصم 7 فبراير، والخصم 500، وده الرقم اللي مدير المالية هيسأل عنه لو العميل خده.",
+    "rowsAr": [
+     [
+      "السؤال اللي بيجاوب عليه",
+      "إمتى تستحق، وإيه الخصم اللي ينطبق؟",
+      "إزاي الفلوس بتتحرك؟"
+     ],
+     [
+      "قيم معتادة",
+      "30 يوم صافي؛ 2% خصم لو اتدفعت في خلال 10 أيام.",
+      "بنك، نقدية، شيك، حساب."
+     ],
+     [
+      "فين بيتعين",
+      "كارت العميل، وكارت المورد، واختياريًا على طريقة الدفع.",
+      "كارت العميل، وكارت المورد، في خانة Payment Method Code."
+     ],
+     [
+      "المستخدم يقدر يغيّره على مستند؟",
+      "أيوه، والتغيير مش بيلمس افتراضي العميل.",
+      "أيوه، زي دفع فاتورة واحدة نقدي بدل شيك."
+     ],
+     [
+      "بيحرّك إيه",
+      "تاريخ الاستحقاق، وتاريخ خصم الدفع، وتوقيت التذكيرات.",
+      "أنهي حساب الدفع بيمشي فيه، وسلوك يومية الدفع."
+     ],
+     [
+      "استثناء الإشعار الدائن",
+      "الشروط لسه بتنطبق، والخصم بيتحسب على الإشعار زي الفاتورة.",
+      "مفيش طريقة دفع افتراضية على الإشعارات الدائنة، لأن الفلوس بتمشي في الاتجاه التاني."
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -3395,8 +3432,45 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "You need a currency code for two reasons, and only two",
-    "en": "You must set up a code for each currency you use if you buy or sell in other currencies besides your local currency, or if you record general ledger transactions in both the local currency and an additional reporting currency. After that you assign the code to each foreign currency bank account and set a default currency code on foreign customer and vendor accounts. Use the international ISO code as the code, because everything downstream, exports, integrations, bank files, expects it.",
-    "ar": "لازم تعمل كود لكل عملة بتستخدمها لو بتشتري أو بتبيع بعملات غير عملتك المحلية، أو لو بتسجّل قيود في العملة المحلية وعملة تقرير إضافية. بعد كده بتربط الكود بكل حساب بنك بعملة أجنبية وبتحط كود عملة افتراضي على حسابات العملاء والموردين الأجانب. استخدم كود ISO الدولي ككود، لأن كل حاجة بعده، تصدير وتكاملات وملفات بنك، بتتوقعه."
+    "en": "You must set up a code for each currency you use if you buy or sell in other currencies besides your local currency, or if you record general ledger transactions in both the local currency and an additional reporting currency. After that you assign the code to each foreign currency bank account and set a default currency code on foreign customer and vendor accounts. Use the international ISO code as the code, because everything downstream, exports, integrations, bank files, expects it. And the code you choose is not cosmetic: bank files and integrations match on the ISO code, so a made-up code is a rejected payment file six months later.",
+    "ar": "لازم تعمل كود لكل عملة بتستخدمها لو بتشتري أو بتبيع بعملات غير عملتك المحلية، أو لو بتسجّل قيود في العملة المحلية وعملة تقرير إضافية. بعد كده بتربط الكود بكل حساب بنك بعملة أجنبية وبتحط كود عملة افتراضي على حسابات العملاء والموردين الأجانب. استخدم كود ISO الدولي ككود، لأن كل حاجة بعده، تصدير وتكاملات وملفات بنك، بتتوقعه. والكود اللي تختاره مش شكليات: ملفات البنك والتكاملات بتطابق على كود ISO، فكود من تأليفك بيبقى ملف دفع مرفوض بعد ست شهور."
+   },
+   {
+    "h": "A foreign invoice, followed to the gain or loss",
+    "en": "One invoice in euros, and the interesting part is what happens after it is paid. The invoice is posted at the rate on the posting date, so the ledger holds the local-currency value of that day. The customer pays three weeks later at a different rate, and the bank account receives a different local amount than the receivable carried. That gap is a realized gain or loss, and it posts to the account named on the Currency Card, not to the sales account and not to the bank account. Then, if the company revalues open balances at month end, the unpaid invoices move by the difference between the rate they were posted at and the closing rate, and that theoretical difference is an unrealized gain or loss with its own two accounts. Example with numbers: a 10,000 EUR invoice posted when EUR is 50 EGP carries 500,000 EGP; paid when EUR is 52, the bank receives 520,000 and the realized gain is 20,000, which lands on one line that the controller can explain in one sentence.",
+    "ar": "فاتورة واحدة باليورو، والمهم فيها اللي بيحصل بعد ما تتدفع. الفاتورة بتترحّل بسعر تاريخ الترحيل، فالأستاذ بيشيل قيمتها بالعملة المحلية في اليوم ده. والعميل بيدفع بعد تلات أسابيع بسعر مختلف، فالبنك بيستلم مبلغ محلي مختلف عن اللي المدينين شايلينه. والفرق ده ربح أو خسارة محققة، وبيترحّل على الحساب المسمّى في كارت العملة، مش على حساب المبيعات ولا على البنك. وبعدها، لو الشركة بتعيد تقييم الأرصدة المفتوحة آخر الشهر، الفواتير اللي لسه متدفعتش بتتحرك بفرق السعر بين تاريخ ترحيلها وسعر الإقفال، والفرق النظري ده ربح أو خسارة غير محققة وليها حسابين لوحدهم. مثال بالأرقام: فاتورة 10,000 يورو اترحّلت واليورو بـ50 جنيه بتشيل 500,000 جنيه؛ واتدفعت واليورو بـ52، فالبنك بيستلم 520,000 والربح المحقق 20,000، وبيقع على سطر واحد مدير الحسابات يقدر يفسّره في جملة.",
+    "rowsAr": [
+     [
+      "Code / ISO Code / ISO Numeric code",
+      "المعرّف والمرجعين الدوليين من ISO 4217.",
+      "ملفات البنك والتكاملات بترفض العملة، أو بتحوّلها لعملة تانية."
+     ],
+     [
+      "Exchange Rate Date",
+      "آخر تاريخ سعر صرف فعلي.",
+      "محدش يعرف السعر اللي في النظام سعر النهاردة ولا سعر الربع اللي فات."
+     ],
+     [
+      "EMU Currency",
+      "بتعلّم عملات زي اليورو اللي جزء من الاتحاد الاقتصادي والنقدي.",
+      "سلوك التقريب والتقارير بيختلف عن اللي العميل متوقعه."
+     ],
+     [
+      "Realized Gains Account / Realized Losses Account",
+      "فين بيتسجل الربح أو الخسارة الفعلية لما تستلم دفعات المدينين أو تسجل السعر الفعلي لدفعات الدائنين.",
+      "الفرق بيقع في حساب المراقب المالي عمره ما طابقه، وقائمة الدخل بيبقى فيها سطر غامض."
+     ],
+     [
+      "Unrealized Gains Account / Unrealized Losses Account",
+      "فين بيتسجل الربح أو الخسارة النظرية لما تشغّل تعديل العملة.",
+      "إعادة التقييم آخر الشهر بترحّل على الجانب الغلط والميزانية بتفرق بمقدار إعادة التقييم."
+     ],
+     [
+      "Amount Rounding Precision",
+      "إزاي المبالغ بالعملة دي بتتقرّب.",
+      "الفواتير بالعملة دي بتفرق سنتات عن نسخة المورد، كل مرة."
+     ]
+    ]
    },
    {
     "kind": "table",
