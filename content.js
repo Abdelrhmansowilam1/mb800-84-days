@@ -3792,7 +3792,9 @@ var DAYCONTENT = {
       "en": "Setting opening balances before the periods exist. Cost: the first period has no home for the entries, and the close starts with a correction.",
       "ar": "تحط الأرصدة الافتتاحية قبل ما الفترات تتعمل. التكلفة: أول فترة ملهاش مكان للقيود، والإقفال يبدأ بتصحيح."
      }
-    ]
+    ],
+    "en": "undefined And the numbers in that worked example are the argument, not the anecdote: a third of the accounts, the same report.",
+    "ar": "undefined والأرقام في المثال العملي هي الحجة مش الحكاية: تلت الحسابات ونفس التقرير."
    },
    {
     "kind": "text",
@@ -3883,7 +3885,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The six categories, and what each one is the section of",
-    "en": "There are six, no more. They identify the major sections of the primary statements, the balance sheet and the income statement. And prove it against the trial balance, not against the previous month: a generated statement that ties to the ledger is the only version anyone should sign.",
+    "en": "There are six, no more. They identify the major sections of the primary statements, the balance sheet and the income statement. And prove it against the trial balance, not against the previous month: a generated statement that ties to the ledger is the only version anyone should sign. Generate, read the draft with the accountant, then add the totals that matter.",
     "cols": [
      "Category",
      "Which statement it feeds",
@@ -3921,7 +3923,7 @@ var DAYCONTENT = {
       "Operating costs: rent, salaries, administration, marketing."
      ]
     ],
-    "ar": "undefined وأثبته على ميزان المراجعة مش على الشهر اللي فات: القائمة المولّدة اللي بتطابق الأستاذ هي النسخة الوحيدة اللي حد يمضيها."
+    "ar": "undefined وأثبته على ميزان المراجعة مش على الشهر اللي فات: القائمة المولّدة اللي بتطابق الأستاذ هي النسخة الوحيدة اللي حد يمضيها. ولّد، واقرا المسودة مع المحاسب، وبعدها ضيف الإجماليات اللي تفرق."
    },
    {
     "kind": "steps",
@@ -3984,8 +3986,8 @@ var DAYCONTENT = {
       "ar": "مفيش change log على الفئات. التكلفة: سطر في القائمة ينقل بين الأقسام بعد مراجعة، ومحدش يقدر يثبت امتى."
      }
     ],
-    "en": "undefined The client signs the statement, and the statement comes from the categories.",
-    "ar": "undefined العميل بيمضي على القائمة، والقائمة بتيجي من الفئات."
+    "en": "undefined The client signs the statement, and the statement comes from the categories. Which is why the last hour of that job is a conversation, not a click.",
+    "ar": "undefined العميل بيمضي على القائمة، والقائمة بتيجي من الفئات. وعشان كده آخر ساعة في الشغل ده محادثة مش ضغطة زرار."
    },
    {
     "kind": "text",
