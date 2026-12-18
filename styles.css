@@ -1433,3 +1433,29 @@ button, .btn{ border-radius:10px; }
   #nav { flex-wrap: wrap; overflow-x: visible; gap: 4px; }
   #nav > a, #nav > .navtab { min-height: 34px; padding: 0 11px; font-size: 13.5px; }
 }
+
+/* ---------- the name step + one short beat on every win ---------- */
+.nameprompt { margin: 0 0 22px; }
+.namecard { border-left: 3px solid var(--accent); }
+.namecard .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.namecard input[type=text] { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 10px 14px; font: inherit;
+  border: 1px solid var(--line-2); border-radius: 10px; background: #fff; color: var(--ink); }
+.namecard input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@keyframes popGood { 0% { transform: scale(1); } 40% { transform: scale(1.045); box-shadow: 0 0 0 4px rgba(36,118,90,.14); } 100% { transform: scale(1); box-shadow: none; } }
+@keyframes popWarn { 0% { transform: scale(1); } 40% { transform: scale(1.03); box-shadow: 0 0 0 4px rgba(138,75,31,.12); } 100% { transform: scale(1); box-shadow: none; } }
+@keyframes popGrow { 0% { filter: none; } 45% { filter: brightness(1.18); } 100% { filter: none; } }
+.pop.pop-good { animation: popGood 200ms cubic-bezier(.22,.61,.36,1) 1; }
+.pop.pop-warn { animation: popWarn 200ms cubic-bezier(.22,.61,.36,1) 1; }
+.pop.pop-grow { animation: popGrow 240ms ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pop.pop-good, .pop.pop-warn, .pop.pop-grow { animation: none !important; }
+}
+.namecard .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.namecard { padding: 16px 18px; }
+.namecard p { margin: 0 0 10px; }
+.namecard p.small { margin: 8px 0 0; }
+#app .namecard .linkbtn, #app .namecard button.linkbtn {
+  border: 0 !important; background: none !important; padding: 0 !important; min-height: 0 !important;
+  font-size: 13px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px;
+}

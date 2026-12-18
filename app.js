@@ -589,9 +589,17 @@
         setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 1400);
     }
     function markFx(value) {
-        if (value === 'got') fx('got', 'Got it', 'Off the list. It will not come back in your weak areas.');
-        else if (value === 'partly') fx('partly', 'Partly', 'Half credit. It stays on tomorrow\'s list.');
-        else fx('missed', 'Missed it', 'It goes into your report and into tomorrow\'s focus.');
+        var b = document.querySelector('.q [data-mark][data-value="' + value + '"].chosen');
+        pop(b, value === 'got' ? 'pop-good' : 'pop-warn');
+    }
+    /* One short beat on the thing you just pressed: 200ms, once, and nothing moves if motion is reduced. */
+    function pop(node, cls) {
+        if (!node) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        node.classList.remove('pop', 'pop-good', 'pop-warn');
+        void node.offsetWidth;
+        node.classList.add('pop', cls || 'pop-good');
+        setTimeout(function () { if (node.classList) node.classList.remove('pop', 'pop-good', 'pop-warn'); }, 260);
     }
 
     /* ---------- the study clock: pause and resume ---------- */
@@ -1288,7 +1296,8 @@
         var T = ensureTime();
         var done = state.done.length + state.tdone.length + state.mdone.length;
         var cta = last ? 'Continue where I stopped' : 'Start Day 1';
-        return '<header class="hero">' +
+        return '<div class="examprompt nameprompt" id="namepromptinline" hidden></div>' +
+            '<header class="hero">' +
             '<p class="kicker">MB-800 \u00b7 MB-820 \u00b7 Business Central</p>' +
             '<h1>Learn Business Central by building it, one hour a day.</h1>' +
             '<p class="herosub">84 days of short lessons, each with a lab you do in your own sandbox and a question that tells you what you actually know. Then a technical track and MB-820.</p>' +
@@ -2371,7 +2380,7 @@
 
     /* ---------- events ---------- */
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-lbsave],[data-lbleave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-namesave],[data-nameskip],[data-lbsave],[data-lbleave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -2397,6 +2406,8 @@
             save();
             render();
             if (state.labDone[ld]) toast('Lab counted \u00b7 ' + labDoneCount() + ' of ' + labTotal() + ' by hand');
+            var lb2 = document.querySelector('[data-labdone="' + ld + '"]');
+            pop(lb2, 'pop-good');
             return;
         }
 
@@ -2602,7 +2613,10 @@
             var tmarking = tidx === -1;
             if (tmarking) { state.tdone.push(tnum); logDone('t', tnum); } else state.tdone.splice(tidx, 1);
             save(); render();
-            if (tmarking) { if (!celebrateProgress(tnum, true)) toast('Technical day ' + tnum + ' done · ' + state.tdone.length + ' of ' + TECHDAYS.length); }
+            if (tmarking) {
+                pop(document.querySelector('.progbar span, #pbarfill'), 'pop-grow');
+                if (!celebrateProgress(tnum, true)) toast('Technical day ' + tnum + ' done · ' + state.tdone.length + ' of ' + TECHDAYS.length);
+            }
             else toast('Technical day ' + tnum + ' unmarked');
             return;
         }
@@ -2614,7 +2628,10 @@
             if (marking) { state.done.push(n); logDone('d', n); } else state.done.splice(idx, 1);
             save();
             render();
-            if (marking) { if (!celebrateProgress(n, false)) toast('Day ' + n + ' done · ' + state.done.length + ' of ' + DAYS.length); }
+            if (marking) {
+                pop(document.querySelector('.progbar span, #pbarfill'), 'pop-grow');
+                if (!celebrateProgress(n, false)) toast('Day ' + n + ' done · ' + state.done.length + ' of ' + DAYS.length);
+            }
             else toast('Day ' + n + ' unmarked');
             return;
         }
@@ -2710,6 +2727,25 @@
                 render();
                 if (window.scrollY !== keepY) window.scrollTo(0, keepY);
             });
+            return;
+        }
+        if (t.getAttribute('data-namesave') !== null && window.LB) {
+            var nf = el('namefirst');
+            var nfv = nf ? nf.value.trim().slice(0, 24) : '';
+            if (!nfv) { toast('Type your name first, or press Not now.'); if (nf) nf.focus(); return; }
+            state.nameAt = Date.now();
+            save(); flushSave();
+            LB.set(nfv, LB.track()).then(lbRepaint);
+            lbRepaint();
+            if (window.SYNC) SYNC.push(false);
+            render();
+            toast('Saved. Your row on the board says ' + nfv + '.');
+            return;
+        }
+        if (t.getAttribute('data-nameskip') !== null) {
+            state.nameAsked = true;
+            save(); flushSave();
+            render();
             return;
         }
         if (t.getAttribute('data-lbsave') !== null && window.LB) {
@@ -2937,6 +2973,25 @@
             '<button type="button" data-examsave="1">Save the date</button>' +
             '<button type="button" class="ghostbtn" data-examskip="1">Not decided yet</button></div></div>';
     }
+    /* The first thing a new reader is asked: a name, so the board row is theirs. One field, and a way past it. */
+    function nameCardHtml() {
+        var lb = window.LB && LB.name ? LB.name() : '';
+        return '<div class="examcard namecard">' +
+            '<p class="kicker">Make your progress yours</p>' +
+            '<p><strong>What\'s your name?</strong> It goes on the leaderboard with the days you finish. Nothing else leaves this device.</p>' +
+            '<div class="row"><input type="text" id="namefirst" maxlength="24" autocomplete="nickname" placeholder="First name or nickname" value="' + esc(lb) + '" aria-label="Your display name">' +
+            '<button type="button" data-namesave="1">Join the board</button></div>' +
+            '<p class="small"><button type="button" class="linkbtn" data-nameskip="1">Not now, just let me study</button></p></div>';
+    }
+    function renderNamePrompt(path) {
+        var slot = el('namepromptinline');
+        if (!slot) return;
+        var home = (path === '/' || path === '' || path === undefined);
+        var named = !!state.nameAt || (window.LB && LB.name && LB.name());
+        var show = home && !named && !state.nameAsked;
+        slot.innerHTML = show ? nameCardHtml() : '';
+        slot.hidden = !show;
+    }
     /* The one-time question sits under the home hero, never above a page's own title. */
     function renderExamPrompt(path) {
         var outside = el('examprompt');
@@ -2944,7 +2999,8 @@
         var slot = el('exampromptinline');
         if (!slot) return;
         var home = (path === '/' || path === '' || path === undefined);
-        var show = home && !state.examDate && !state.examAsked;
+        var named = !!state.nameAt || (window.LB && LB.name && LB.name());
+        var show = home && !state.examDate && !state.examAsked && (named || state.nameAsked);
         slot.innerHTML = show ? examCardHtml() : '';
         slot.hidden = !show;
     }
@@ -3007,6 +3063,7 @@
         else if (path === '/report') app.innerHTML = viewReport();
         else if (path === '/map') app.innerHTML = viewMap();
         else app.innerHTML = '<h1>Not found</h1><p><a href="#/">Start here</a></p>';
+        renderNamePrompt(path);
         renderExamPrompt(path);
         if (routeChanged && app) { app.className = 'wrap route-in'; setTimeout(function () { if (app) app.className = 'wrap'; }, 260); }
         if (el('scoreline') && typeof window.__score === 'number') { countUp(el('scoreline'), window.__score); window.__score = null; }
