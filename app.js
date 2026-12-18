@@ -477,24 +477,23 @@
         return out + '</ul>';
     }
 
-    /* A recommended video for the day, added under the sources. Nothing else on the page changes. */
+    /* A recommended video for the day: a click-to-play player inside the page, plus the direct link.
+       Nothing else on the page changes. */
+    function watchPlayer(v, label, rtl) {
+        return '<div class="video' + (rtl ? ' ar' : '') + '" data-video="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' +
+            '<button class="vposter" type="button" style="background-image:url(https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg)" ' +
+            'aria-label="Play: ' + esc(v.title) + '">' +
+            '<span class="play"' + (rtl ? ' dir="rtl"' : '') + '><span class="tri"></span><span><strong>' + esc(v.title) + '</strong><br>' +
+            esc(v.ch) + (v.len ? ' \u00b7 ' + esc(v.len) : '') + ' \u00b7 ' + esc(label) + '</span></span></button></div>' +
+            '<p class="watchopen"><a href="https://youtu.be/' + esc(v.id) + '" target="_blank" rel="noopener">Open on YouTube</a></p>';
+    }
     function watchBlock(key) {
         var W = window.WATCH || {};
         var w = W[key];
         if (!w || !w.en) return '';
-        var h = '<div class="watchblock">' +
-            '<p class="kicker">Watch it done</p>' +
-            '<a class="watchrow" href="https://youtu.be/' + esc(w.en.id) + '" target="_blank" rel="noopener">' +
-            '<span class="watchplay" aria-hidden="true">\u25b6</span>' +
-            '<span class="watchmeta"><strong>' + esc(w.en.title) + '</strong>' +
-            '<span>' + esc(w.en.ch) + (w.en.len ? ' \u00b7 ' + esc(w.en.len) : '') + ' \u00b7 English</span></span></a>';
-        if (w.ar) {
-            h += '<a class="watchrow ar" href="https://youtu.be/' + esc(w.ar.id) + '" target="_blank" rel="noopener">' +
-                '<span class="watchplay" aria-hidden="true">\u25b6</span>' +
-                '<span class="watchmeta"><strong>' + esc(w.ar.title) + '</strong>' +
-                '<span>' + esc(w.ar.ch) + (w.ar.len ? ' \u00b7 ' + esc(w.ar.len) : '') + ' \u00b7 \u0639\u0631\u0628\u064a</span></span></a>';
-        }
-        return h + '<p class="small">Chosen and checked on YouTube for this day. Watching is optional; the lab is not.</p></div>';
+        var h = '<div class="watchblock"><p class="kicker">Watch it done</p>' + watchPlayer(w.en, 'English', false);
+        if (w.ar) h += '<p class="kicker watchar">\u0628\u0627\u0644\u0639\u0631\u0628\u064a</p>' + watchPlayer(w.ar, '\u0639\u0631\u0628\u064a', true);
+        return h + '<p class="small">Plays here, nothing loads until you press play. Watching is optional; the lab is not.</p></div>';
     }
 
     function videoBlock(day) {
