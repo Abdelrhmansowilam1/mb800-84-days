@@ -1524,6 +1524,38 @@ var DAYCONTENT = {
       "Administrators can apply a theme and header/footer to all reports and override either part per company, per report or per body layout.",
       "The parts resolve independently, and changing the default body layout does not copy the old theme and header/footer onto the new one."
      ]
+    ],
+    "rowsAr": [
+     [
+      "Word",
+      ".docx",
+      "مستندات وأي حاجة مستخدم بيزنس هيعدّلها: فواتير وتأكيدات وخطابات.",
+      "التعديل محتاج XML Mapping Pane؛ والحقول بتتحط من ربط الـdataset مش بالكتابة."
+     ],
+     [
+      "RDLC",
+      ".rdl أو .rdlc",
+      "تصميم تقارير كلاسيكي، بتحكم دقيق في التجميع والإجماليات.",
+      "بيتصمم في SQL Server Report Builder أو RDLC Report Designer. ومينفعش يتستخدم كـcustom layout للإيميل: ده لازم يكون Word."
+     ],
+     [
+      "Excel",
+      ".xlsx",
+      "تحليل وعرض بمعادلات وPivotTables وPivotCharts على بيانات حية.",
+      "المستخدم محتاج يفهم بنية الشيت بتاعة التخطيط نفسه؛ ومعادلة مكسورة بتبان كأنها رقم غلط."
+     ],
+     [
+      "External",
+      "بيختلف حسب المزوّد",
+      "تقرير متخصص بيرندره custom renderer، عادة من شريك.",
+      "مش بتاع مايكروسوفت: الدعم والترقيات مشكلة الشريك."
+     ],
+     [
+      "القاعدة اللي بتلقط الناس",
+      "الـWord layouts بس، بالنوع Body، اللي تنفع تستخدم Theme وHeader/Footer قابلين لإعادة الاستخدام.",
+      "الأدمن يقدر يطبق theme وheader/footer على كل التقارير ويتجاوز أي جزء لكل شركة، أو لكل تقرير، أو لكل body layout.",
+      "الأجزاء بتتحل كل واحد لوحده، وتغيير الـbody layout الافتراضي مش بينسخ الـtheme والـheader/footer القديمين على الجديد."
+     ]
     ]
    },
    {
@@ -1675,6 +1707,48 @@ var DAYCONTENT = {
       "A copied environment",
       "All scheduled tasks stop when the company is in an environment copied from another.",
       "Set the tasks you actually need ready again in the copy."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Ready",
+      "جاهز يتشغّل.",
+      "ولا حاجة. لو مش شغال، بص على المهام المجدولة والحدود التشغيلية."
+     ],
+     [
+      "In Process",
+      "بيشتغل الآن.",
+      "استنى، أو افحص الجلسة لو الوقت طال."
+     ],
+     [
+      "On Hold",
+      "الافتراضي وقت الإنشاء، أو إنك وقفته قبل ما يبدأ.",
+      "حط الـStatus على Ready لما التعريف يبقى صح."
+     ],
+     [
+      "On Hold Due to Inactivity",
+      "أغلبها لسطور المزامنة، زي Dataverse، اللي وقفت بعد مهلة خمول.",
+      "افحص الاتصال، وبعدها حطها جاهزة تاني."
+     ],
+     [
+      "Waiting",
+      "للسطور اللي عليها category code بس: المهمة مجدولة، بس المهمة اللي تحتها مش نشطة لحد ما السطر اللي قبلها في نفس الفئة يخلص.",
+      "استنى الفئة. ماتضيفش سطر تاني عشان تصلّح طابور."
+     ],
+     [
+      "Error",
+      "حاجة غلطت. Show Error بيدي الرسالة.",
+      "اقرا الخطأ، صلّح السبب، وبعدها حطها جاهزة تاني. ماتدوسش retry وبس."
+     ],
+     [
+      "Finished",
+      "خلصت. السطور المتكررة بتفضل وتنقل وقت بدايتها الجاي.",
+      "ولا حاجة، إلا لو تقرير كان متوقع ومحدش استلمه."
+     ],
+     [
+      "بيئة منسوخة",
+      "كل المهام المجدولة بتقف لما الشركة تكون في بيئة منسوخة من غيرها.",
+      "حط المهام اللي محتاجها فعلاً جاهزة تاني في النسخة."
      ]
     ]
    },
@@ -3513,6 +3587,38 @@ var DAYCONTENT = {
       "How amounts in that currency round.",
       "Invoices in that currency differ by cents from the supplier's copy, every time."
      ]
+    ],
+    "rowsAr": [
+     [
+      "Code / ISO Code / ISO Numeric code",
+      "المعرّف والمرجعين الدوليين من ISO 4217.",
+      "ملفات البنوك والتكاملات بترفض العملة، أو بتربطها بعملة تانية."
+     ],
+     [
+      "Exchange Rate Date",
+      "آخر تاريخ سعر صرف فعلي.",
+      "محدش يعرف إذا كان السعر في النظام بتاع النهاردة ولا بتاع الربع اللي فات."
+     ],
+     [
+      "EMU Currency",
+      "بيعلّم عملات زي EUR اللي جزء من الاتحاد الاقتصادي والنقدي.",
+      "سلوك التقريب والتقارير بيختلف عن اللي العميل متوقعه."
+     ],
+     [
+      "Realized Gains Account / Realized Losses Account",
+      "مكان ترحيل الربح أو الخسارة الفعلية لما تستلم مدفوعات المدينين أو تسجل السعر الفعلي لمدفوعات الدائنين.",
+      "الفرق بينزل في حساب المحاسب عمره ما بيطابقه، وقائمة الدخل بيبقى فيها سطر مجهول."
+     ],
+     [
+      "Unrealized Gains Account / Unrealized Losses Account",
+      "مكان ترحيل الربح أو الخسارة النظرية لما تشغّل تعديل عملة.",
+      "إعادة تقييم آخر الشهر بتنزل على الناحية الغلط والميزانية تفرق بمقدار إعادة التقييم."
+     ],
+     [
+      "Amount Rounding Precision",
+      "إزاي المبالغ بالعملة دي بتتقرّب.",
+      "الفواتير بالعملة دي بتختلف بكسور عن نسخة المورد، كل مرة."
+     ]
     ]
    },
    {
@@ -3711,6 +3817,33 @@ var DAYCONTENT = {
       "End-Total",
       "Defines the ending heading and the formula for the subtotal; lines after it are outdented.",
       "The subtotal closes too early or too late, and a section carries accounts that belong elsewhere."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Posting",
+      "اليوميات تقدر ترحّل سطور على الحساب ده.",
+      "حساب ترحيل مستخدم كعنوان بياخد قيود في سطر إجمالي، والتقرير بيعدّ مرتين."
+     ],
+     [
+      "Heading",
+      "بيعرف عنوان عام في دليل الحسابات.",
+      "عنوان كنت متوقع منه إجمالي بيوري مفيش رقم، وحد يضيف إجمالي بيتداخل مع تاني."
+     ],
+     [
+      "Total",
+      "بيعرف معادلة لإجمالي فرعي.",
+      "الإجماليات المتداخلة بتجمع نفس الحسابات مرتين، والميزانية مش بتتوازن."
+     ],
+     [
+      "Begin-Total",
+      "بيعرف عنوان بداية إجمالي فرعي؛ وكل سطر بعده بيتزحزح لحد End-Total.",
+      "الإزاحة بتتكسر والقائمة بتتقرا كليستة مسطحة."
+     ],
+     [
+      "End-Total",
+      "بيعرف عنوان النهاية ومعادلة الإجمالي الفرعي؛ والسطور بعده بترجع لمستواها.",
+      "الإجمالي الفرعي بيقفل بدري أو متأخر، وقسم بيشيل حسابات تخص مكان تاني."
      ]
     ]
    },
@@ -4994,6 +5127,26 @@ var DAYCONTENT = {
       "Which inbound increase paid for this outbound decrease",
       "Anything about accounts"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Quantity",
+      "قيود الأصناف",
+      "كام وحدة اتحركت، داخل أو خارج، لكل صنف وموقع",
+      "أنهي حساب أستاذ اتلمس، ولا كلّف كام"
+     ],
+     [
+      "Value",
+      "قيود القيمة، واحد أو أكتر لكل قيد صنف",
+      "الحركة كلّفت كام، مقسومة تكلفة مباشرة وتكلفة غير مباشرة",
+      "كام وحدة اتحركت"
+     ],
+     [
+      "Application",
+      "قيود تطبيق الأصناف",
+      "أنهي زيادة داخلة دفعت مقابل الخروج ده",
+      "أي حاجة عن الحسابات"
+     ]
     ]
    },
    {
@@ -5083,6 +5236,43 @@ var DAYCONTENT = {
       "View All Accounts on Lookup",
       "Whether the lookup shows every account or only the account category's accounts",
       "Check box"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Location Code",
+      "الموقع اللي المخزون قاعد فيه",
+      "صفحة Locations، حقل Code"
+     ],
+     [
+      "Invt. Posting Group Code",
+      "مجموعة ترحيل المخزون بتاعة الصنف",
+      "كارت الصنف، حقل Invt. Posting Group"
+     ],
+     [
+      "Inventory Account",
+      "حساب الميزانية لقيمة المخزون",
+      "حساب أستاذ من نوع Inventory"
+     ],
+     [
+      "Inventory Account (Interim)",
+      "الحساب الوسيط لما الاستلام والفاتورة يبقوا منفصلين",
+      "حساب أستاذ"
+     ],
+     [
+      "WIP Account",
+      "شغل تحت التنفيذ للإنتاج والتجميع",
+      "حساب أستاذ"
+     ],
+     [
+      "Material وCapacity وMfg. Overhead وCap. Overhead وSubcontracted وMat. Non-Inv. Variance Accounts",
+      "مكان ترحيل الفرق بين التكلفة المتوقعة والفعلية",
+      "حسابات أستاذ"
+     ],
+     [
+      "View All Accounts on Lookup",
+      "هل الـlookup بيوري كل الحسابات ولا حسابات فئة الحساب بس",
+      "خانة اختيار"
      ]
     ]
    },
@@ -5175,6 +5365,26 @@ var DAYCONTENT = {
       "Unchanged",
       "Cost Posted to G/L gets filled",
       "The entries above, dated the same as their value entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "استلام وفاتورة 10 وحدات، تكلفة وحدة مباشرة 7 لاري، ومعدل overhead 1 لاري",
+      "شراء، كمية 10، مبلغ التكلفة 80.00",
+      "Direct Cost 70.00 وIndirect Cost 10.00",
+      "Inventory 2130 +70.00، وDirect Cost Applied 7291 -70.00، وInventory 2130 +10.00، وOverhead Applied 7292 -10.00"
+     ],
+     [
+      "بيع الـ10 وحدات",
+      "بيعة، كمية -10، مبلغ التكلفة -80.00",
+      "Direct Cost -80.00",
+      "Inventory 2130 -80.00، وCOGS 7290 +80.00"
+     ],
+     [
+      "آخر الفترة: شغّل Post Inventory Cost to G/L",
+      "من غير تغيير",
+      "Cost Posted to G/L بيتعبّى",
+      "القيود اللي فوق، بتواريخ نفس قيود القيمة بتاعتها"
      ]
     ]
    },
@@ -5309,6 +5519,23 @@ var DAYCONTENT = {
       "Then Response",
       "Send approval request for the record and create a notification"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Event",
+      "حقل When في سطر الـworkflow",
+      "طلب اعتماد أمر شراء"
+     ],
+     [
+      "Condition",
+      "On Condition",
+      "المبلغ شامل الضريبة أكبر من 50,000 جنيه"
+     ],
+     [
+      "Response",
+      "Then Response",
+      "ابعت طلب اعتماد للسجل واعمل إشعار"
+     ]
     ]
    },
    {
@@ -5427,6 +5654,33 @@ var DAYCONTENT = {
       "Rejected",
       "The requestor, after editing and sending again"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Open",
+      "Created",
+      "مقدّم الطلب، بـSend Approval Request"
+     ],
+     [
+      "Pending Approval",
+      "Open",
+      "المعتمد، من Requests to Approve"
+     ],
+     [
+      "Released",
+      "Approved",
+      "محدش، المستند حر يترحّل"
+     ],
+     [
+      "Open",
+      "Canceled",
+      "المعتمد أو الأدمن اللي ألغى الطلب"
+     ],
+     [
+      "Pending Approval",
+      "Rejected",
+      "مقدّم الطلب، بعد التعديل والإرسال تاني"
+     ]
     ]
    },
    {
@@ -5486,6 +5740,28 @@ var DAYCONTENT = {
       "User who is both requestor and approver in the same group",
       "Has their own requests approved automatically",
       "Act as a control, which is exactly the risk"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "مقدّم الطلب",
+      "Send Approval Request، والتعديل بعد الرفض، والإرسال تاني",
+      "يرحّل أو يعالج المستند وهو Pending Approval"
+     ],
+     [
+      "معتمد عنده صلاحيات اعتماد",
+      "يعتمد ويرفض ويفوّض ويلغي طلب الاعتماد",
+      "مفيش حاجة بعد الإجراءات دي موثّقة للدور"
+     ],
+     [
+      "معتمد بديل",
+      "بيستلم الإشعار المفوّض ويتصرف عليه",
+      "يتصرف على طلب قبل ما يتفوّض له"
+     ],
+     [
+      "مستخدم هو مقدّم الطلب ومعتمد في نفس المجموعة",
+      "طلباته بتتعتمد أوتوماتيك",
+      "يعمل كرقابة، وده بالظبط الخطر"
      ]
     ]
    },
@@ -5745,24 +6021,64 @@ var DAYCONTENT = {
     ],
     "rowsAr": [
      [
-      "رسالة عن إعداد ترحيل ناقص",
-      "التركيبة دي من المجموعات ملهاش حسابات",
-      "مصفوفة الإعداد، مش الكارت"
+      "1",
+      "فاتورة شراء مش بترحّل خالص",
+      "خطأ إعداد على كارت الصنف أو المورد",
+      "المورد عنده Vendor Posting Group مفيش لها سطر في General Business Posting Setup. ضيف السطر"
      ],
      [
-      "رسالة عن مجموعة ترحيل ناقصة على الكارت",
-      "المستند أصلاً مش قادر يختار تركيبة",
-      "كارت الصنف أو العميل أو المورد أو حساب الأستاذ"
+      "2",
+      "استلام صنف بيرفض يترحّل",
+      "إعداد ترحيل المخزون",
+      "مفيش سطر Inventory Posting Setup للموقع ومجموعة ترحيل المخزون دي. اعمل السطر"
      ],
      [
-      "رفض تاريخ أو فترة",
-      "التاريخ برّه اللي الـtemplate بيسمح بيه، أو الفترة مقفولة",
-      "الفترات المحاسبية، وبعدها الـtemplate أو الـbatch"
+      "3",
+      "المستند بيترحّل وقيمة المخزون بتنزل في حساب معلّق",
+      "حساب المخزون في سطر الإعداد",
+      "السطر موجود بس بيشاور على حساب مؤقت. وجّهه لحساب المخزون الحقيقي"
      ],
      [
-      "اعتماد معلّق",
-      "شخص لازم يقول أيوه قبل أي حاجة تانية",
-      "صفحة Requests to Approve، وبعدها حالة الـworkflow"
+      "4",
+      "البيعة اترحّلت وقائمة الدخل بتوري إيراد من غير تكلفة",
+      "الـbatch job بتاع Post Inventory Cost to G/L",
+      "الـbatch job ماشتغلش للفترة. شغّله"
+     ],
+     [
+      "5",
+      "الترحيل بيترفض برسالة تاريخ",
+      "نطاق تاريخ الترحيل",
+      "تاريخ الترحيل برّه Allow Posting Date From وTo على القالب أو الـbatch، أو الفترة مقفولة"
+     ],
+     [
+      "6",
+      "أمر شراء واقف في Pending Approval ومش بيرحّل",
+      "اعتماد، مش محاسبة",
+      "workflow اعتماد مفعّل والطلب عمره ما اتعتمد، أو الـworkflow مفعّل وإشعاره عمره ما وصل لحد"
+     ],
+     [
+      "7",
+      "يومية بترحّل على حساب مصروف غلط",
+      "Bal. Account No. أو الحساب على السطر",
+      "الـbatch عنده حساب موازنة افتراضي من إعداد قديم، فالدائن راح مكان غلط والدائن شكله صح"
+     ],
+     [
+      "8",
+      "الضريبة غلط على سطر يومية",
+      "Copy VAT Setup to Jnl. Lines",
+      "القالب أو الـbatch مش بينسخ إعداد الضريبة للسطور، فمجموعة ترحيل الضريبة فاضية على السطر"
+     ],
+     [
+      "9",
+      "موقعين بيوروا حساب مخزون واحد ومحدش يقدر يفرقهم",
+      "Inventory Posting Setup",
+      "سطرين الموقعين بيشاوروا على نفس حساب المخزون. افصلهم لو البيزنس محتاجهم منفصلين"
+     ],
+     [
+      "10",
+      "كارت عميل مش بينفع يتعمل أو يتغير",
+      "workflow اعتماد على كارت العميل",
+      "workflow اعتماد العميل مفعّل. ابعت طلب الاعتماد بدل ما تحفظ على طول"
      ]
     ]
    },
@@ -6033,6 +6349,63 @@ var DAYCONTENT = {
       "Page ID, Test Report ID, Posting Report ID, Force Posting Report",
       "Which page opens and which reports run before and after posting",
       "Not set here"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Name وDescription",
+      "Code[10] بيعرّف القالب",
+      "Code[10] بيعرّف الـbatch جوه القالب"
+     ],
+     [
+      "Type",
+      "Gen. Journal Template Type، اللي بيحدد الصفحة والسلوك",
+      "بيتورّث من القالب كـTemplate Type"
+     ],
+     [
+      "Bal. Account Type وBal. Account No.",
+      "حساب موازنة افتراضي لكل حاجة بتتعمل من القالب ده",
+      "حساب موازنة افتراضي للـbatch ده بس، وبيتجاوز القالب"
+     ],
+     [
+      "No. Series وPosting No. Series",
+      "أرقام المستندات والمستندات المرحّلة",
+      "ينفع يشيل سلسلة أرقام خاصة بالـbatch ده"
+     ],
+     [
+      "Force Doc. Balance",
+      "بيطلب المستند يتوازن قبل الترحيل",
+      "مش بيتظبط هنا"
+     ],
+     [
+      "Copy VAT Setup to Jnl. Lines وAllow VAT Difference",
+      "نسخ إعداد الضريبة على السطور، والسماح بفرق ضريبة يدوي",
+      "نفس الإعدادين، لكل batch"
+     ],
+     [
+      "Allow Posting Date From وAllow Posting Date To",
+      "نافذة التواريخ اللي القالب بيقبلها",
+      "مش بيتظبط هنا"
+     ],
+     [
+      "Suggest Balancing Amount",
+      "مش بيتظبط هنا",
+      "بيملا المبلغ اللازم لتوازن المستند"
+     ],
+     [
+      "Copy to Posted Jnl. Lines",
+      "يحتفظ بنسخة من السطور المرحّلة",
+      "نفس الحكاية، لكل batch"
+     ],
+     [
+      "Recurring",
+      "بيعلّم القالب إنه مستخدم لسطور متكررة",
+      "بيعلّم الـbatch إنه متكرر"
+     ],
+     [
+      "Page ID وTest Report ID وPosting Report ID وForce Posting Report",
+      "أنهي صفحة تفتح وأنهي تقارير تشتغل قبل وبعد الترحيل",
+      "مش بيتظبط هنا"
      ]
     ]
    },
@@ -6576,6 +6949,48 @@ var DAYCONTENT = {
       "Read-only results of posted bank ledger entries, not fields you type into.",
       "There is no way to type an opening balance here, so people post it to the G/L instead and break the reconciliation."
      ]
+    ],
+    "rowsAr": [
+     [
+      "No.",
+      "المعرّف اللي بيظهر على كل قيد بنك وملف دفع ومستند",
+      "تغييره بعد الترحيل بيسيب قيود بتشاور على حساب محدش يعرف يحدده"
+     ],
+     [
+      "Bank Acc. Posting Group",
+      "بيسمّي حساب الأستاذ اللي البنك بيترحّل عليه",
+      "فاضي بيوقف الترحيل بخطأ. ومشترك بين حسابين حقيقيين، المطابقة بتخلط حسابين بنك في حساب أستاذ واحد"
+     ],
+     [
+      "Currency Code",
+      "فاضي معناه الحساب بالعملة المحلية بس وسطور اليومية بتاخد عملة فاضية. ومتعبّي معناه كل معاملة وكل شيك لازم يكون بالعملة دي",
+      "حساب يورو اتساب فاضي بياخد مبالغ محلية، وكل دفعة بتشيل فرق سعر لازم تفسّره آخر الشهر"
+     ],
+     [
+      "Use as Default for Currency",
+      "بيقترح الحساب ده على مستندات البيع والخدمة بالعملة دي",
+      "حسابين بعملة واحدة من غير افتراضي: ديسك الأوردرات بيختار بالعادة والفلوس بتنزل في الحساب الغلط"
+     ],
+     [
+      "Bank Branch No. وBank Account No. وSWIFT Code وIBAN Code",
+      "معرّفات البنك نفسه، بتستخدمها ملفات الدفع وبتتطبع على الكشوف. Learn بيعلّمهم كحقول حساسة",
+      "IBAN غلط معناه دفع لشركة تانية. ومراقبة الحقل بتلقط التعديل مش الغلطة"
+     ],
+     [
+      "Last Check No. وLast Remittance Advice No.",
+      "العدادات ورا الشيكات المطبوعة وإشعارات التحويل",
+      "أرقام معاد استخدامها بتكرر شيك، وLast Remittance Advice No. ناقص بيوقف تصدير EFT في أمريكا الشمالية"
+     ],
+     [
+      "Transit No.",
+      "رقم العبور اللي بعض صيغ التصدير بتطلبه",
+      "التصدير بيفشل في آخر خطوة في تشغيل الدفع، بعد ما المدفوعات اتجهزت"
+     ],
+     [
+      "Balance وBalance (LCY) وBalance Last Statement",
+      "نتايج للقراءة فقط من قيود البنك المرحّلة، مش حقول بتكتب فيها",
+      "مفيش طريقة تكتب رصيد افتتاحي هنا، فالناس بترحّله للأستاذ وتكسر المطابقة"
+     ]
     ]
    },
    {
@@ -6873,6 +7288,48 @@ var DAYCONTENT = {
       "How prices and discounts are calculated on every line for this customer.",
       "Prices Including VAT flipped on a B2B customer makes every quote 14 percent higher than the contract."
      ]
+    ],
+    "rowsAr": [
+     [
+      "Customer Posting Group",
+      "حساب المدينين وحساب رسوم الخدمة وحساب خصم الدفع للعميل ده",
+      "فاضي بيوقف أول فاتورة بخطأ ترحيل قدام العميل. وغلط، المدين بيقعد في حساب المراقبة الغلط وتقرير الأعمار يخالف الأستاذ"
+     ],
+     [
+      "Gen. Bus. Posting Group",
+      "مع Gen. Prod. Posting Group بتاع الصنف، بيختار حسابات الإيراد وتكلفة البضاعة المباعة من General Posting Setup",
+      "نفس الصنف بيتباع لمجموعتين عملاء بينزل على حسابي إيراد. ظبّطه غلط والإيراد بيتقسم على حسابات محدش خطط لها"
+     ],
+     [
+      "Payment Terms Code",
+      "معادلة تاريخ الاستحقاق، وبالتالي عدّاد التذكيرات وتاريخ الخصم",
+      "كود 30D والعقد بيقول 60D بيخلّي كل تذكير بدري وكل مكالمة تحصيل محرجة"
+     ],
+     [
+      "Payment Method Code",
+      "الطريقة المقترحة على سطور يومية الدفع ومتطلبات بيانات بنك العميل",
+      "يومية استلام النقد بتقترح طريقة غلط، وتشغيل الخصم المباشر بيعدّي العميل"
+     ],
+     [
+      "Reminder Terms Code",
+      "أنهي مستويات تذكير تنطبق وكام تذكير مسموح",
+      "فاضي وبيزنس سنترال بيرفض يعمل تذكير للعميل خالص. ومتعبّي بشروط غلط، المستوى 2 بيطلع كمستوى 1 للأبد"
+     ],
+     [
+      "Fin. Charge Terms Code",
+      "طريقة الفايدة ومعدلها وفترتها والرسم المستخدم في إشعارات رسوم التمويل",
+      "مفيش كود، مفيش فايدة، والعميل بيكتشفها بعد سنة من المتأخرين"
+     ],
+     [
+      "Credit Limit (LCY) وBlocked",
+      "هل العميل يقدر ياخد أوردر تاني، وهل أي مستند ينفع يترحّل خالص",
+      "حد ائتماني فاضي معناه بلا حد. وعميل blocked وعنده أوردر مفتوح بيوقف المخزن يوم الشحن"
+     ],
+     [
+      "Prices Including VAT وInvoice Disc. Code وCustomer Price Group وCustomer Disc. Group",
+      "إزاي الأسعار والخصومات بتتحسب على كل سطر للعميل ده",
+      "Prices Including VAT مفعّل على عميل B2B بيخلّي كل عرض سعر أعلى من العقد بـ14%"
+     ]
     ]
    },
    {
@@ -7024,6 +7481,38 @@ var DAYCONTENT = {
       "The charge",
       "12,000 x 45 / 30 x 1.5 / 100 = 270",
       "270 EGP of interest, posted only if Post Interest is on."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Interest Calculation Method",
+      "Average Daily Balance",
+      "الرسم بيكبر مع أيام التأخير، فالعميل اللي بيدفع في 45 يوم بيدفع أكتر من اللي بيدفع في 35"
+     ],
+     [
+      "Interest Period (Days)",
+      "30",
+      "المعدل بيتقال لكل فترة 30 يوم. صفر هنا بيخلّي الحساب مستحيل"
+     ],
+     [
+      "Interest Rate",
+      "1.5",
+      "1.5% لكل فترة فايدة، مش في السنة"
+     ],
+     [
+      "Grace Period",
+      "10D",
+      "القيد بيبقى مؤهل بعد 10 أيام من تاريخ الاستحقاق؛ والفايدة لسه بتتحسب من تاريخ الاستحقاق"
+     ],
+     [
+      "Minimum Amount (LCY)",
+      "500",
+      "الفايدة بتتحسب بس لما المبلغ المتأخر يعدّي الحد ده. هو حد، مش رسم"
+     ],
+     [
+      "الرسم",
+      "12,000 × 45 / 30 × 1.5 / 100 = 270",
+      "270 جنيه فايدة، بتترحّل بس لو Post Interest مفعّل"
      ]
     ]
    },
@@ -7247,6 +7736,48 @@ var DAYCONTENT = {
       "How line prices are read, and whether the vendor can be used at all.",
       "Prices Including VAT on a B2B vendor inflates every purchase line, and a blocked vendor stops the warehouse on delivery day."
      ]
+    ],
+    "rowsAr": [
+     [
+      "Vendor Posting Group",
+      "حساب الدائنين وحساب رسوم الخدمة وحساب خصم الدفع للمورد ده",
+      "فاضي بيوقف أول فاتورة بخطأ ترحيل. وغلط، الدائن بيقعد في حساب المراقبة الغلط وتقرير الدائنين يخالف الأستاذ"
+     ],
+     [
+      "Gen. Bus. Posting Group",
+      "مع Gen. Prod. Posting Group بتاع الصنف، بيختار حسابات الشراء والمخزون من General Posting Setup",
+      "نفس القطعة بتتشرى للمخزون وللمركز تكلفة فبتنزل على حسابين مختلفين محدش خطط لهم"
+     ],
+     [
+      "Payment Terms Code وPayment Method Code",
+      "معادلة تاريخ الاستحقاق والطريقة المقترحة على سطور يومية الدفع",
+      "شروط غلط بتخلّي كل دفعة مورد بدري أو متأخر، والدفع البدري بيكلّف العميل كاش مكانش محتاج يصرفه"
+     ],
+     [
+      "Currency Code",
+      "عملة كل مستند شراء للمورد ده وقيوده",
+      "مورد محلي مستخدم في شراء باليورو بيعمل فروق سعر في الدائن ومشكلة مطابقة آخر الشهر"
+     ],
+     [
+      "Purchaser Code",
+      "المشتري المسؤول، والفلتر لليستة شغله",
+      "مشتريات من غير مالك بتتعتمد من أقرب واحد للشاشة"
+     ],
+     [
+      "Lead Time Calculation",
+      "معادلة التاريخ المستخدمة لحساب تاريخ الاستلام الموعود على الأوردرات",
+      "مدة توريد صفر معناها إن التخطيط بيوعد بمخزون يوم الأوردر، وديسك الأوردرات بيبيع مخزون ما وصلش"
+     ],
+     [
+      "Order Address Code وRemit-to Code",
+      "فين البضاعة بتتسلم، وفين الدفع بيتبعت",
+      "بضاعة بتتسلم لعنوان الفواتير، أو دفع بيتبعت لشركة تابعة مش قادرة تحوّله"
+     ],
+     [
+      "Prices Including VAT وBlocked",
+      "إزاي أسعار السطور بتتقرا، وهل المورد ينفع يتستخدم أصلاً",
+      "Prices Including VAT على مورد B2B بيضخّم كل سطر شراء، ومورد blocked بيوقف المخزن يوم التسليم"
+     ]
     ]
    },
    {
@@ -7362,6 +7893,23 @@ var DAYCONTENT = {
       "Vendor Order No. and Your Reference",
       "The vendor's order number and an internal reference",
       "Finding the order later. Neither of them satisfies Ext. Doc. No. Mandatory."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Vendor Invoice No.",
+      "رقم فاتورة المورد نفسه",
+      "الدفع المكرر. نفس فاتورة المورد مش ينفع تترحّل مرتين لنفس المورد"
+     ],
+     [
+      "External Document No.",
+      "مرجع على سطور اليومية العامة من نوع Invoice أو Credit Memo أو Finance Charge Memo أو Reminder",
+      "الأثر الورقي لما القيد مش جاي من مستند شراء"
+     ],
+     [
+      "Vendor Order No. وYour Reference",
+      "رقم أوردر المورد ومرجع داخلي",
+      "تلاقي الأوردر بعدين. ومفيش واحد فيهم بيحقق Ext. Doc. No. Mandatory"
      ]
     ]
    },
@@ -7892,6 +8440,58 @@ var DAYCONTENT = {
       "10",
       "Nobody can say who paid a specific vendor.",
       "Payment journal batches and the posted entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "عميل دفع 3,980 على فاتورة 4,000 والفاتورة لسه مفتوحة بـ20",
+      "General Ledger Setup، تاب Application، وبعدها كارت العميل"
+     ],
+     [
+      "2",
+      "نفس الدفع الناقص قفل على عميل تاني ومقفلش على ده",
+      "كارت العميل، حقل Application Method"
+     ],
+     [
+      "3",
+      "العميل بيستلم مستوى تذكير 3 كل أسبوع",
+      "Reminder Terms، Max. No of Reminders"
+     ],
+     [
+      "4",
+      "إشعار رسوم التمويل حسب 18% لشهر واحد",
+      "Finance Charge Terms، Interest Rate وInterest Period"
+     ],
+     [
+      "5",
+      "عميل يورو دفع ناقص 8 ومفيش حاجة اتسامحت",
+      "تشغيل Change Payment Tolerance، وCurrency Code"
+     ],
+     [
+      "6",
+      "أول فاتورة لعميل جديد مش بترحّل",
+      "Customer Posting Group على الكارت، وبعدها General Posting Setup"
+     ],
+     [
+      "7",
+      "حساب بنك اليورو عمره ما بيطابق كشف البنك",
+      "كارت حساب البنك، Currency Code"
+     ],
+     [
+      "8",
+      "عميل بيقول دفع مرتين على فاتورة واحدة",
+      "Customer Ledger Entries، وبعدها Detailed Customer Ledger Entries"
+     ],
+     [
+      "9",
+      "فاتورة مورد مستحقة ناقصة من Suggest Vendor Payments",
+      "Vendor Ledger Entries، On Hold وApplies-to ID"
+     ],
+     [
+      "10",
+      "محدش يعرف مين دفع لمورد معين",
+      "batches يومية الدفع والقيود المرحّلة"
      ]
     ]
    },
@@ -18506,6 +19106,28 @@ var DAYCONTENT = {
       "Amounts in the batch job",
       "Currency Amount = Amount / Adjustment Exch. Rate Amount * Relational Adjmt Exch. Rate Amt"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Currency Code, Starting Date",
+      "أنهي عملة ومن إمتى السعر ينطبق"
+     ],
+     [
+      "Currency Amount وRelational Currency Amount",
+      "زوج السعر، مثلاً 1 يورو مقابل قيمته بالعملة المحلية"
+     ],
+     [
+      "Adjustment Exch. Rate Amount",
+      "السعر اللي الـbatch job بتاع Adjust Exchange Rates بيستخدمه"
+     ],
+     [
+      "Relational Adjmt Exch. Rate Amt",
+      "السعر العلائقي اللي نفس الـbatch job بيستخدمه"
+     ],
+     [
+      "المبالغ في الـbatch job",
+      "Currency Amount = Amount / Adjustment Exch. Rate Amount * Relational Adjmt Exch. Rate Amt"
+     ]
     ]
    },
    {
@@ -19977,6 +20599,28 @@ var DAYCONTENT = {
       "What failed, who owns it, the workaround",
       "Nothing is quietly dropped"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Requirement ID",
+      "R-01 وR-02 وهكذا، من ليستة المتطلبات",
+      "بيربط كل اختبار بوعد وعدته"
+     ],
+     [
+      "الإعداد اللي بيحققها",
+      "مجموعات الترحيل والـworkflow وقالب اليومية",
+      "بيوري إن المتطلب اتعمل إعداده، مش اتختبر بس"
+     ],
+     [
+      "حالة حالة الاختبار",
+      "اسم الحالة، نجاح أو فشل، تاريخ، بيئة",
+      "بيحوّل الرأي لسجل"
+     ],
+     [
+      "العيب المفتوح",
+      "اللي فشل، ومين مسؤوله، والـworkaround",
+      "مفيش حاجة بتتسقط بهدوء"
+     ]
     ]
    },
    {
@@ -20218,6 +20862,38 @@ var DAYCONTENT = {
       "Who answers, on which channel, for the first two weeks",
       "The first error becomes a crisis"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الإعداد متختبر",
+      "شيت التتبع من يوم 73 بحالات ناجحة",
+      "إنت بتخمّن في الإنتاج"
+     ],
+     [
+      "الأرصدة الافتتاحية متطابقة",
+      "إجمالي ميزان المراجعة مقابل إقفال النظام القديم",
+      "أول إقفال شهر مكسور من الأول"
+     ],
+     [
+      "المستخدمين متدربين",
+      "ليستة بالاسم والدور اللي كل واحد اتدرب عليه",
+      "أول أسبوع بيضيع في التليفون معاك"
+     ],
+     [
+      "الصلاحيات متراجعة",
+      "كل دور بيعمل شغله ومش أكتر",
+      "يا شغل متوقف يا ملاحظة مراجعة"
+     ],
+     [
+      "النسخ الاحتياطي والرجوع",
+      "آخر نسخة أوتوماتيك ووقتها وسطر الرجوع",
+      "محدش عارف يرجّع الويك إند"
+     ],
+     [
+      "خطة الدعم",
+      "مين بيرد، على أنهي قناة، أول أسبوعين",
+      "أول خطأ بيبقى أزمة"
+     ]
     ]
    },
    {
@@ -20450,6 +21126,23 @@ var DAYCONTENT = {
       "Projects",
       "Tasks, resources, budgets, time sheets, and progress against the budget"
      ]
+    ],
+    "rowsAr": [
+     [
+      "بنشتري مواد ونبني صنف نهائي عبر مراكز شغل",
+      "Production orders",
+      "قوائم مواد الإنتاج والـroutings، بحالة Planned أو Firm Planned أو Released أو Finished بتحكم اللي ينفع تعمله بالأوردر"
+     ],
+     [
+      "بنركّب مكونات في طقم يتباع، من غير مراكز شغل",
+      "Assembly orders",
+      "صنف التجميع شايل assembly BOM؛ وأوامر التجميع بترحّل الإنتاج والاستهلاك، وتتعمل وتترابط من سطر أمر البيع"
+     ],
+     [
+      "بنبيع شغل وساعات وتكاليف مقابل ميزانية",
+      "Projects",
+      "مهام وموارد وميزانيات وtimesheets وتقدم مقابل الميزانية"
+     ]
     ]
    },
    {
@@ -20681,6 +21374,24 @@ var DAYCONTENT = {
      [
       "Copilot replaces training",
       "People still need to know which document to post and why"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Copilot بيعتمد المستندات",
+      "بيصيغ ويقترح؛ لسه إنسان بيقرر، وworkflows الاعتماد هي التحكم"
+     ],
+     [
+      "Copilot بيشوف أكتر من المستخدم",
+      "بيورث صلاحيات المستخدم، فبيشوف بالظبط اللي هو شايفه"
+     ],
+     [
+      "Copilot بيصلّح البيانات الغلط",
+      "بيشتغل على اللي موجود؛ لو الإعداد غلط هيكون واثق وهو غلط"
+     ],
+     [
+      "Copilot بيغني عن التدريب",
+      "الناس لسه محتاجة تعرف ترحّل أنهي مستند وليه"
      ]
     ]
    },
@@ -23284,6 +23995,11 @@ var DAYCONTENT = {
     "ar": "الـsandbox هي بيئة Business Central مسموح لك تكسّرها. عندك شكلين: online sandbox شغالة كخدمة وMicrosoft هي اللي بتديرها، أو container image على Azure VM أو على جهازك وإنت اللي بتديرها. الاتنين بيدوك أدوات AL والـdebugger؛ الـcontainer بس هو اللي بيديك دخول مباشر على الداتابيز وأدوات C/SIDE القديمة، والـonline بس هو اللي بيركّب apps من Marketplace. وفيه اختيار تالت لما السؤال يبقى عن بيانات مش كود: الـBusiness Central Admin Center يقدر يديك sandbox فيها نسخة من بيانات الـproduction، ودي اللي تستخدمها لما البَج يظهر بس على إعداد العميل الحقيقي. والـcontainer مش كليك واحدة: عايز Docker، ووحدة BcContainerHelper في PowerShell، وترخيص Demo أو Partner، والـwizard اسمه New-BcContainerWizard. وصفحة مايكروسوفت بتقول حاجة تستاهل تتعلمها من أول يوم: متحطش يوزر وباسورد جوّه السكريبت، استخدم PSCredential أو key vault، لأن السكريبتات وهستوري الأوامر بيحفظوا النص المكشوف للأبد."
    },
    {
+    "h": "The setup that decides whether today works or becomes a week",
+    "en": "A sandbox is a copy of Business Central you are allowed to break, and the kind you have decides what you can do in it. An online sandbox lives in the service, is created from the admin centre, and behaves like production; a container sandbox is a local Docker image that runs on your laptop, needs no tenant, and is the only one that works when you have no internet. How to stand the toolchain up in one sitting: install Visual Studio Code, install the AL Language extension, create the project with AL: Go!, choose the target platform version the sandbox reports, then download the symbols and confirm the project builds with no code of your own. Why the build before the code matters: a project that fails on an empty file is failing on the setup, and you want to meet that failure while nothing you wrote is in the way. Example with numbers: a container sandbox takes about 20 minutes to download and start, the symbols take 2 to 4 minutes, and the first empty build takes 30 seconds, so an evening is enough for all three if you do them in that order.",
+    "ar": "الـsandbox نسخة من بيزنس سنترال مسموح لك تكسرها، ونوعها اللي عندك بيحدد تقدر تعمل إيه فيها. الـonline sandbox عايش في الخدمة، بيتعمل من مركز الإدارة، وبيتصرف زي الإنتاج؛ والـcontainer sandbox صورة Docker محلية بتشتغل على لابتوبك، مش محتاجة tenant، وهي الوحيدة اللي بتشتغل لما مفيش إنترنت. وإزاي تقف على الأدوات في قعدة واحدة: ثبّت Visual Studio Code، وثبّت AL Language extension، واعمل المشروع بـAL: Go!، واختار إصدار المنصة الهدف اللي الـsandbox بيقوله، وبعدها نزّل الـsymbols واتأكد إن المشروع بيبني من غير أي كود بتاعك. وليه الـbuild قبل الكود مهم: مشروع بيفشل على ملف فاضي بيفشل في الإعداد، وإنت عايز تقابل الفشل ده ومفيش حاجة من كتابتك في الطريق. مثال بالأرقام: container sandbox بياخد حوالي 20 دقيقة تحميل وتشغيل، والـsymbols من 2 لـ4 دقايق، وأول build فاضي 30 ثانية، فمسائية واحدة تكفي التلاتة لو عملتهم بالترتيب ده."
+   },
+   {
     "kind": "table",
     "h": "Online sandbox or container sandbox: the differences that change your day",
     "en": "This is Microsoft's own comparison, cut down to the rows that decide how you work. Read it before you spend an afternoon setting up the wrong one.",
@@ -23646,6 +24362,11 @@ var DAYCONTENT = {
     "ar": "مايكروسوفت بتقول تلات مهام مش مهمة واحدة: تنشر الـpackage على السيرفر، وتزامن الإكستنشن مع داتابيز الـtenant، وتثبّت الإكستنشن على الـtenant. النشر بيضيف الإكستنشن على application database اللي على السيرفر، ويحدّث جداول داخلية، ويكومبايل المكوّنات في الخلف، ويبني الـmetadata objects اللي بتستخدم وقت التشغيل. المزامنة بتحدّث schema داتابيز الـtenant على حسب الإكستنشن، وهنا الجدول أو الـtable extension بيبقى جدول حقيقي أو companion table في الـtenant. والتثبيت هو الخطوة اللي بتشغّل install code وبتخلي الإكستنشن متاح لليوزرز، وهي الوحيدة من التلاتة اللي اليوزر يشوفها. والسبب إنك تفرّق بينهم إن كل مهمة بتفشل بشكل مختلف، والرسالة عن واحدة منهم بتتبلّغ كأنها عن التانية."
    },
    {
+    "h": "Publish is three jobs wearing one button",
+    "en": "The publish command compiles the AL into a package, publishes that package into the environment's application database, and installs it for the tenant. They are three different failures: compile is your code, publish is the platform accepting it, install is the tenant running it. How to publish an empty extension and prove it landed: press F5, wait for the status bar to say the publish succeeded, then open Extension Management in the sandbox and find your extension by name and version, and open the Extension Detail page to see the objects it added. Why the proof matters more than the message: the publish message says the package arrived, and the install is what makes the objects appear, and the two can disagree when the extension needs a dependency the tenant does not have. Example with numbers: an empty extension of 4 objects publishes in about 15 seconds and installs in 3, and the first time it fails it will be a dependency or an app.json id, not the AL.",
+    "ar": "أمر الـpublish بيترجم الـAL لباكدج، وبينشر الباكدج في قاعدة بيانات تطبيق البيئة، ويثبّته للـtenant. وتلاتتهم فشل مختلف: الترجمة كودك، والنشر المنصة بتقبل، والتثبيت الـtenant بيشغّله. وإزاي تنشر امتداد فاضي وتثبت إنه وصل: دوس F5، واستنى شريط الحالة يقول إن النشر نجح، وبعدها افتح Extension Management في الـsandbox ولاقي امتدادك بالاسم والإصدار، وافتح صفحة Extension Detail تشوف الكائنات اللي ضافها. وليه الإثبات أهم من الرسالة: رسالة النشر بتقول الباكدج وصل، والتثبيت هو اللي بيخلّي الكائنات تظهر، والاتنين ينفع يتخالفوا لما الامتداد محتاج dependency مش موجود عند الـtenant. مثال بالأرقام: امتداد فاضي بـ4 كائنات بيتنشر في حوالي 15 ثانية وبيتثبت في 3، وأول مرة يفشل هيكون dependency أو id في app.json، مش الـAL."
+   },
+   {
     "kind": "table",
     "h": "The three tasks, what each one changes, and what skipping it costs",
     "en": "Read this once and the PowerShell route later in the day stops looking like three unrelated commands.",
@@ -23952,6 +24673,11 @@ var DAYCONTENT = {
     "h": "What a table extension actually is",
     "en": "A table extension adds fields to a table that Microsoft owns, without modifying it. In AL it is its own object with its own ID, it names the table it extends, and the fields inside it are yours. At synchronize time the platform creates a companion table in the tenant database for that extension, which is where the new field's values live, so the base table's structure is untouched and the next Microsoft update still installs. A table extension can also set some properties on fields Microsoft already defined, which is the part people discover later and then overuse. The practical test of whether you understood it: you can name the object ID, the base table it extends, and the field IDs inside it, without opening the file.",
     "ar": "الـtable extension بتضيف فيلدز على جدول ملك مايكروسوفت من غير ما تعدّله. في AL هي أوبجكت لوحدها بـID بتاعها، بتسمّي الجدول اللي بتمتدّه، والفيلدز اللي جوّاها بتاعتك. وقت المزامنة المنصة بتعمل companion table في داتابيز الـtenant للإكستنشن ده، وفيها قيم الفيلد الجديد، فتركيب الجدول الأصلي بيفضل زي ما هو وتحديث مايكروسوفت الجاي بيثبت عادي. والـtable extension كمان بتقدر تحط خصائص على فيلدز مايكروسوفت معرّفاها، وده الجزء اللي الناس بتكتشفه بعدين وبتزوّد فيه. والاختبار العملي إنك فهمتها: تقدر تقول ID الأوبجكت، والجدول الأساسي اللي بتمتدّه، وIDs الفيلدز اللي جوّاها، من غير ما تفتح الملف."
+   },
+   {
+    "h": "A table extension adds to Microsoft's table without owning it",
+    "en": "A table extension is your object that adds fields, keys and triggers to a table that already exists, and it is the only legal way to put a new field on a Microsoft table. It cannot remove a field, cannot change an existing field's type, and cannot take over the table's own behaviour. How to add a credit hold reason to the customer table: create a tableextension on Customer, add one field with a data type, a length and a caption, then run the build and open the table in the sandbox to see the field at the end of the field list. Why the field order matters: your field appears after Microsoft's, and any page that shows it needs a page extension, which is tomorrow's problem, so do not expect to see it on a page yet. Example with numbers: a table extension of one field compiles in seconds, and the first surprise is that the field exists in the table and not on the card, because a table and a page are two different objects with two different jobs.",
+    "ar": "الـtable extension كائنك اللي بيضيف حقول ومفاتيح وtriggers لجدول موجود خلاص، وهو الطريقة القانونية الوحيدة تحط حقل جديد على جدول مايكروسوفت. مش بيقدر يشيل حقل، ولا يغيّر نوع حقل موجود، ولا ياخد سلوك الجدول نفسه. وإزاي تضيف سبب إيقاف ائتماني على جدول العميل: اعمل tableextension على Customer، وضيف حقل واحد بنوع وطول وcaption، وبعدها شغّل الـbuild وافتح الجدول في الـsandbox تشوف الحقل في آخر ليستة الحقول. وليه ترتيب الحقول مهم: حقلك بيظهر بعد حقول مايكروسوفت، وأي صفحة بتوريه محتاجة page extension، ودي مشكلة بكرة، فمتتوقعش تشوفه على صفحة لسه. مثال بالأرقام: table extension بحقل واحد بيترجم في ثواني، وأول مفاجأة إن الحقل موجود في الجدول ومش على الكارت، لأن الجدول والصفحة كائنين مختلفين بوظيفتين مختلفتين."
    },
    {
     "kind": "table",
@@ -24264,6 +24990,11 @@ var DAYCONTENT = {
     "h": "A field with no control is invisible",
     "en": "Yesterday's field is in the database and on no screen. In Business Central a page is an object of its own: metadata that names the page type and the source table, a layout that describes what is drawn, and an actions section for the ribbon. A page extension adds to a page Microsoft owns without editing it, and the control you add has to be anchored to something that already exists on that page, because the extension does not know the page's coordinates, only its names. That anchoring rule is the whole difficulty of today, and it is also what keeps the page upgrade-safe. One consequence worth saying out loud in a workshop: the page is a design decision Microsoft made, and your extension is a visitor in it, so every change you make to someone else's control is a change you will be asked about again next year.",
     "ar": "فيلد إمبارح موجود في الداتابيز ومش موجود على أي شاشة. في Business Central الصفحة أوبجكت لوحدها: metadata بتسمّي نوع الصفحة والجدول المصدر، وlayout بيوصف اللي بيترسم، وقسم actions للريبون. والـpage extension بتضيف على صفحة ملك مايكروسوفت من غير ما تعدّلها، والـcontrol اللي بتضيفه لازم يتعلّق بحاجة موجودة بالفعل على الصفحة، لأن الإكستنشن مش عارف إحداثيات الصفحة، عارف أسمائها بس. قاعدة التعليق دي هي كل صعوبة النهاردة، وهي كمان اللي بتخلي الصفحة آمنة مع التحديث. ونتيجة تستاهل تتقال في ورشة عمل: الصفحة قرار تصميم مايكروسوفت خدته، وإكستنشنك زائر فيها، فأي تغيير بتعمله في control بتاع حد تاني هو تغيير هيتسأل منه تاني السنة الجاية."
+   },
+   {
+    "h": "The field is invisible until a page says where it goes",
+    "en": "A page extension adds controls to an existing page, and the keyword you choose is the whole job: addlast puts your control after everything, addfirst before everything, addafter puts it after a control you name, and addbefore puts it before one. The name you anchor to is the control's name in Microsoft's page definition, not the caption the user reads, which is the mistake that costs the most time in the first week. How to place the credit hold reason on the customer card: write a pageextension on Customer Card, add a field whose SourceExpr is the table field you made yesterday, anchor it addafter a control you found in Microsoft's page, then publish and look at the card. Why you prove the failure too: change the anchor to a control name that does not exist and watch the compiler refuse, because that is the error you will meet on a real page with a hundred controls. Example with numbers: one field and one anchor publish in 15 seconds, and shipping it needs it visible on the card and on the list, which is two page extensions.",
+    "ar": "الـpage extension بيضيف كونترولات لصفحة موجودة، والكلمة اللي تختارها هي الشغل كله: addlast بيحط كونترولك بعد كل حاجة، وaddfirst قبل كل حاجة، وaddafter بيحطه بعد كونترول تسمّيه، وaddbefore بيحطه قبله. والاسم اللي بتعلّق عليه هو اسم الكونترول في تعريف صفحة مايكروسوفت، مش الـcaption اللي المستخدم بيقراه، وده الغلط اللي بيكلّف أكتر وقت في أول أسبوع. وإزاي تحط سبب إيقاف الائتمان على كارت العميل: اكتب pageextension على Customer Card، وضيف حقل SourceExpr بتاعه حقل الجدول اللي عملته إمبارح، وعلّقه addafter كونترول لقيته في صفحة مايكروسوفت، وبعدها انشر وبص على الكارت. وليه تثبت الفشل كمان: غيّر الـanchor لاسم كونترول مش موجود وشوف المترجم بيرفض، لأن ده الخطأ اللي هتقابله على صفحة حقيقية فيها مية كونترول. مثال بالأرقام: حقل وanchor بيتنشروا في 15 ثانية، وشحنه محتاج الحقل ظاهر على الكارت وعلى الليستة، وده page extension اتنين."
    },
    {
     "kind": "table",
