@@ -43095,6 +43095,38 @@ var DAYCONTENT = {
       "Pick the type before the first commit, because it decides who controls the lifecycle",
       "Trying to force sync a Marketplace app"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الاختبارات",
+      "codeunit اختبار بيكمّل بعد الفشل، وعشان كده بيقولك خمس حاجات مكسورة مش واحدة",
+      "تحط methods اختبار في codeunit عادي وتستغرب إن أول فشل بيخفي الباقي"
+     ],
+     [
+      "Test pages",
+      "اختبار الصفحة بيشتغل على السيرفر، فبيقدر يثبت إن الصفحة بتتصرف صح من غير كلاينت",
+      "تستخدم اختبار صفحة تثبت بيه حساب"
+     ],
+     [
+      "Telemetry",
+      "المنصة بتقولك حصل إيه؛ إنت بس اللي تقولها ليه",
+      "تدوّر على أحداث امتدادك في مورد البيئة"
+     ],
+     [
+      "Custom telemetry",
+      "الإشارة أد ما هي كويسة بالأبعاد اللي سميتها",
+      "تحط الرقم في الرسالة بدل بُعد"
+     ],
+     [
+      "Analyzers وCI",
+      "لو فحص ينفع يتأتمت، مش المفروض يبقى شغل إنسان يفتكره",
+      "تقفل الـanalyzers لأن أول يوم كان دوشة"
+     ],
+     [
+      "أنواع التطبيقات",
+      "اختار النوع قبل أول commit، لأنه بيحدد مين بيتحكم في الدورة",
+      "تحاول تجبر sync على تطبيق Marketplace"
+     ]
     ]
    },
    {
@@ -43175,6 +43207,38 @@ var DAYCONTENT = {
       "A pipeline",
       "A repository from the matching AL-Go template, a build workflow, the tests from days 36 and 37 wired in, and a named owner for a red build",
       "the repository, not a developer's laptop"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "codeunit اختبار",
+      "SubType Test، وmethod عادية بتبني البيانات، وmethod [Test] بتنفّذ وتتحقق برسالة بتسمّي القيمتين، وhandler لأي تأكيد",
+      "codeunit جديد في نطاق 50100، جنب منطق الولاء"
+     ],
+     [
+      "test runner",
+      "SubType TestRunner، وOnRun بينادي Codeunit.Run لكل codeunit اختبار، وTestIsolation مختارة، وOnAfterTestRun بيكتب النتايج في مكان pipeline يقدر يقراه",
+      "runner واحد للتطبيق كله، مش واحد لكل ميزة"
+     ],
+     [
+      "اختبار صفحة",
+      "متغير TestPage، وOpenEdit أو OpenView، وdot notation بـ.Value، وفلتر قبل التنقّل، وقراية الجدول بعدها لإثبات الكتابة",
+      "كارت الإعداد وصفحة ليستة الولاء"
+     ],
+     [
+      "trace مخصص",
+      "Session.LogMessage بمعرّف حدث فريد، ورسالة إنسان يقدر يقراها، وverbosity مطابق للخطورة، وDataClassification أمينة، وscope، والأرقام في أبعاد",
+      "codeunit التكامل وإعادة الحساب"
+     ],
+     [
+      "إعداد analyzers",
+      "al.enableCodeAnalysis true وal.codeAnalyzers فيها CodeCop وPerTenantExtensionCop، متعملين commit عشان كل جهاز يشغّل نفس القواعد",
+      "ملف workspace settings في الريبو"
+     ],
+     [
+      "pipeline",
+      "ريبو من قالب AL-Go المطابق، وworkflow build، والاختبارات من يوم 36 ويوم 37 موصولة، ومالك بالاسم للبناء الأحمر",
+      "الريبو، مش لابتوب مطوّر"
      ]
     ]
    },
@@ -43287,6 +43351,108 @@ var DAYCONTENT = {
       "From which version can the Agent SDK run in production?",
       "28.1, and it is still a preview feature",
       "They treat preview as a licence to promise a production date"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "إيه اللي بيخلّي codeunit codeunit اختبار؟",
+      "SubType على Test، وبيكمّل بعد method اختبار فاشلة",
+      "بيفتكروا إن الـTest attribute على method كفاية"
+     ],
+     [
+      "يحصل إيه لو method اختبار رمت استثناء؟",
+      "نتيجة الـmethod FAILURE، والخطأ بيروح في log النتايج، والmethod اللي بعدها لسه بتشتغل",
+      "بيتوقعوا إن التشغيل كله يقف زي codeunit عادي"
+     ],
+     [
+      "OnBeforeTestRun وOnAfterTestRun بيشتغلوا فين؟",
+      "في transactions خاصة بيهم، بغض النظر عن TestIsolation وTransactionModel ونتيجة الاختبار",
+      "بيحاولوا يسجلوا جوه transaction الاختبار"
+     ],
+     [
+      "كود اختبار الصفحة بيشتغل فين؟",
+      "على Business Central Server، مش على كلاينت",
+      "بيفترضوا إن فيه متصفح وبيتجنبوا اختبارات الصفحات"
+     ],
+     [
+      "Custom telemetry بتروح أنهي جدول؟",
+      "traces، أو AppTraces لما تتستعلم من Log Analytics",
+      "بيدوّروا على جدول بيزنس سنترال"
+     ],
+     [
+      "TelemetryScope بيتحكم في إيه؟",
+      "التوجيه بس: ExtensionPublisher بيبعت لمواردك، وAll لمواردك وللبيئة. ومش بيتسجل كبُعد",
+      "بيتوقعوا يفلتروا بيه بعدين"
+     ],
+     [
+      "المنصة بتضيف أنهي بادئة على معرّف الحدث؟",
+      "AL، فـCronus-0001 يبقى ALCronus-0001",
+      "بيدوّروا على التاج اللي كتبوه"
+     ],
+     [
+      "أنهي analyzer بيفرض قواعد Marketplace؟",
+      "AppSourceCop",
+      "بيفعّلوا CodeCop ويفترضوا إنه بيغطي النشر"
+     ],
+     [
+      "ينفع تنشر global app بنفس الـid والإصدار بمحتوى مختلف في بيئتين؟",
+      "لأ. الـPTE ينفع، بمصاريف إدارة زيادة",
+      "بيعاملوا كل التطبيقات كأنها خاصة بالبيئة"
+     ],
+     [
+      "بيئة on-premises ينفع تتوصل من endpoint api.businesscentral.dynamics.com المشترك؟",
+      "لأ، بتتصل مباشرة زي الـweb services",
+      "بيصمموا تكامل على URL الأونلاين"
+     ],
+     [
+      "TestIsolation بيتحكم في إيه؟",
+      "قد إيه من اللي الاختبارات غيّرته بيترجع بعد ما الـrunner يخلص",
+      "بيلخبطوه مع TransactionModel، اللي لكل method اختبار"
+     ],
+     [
+      "أي DataScope بيستخدمه IsolatedStorage.Set لما مابتبعتش حاجة؟",
+      "Module، يعني كل الشركات وكل مستخدمي الامتداد",
+      "بيفترضوا Company لأن التطبيق شغال لكل شركة"
+     ],
+     [
+      "ODataKeyFields لازم يكون إيه عشان Power Automate يشتغل؟",
+      "حقل GUID واحد، يعني SystemId",
+      "بيستخدموا No. لأنه المفتاح الظاهر"
+     ],
+     [
+      "الفرق بين SetLoadFields وAddLoadFields؟",
+      "SetLoadFields بيغطي على المجموعة الحالية، وAddLoadFields بيضيف عليها",
+      "بيفترضوا إن الاتنين بيضيفوا"
+     ],
+     [
+      "DelayedInsert بيعمل إيه على صفحة API؟",
+      "بيأجّل الإدخال لحد ما الكيان كله بما فيه الـsubpages يكتمل",
+      "بيسيبوه مقفول وبياخدوا سجلات نص-مبنية"
+     ],
+     [
+      "إجراء bound action لازم يعيش فين؟",
+      "على كائن الصفحة نفسه بـServiceEnabled",
+      "بيحطوه في pageextension وبياخدوا 404"
+     ],
+     [
+      "الـJob Queue Error Handler codeunit بيعمل إيه؟",
+      "بيشتغل في جلسة خلفية جديدة، ويحط الـentry على Error، ويحفظ الأخطاء ويحدّث الـlog",
+      "بيفترضوا إن الفشل بيتعالج جوه transaction الـjob"
+     ],
+     [
+      "صفحة PromptDialog ليها كام mode؟",
+      "prompt وgenerate وcontent؛ وprompt اختياري وgenerate بتتحكم فيه المنصة",
+      "بيحاولوا يبنوا حالة التقدم بنفسهم"
+     ],
+     [
+      "لغة التقرير بتتظبط فين؟",
+      "تعريف الكائن، وصفحة Report Limits and Settings، وكود trigger التقرير، ونسخة التقرير، وصفحة الطلب، وصفحة الطلب هي اللي بتكسب",
+      "بيظبطوها في الكود ويتفاجئوا لما مستخدم يغيّرها"
+     ],
+     [
+      "من أنهي إصدار الـAgent SDK ينفع يشتغل في الإنتاج؟",
+      "28.1، ولسه ميزة preview",
+      "بيعاملوا الـpreview كأنه رخصة يوعدوا بتاريخ إنتاج"
      ]
     ]
    },
