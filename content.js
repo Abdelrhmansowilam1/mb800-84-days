@@ -19633,13 +19633,18 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The problem cost adjustment exists to fix",
-    "en": "An item can be sales invoiced before it has been purchase invoiced. When that happens, the inventory value recorded on the sale does not match the actual purchase cost, so the cost of goods sold is wrong for a while. Cost adjustment forwards the cost change from the source to the recipient according to the item's costing method, and it updates the COGS of historical sales entries so they match the inbound transactions they were applied to.",
-    "ar": "ممكن صنف يتعمله sales invoice قبل ما يتعمله purchase invoice. ساعتها قيمة المخزون المسجلة على البيع مش مطابقة لتكلفة الشراء الحقيقية، فالـCOGS غلط مؤقتًا. الـcost adjustment بيوصّل تغيير التكلفة من المصدر للمستفيد حسب costing method بتاع الصنف، وبيحدّث COGS لقيود بيع قديمة عشان تطابق الحركات الواردة اللي اتطبقت عليها."
+    "en": "An item can be sales invoiced before it has been purchase invoiced. When that happens, the inventory value recorded on the sale does not match the actual purchase cost, so the cost of goods sold is wrong for a while. Cost adjustment forwards the cost change from the source to the recipient according to the item's costing method, and it updates the COGS of historical sales entries so they match the inbound transactions they were applied to. And until it runs, the inventory account and the inventory valuation are two numbers that disagree.",
+    "ar": "ممكن صنف يتعمله sales invoice قبل ما يتعمله purchase invoice. ساعتها قيمة المخزون المسجلة على البيع مش مطابقة لتكلفة الشراء الحقيقية، فالـCOGS غلط مؤقتًا. الـcost adjustment بيوصّل تغيير التكلفة من المصدر للمستفيد حسب costing method بتاع الصنف، وبيحدّث COGS لقيود بيع قديمة عشان تطابق الحركات الواردة اللي اتطبقت عليها.ولحد ما يشتغل، حساب المخزون وتقييم المخزون رقمين مختلفين."
+   },
+   {
+    "h": "Cost adjustment is the system catching up with what the item actually cost",
+    "en": "An item can leave stock before anyone knows what it cost, because the purchase invoice arrives after the shipment, or because the cost came from an indirect cost percentage that is only applied at month end. The item ledger entry is posted with the best number available at the time, and the real number arrives later. Adjust Cost - Item Entries is the batch job that walks the item ledger entries in order and writes the difference as an adjustment entry, so the cost of goods sold and the inventory value both end up right. Revaluation is a different job entirely: it changes the inventory value on purpose, for a reason like a fall in market price or a currency change, and it does not depend on anything arriving late. How to run the adjustment and read it: run Adjust Cost - Item Entries for the period, then read the value entries for the items that changed, and compare the cost amount actual against the cost amount expected before you run anything else. Why running it in the wrong order ruins the report: adjust cost after you have already printed the inventory valuation and the two documents disagree, and the client will believe the first one they saw. Example with numbers: 100 units ship with an expected cost of 12, so 1,200 leaves stock. The invoice arrives at 13, the adjustment writes 100 more, and the inventory valuation and the cost of goods sold now both show 1,300 with the 100 sitting in a value entry that says adjustment. One of them corrects a number that was always going to change, and the other changes a number on purpose.",
+    "ar": "الصنف ينفع يخرج من المخزون قبل ما حد يعرف تكلفته، لأن فاتورة الشراء بتوصل بعد الشحنة، أو لأن التكلفة جاية من نسبة تكاليف غير مباشرة بتتطبق آخر الشهر. قيد الصنف بيترحّل بأفضل رقم متاح وقتها، والرقم الحقيقي بيوصل بعدين. وAdjust Cost - Item Entries هو الـbatch job اللي بيمشي على قيود الأصناف بالترتيب ويكتب الفرق كقيد تعديل، فتكلفة البضاعة المباعة وقيمة المخزون الاتنين يبقوا صح. وإعادة التقييم وظيفة تانية خالص: بتغيّر قيمة المخزون بشكل متعمد، لسبب زي هبوط سعر السوق أو تغيّر عملة، ومبتعتمدش على حاجة وصلت متأخر. وإزاي تشغّل التعديل وتقراه: شغّل Adjust Cost - Item Entries للفترة، وبعدها اقرا قيود القيمة للأصناف اللي اتغيرت، وقارن Cost Amount (Actual) بـCost Amount (Expected) قبل ما تشغّل أي حاجة تانية. وليه تشغيله بترتيب غلط بيخرّب التقرير: تعدّل التكلفة بعد ما طبعت تقييم المخزون والمستندين بيتخالفوا، والعميل هيصدّق أول واحد شافه. مثال بالأرقام: 100 وحدة اتشحنت بتكلفة متوقعة 12، فـ1,200 خرجوا من المخزون. الفاتورة وصلت بـ13، والتعديل بيكتب 100 كمان، وتقييم المخزون وتكلفة البضاعة المباعة بقوا بيوروا 1,300 والـ100 قاعدين في قيد قيمة بيقول تعديل.واحد بيصحح رقم كان لازم يتغير، والتاني بيغير رقم بقصد."
    },
    {
     "kind": "table",
     "h": "Adjust cost versus revalue: two different jobs",
-    "en": "Both change value. Only one of them is about correcting a cost that already existed.",
+    "en": "Both change value. Only one of them is about correcting a cost that already existed. Nobody detects it; the report does, and the report is the reason to run the job before you print anything.",
     "cols": [
      "Job",
      "What it does",
@@ -19656,7 +19661,20 @@ var DAYCONTENT = {
       "Appreciates or depreciates an item or a specific item ledger entry by posting new value entries",
       "A management decision about value, not a correction of an existing cost"
      ]
-    ]
+    ],
+    "rowsAr": [
+     [
+      "Adjust Cost - Item Entries",
+      "بيوصّل تغييرات التكلفة للقيود اللي استلمتها، ويحدّث تكلفة البضاعة المباعة على المبيعات القديمة، وينقل قيود القيمة من Expected لـActual، ويقفل WIP على أوامر الإنتاج، ويرحّل الفروق، ويحدّث تكلفة الوحدة على كارت الصنف",
+      "بعد ترحيل فاتورة شراء بتخص أصناف اتباعت خلاص، وقبل ما تطابق المخزون مع الأستاذ"
+     ],
+     [
+      "Revaluation journal",
+      "بيرفع أو يخفض قيمة صنف أو قيد صنف معيّن بترحيل قيود قيمة جديدة",
+      "قرار إداري عن القيمة، مش تصحيح لتكلفة موجودة"
+     ]
+    ],
+    "ar": "undefinedمحدش بيكتشفه؛ التقرير هو اللي بيكتشفه، والتقرير هو سبب تشغيل الـjob قبل ما تطبع أي حاجة."
    },
    {
     "kind": "text",
@@ -19799,8 +19817,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A test case is a claim you can prove twice",
-    "en": "A test case has a precondition, a step, the data you use, and an expected result you can check without asking anyone. If two people run it and get different answers, it is not a test case yet. The point is not to prove the system works; it is to prove the specific requirement you wrote down in week one still holds after somebody changed a setup.",
-    "ar": "الـtest case فيه شرط مبدئي، وخطوة، والبيانات اللي بتستخدمها، ونتيجة متوقعة تقدر تتأكد منها من غير ما تسأل حد. لو اتنين شغّلوه وطلعوا إجابات مختلفة، يبقى مش test case لسه. الهدف مش إنك تثبت إن النظام شغال؛ الهدف إنك تثبت إن المتطلب اللي كتبته في الأسبوع الأول لسه صحيح بعد ما حد غيّر إعداد."
+    "en": "A test case has a precondition, a step, the data you use, and an expected result you can check without asking anyone. If two people run it and get different answers, it is not a test case yet. The point is not to prove the system works; it is to prove the specific requirement you wrote down in week one still holds after somebody changed a setup. And the test case is the only artefact from the project that the client can read a year later without you.",
+    "ar": "الـtest case فيه شرط مبدئي، وخطوة، والبيانات اللي بتستخدمها، ونتيجة متوقعة تقدر تتأكد منها من غير ما تسأل حد. لو اتنين شغّلوه وطلعوا إجابات مختلفة، يبقى مش test case لسه. الهدف مش إنك تثبت إن النظام شغال؛ الهدف إنك تثبت إن المتطلب اللي كتبته في الأسبوع الأول لسه صحيح بعد ما حد غيّر إعداد.وحالة الاختبار هي المستند الوحيد من المشروع اللي العميل يقدر يقراه بعد سنة من غيرك."
+   },
+   {
+    "h": "A test case is a claim with a page, a step, and a number",
+    "en": "A test case that cannot be repeated by someone else is an opinion. The parts that make it a claim: the requirement it proves, the exact page and the exact record, the steps in order, the expected result with a number in it, and the actual result with a screenshot. Without the number, the expected result is a mood. Without the record, the next person tests a different customer and gets a different answer. Without the screenshot, the actual result is your memory. How to record one properly in the page scripting tool: open the page, start recording, perform the steps once, stop, then edit the recorded steps so the customer name and the amount are parameters instead of whatever you happened to type, and add the expected result as a comment before the first step. Why the parameters matter: the same script then runs against a second customer and a second amount, and a test that only works for one record is a demo. Example with numbers: a credit limit of 50,000 with an order of 55,000 must be blocked, and the script says so before it runs, so a pass and a fail both mean something. Fill all five parts or the case proves nothing beyond the day you ran it.",
+    "ar": "حالة اختبار محدش تاني يقدر يعيدها هي رأي. والأجزاء اللي بتخليها مطالبة: المتطلب اللي بتثبته، والصفحة بالظبط والسجل بالظبط، والخطوات بالترتيب، والنتيجة المتوقعة وفيها رقم، والنتيجة الفعلية ومعاها سكرين شوت. من غير الرقم النتيجة المتوقعة تبقى مزاج. ومن غير السجل اللي بعده بيختبر عميل تاني ويطلع بإجابة تانية. ومن غير السكرين شوت النتيجة الفعلية تبقى ذاكرتك. وإزاي تسجّل واحدة صح في أداة تسجيل الصفحات: افتح الصفحة، ابدأ التسجيل، اعمل الخطوات مرة، وقّف، وبعدها عدّل الخطوات المسجلة عشان اسم العميل والمبلغ يبقوا parameters بدل اللي كتبته بالغلط، وضيف النتيجة المتوقعة كتعليق قبل أول خطوة. وليه الـparameters مهمة: نفس السكريبت بيشتغل بعدها على عميل تاني ومبلغ تاني، والاختبار اللي بيشتغل على سجل واحد بس ده عرض مش اختبار. مثال بالأرقام: حد ائتماني 50,000 وأوردر 55,000 لازم يتوقف، والسكريبت بيقول كده قبل ما يشتغل، فالنجاح والفشل الاتنين لهم معنى.املا الخمس أجزاء أو الحالة مش بتثبت حاجة أبعد من اليوم اللي شغلتها فيه."
    },
    {
     "kind": "table",
@@ -19837,7 +19860,39 @@ var DAYCONTENT = {
       "A screenshot, an exported list, a recorded script",
       "The result cannot be re-checked a month later"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Requirement ID",
+      "المعرّف من ليستة المتطلبات",
+      "محدش يقدر يقول الاختبار كان ليه"
+     ],
+     [
+      "Precondition",
+      "الإعداد والبيانات اللي لازم تكون موجودة الأول",
+      "الاختبار بينجح في sandbox وبيفشل في تاني من غير سبب"
+     ],
+     [
+      "Steps",
+      "خطوات مرقّمة بالصفحة والحقل بالظبط",
+      "مختبِرين بيعملوا حاجتين مختلفين ويقارنوا النتايج"
+     ],
+     [
+      "Expected result",
+      "اللي لازم يبقى صح بعدها، بأرقام أو بحالة",
+      "المختبِر بيقبل اللي شافه"
+     ],
+     [
+      "Evidence",
+      "سكرين شوت، ليستة مصدّرة، سكريبت مسجّل",
+      "النتيجة مش ينفع تتراجع بعد شهر"
+     ]
     ]
+   },
+   {
+    "h": "What a tester needs that is not in the test case",
+    "en": "A test case needs a tester who knows what the business wanted, a sandbox with the client's real data in it, and a place to write down what failed. Without the first, the tester passes a step that does the wrong thing correctly. Without the second, the numbers in the expected result are invented. Without the third, the failures are remembered in a meeting and forgotten by the next one. The habit that makes testing cheap: run the case twice, once as written and once with the record slightly different, and write down what the second run did, because that is where the real defects live. Example with numbers: 40 cases, 6 failures, and 4 of the 6 only appeared on the second run with a different customer, which is why the second run is not optional.",
+    "ar": "حالة الاختبار محتاجة مختبِر عارف العملاء كانوا عايزين إيه، وsandbox فيه بيانات العميل الحقيقية، ومكان يكتب فيه اللي فشل. من غير الأول، المختبِر بيعدّي خطوة بتعمل الحاجة الغلط صح. ومن غير التاني، الأرقام في النتيجة المتوقعة مخترعة. ومن غير التالت، الفشل بيتفتكر في اجتماع ويتنسى في اللي بعده. والعادة اللي بتخلّي الاختبار رخيص: شغّل الحالة مرتين، مرة زي ما هي مكتوبة ومرة بسجل مختلف شوية، واكتب التانية عملت إيه، لأن ده المكان اللي العيوب الحقيقية بتعيش فيه. مثال بالأرقام: 40 حالة و6 فشل، و4 من الستة ظهروا بس في التانية بعميل مختلف، وعشان كده التانية مش اختيارية."
    },
    {
     "kind": "steps",
@@ -19868,6 +19923,28 @@ var DAYCONTENT = {
       "en": "Know the limit: the tool captures actions from AL code execution and Business Central page controls. It is not generic HTML automation, so control add-ins, embedded Power BI and anything outside the web client cannot be recorded.",
       "ar": "اعرف الحدود: الأداة بتصور الحركات من تنفيذ كود AL ومن كنترولات صفحات Business Central. هي مش HTML automation عامة، فالـcontrol add-ins والـPower BI المدمج وأي حاجة برة الويب كلاينت مش بتتصور."
      }
+    ],
+    "rowsAr": [
+     [
+      "Requirement ID",
+      "R-01 وR-02 وهكذا، من ليستة المتطلبات",
+      "بيربط كل اختبار بوعد وعدته"
+     ],
+     [
+      "الإعداد اللي بيحققها",
+      "مجموعات الترحيل والـworkflow وقالب اليومية",
+      "بيوري إن المتطلب اتعمل إعداده، مش اتختبر بس"
+     ],
+     [
+      "حالة حالة الاختبار",
+      "اسم الحالة، نجاح أو فشل، تاريخ، بيئة",
+      "بيحوّل الرأي لسجل"
+     ],
+     [
+      "العيب المفتوح",
+      "اللي فشل، ومين مسؤوله، والـworkaround",
+      "مفيش حاجة بتتسقط بهدوء"
+     ]
     ]
    },
    {
@@ -19983,6 +20060,11 @@ var DAYCONTENT = {
     "ar": "وقت الإطلاق، الإكستنشن متسطّب والإعدادات متقررة. اللي فاضل هو الجزء الخطير: أرصدة افتتاحية حقيقية، ومستندات مفتوحة حقيقية، ويوزرز حقيقيين، وتاريخ بعده الغلط بيكلف فلوس. كل حاجة النهاردة موجودة عشان تخلي التاريخ ده ممل."
    },
    {
+    "h": "Go live moves configuration and data, and nothing else",
+    "en": "The code was finished weeks ago. What happens on go-live day is that the configuration the client approved in the sandbox travels to production, the opening balances travel with it, and the users start working. Three environments matter: the sandbox where you build and test, the production environment where the client works, and a copy of production you can use for the next round of changes without touching live data. How configuration travels: a configuration package exported from the sandbox and imported into production, with the tables and the records chosen deliberately, and a checklist of what is inside it, because a package that carries 40 tables the client never reviewed is a package nobody can explain later. Why the cutover plan is written and not remembered: it has times, names and a decision point where the client signs off, and the decision point is what stops a half-loaded system being called live. Example with numbers: a package of 14 tables, 3 number series, 22 posting groups and 1,900 customers, imported in 40 minutes, with the trial balance checked before any user logs in, is a cutover; the same import without the trial balance check is a hope.",
+    "ar": "الكود خلص من أسابيع. اللي بيحصل يوم الإطلاق هو إن الإعداد اللي العميل وافق عليه في الـsandbox بينتقل للإنتاج، والأرصدة الافتتاحية بتنتقل معاه، والمستخدمين بيبدأوا يشتغلوا. وتلات بيئات مهمة: الـsandbox اللي بتبني وتختبر فيه، وبيئة الإنتاج اللي العميل بيشتغل عليها، ونسخة من الإنتاج تقدر تستخدمها للجولة الجاية من التغييرات من غير ما تلمس بيانات حقيقية. وإزاي الإعداد بيتنقل: configuration package بتتصدّر من الـsandbox وتتستورد في الإنتاج، بالجداول والسجلات مختارة بقصد، ومعاها ليستة باللي جواها، لأن باكدج شايل 40 جدول العميل عمره ما راجعهم باكدج محدش يقدر يفسّره بعدين. وليه خطة الـcutover بتتكتب مش بتتفتكر: فيها مواعيد وأسماء ونقطة قرار العميل بيوافق فيها، ونقطة القرار هي اللي بتمنع إن نظام نص محمّل يتسمى شغّال. مثال بالأرقام: باكدج 14 جدول و3 سلاسل أرقام و22 مجموعة ترحيل و1,900 عميل، اتستورد في 40 دقيقة، وميزان المراجعة اتفحص قبل ما أي مستخدم يدخل، ده cutover؛ ونفس الاستيراد من غير فحص ميزان المراجعة أمل."
+   },
+   {
     "kind": "table",
     "h": "Environments, and what each is for",
     "en": "The subscription gives you one production environment and three sandboxes at no extra charge. Knowing which one you are typing in is the first go-live discipline.",
@@ -20006,6 +20088,23 @@ var DAYCONTENT = {
       "Extra production environment",
       "Bought through your CSP partner, useful for another country or a heavy performance test",
       "Free, or a substitute for testing discipline"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Production",
+      "اللي البيزنس بيشتغل عليه يوميًا، بنسخ احتياطية أوتوماتيك ومتكررة",
+      "مكان تجرب فيه تغيير إعداد في نص اليوم"
+     ],
+     [
+      "Sandbox",
+      "مكان آمن للاختبار أو التدريب أو تجربة cutover، بما في ذلك بنسخة من بيانات الإنتاج",
+      "الإنتاج، حتى لو شايل بيانات إنتاج"
+     ],
+     [
+      "بيئة إنتاج إضافية",
+      "بتتشرى من شريك CSP، مفيدة لبلد تاني أو لاختبار أداء تقيل",
+      "مجانية، أو بديل عن انضباط الاختبار"
      ]
     ]
    },
@@ -20040,6 +20139,43 @@ var DAYCONTENT = {
       "en": "The rollback line: what you do if the load fails at 2 am, and who has the authority to say stop.",
       "ar": "سطر الرجوع: تعمل إيه لو التحميل فشل الساعة 2 بالليل، ومين اللي عنده صلاحية يقول قف."
      }
+    ]
+   },
+   {
+    "h": "The two weeks after go-live decide whether the project is remembered well",
+    "en": "The work does not end when the users log in. The first two weeks produce the calls that decide the client's opinion: a report that shows a number nobody expected, a user who cannot post, an approval that does not arrive. What makes those two weeks calm is not luck, it is a named person, a channel, and a rule that every call gets an owner and a date before it ends. And the number to watch in those two weeks is not the count of calls, it is the count of calls that were the same call twice, because a repeat is a setup problem that will keep repeating. Example with numbers: 60 calls in the first week, 9 of them repeats, and fixing those 9 removed 40 of the second week's calls.",
+    "ar": "الشغل مبيخلصش لما المستخدمين يدخلوا. أول أسبوعين بيطلعوا المكالمات اللي بتحدد رأي العميل: تقرير بيوري رقم محدش توقعه، ومستخدم مش قادر يرحّل، واعتماد مش واصل. واللي بيخلّي الأسبوعين هاديين مش الحظ، هو شخص بالاسم وقناة وقاعدة إن كل مكالمة تاخد مسؤول وتاريخ قبل ما تخلص. والرقم اللي تراقبه في الأسبوعين دول مش عدد المكالمات، هو عدد المكالمات اللي كانت نفس المكالمة مرتين، لأن التكرار مشكلة إعداد وهتفضل تتكرر. مثال بالأرقام: 60 مكالمة أول أسبوع، 9 منهم متكررين، وتصليح التسعة شال 40 مكالمة من الأسبوع التاني.",
+    "rowsAr": [
+     [
+      "الإعداد متختبر",
+      "شيت التتبع من يوم 73 بحالات ناجحة",
+      "إنت بتخمّن في الإنتاج"
+     ],
+     [
+      "الأرصدة الافتتاحية متطابقة",
+      "إجمالي ميزان المراجعة مقابل إقفال النظام القديم",
+      "أول إقفال شهر مكسور من الأول"
+     ],
+     [
+      "المستخدمين متدربين",
+      "ليستة بالاسم والدور اللي كل واحد اتدرب عليه",
+      "أول أسبوع بيضيع في التليفون معاك"
+     ],
+     [
+      "الصلاحيات متراجعة",
+      "كل دور بيعمل شغله ومش أكتر",
+      "يا شغل متوقف يا ملاحظة مراجعة"
+     ],
+     [
+      "النسخ الاحتياطي والرجوع",
+      "آخر نسخة أوتوماتيك ووقتها وسطر الرجوع",
+      "محدش عارف يرجّع الويك إند"
+     ],
+     [
+      "خطة الدعم",
+      "مين بيرد، على أنهي قناة، أول أسبوعين",
+      "أول خطأ بيبقى أزمة"
+     ]
     ]
    },
    {
@@ -20165,6 +20301,11 @@ var DAYCONTENT = {
     "ar": "المخازن والتصنيع والمشاريع مواضيع تعريف مش بناء. موجودة في الامتحان وفي كل مشروع حقيقي، لكن الاستشاري الوظيفي مش بيسطّب خط إنتاج في معمل ساعتين. اللي لازم تعرفه هو إنك تشوف الموقف، وتسمّي الموديول اللي بيحله، وتقول تكلفته. دي مهارة النهاردة."
    },
    {
+    "h": "Recognise the warehouse configurations, do not build them",
+    "en": "The exam asks you to choose a warehouse setup, not to configure bins. Five configurations exist, and each one adds a layer: basic inventory with no locations, locations but no bins, bins with directed put-away and pick, and then the two advanced versions that add warehouse documents and a separate warehouse employee workflow. The question that decides is not how big the warehouse is, it is how much control the client wants and how much they will pay in discipline. How to decide in a real project: ask how many people pick, whether anything is batch or serial tracked, and whether the client can be told that a pick is not allowed without a document. Why the discipline question matters more than the feature list: directed put-away and pick only pays for itself if the warehouse will actually follow the directed steps, and a client who overrides them has bought complexity and no control. Example with numbers: a 400 square metre warehouse with 3 pickers and 900 items is usually bins without directed pick, and a 12,000 square metre warehouse with 30 pickers and lot tracking needs the advanced setup, and the cost difference between the two is measured in months of training, not in licences.",
+    "ar": "الامتحان بيطلب منك تختار إعداد مخزن، مش تبني bins. فيه خمس إعدادات، وكل واحد بيضيف طبقة: مخزون أساسي من غير مواقع، ومواقع من غير bins، وbins بالـdirected put-away والـpick، وبعدها نسختين متقدمتين بيضيفوا مستندات مخزن وworkflow منفصل لموظف المخزن. والسؤال اللي بيحدد مش مساحة المخزن، هو قد إيه العميل عايز تحكم وقد إيه هيدفع في الانضباط. وإزاي تقرر في مشروع حقيقي: اسأل كام واحد بيلم، وفيه حاجة متتبعة بالـbatch أو serial، والعميل ينفع يتقاله إن الـpick ممنوع من غير مستند. وليه سؤال الانضباط أهم من ليستة الميزات: الـdirected put-away والـpick مش بيستاهلوا فلوسهم إلا لو المخزن فعلاً هيمشي على الخطوات المحددة، والعميل اللي بيتجاوزها اشترى تعقيد ومن غير تحكم. مثال بالأرقام: مخزن 400 متر و3 لّمّامين و900 صنف غالبًا bins من غير directed pick، ومخزن 12,000 متر و30 لّمّام وتتبع lot محتاج الإعداد المتقدم، وفرق التكلفة بين الاتنين بيتقاس بشهور تدريب مش بتراخيص."
+   },
+   {
     "kind": "table",
     "h": "The five warehouse configurations, and what each adds",
     "en": "This is the product documentation's own table, cut to the decision. Pick the lowest level that solves the client's real problem; every level above it is work they pay for.",
@@ -20205,7 +20346,44 @@ var DAYCONTENT = {
       "Same as above, directed by the system",
       "Same as above, directed by the system"
      ]
+    ],
+    "rowsAr": [
+     [
+      "مفيش نشاط مخزن مخصص",
+      "ترحيل من الأوردرات واليوميات، والـbins اختيارية",
+      "أمر شراء",
+      "أمر بيع"
+     ],
+     [
+      "أساسي مجمّع",
+      "Require Receipt وRequire Ship",
+      "أمر شراء لإيصال مخزن",
+      "أمر بيع لشحنة مخزن"
+     ],
+     [
+      "أساسي أوردر بأوردر",
+      "Require Put-away أو Require Pick",
+      "أمر شراء لـInventory Put-away",
+      "أمر بيع لـInventory Pick"
+     ],
+     [
+      "متقدم مجمّع",
+      "Require Receive وRequire Put-away، وRequire Ship وRequire Pick",
+      "إيصال مخزن لـWarehouse Put-away",
+      "شحنة مخزن، Pick Worksheet، Warehouse Picks"
+     ],
+     [
+      "متقدم بـdirected put-away وpick",
+      "Directed Pick and Put-away، وكود الـbin إلزامي",
+      "زي اللي فوق، والنظام هو اللي بيوجّه",
+      "زي اللي فوق، والنظام هو اللي بيوجّه"
+     ]
     ]
+   },
+   {
+    "h": "The answer the exam wants is the smallest setup that meets the control",
+    "en": "Every one of the five levels adds documents, and every document adds a step a human has to perform. The exam marks the level that meets the client's control requirement, not the most impressive one, so the reasoning to rehearse is: what must be controlled, what does that control cost in daily steps, and is the client willing to pay it. That reasoning also protects you in a real project, because the client who asked for advanced warehousing and then overrides every directed step has bought nothing and lost the simplicity they had. Say the trade-off out loud in the design meeting and let the client choose it, because the choice is theirs and the consequence is theirs too.",
+    "ar": "كل واحد من الخمس مستويات بيضيف مستندات، وكل مستند بيضيف خطوة على إنسان يعملها. والامتحان بيعلّم على المستوى اللي بيحقق شرط التحكم بتاع العميل، مش الأكثر إبهارًا، فالاستدلال اللي تتمرن عليه: إيه اللي لازم يتحكم، والتحكم ده بيكلف كام خطوة يوميًا، والعميل مستعد يدفعها؟ والاستدلال ده بيحميك في مشروع حقيقي كمان، لأن العميل اللي طلب مخزن متقدم وبعدها بيتجاوز كل خطوة موجهة ماشتراش حاجة وخسر البساطة اللي كانت عنده. قول المقايضة بصوت عالي في اجتماع التصميم وسيب العميل يختارها، لأن الاختيار اختياره والنتيجة نتيجته كمان."
    },
    {
     "kind": "steps",
@@ -20228,6 +20406,23 @@ var DAYCONTENT = {
       "en": "Write down the level, the settings, and the extra training hours. That sentence is what the client is buying.",
       "ar": "اكتب المستوى والإعدادات وساعات التدريب الإضافية. الجملة دي هي اللي العميل بيشتريها."
      }
+    ],
+    "rowsAr": [
+     [
+      "بنشتري مواد ونبني صنف نهائي عبر مراكز شغل",
+      "Production orders",
+      "قوائم مواد الإنتاج والـroutings، بحالة Planned أو Firm Planned أو Released أو Finished بتحكم اللي ينفع تعمله بالأوردر"
+     ],
+     [
+      "بنركّب مكونات في طقم يتباع، من غير مراكز شغل",
+      "Assembly orders",
+      "صنف التجميع شايل assembly BOM؛ وأوامر التجميع بترحّل الإنتاج والاستهلاك، وتتعمل وتترابط من سطر أمر البيع"
+     ],
+     [
+      "بنبيع شغل وساعات وتكاليف مقابل ميزانية",
+      "Projects",
+      "مهام وموارد وميزانيات وtimesheets وتقدم مقابل الميزانية"
+     ]
     ]
    },
    {
@@ -20348,6 +20543,11 @@ var DAYCONTENT = {
     "ar": "حوالين المنتج أربع جيران: Microsoft 365 (Outlook و Excel و Teams)، و Power Platform (flows و Power BI)، وإخواته في Dynamics 365، وطبقة التطبيقات اللي بتغيّر المنتج نفسه. مش مطلوب من الاستشاري الوظيفي يبني أي واحد منهم، لكن مطلوب يعرف أنهي واحد بيجاوب على سؤال العميل، والعميل هيبقى مسؤول عن إيه بعد كده."
    },
    {
+    "h": "The ecosystem answers the questions the base product refuses to",
+    "en": "Business Central alone is a finance and operations system. What clients actually buy is that system plus an app for the warehouse scanner, an app for expenses, a connection to their bank, and increasingly an assistant that reads their data. The exam asks you to place each capability: what the base product does, what an extension adds, what an app from AppSource adds, and what an integration adds. How to answer honestly in a project: name the capability, then name the layer that provides it, and if the layer is not the base product say who supports it and what happens when it changes. Why the support question decides the sale: a client who thinks Copilot is part of their licence and finds out it needs a capacity pack will distrust the next number you give them. Example with numbers: a client with 40 users, two apps from AppSource and one custom extension has three support contracts to track, and the honest proposal lists all three rather than describing them as one product.",
+    "ar": "بيزنس سنترال لوحده نظام مالية وعمليات. واللي العملاء بيشتروه فعلاً هو النظام ده زائد تطبيق لسكانر المخزن، وتطبيق للمصاريف، وربط بالبنك، وأكتر فأكتر مساعد بيقرا بياناتهم. والامتحان بيطلب منك تحدد مكان كل قدرة: الأساسي بيعمل إيه، والامتداد بيضيف إيه، وتطبيق من AppSource بيضيف إيه، والتكامل بيضيف إيه. وإزاي تجاوب بأمانة في مشروع: سمّي القدرة، وبعدها سمّي الطبقة اللي بتقدمها، ولو الطبقة مش المنتج الأساسي قول مين بيدعمها وإيه اللي بيحصل لما تتغير. وليه سؤال الدعم بيحدد البيع: العميل اللي فاكر إن Copilot جزء من ترخيصه ويلاقي إنه محتاج capacity pack هيفقد الثقة في أول رقم تقوله بعدها. مثال بالأرقام: عميل عنده 40 مستخدم وتطبيقين من AppSource وامتداد مخصص عنده تلات عقود دعم يتابعهم، والعرض الأمين بيذكر التلاتة بدل ما يوصفهم كمنتج واحد."
+   },
+   {
     "kind": "table",
     "h": "Four questions, four answers",
     "en": "Read the middle column as the sentence you say in a meeting, and the right column as the thing that decides whether the answer survives contact with IT.",
@@ -20376,6 +20576,28 @@ var DAYCONTENT = {
       "Can I add a field or a new process",
       "Yes, by installing an app that extends Business Central",
       "The app, its publisher, and the permission to install it"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "أقدر أشوف فواتيري جوه Outlook؟",
+      "أيوه، إضافة بيزنس سنترال لـOutlook بتوري المستندات والإجراءات هناك",
+      "مين بيدير Microsoft 365، وهل الإضافة متوزعة على الصندوق ده"
+     ],
+     [
+      "الاعتمادات تنفع أوتوماتيك؟",
+      "أيوه، بـPower Automate flows على أحداث بيزنس سنترال، بالإضافة لـworkflows الاعتماد المدمجة",
+      "مين مالك الـflow، واتصالاته، ومعالجة أخطائه بعد الإطلاق"
+     ],
+     [
+      "أقدر أعمل داشبورد بره بيزنس سنترال؟",
+      "أيوه، Power BI على بيانات بيزنس سنترال",
+      "نموذج البيانات، والترخيص، ومين بيحدّثه"
+     ],
+     [
+      "أضيف حقل أو عملية جديدة؟",
+      "أيوه، بتركيب تطبيق بيمتد بيزنس سنترال",
+      "التطبيق وناشره وصلاحية التركيب"
      ]
     ]
    },
@@ -20407,10 +20629,33 @@ var DAYCONTENT = {
     ]
    },
    {
+    "h": "Where the licence question actually lands",
+    "en": "Clients ask whether a capability is included, and the honest answer has three parts: the base licence, the add-on or capacity, and the app. Copilot is the current example, because it is available inside Business Central but what it can do depends on the capacity and on the features the environment has enabled. The exam answer is the same shape for every capability: name the layer, name what it needs, and name who supports it. Why this matters commercially: a proposal that hides the add-on wins the meeting and loses the renewal, and the renewal is where the relationship is actually decided.",
+    "ar": "العملاء بيسألوا إذا كانت القدرة مشمولة، والإجابة الأمينة ليها تلات أجزاء: الترخيص الأساسي، والإضافة أو السعة، والتطبيق. وCopilot هو المثال الحالي، لأنه متاح جوه بيزنس سنترال بس اللي يقدر يعمله بيعتمد على السعة وعلى الميزات اللي البيئة مفعّلاها. وإجابة الامتحان نفس الشكل لكل قدرة: سمّي الطبقة، وسمّي محتاجة إيه، وسمّي مين بيدعمها. وليه ده مهم تجاريًا: عرض بيخفي الإضافة بيكسب الاجتماع ويخسر التجديد، والتجديد هو اللي العلاقة بتتحسم فيه فعلاً."
+   },
+   {
     "kind": "text",
     "h": "Copilot, and the sentence that answers the security question",
     "en": "Copilot in Business Central is an AI-powered assistant built on the Microsoft cloud. The answer to the security question is one line: when a user interacts with Copilot, it inherits their data permissions and cannot read any more data than the user already has access to. Microsoft does not read your prompts or use your data to train AI models without explicit permission, and for customers inside the EU Data Boundary the data does not move outside it.",
-    "ar": "Copilot في Business Central مساعد بالذكاء الاصطناعي مبني على سحابة مايكروسوفت. وإجابة سؤال الأمان سطر واحد: لما اليوزر يتعامل مع Copilot، هو بيورث صلاحياته على البيانات ومش بيقدر يقرا أكتر مما اليوزر وصله. ومايكروسوفت مش بتقرا الـprompts ولا بتستخدم بياناتك لتدريب موديلات من غير إذن صريح، وللعملاء جوه EU Data Boundary البيانات مش بتخرج بره."
+    "ar": "Copilot في Business Central مساعد بالذكاء الاصطناعي مبني على سحابة مايكروسوفت. وإجابة سؤال الأمان سطر واحد: لما اليوزر يتعامل مع Copilot، هو بيورث صلاحياته على البيانات ومش بيقدر يقرا أكتر مما اليوزر وصله. ومايكروسوفت مش بتقرا الـprompts ولا بتستخدم بياناتك لتدريب موديلات من غير إذن صريح، وللعملاء جوه EU Data Boundary البيانات مش بتخرج بره.",
+    "rowsAr": [
+     [
+      "Copilot بيعتمد المستندات",
+      "بيصيغ ويقترح؛ لسه إنسان بيقرر، وworkflows الاعتماد هي التحكم"
+     ],
+     [
+      "Copilot بيشوف أكتر من المستخدم",
+      "بيورث صلاحيات المستخدم، فبيشوف بالظبط اللي هو شايفه"
+     ],
+     [
+      "Copilot بيصلّح البيانات الغلط",
+      "بيشتغل على اللي موجود؛ لو الإعداد غلط هيكون واثق وهو غلط"
+     ],
+     [
+      "Copilot بيغني عن التدريب",
+      "الناس لسه محتاجة تعرف ترحّل أنهي مستند وليه"
+     ]
+    ]
    },
    {
     "kind": "table",
