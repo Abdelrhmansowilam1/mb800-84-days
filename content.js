@@ -3243,8 +3243,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Terms decide two dates, and both are calculated at posting",
-    "en": "Payment terms determine how you manage due dates and payment discounts, and they are built from date formulas. When you post an invoice, Business Central calculates the payment discount and the payment discount date: the last date on which the customer can still take the discount. The same terms are used for sales and purchase documents, and when you assign them to a customer or a vendor they are the default on every document you create for that party. The one sentence that matters in an argument with a customer: due dates are calculated from the document dates, not from the posting dates. One more consequence worth writing on the whiteboard: because the dates are calculated at posting, changing a payment term never moves a document that is already posted, and the fix for that is a new document, not an edit.",
-    "ar": "الـpayment terms بتحدد إزاي بتدير تواريخ الاستحقاق وخصومات الدفع، وبتتبني من date formulas. لما ترحّل فاتورة، بيزنس سنترال بيحسب خصم الدفع وتاريخ آخر يوم للخصم: آخر تاريخ العميل لسه يقدر ياخد فيه الخصم. نفس الشروط بتتستخدم في مستندات البيع والشراء، ولما تربطها بعميل أو مورد بتبقى الافتراضي على كل مستند بتعمله للطرف ده. الجملة اللي تهمك في أي جدال مع عميل: تواريخ الاستحقاق بتتحسب من تواريخ المستند مش من تواريخ الترحيل. ونتيجة كمان تستاهل تتكتب على السبورة: لأن التواريخ بتتحسب وقت الترحيل، تغيير شرط الدفع مش بيحرّك مستند مرحّل خلاص، والتصليح بيبقى مستند جديد مش تعديل."
+    "en": "Payment terms determine how you manage due dates and payment discounts, and they are built from date formulas. When you post an invoice, Business Central calculates the payment discount and the payment discount date: the last date on which the customer can still take the discount. The same terms are used for sales and purchase documents, and when you assign them to a customer or a vendor they are the default on every document you create for that party. The one sentence that matters in an argument with a customer: due dates are calculated from the document dates, not from the posting dates. One more consequence worth writing on the whiteboard: because the dates are calculated at posting, changing a payment term never moves a document that is already posted, and the fix for that is a new document, not an edit. Write the formula on the customer card as well as in the notes, because the next person will read the card and not the notes. Say it out loud to the client and watch them correct you, which is the cheapest check there is.",
+    "ar": "الـpayment terms بتحدد إزاي بتدير تواريخ الاستحقاق وخصومات الدفع، وبتتبني من date formulas. لما ترحّل فاتورة، بيزنس سنترال بيحسب خصم الدفع وتاريخ آخر يوم للخصم: آخر تاريخ العميل لسه يقدر ياخد فيه الخصم. نفس الشروط بتتستخدم في مستندات البيع والشراء، ولما تربطها بعميل أو مورد بتبقى الافتراضي على كل مستند بتعمله للطرف ده. الجملة اللي تهمك في أي جدال مع عميل: تواريخ الاستحقاق بتتحسب من تواريخ المستند مش من تواريخ الترحيل. ونتيجة كمان تستاهل تتكتب على السبورة: لأن التواريخ بتتحسب وقت الترحيل، تغيير شرط الدفع مش بيحرّك مستند مرحّل خلاص، والتصليح بيبقى مستند جديد مش تعديل. واكتب الفورمولا على كارت العميل كمان مش في الملاحظات بس، لأن اللي بعدك هيقرا الكارت مش الملاحظات.قولها للعميل بصوت عالي وشوفه بيصححك، وده أرخص فحص موجود."
    },
    {
     "h": "Two dates, one formula, and why the formula matters",
@@ -3286,7 +3286,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Payment terms vs payment methods: two different questions",
-    "en": "People mix them because both sit on the customer card. They answer different questions and break in different ways.",
+    "en": "People mix them because both sit on the customer card. They answer different questions and break in different ways. Two dates on the printed invoice are the proof the customer reads.",
     "cols": [
      "",
      "Payment terms",
@@ -3323,7 +3323,8 @@ var DAYCONTENT = {
       "Terms still apply, and the discount is calculated on the credit memo the same way as on an invoice.",
       "No default payment method is assigned to credit memos, because money flows the other way."
      ]
-    ]
+    ],
+    "ar": "undefined التاريخين على الفاتورة المطبوعة هم الإثبات اللي العميل بيقراه."
    },
    {
     "kind": "steps",
@@ -3544,7 +3545,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Follow one receivable from invoice to realized difference",
-    "en": "This is the documented example, and it is the whole day in one paragraph: the rate moves between invoice and payment, so the amount needed to cover the invoice moves too.",
+    "en": "This is the documented example, and it is the whole day in one paragraph: the rate moves between invoice and payment, so the amount needed to cover the invoice moves too. One rate per day is enough: the system stores the rate with the date, and every posting picks the latest one.",
     "items": [
      {
       "en": "Post an invoice in a foreign currency. The LCY value is calculated at today's rate, and the customer owes the foreign amount, not the LCY amount.",
@@ -3566,7 +3567,8 @@ var DAYCONTENT = {
       "en": "Reconcile the two pairs monthly. An unrealized balance that never clears means an invoice was paid but the adjustment was not reversed, and that is a real finding, not a rounding issue.",
       "ar": "طابِق الزوجين شهريًا. رصيد unrealized مابيتقفلش معناه فاتورة اتسددت والتسوية ماتعكستش، وده finding حقيقي مش فرق تقريب."
      }
-    ]
+    ],
+    "ar": "undefined سعر واحد في اليوم كفاية: النظام بيخزن السعر مع التاريخ، وكل ترحيل بياخد الأحدث."
    },
    {
     "kind": "list",
@@ -4127,8 +4129,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Score yourself honestly",
-    "en": "Eight with the right reasons is ready for week 4. Six or seven: redo the lab behind the two you missed, because week 4 is posting groups and financial reports, and both assume the periods and the chart are already correct. Four or fewer: repeat days 15 to 20's labs before you continue, and tell yourself the truth about which day you skipped. And write down which two days you are redoing, with the date you will redo them: a review that ends in a feeling ends in nothing.",
-    "ar": "تمانية بأسباب صح يعني جاهز لأسبوع 4. ستة أو سبعة: أعد اللاب اللي ورا الاتنين اللي غلطت فيهم، لأن أسبوع 4 هو posting groups وتقارير مالية، والاتنين بيفترضوا الفترات والدليل صح. أربعة أو أقل: أعد لابات أيام 15 لـ20 قبل ما تكمل، وقول لنفسك الحقيقة عن اليوم اللي عدّيته. واكتب اليومين اللي هتعيدهم، والتاريخ اللي هتعيدهم فيه: مراجعة بتخلص بإحساس بتخلص من غير حاجة."
+    "en": "Eight with the right reasons is ready for week 4. Six or seven: redo the lab behind the two you missed, because week 4 is posting groups and financial reports, and both assume the periods and the chart are already correct. Four or fewer: repeat days 15 to 20's labs before you continue, and tell yourself the truth about which day you skipped. And write down which two days you are redoing, with the date you will redo them: a review that ends in a feeling ends in nothing. That sentence is the difference between a review and a reading week.",
+    "ar": "تمانية بأسباب صح يعني جاهز لأسبوع 4. ستة أو سبعة: أعد اللاب اللي ورا الاتنين اللي غلطت فيهم، لأن أسبوع 4 هو posting groups وتقارير مالية، والاتنين بيفترضوا الفترات والدليل صح. أربعة أو أقل: أعد لابات أيام 15 لـ20 قبل ما تكمل، وقول لنفسك الحقيقة عن اليوم اللي عدّيته. واكتب اليومين اللي هتعيدهم، والتاريخ اللي هتعيدهم فيه: مراجعة بتخلص بإحساس بتخلص من غير حاجة. الجملة دي هي الفرق بين مراجعة وأسبوع قراية."
    }
   ],
   "exercises": [
@@ -4300,8 +4302,8 @@ var DAYCONTENT = {
       "ar": "تكتب فوق القوائم القياسية. التكلفة: الشكل اللي العميل وافق عليه يتغير من غير كلام، وأثر التغيير يبقى مجرد هز كتف."
      }
     ],
-    "en": "undefined Two definitions, one report, and a proof line the accountant signs. Northwind's monthly P&L is one financial report with 14 rows and 4 columns, and the proof is the trial balance line it ties to.",
-    "ar": "undefined تعريفين وتقرير واحد وسطر إثبات المحاسب بيمضيه. قائمة الأرباح والخسائر الشهرية في نورث ويند تقرير مالي واحد بـ14 سطر و4 أعمدة، والإثبات هو سطر ميزان المراجعة اللي بيطابقه."
+    "en": "undefined Two definitions, one report, and a proof line the accountant signs. Northwind's monthly P&L is one financial report with 14 rows and 4 columns, and the proof is the trial balance line it ties to. Two definitions, one report, and a proof line the accountant signs.",
+    "ar": "undefined تعريفين وتقرير واحد وسطر إثبات المحاسب بيمضيه. قائمة الأرباح والخسائر الشهرية في نورث ويند تقرير مالي واحد بـ14 سطر و4 أعمدة، والإثبات هو سطر ميزان المراجعة اللي بيطابقه. تعريفين وتقرير واحد وسطر إثبات المحاسب بيمضيه."
    },
    {
     "kind": "text",
@@ -4550,8 +4552,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Posting groups are the mapping layer, and there are three umbrellas",
-    "en": "Posting groups map entities to general ledger accounts: customers, vendors, items, resources, sales and purchase documents. The transaction values go to the accounts specified in the posting group for that entity, and the only requirement is that you have a chart of accounts. Microsoft groups them under three umbrellas. General defines who you sell to and buy from and what you sell and buy, and combines the two to pick accounts. Specific handles the subledgers, sales and purchase documents, so customer ledger entries produce the matching general ledger entries. Tax defines the percentages and calculation types that apply to who you sell to and what you sell. The point of the three umbrellas is that each answers a different question, and a project that collapses them into one set of groups answers none of them properly. Every group you create is a question the setup page will ask you again for each combination.",
-    "ar": "الـposting groups هي طبقة الـmapping بين الكيانات وحسابات الـgeneral ledger: عملاء، موردين، أصناف، موارد، مستندات بيع وشراء. قيم العملية بتروح للحسابات المحددة في مجموعة الترحيل بتاعة الكيان ده، والشرط الوحيد إن عندك دليل حسابات. مايكروسوفت بتقسّمها تحت تلات مظلات. الـGeneral بتحدد مين بتبيع له وبتبيع إيه، وبتجمع الاتنين تختار الحسابات. والـSpecific بتتعامل مع الدفاتر الفرعية ومستندات البيع والشراء، فقيود دفتر العملاء بتطلّع قيود الـgeneral ledger المطابقة. والـTax بتحدد النسب وأنواع الحساب اللي تنطبق على مين بتبيع له وبتبيع إيه.المقصود بالتلات مظلات إن كل واحدة بتجاوب على سؤال مختلف، والمشروع اللي بيلخّطهم في مجموعة واحدة مش بيجاوب على ولا واحد صح.كل مجموعة بتعملها هي سؤال صفحة الإعداد هتسألهولك تاني لكل تركيبة."
+    "en": "Posting groups map entities to general ledger accounts: customers, vendors, items, resources, sales and purchase documents. The transaction values go to the accounts specified in the posting group for that entity, and the only requirement is that you have a chart of accounts. Microsoft groups them under three umbrellas. General defines who you sell to and buy from and what you sell and buy, and combines the two to pick accounts. Specific handles the subledgers, sales and purchase documents, so customer ledger entries produce the matching general ledger entries. Tax defines the percentages and calculation types that apply to who you sell to and what you sell. The point of the three umbrellas is that each answers a different question, and a project that collapses them into one set of groups answers none of them properly. Every group you create is a question the setup page will ask you again for each combination. And the tax umbrella is the one that quietly costs money when it is wrong, because a wrong VAT group is a wrong return.",
+    "ar": "الـposting groups هي طبقة الـmapping بين الكيانات وحسابات الـgeneral ledger: عملاء، موردين، أصناف، موارد، مستندات بيع وشراء. قيم العملية بتروح للحسابات المحددة في مجموعة الترحيل بتاعة الكيان ده، والشرط الوحيد إن عندك دليل حسابات. مايكروسوفت بتقسّمها تحت تلات مظلات. الـGeneral بتحدد مين بتبيع له وبتبيع إيه، وبتجمع الاتنين تختار الحسابات. والـSpecific بتتعامل مع الدفاتر الفرعية ومستندات البيع والشراء، فقيود دفتر العملاء بتطلّع قيود الـgeneral ledger المطابقة. والـTax بتحدد النسب وأنواع الحساب اللي تنطبق على مين بتبيع له وبتبيع إيه.المقصود بالتلات مظلات إن كل واحدة بتجاوب على سؤال مختلف، والمشروع اللي بيلخّطهم في مجموعة واحدة مش بيجاوب على ولا واحد صح.كل مجموعة بتعملها هي سؤال صفحة الإعداد هتسألهولك تاني لكل تركيبة. ومظلة الضريبة هي اللي بتكلف فلوس بهدوء لما تبقى غلط، لأن مجموعة ضريبة غلط يبقى إقرار غلط."
    },
    {
     "h": "How many groups, decided by one report",
@@ -4733,8 +4735,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "One part, two prices, eight accounts",
-    "en": "The exercise everybody should do once: buy a part for EGP 1,000 and sell it for EGP 1,500, then account for every line. It forces you to name the inventory account, the COGS account, the income account, the receivables account, the payables account, and the VAT accounts on both sides. When you can trace it, a posting-group question stops being a memory test: you are reading a map you drew yourself. It is the single best hour in the finance half of this course, because it turns a page of setup into eight lines you can predict before you post them.",
-    "ar": "التمرين اللي كل واحد لازم يعمله مرة: اشتري قطعة بـ1,000 جنيه وبيعها بـ1,500، وبعدين حاسب على كل سطر. ده بيجبرك تسمّي حساب المخزون، وحساب تكلفة المبيعات، وحساب الإيراد، وحساب المدينين، وحساب الدائنين، وحسابات الضريبة على الجهتين. لما تقدر تتتبّع، سؤال الـposting groups يبطّل اختبار حفظ: انت بتقرا خريطة رسمتها بنفسك. دي أحسن ساعة في النص المالي من الكورس، لأنها بتحوّل صفحة إعداد لتمانية سطور تقدر تتوقعها قبل ما ترحّلها."
+    "en": "The exercise everybody should do once: buy a part for EGP 1,000 and sell it for EGP 1,500, then account for every line. It forces you to name the inventory account, the COGS account, the income account, the receivables account, the payables account, and the VAT accounts on both sides. When you can trace it, a posting-group question stops being a memory test: you are reading a map you drew yourself. It is the single best hour in the finance half of this course, because it turns a page of setup into eight lines you can predict before you post them. Do it once and the eight lines become something you can predict rather than look up.",
+    "ar": "التمرين اللي كل واحد لازم يعمله مرة: اشتري قطعة بـ1,000 جنيه وبيعها بـ1,500، وبعدين حاسب على كل سطر. ده بيجبرك تسمّي حساب المخزون، وحساب تكلفة المبيعات، وحساب الإيراد، وحساب المدينين، وحساب الدائنين، وحسابات الضريبة على الجهتين. لما تقدر تتتبّع، سؤال الـposting groups يبطّل اختبار حفظ: انت بتقرا خريطة رسمتها بنفسك. دي أحسن ساعة في النص المالي من الكورس، لأنها بتحوّل صفحة إعداد لتمانية سطور تقدر تتوقعها قبل ما ترحّلها. اعملها مرة والتمانية سطور يبقوا حاجة تتوقعها مش تدوّر عليها."
    },
    {
     "h": "Why this one exercise is worth an hour",
@@ -4782,7 +4784,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The trace: EGP 1,000 in, EGP 1,500 out",
-    "en": "Amounts exclude VAT to keep the trace readable. Each row is a posting, and each posting needs a setup that produced it. Post the purchase, then the sale, and read the entries between them: the order teaches you which setup fires when. And do it with the VAT posting groups already set, otherwise the trace is four lines and you learn half the lesson.",
+    "en": "Amounts exclude VAT to keep the trace readable. Each row is a posting, and each posting needs a setup that produced it. Post the purchase, then the sale, and read the entries between them: the order teaches you which setup fires when. And do it with the VAT posting groups already set, otherwise the trace is four lines and you learn half the lesson. Post it, print it, and keep the printout: the sheet is your evidence in the exam and in the project.",
     "cols": [
      "The posting",
      "Debit",
@@ -4827,7 +4829,7 @@ var DAYCONTENT = {
       "Income minus COGS, which is why the two must come from different setups and both be right."
      ]
     ],
-    "ar": "undefined رحّل الشراء، وبعدها البيع، واقرا القيود بينهم: الترتيب بيعلّمك أنهي إعداد بيشتغل إمتى. واعملها ومجموعات ضريبة الترحيل متظبطة، وإلا التتبع يبقى أربع سطور وتتعلم نص الدرس."
+    "ar": "undefined رحّل الشراء، وبعدها البيع، واقرا القيود بينهم: الترتيب بيعلّمك أنهي إعداد بيشتغل إمتى. واعملها ومجموعات ضريبة الترحيل متظبطة، وإلا التتبع يبقى أربع سطور وتتعلم نص الدرس. رحّلها، واطبعها، واحتفظ بالطبع: الشيت ده دليلك في الامتحان وفي المشروع."
    },
    {
     "kind": "steps",
@@ -5261,6 +5263,28 @@ var DAYCONTENT = {
     "ar": "الـworkflow قائمة خطوات في صفحة واحدة. كل سطر فيه When Event، و On Condition بيضيّق الشرط، و Then Response بيقول هيحصل إيه. الحقول قوائم ثابتة جوه التطبيق، يعني إنت مش بتكتب كود، إنت بتختار event وresponse مدعومين. ولو السيناريو اللي محتاجه مش موجود في القوائم، الحل Power Automate أو app من Marketplace أو تعديل من partner، مش شرط أذكى."
    },
    {
+    "h": "Why the approver comes before the requestor",
+    "en": "The order is the thing people get wrong, and it fails at the worst moment: the workflow is enabled, the requestor sends, and nothing arrives anywhere. The reason is that an approval user has to exist and be set up before the workflow can point at them. So: create the approval user and give them approval rights, set up the approval hierarchy if there is more than one level, then create the workflow from the template, then enable it, then send one request and watch it arrive. If you do it the other way round, the workflow is enabled and dead, and the error message does not say why. Example with numbers: a purchase order of EGP 62,000 with a condition of more than 50,000 creates one approval entry, moves the document to Pending Approval, and blocks posting until somebody with approval rights acts; a purchase order of EGP 12,000 never touches the workflow at all, which is the check that proves the condition is right.",
+    "ar": "الترتيب هو اللي الناس بتغلطه، وبيفشل في أسوأ وقت: الـworkflow متشغّل، والطالب بعت، ومفيش حاجة وصلت لأي حد. والسبب إن مستخدم الاعتماد لازم يكون موجود ومتظبط قبل ما الـworkflow يشاور عليه. فالترتيب: اعمل مستخدم الاعتماد واديه حقوق الاعتماد، وظبّط التسلسل لو فيه أكتر من مستوى، وبعدها اعمل الـworkflow من الـtemplate، وبعدها شغّله، وبعدها ابعت طلب واحد وشوفه وهو واصل. ولو عملتها بالعكس، الـworkflow يبقى شغال وميّت، والرسالة مش بتقول ليه. مثال بالأرقام: أمر شراء بـ62,000 جنيه وشرط «أكتر من 50,000» بيعمل سطر اعتماد واحد، وبينقل المستند لـPending Approval، وبيوقف الترحيل لحد ما حد عنده حقوق اعتماد يتصرف؛ وأمر شراء بـ12,000 جنيه مش بيلمس الـworkflow أصلاً، وده الفحص اللي بيثبت إن الشرط صح.",
+    "rowsAr": [
+     [
+      "الحدث",
+      "When",
+      "طلب اعتماد أمر شراء"
+     ],
+     [
+      "الشرط",
+      "On Condition",
+      "المبلغ شامل الضريبة أكبر من 50,000 جنيه"
+     ],
+     [
+      "الاستجابة",
+      "Then Response",
+      "ابعت طلب اعتماد للمستند واعمل إشعار"
+     ]
+    ]
+   },
+   {
     "kind": "table",
     "h": "The three parts of a workflow line",
     "en": "Read a workflow the way the product reads it: event, condition, response.",
@@ -5339,6 +5363,33 @@ var DAYCONTENT = {
       "en": "If you break a template and want it back, Reset Microsoft Templates reverts all Microsoft templates at once. There is no single-template reset.",
       "ar": "لو بوّظت تمبلت وعايز ترجّعه، Reset Microsoft Templates بيرجّع كل تمبلتات مايكروسوفت مرة واحدة. مفيش reset لتمبلت واحد."
      }
+    ],
+    "rowsAr": [
+     [
+      "Open",
+      "Created",
+      "الطالب، بـSend Approval Request"
+     ],
+     [
+      "Pending Approval",
+      "Open",
+      "المعتمِد، من صفحة Requests to Approve"
+     ],
+     [
+      "Released",
+      "Approved",
+      "محدش، المستند حرّ يرحّل"
+     ],
+     [
+      "Open",
+      "Canceled",
+      "المعتمِد أو الأدمن اللي ألغى الطلب"
+     ],
+     [
+      "Pending Approval",
+      "Rejected",
+      "الطالب، بعد ما يعدّل ويبعت تاني"
+     ]
     ]
    },
    {
@@ -5382,7 +5433,29 @@ var DAYCONTENT = {
     "kind": "text",
     "h": "Sequence numbers decide who has to say yes",
     "en": "On Workflow User Groups you add members with a Sequence No. Equal sequence numbers at the same level mean only one of them needs to approve. If there is a higher level, one approval moves the request up. If the equal numbers are the last level in the hierarchy, all of them must approve. And a user who is both requestor and approver in the same group gets their own requests approved automatically, which quietly defeats the control.",
-    "ar": "في Workflow User Groups بتضيف الأعضاء بـ Sequence No. لو أكتر من واحد بنفس الرقم في نفس المستوى، واحد بس فيهم يكفي للموافقة. لو فيه مستوى أعلى، موافقة واحدة ترفع الطلب للمستوى اللي فوق. ولو أصحاب الرقم المتساوي هما آخر مستوى في الهيكل، لازم كلهم يوافقوا. واليوزر اللي هو requestor وapprover في نفس الجروب، طلباته بتتوافق أوتوماتيك، وده بيلغي الرقابة من غير ما حد ياخد باله."
+    "ar": "في Workflow User Groups بتضيف الأعضاء بـ Sequence No. لو أكتر من واحد بنفس الرقم في نفس المستوى، واحد بس فيهم يكفي للموافقة. لو فيه مستوى أعلى، موافقة واحدة ترفع الطلب للمستوى اللي فوق. ولو أصحاب الرقم المتساوي هما آخر مستوى في الهيكل، لازم كلهم يوافقوا. واليوزر اللي هو requestor وapprover في نفس الجروب، طلباته بتتوافق أوتوماتيك، وده بيلغي الرقابة من غير ما حد ياخد باله.",
+    "rowsAr": [
+     [
+      "الطالب",
+      "Send Approval Request، والتعديل بعد الرفض، والبعت تاني",
+      "إنه يرحّل أو يعالج المستند وهو Pending Approval"
+     ],
+     [
+      "معتمِد عنده حقوق اعتماد",
+      "Approve وReject وDelegate وCancel Approval Request",
+      "مفيش حاجة تانية موثّقة للدور ده"
+     ],
+     [
+      "معتمِد بديل",
+      "بيستلم إشعار التفويض وبيتصرف عليه",
+      "إنه يتصرف على طلب قبل ما يتفوّض له"
+     ],
+     [
+      "مستخدم طالب ومعتمِد في نفس المجموعة",
+      "طلباته بتتعتمد أوتوماتيك",
+      "إنه يبقى رقابة، وده بالظبط الخطر"
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -5501,8 +5574,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A posting error is a pointer, not a verdict",
-    "en": "When a document refuses to post, the message almost always names the field or the setup it could not resolve. Read it twice before you touch anything. The question is never what is broken, it is which of the four layers failed: the document itself, the posting date and period, the posting groups on the card, or the setup matrix those groups point at.",
-    "ar": "لما مستند يرفض الترحيل، الرسالة غالبًا بتسمّي الحقل أو الـsetup اللي مش لاقيه. اقراها مرتين قبل ما تلمس أي حاجة. السؤال مش إيه اللي باظ، السؤال أنهي طبقة من الأربعة فشلت: المستند نفسه، أو تاريخ الترحيل والفترة، أو الـposting groups على الكارت، أو الـsetup matrix اللي الجروبات دي بتشاور عليه."
+    "en": "When a document refuses to post, the message almost always names the field or the setup it could not resolve. Read it twice before you touch anything. The question is never what is broken, it is which of the four layers failed: the document itself, the posting date and period, the posting groups on the card, or the setup matrix those groups point at. Which is why the fix is almost never in code: the product refused to guess, and the guess was never written down.",
+    "ar": "لما مستند يرفض الترحيل، الرسالة غالبًا بتسمّي الحقل أو الـsetup اللي مش لاقيه. اقراها مرتين قبل ما تلمس أي حاجة. السؤال مش إيه اللي باظ، السؤال أنهي طبقة من الأربعة فشلت: المستند نفسه، أو تاريخ الترحيل والفترة، أو الـposting groups على الكارت، أو الـsetup matrix اللي الجروبات دي بتشاور عليه. وعشان كده التصليح تقريبًا عمره ما بيبقى في الكود: المنتج رفض يخمّن، والتخمين عمره ما اتكتب."
+   },
+   {
+    "h": "Four layers, and the order you check them in",
+    "en": "Every posting failure sits in one of four layers, and checking them out of order wastes the afternoon. Layer one, the card: does the item, customer, vendor or account carry the posting group at all? Layer two, the setup matrix: does a row exist for the combination of groups the document is asking for? Layer three, the date and the period: is the posting date inside the allowed window, and is the period open? Layer four, the workflow: is an approval sitting on the document, which looks exactly like a posting problem and is not one. Check in that order because each layer is cheaper than the next, and because the error message names the layer if you read it twice. Example with numbers: of ten real support tickets, seven were layer one or two, two were dates, and one was an approval nobody had noticed; the fix in nine of the ten cases was one row or one field, not a code change.",
+    "ar": "كل فشل ترحيل قاعد في واحدة من أربع طبقات، وفحصهم بترتيب غلط بيضيّع نص اليوم. الطبقة الأولى، الكارت: هل الصنف أو العميل أو المورد أو الحساب شايل مجموعة الترحيل أصلاً؟ الطبقة التانية، مصفوفة الإعداد: هل فيه سطر للتركيبة اللي المستند بيطلبها؟ الطبقة التالتة، التاريخ والفترة: هل تاريخ الترحيل جوه النافذة المسموحة، والفترة مفتوحة؟ الطبقة الرابعة، الـworkflow: هل فيه اعتماد واقف على المستند، وده بيبان بالظبط زي مشكلة ترحيل ومش مشكلة ترحيل. افحص بالترتيب ده لأن كل طبقة أرخص من اللي بعدها، ولأن رسالة الخطأ بتسمّي الطبقة لو قريتها مرتين. مثال بالأرقام: من عشرة تكتات دعم حقيقية، سبعة كانوا طبقة أولى أو تانية، واتنين تواريخ، وواحد اعتماد محدش خد باله منه؛ والتصليح في تسعة من العشرة كان سطر واحد أو خانة واحدة، مش تعديل كود."
    },
    {
     "kind": "steps",
@@ -5529,6 +5607,68 @@ var DAYCONTENT = {
       "en": "Only then open the G/L entries and the value entries, to see where it posted when it did post.",
       "ar": "بعد كده بس افتح قيود الـG/L والـvalue entries، عشان تشوف رحّل فين لما رحّل فعلاً."
      }
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "فاتورة شراء مش بترحّل خالص",
+      "خطأ إعداد على كارت الصنف أو المورد",
+      "المورد شايل Vendor Posting Group مفيهاش سطر في General Business Posting Setup. ضيف السطر."
+     ],
+     [
+      "2",
+      "استلام صنف بيرفض الترحيل",
+      "إعداد ترحيل المخزون",
+      "مفيش سطر Inventory Posting Setup للموقع ومجموعة ترحيل المخزون دي. اعمل السطر."
+     ],
+     [
+      "3",
+      "المستند بيرحّل وقيمة المخزون بتقع في حساب معلّق",
+      "Inventory Account على سطر الإعداد",
+      "السطر موجود بس بيشاور على حساب مؤقت. وجّهه لحساب المخزون الحقيقي."
+     ],
+     [
+      "4",
+      "البيع بيرحّل وقائمة الدخل فيها إيراد من غير تكلفة",
+      "الـbatch job بتاع Post Inventory Cost to G/L",
+      "الـbatch job مشتغلش للفترة. شغّله."
+     ],
+     [
+      "5",
+      "الترحيل مرفوض برسالة تاريخ",
+      "نطاق تاريخ الترحيل",
+      "تاريخ الترحيل برّه Allow Posting Date From وTo على الـtemplate أو الـbatch، أو الفترة مقفولة."
+     ],
+     [
+      "6",
+      "أمر شراء واقف في Pending Approval ومش بيرحّل",
+      "اعتماد، مش محاسبة",
+      "فيه workflow اعتماد متشغّل والطلب ماتعتمدش، أو الـworkflow متشغّل وإشعاره موصلش لحد."
+     ],
+     [
+      "7",
+      "يومية بترحّل على حساب مصروف غلط",
+      "Bal. Account No. أو الحساب على السطر",
+      "الـbatch فيه حساب موازنة افتراضي من إعداد قديم، فالدائن راح مكان غلط والمدين شكله صح."
+     ],
+     [
+      "8",
+      "الضريبة غلط على سطر يومية",
+      "Copy VAT Setup to Jnl. Lines",
+      "الـtemplate أو الـbatch مش بينسخ إعداد الضريبة للسطور، فمجموعة ضريبة الترحيل فاضية على السطر."
+     ],
+     [
+      "9",
+      "موقعين بيوروا نفس حساب المخزون ومحدش يفرّقهم",
+      "Inventory Posting Setup",
+      "سطرين الموقعين بيشاوروا على نفس حساب المخزون. افصلهم لو البيزنس محتاجهم منفصلين."
+     ],
+     [
+      "10",
+      "كارت عميل مش بيتعمل أو مش بيتعدّل",
+      "workflow اعتماد على كارت العميل",
+      "workflow اعتماد العملاء متشغّل. ابعت طلب الاعتماد بدل الحفظ على طول."
+     ]
     ]
    },
    {
@@ -5602,12 +5742,39 @@ var DAYCONTENT = {
       "Approval workflow on the customer card",
       "The customer approval workflow is enabled. Send the approval request instead of saving straight through."
      ]
+    ],
+    "rowsAr": [
+     [
+      "رسالة عن إعداد ترحيل ناقص",
+      "التركيبة دي من المجموعات ملهاش حسابات",
+      "مصفوفة الإعداد، مش الكارت"
+     ],
+     [
+      "رسالة عن مجموعة ترحيل ناقصة على الكارت",
+      "المستند أصلاً مش قادر يختار تركيبة",
+      "كارت الصنف أو العميل أو المورد أو حساب الأستاذ"
+     ],
+     [
+      "رفض تاريخ أو فترة",
+      "التاريخ برّه اللي الـtemplate بيسمح بيه، أو الفترة مقفولة",
+      "الفترات المحاسبية، وبعدها الـtemplate أو الـbatch"
+     ],
+     [
+      "اعتماد معلّق",
+      "شخص لازم يقول أيوه قبل أي حاجة تانية",
+      "صفحة Requests to Approve، وبعدها حالة الـworkflow"
+     ]
     ]
+   },
+   {
+    "h": "Turn one failure into a rule for the next project",
+    "en": "A ticket that is fixed and not written down is a ticket you will fix again on the next project. The habit that pays: after the fix, write one line in the setup notes in this shape, what the document asked for, what was missing, what you added. Three of those lines become the checklist you run before the client posts their first real document, and the checklist is what makes a go-live quiet instead of dramatic. Example with numbers: five lines written during one implementation turned into a five-item pre-go-live check, and the next implementation had zero of those five failures, which is roughly six hours of support not spent. Four rules, and each one maps to a layer you just read.",
+    "ar": "التكت اللي بيتصلح ومش بيتكتب هو تكت هتصلحه تاني في المشروع اللي بعده. والعادة اللي بتدفع: بعد التصليح، اكتب سطر واحد في ملاحظات الإعداد بالشكل ده، المستند طلب إيه، وإيه اللي كان ناقص، وإيه اللي ضفته. وتلات سطور من دول بيبقوا الـchecklist اللي بتشغّلها قبل ما العميل يرحّل أول مستند حقيقي، والـchecklist هي اللي بتخلّي الإطلاق هادي مش درامي. مثال بالأرقام: خمس سطور اتكتبوا في تنفيذ واحد بقوا فحص من خمس عناصر قبل الإطلاق، والتنفيذ اللي بعده مكنش فيه ولا واحدة من الخمسة، وده حوالي ست ساعات دعم ماتصرفوش. أربع قواعد، وكل واحدة بتطابق طبقة من اللي قريتها."
    },
    {
     "kind": "table",
     "h": "Reading the message before the ledger",
-    "en": "Four message families cover most of what you will meet in the first month.",
+    "en": "Four message families cover most of what you will meet in the first month. And the test you can repeat is the point: a scenario you can reproduce is a rule, a scenario you fixed once is a story.",
     "cols": [
      "What the message is about",
      "What it is really saying",
@@ -5634,7 +5801,8 @@ var DAYCONTENT = {
       "A person has to say yes before anything else happens",
       "Requests to Approve, then the workflow's Enabled state"
      ]
-    ]
+    ],
+    "ar": "undefined والاختبار اللي تقدر تعيده هو المقصود: سيناريو تقدر تعيده يبقى قاعدة، وسيناريو صلحته مرة يبقى حكاية."
    },
    {
     "kind": "list",
@@ -5736,8 +5904,70 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A template is the rules, a batch is your desk",
-    "en": "A general journal template decides how a journal behaves: which page opens, which number series it uses, whether it forces a document to balance, which source code it stamps on every line. A journal batch is one container inside that template, and it is where the lines actually sit. Two people can work in the same template in two different batches and never see each other's lines. That is the whole design, and it explains most of the confusion around journals.",
-    "ar": "الـgeneral journal template بيحدد سلوك الجورنال: أنهي صفحة تفتح، وأنهي number series يستخدم، وهل يفرض توازن المستند، وأنهي source code يتختم على كل سطر. أما الـjournal batch فهو كونتينر جوه التمبلت ده، وفيه بتقعد السطور فعلاً. اتنين يقدروا يشتغلوا على نفس التمبلت في batchين مختلفين وميشوفوش سطور بعض. ده التصميم كله، وهو اللي بيفسّر أغلب اللبس حوالين الـjournals."
+    "en": "A general journal template decides how a journal behaves: which page opens, which number series it uses, whether it forces a document to balance, which source code it stamps on every line. A journal batch is one container inside that template, and it is where the lines actually sit. Two people can work in the same template in two different batches and never see each other's lines. That is the whole design, and it explains most of the confusion around journals. And a batch that inherits a wrong default is worse than no batch at all, because nobody looks at it again.",
+    "ar": "الـgeneral journal template بيحدد سلوك الجورنال: أنهي صفحة تفتح، وأنهي number series يستخدم، وهل يفرض توازن المستند، وأنهي source code يتختم على كل سطر. أما الـjournal batch فهو كونتينر جوه التمبلت ده، وفيه بتقعد السطور فعلاً. اتنين يقدروا يشتغلوا على نفس التمبلت في batchين مختلفين وميشوفوش سطور بعض. ده التصميم كله، وهو اللي بيفسّر أغلب اللبس حوالين الـjournals. والـbatch اللي بيورث افتراضي غلط أسوأ من إنك ماتعملش batch، لأن محدش بيبص عليه تاني."
+   },
+   {
+    "h": "Template or batch: the question that decides it",
+    "en": "Both pages look like the same page, and the difference is who the setting belongs to. A template is the shape of the journal: which page opens, which number series it uses, whether it forces a document to balance. A batch is a workspace inside that template: a balancing account for this month's accruals, a date window for the audit adjustment, a number series that belongs to the closing entries. So the question is 'will this be true for every use of this journal, or just for this set of entries'. If every use: template. If this set: batch, and the batch overrides the template where both can hold the value. How you build it, in order: create the template with its type and page, then the batch inside it, then the balancing account and date window if the batch needs its own, then post one line and read the entry to prove the defaults arrived. Example with numbers: the general journal template carries the balancing account for cash and the monthly number series; three batches sit under it, one per accountant, and each batch has its own date window so a closing entry cannot land in an open month by accident.",
+    "ar": "الصفحتين شكلهم نفس الصفحة، والفرق في مين الإعداد بيخصّه. الـtemplate هو شكل اليومية: أنهي صفحة تفتح، وأنهي رقم مسلسل تستخدمه، وهل بتجبر المستند يتوازن. والـbatch هو مساحة شغل جوه الـtemplate ده: حساب موازنة لاستحقاقات الشهر ده، ونافذة تواريخ لتسوية المراجعة، ورقم مسلسل يخص قيود الإقفال. فالسؤال هو «ده هيبقى صح مع كل استخدام لليومية دي، ولا مع المجموعة دي بس». لو كل استخدام: template. ولو المجموعة دي: batch، والـbatch بيغلب الـtemplate في أي قيمة الاتنين يقدروا يشيلوها. وإزاي تبنيها بالترتيب: اعمل الـtemplate بنوعه وصفحته، وبعدها الـbatch جواه، وبعدها حساب الموازنة ونافذة التواريخ لو الـbatch محتاجهم، وبعدها رحّل سطر واحد واقرا القيد عشان تثبت إن الافتراضيات وصلت. مثال بالأرقام: template اليومية العامة شايل حساب موازنة النقدية والرقم المسلسل الشهري؛ وتحته تلات batches، واحد لكل محاسب، وكل batch ليه نافذة تواريخ بتاعته عشان قيد إقفال ما يقعش في شهر مفتوح بالغلط.",
+    "rowsAr": [
+     [
+      "الاسم والوصف",
+      "كود [10] بيميّز الـtemplate",
+      "كود [10] بيميّز الـbatch جوه الـtemplate"
+     ],
+     [
+      "النوع",
+      "Gen. Journal Template Type، وهو اللي بيقرر الصفحة والسلوك",
+      "بيتورث من الـtemplate كـTemplate Type"
+     ],
+     [
+      "نوع حساب الموازنة ورقمه",
+      "حساب موازنة افتراضي لكل حاجة بتتعمل من الـtemplate ده",
+      "حساب موازنة افتراضي للـbatch ده بس، وبيغلب الـtemplate"
+     ],
+     [
+      "الرقم المسلسل ورقم الترحيل",
+      "أرقام المستندات والمستندات المرحّلة",
+      "يقدر يشيل رقم مسلسل خاص بالـbatch ده"
+     ],
+     [
+      "Force Doc. Balance",
+      "بيجبر المستند يتوازن قبل الترحيل",
+      "مش بيتظبط هنا"
+     ],
+     [
+      "Copy VAT Setup to Jnl. Lines وAllow VAT Difference",
+      "نسخ إعداد الضريبة على السطور، والسماح بفرق ضريبة يدوي",
+      "نفس الإعدادين، لكل batch"
+     ],
+     [
+      "Allow Posting Date From وTo",
+      "نافذة التواريخ اللي الـtemplate بيقبلها",
+      "مش بتتظبط هنا"
+     ],
+     [
+      "Suggest Balancing Amount",
+      "مش بيتظبط هنا",
+      "بيملا المبلغ المطلوب لموازنة المستند"
+     ],
+     [
+      "Copy to Posted Jnl. Lines",
+      "يحتفظ بنسخة من السطور المرحّلة",
+      "نفس الحاجة، لكل batch"
+     ],
+     [
+      "Recurring",
+      "بيعلّم الـtemplate إنه للقيود المتكررة",
+      "بيعلّم الـbatch إنه متكرر"
+     ],
+     [
+      "Page ID وTest Report ID وPosting Report ID وForce Posting Report",
+      "أنهي صفحة تفتح وأنهي تقارير تشتغل قبل الترحيل وبعده",
+      "مش بتتظبط هنا"
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -5809,7 +6039,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Build your own template and batch",
-    "en": "Do it once by hand and the journal page stops being a mystery.",
+    "en": "Do it once by hand and the journal page stops being a mystery. The rule below is the one that decides debit and credit on every journal line, and it is worth reading twice.",
     "items": [
      {
       "en": "Search for General Journal Templates and choose New. Name = RENT, Description = Monthly rent.",
@@ -5839,7 +6069,8 @@ var DAYCONTENT = {
       "en": "Open the journal from the template, and confirm the batch name you created is the one that appears in the Batch Name field.",
       "ar": "افتح الجورنال من التمبلت، واتأكد إن اسم الـbatch اللي عملته هو اللي ظاهر في حقل Batch Name."
      }
-    ]
+    ],
+    "ar": "undefinedالقاعدة اللي تحت هي اللي بتقرر المدين والدائن على كل سطر يومية، وتستاهل تتقرا مرتين."
    },
    {
     "kind": "text",
@@ -5881,7 +6112,7 @@ var DAYCONTENT = {
    {
     "kind": "list",
     "h": "Mistakes that cost time",
-    "en": "Journals are where small setup errors become month-end problems.",
+    "en": "Journals are where small setup errors become month-end problems. And the reason the day exists: most journal mistakes are not accounting mistakes, they are template mistakes made once and repeated by everyone.",
     "items": [
      {
       "en": "Everyone posting in the default batch: two people share one batch, each one sees the other's unposted lines, and someone posts a line that was not theirs.",
@@ -5903,7 +6134,8 @@ var DAYCONTENT = {
       "en": "Copy VAT Setup to Jnl. Lines not selected: the VAT posting group is empty on the line, and the VAT is either missing or typed by hand.",
       "ar": "Copy VAT Setup to Jnl. Lines مش معلّم: الـVAT posting group فاضي على السطر، والـVAT إما ناقص أو مكتوب بالإيد."
      }
-    ]
+    ],
+    "ar": "undefinedوسبب وجود اليوم: أغلب أخطاء اليوميات مش أخطاء محاسبة، هي أخطاء template اتعملت مرة وكرّرها كل الناس."
    },
    {
     "kind": "text",
@@ -5955,14 +6187,53 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What a recurring journal actually is",
-    "en": "A recurring journal is a general journal with extra fields for transactions you post again and again with few changes: rent, subscriptions, electricity, insurance. You enter the line once. After posting, the accounts, dimensions and text stay in the journal, and the posting date moves forward by the recurrence. That is the whole mechanism: a normal journal line that survives its own posting.",
-    "ar": "الـrecurring journal هو general journal عادي بس فيه حقول زيادة للحركات اللي بتتكرر: إيجار، اشتراكات، كهربا. بتكتب السطر مرة واحدة، وبعد الترحيل الحسابات والأبعاد والنص بيفضلوا في الجورنال، والتاريخ بيتقدّم لوحده. الفكرة كلها: سطر عادي بيفضل موجود بعد الترحيل."
+    "en": "A recurring journal is a general journal with extra fields for transactions you post again and again with few changes: rent, subscriptions, electricity, insurance. You enter the line once. After posting, the accounts, dimensions and text stay in the journal, and the posting date moves forward by the recurrence. That is the whole mechanism: a normal journal line that survives its own posting. The part people miss is that the journal keeps the line, so a recurring journal is also a record of what you pay every month, which is worth more than the typing it saves. Set it up once, post it twelve times, and the only thing you check is that the amount is still true. And the amount on a fixed line is the number the client will argue about in month three.",
+    "ar": "الـrecurring journal هو general journal عادي بس فيه حقول زيادة للحركات اللي بتتكرر: إيجار، اشتراكات، كهربا. بتكتب السطر مرة واحدة، وبعد الترحيل الحسابات والأبعاد والنص بيفضلوا في الجورنال، والتاريخ بيتقدّم لوحده. الفكرة كلها: سطر عادي بيفضل موجود بعد الترحيل. والحاجة اللي الناس بتفوّتها إن اليومية بتحتفظ بالسطر، فاليومية المتكررة كمان سجل باللي بتدفعه كل شهر، وده أغلى من الكتابة اللي بتوفّرها. ظبّطها مرة، ورحّلها 12 مرة، والحاجة الوحيدة اللي تفحصها إن المبلغ لسه صح.والمبلغ على سطر ثابت هو الرقم اللي العميل هيتخانق عليه في الشهر التالت."
+   },
+   {
+    "h": "Pick the method by what happens to the amount next month",
+    "en": "The recurring method is not a style choice: it decides what is left on the line after posting, and that decides how much work next month is. Ask one question: does the amount stay the same every time? Rent of EGP 1,000 on the 23rd: Fixed, because the amount stays and you post again next month without retyping. Electricity that changes every month: Variable, because the amount is deleted and you type the new one into an empty line instead of over an old number. A prepaid expense that must reverse the next day: one of the reversing methods, so the reversal is automatic rather than remembered. And an amount that must be spread across departments: the Balance methods, which allocate through the Allocations page and zero the source account. Example with numbers: eight rent lines at 1,000 fixed post 8,000 a month with no typing after the first setup; the same eight as Variable would need eight new amounts every month, which is 96 manual entries a year for no benefit.",
+    "ar": "الـrecurring method مش اختيار ذوق: هو بيقرر إيه اللي بيفضل على السطر بعد الترحيل، وده بيقرر شغل الشهر الجاي قد إيه. اسأل سؤال واحد: هل المبلغ ثابت كل مرة؟ إيجار 1,000 جنيه يوم 23: Fixed، لأن المبلغ بيفضل وترحّل تاني الشهر الجاي من غير ما تعيد كتابته. كهرباء بتتغير كل شهر: Variable، لأن المبلغ بيتحذف وبتكتب الجديد في سطر فاضي بدل ما تكتبه فوق رقم قديم. مصروف مقدم لازم يتعكس تاني يوم: واحد من طرق الـreversing، فالعكس يبقى أوتوماتيك مش محتاج تفتكر. ومبلغ لازم يتوزّع على إدارات: طرق الـBalance، اللي بتوزّع من صفحة Allocations وتصفّر الحساب المصدر. مثال بالأرقام: تمانية سطور إيجار بـ1,000 ثابت بترحّل 8,000 في الشهر من غير كتابة بعد أول إعداد؛ ونفس التمانية لو Variable كانوا محتاجين تمانية مبالغ جديدة كل شهر، يعني 96 إدخال يدوي في السنة على الفاضي."
    },
    {
     "kind": "text",
     "h": "Where it lives",
-    "en": "Search (Alt+Q) → Recurring General Journals. Lines sit inside a batch, and batches live under a template: choose Batch Name to open General Journal Batches, then pick a batch or New and fill Name (for example RENT) and Description. Allocations belong to the selected line, not to the batch.",
-    "ar": "من البحث (Alt+Q) اكتب Recurring General Journals. السطور جوه batch، والـbatch جوه template: من خانة Batch Name بتفتح General Journal Batches، تختار batch موجود أو New وتكتب Name (مثلاً RENT) وDescription. الـAllocations بتتعلق بالسطر المختار، مش بالـbatch كله."
+    "en": "Search (Alt+Q) → Recurring General Journals. Lines sit inside a batch, and batches live under a template: choose Batch Name to open General Journal Batches, then pick a batch or New and fill Name (for example RENT) and Description. Allocations belong to the selected line, not to the batch. Wrong method means a line that keeps an old amount for a year.",
+    "ar": "من البحث (Alt+Q) اكتب Recurring General Journals. السطور جوه batch، والـbatch جوه template: من خانة Batch Name بتفتح General Journal Batches، تختار batch موجود أو New وتكتب Name (مثلاً RENT) وDescription. الـAllocations بتتعلق بالسطر المختار، مش بالـbatch كله. طريقة غلط معناها سطر بيحتفظ بمبلغ قديم لسنة.",
+    "rowsAr": [
+     [
+      "F · Fixed",
+      "المبلغ بيفضل على السطر بعد الترحيل. السطر بمبلغ صفر بيفضل في اليومية بس مش بيترحّل، فتقدر تحدّثه للدورة اللي بعدها."
+     ],
+     [
+      "V · Variable",
+      "المبلغ بيتحذف بعد الترحيل؛ الحسابات والنص بيفضلوا. استخدمها لما المبلغ بيتغير كل مرة."
+     ],
+     [
+      "B · Balance",
+      "المبلغ المرحّل بيتوزّع على الحسابات في صفحة Allocations ورصيد الحساب بيبقى صفر. لازم تملا Allocation %."
+     ],
+     [
+      "RF · Reversing Fixed",
+      "المبلغ بيفضل، وبيترحّل قيد موازنة تاني يوم."
+     ],
+     [
+      "RV · Reversing Variable",
+      "المبلغ بيتحذف، وبيترحّل قيد موازنة تاني يوم."
+     ],
+     [
+      "RB · Reversing Balance",
+      "بيتوزّع من صفحة Allocations، والرصيد بيبقى صفر، وبيترحّل قيد موازنة تاني يوم."
+     ],
+     [
+      "BD · Balance by Dimension",
+      "بيوزّع رصيد الحساب المصدر بالأبعاد؛ وبيتطلب منك فلاتر الأبعاد (أو تستخدم Set Dimension Filters بعدين)."
+     ],
+     [
+      "RBD · Reversing Balance by Dimension",
+      "زي BD زائد قيد عكسي تاني يوم."
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -6147,7 +6418,9 @@ var DAYCONTENT = {
       "en": "Forgetting that a zero amount on an F line is not posted, so a skipped month looks like a posting that failed.",
       "ar": "تنسى إن المبلغ صفر في سطر F مابيترحّلش، فالشهر اللي فات يبان كأن الترحيل فشل."
      }
-    ]
+    ],
+    "en": "undefined Eight lines, one method, and a month-end that costs minutes instead of an afternoon. Northwind runs eight recurring lines: rent, two subscriptions, insurance, three service contracts and the monthly bank charge.",
+    "ar": "undefinedتمانية سطور وطريقة واحدة وقفل شهر بيكلّف دقايق مش نص يوم. نورث ويند بتشغّل تمانية سطور متكررة: الإيجار، واشتراكين، والتأمين، وتلات عقود خدمة، ومصروف البنك الشهري."
    },
    {
     "kind": "text",
@@ -6205,6 +6478,53 @@ var DAYCONTENT = {
     "h": "What a bank account record is, and what it is not",
     "en": "A bank account in Business Central is your record of an account you hold at a real bank, and it keeps its own ledger. It is not the general ledger account itself. The Bank Acc. Posting Group on the Bank Account Card connects the two: the group names the G/L account in the balance sheet, so a payment posted against the bank account writes one bank account ledger entry and one G/L entry. Everything you do later hangs off this record, the payment files, the checks, the bank reconciliation, so the fields you fill today decide what still works in week ten of the project.",
     "ar": "الـbank account في Business Central هي سجلك لحساب عند بنك حقيقي، وليها ledger لوحدها. هي مش الـG/L account نفسها. اللي بيربط الاتنين هو الـBank Acc. Posting Group على الـBank Account Card: الجروب بيسمّي الـG/L account في الـbalance sheet، فلما تعمل posting لدفعة على البنك بتتكتب entry في bank account ledger وentry في الـG/L. كل اللي هتعمله بعد كده بيتعلّق بالسجل ده: ملفات الدفع، الشيكات، والـbank reconciliation، يعني الحقول اللي هتملاها النهارده هي اللي بتحدد إيه اللي هيفضل شغال في الأسبوع العاشر من المشروع."
+   },
+   {
+    "h": "Why the card has to be right before the first payment",
+    "en": "Every field on this card is cheap to set now and expensive to fix after money has moved. The posting group decides which G/L account the bank posts to, and an empty one stops the posting rather than guessing. The currency code decides whether the account accepts only its own currency; leaving it blank on a foreign account lets local-currency amounts in, and the rate difference then shows up in a reconciliation nobody can explain. The identifiers, IBAN and SWIFT, are what a payment file sends, so a wrong one is a payment to the wrong place. And the balance fields are read-only results of posted entries, which is why an opening balance goes through a bank ledger journal or a reconciliation, never typed onto the card. The order that works: create the card, set the posting group and the currency, prove it with one small journal entry, then build the payment side.",
+    "ar": "كل خانة على الكارت ده رخيصة تتظبط دلوقتي وغالية تتصلح بعد ما الفلوس تتحرك. مجموعة الترحيل بتقرر أنهي حساب أستاذ البنك بيرحّل عليه، والفاضية بتوقف الترحيل بدل ما تخمّن. وكود العملة بيقرر هل الحساب بيقبل عملته بس؛ وسيبه فاضي على حساب أجنبي بيخلّي مبالغ بالعملة المحلية تدخل، وفرق السعر بيبان بعدها في مطابقة محدش يقدر يفسّرها. والمعرّفات، IBAN وSWIFT، هي اللي ملف الدفع بيبعتها، فمعرّف غلط يبقى دفع لمكان غلط. وخانات الرصيد نتايج للقراية بس من القيود المرحّلة، وعشان كده الرصيد الافتتاحي بيدخل من يومية بنك أو من المطابقة، مش بيتكتب على الكارت. والترتيب اللي بيشتغل: اعمل الكارت، وظبّط مجموعة الترحيل والعملة، وأثبتها بسطر يومية صغير، وبعدها ابني ناحية الدفع.",
+    "rowsAr": [
+     [
+      "No.",
+      "المعرّف اللي بيظهر على كل قيد بنك وملف دفع ومستند.",
+      "تغييره بعد الترحيل بيسيب قيود بتشاور على حساب محدش يقدر يعرفه."
+     ],
+     [
+      "Bank Acc. Posting Group",
+      "بيسمّي حساب الأستاذ اللي البنك بيرحّل عليه.",
+      "فاضية بتوقف الترحيل بخطأ. ومشتركة بين حسابين حقيقيين بتخلط مطابقة بنكين في حساب أستاذ واحد."
+     ],
+     [
+      "Currency Code",
+      "فاضية معناها الحساب بالعملة المحلية بس وسطور اليومية بتاخد كود عملة فاضي. ومليانة معناها كل حركة وكل شيك لازم يكونوا بالعملة دي.",
+      "حساب يورو سايبه فاضي بياخد مبالغ محلية، وكل دفعة بتشيل فرق سعر لازم تفسّره آخر الشهر."
+     ],
+     [
+      "Use as Default for Currency",
+      "بيقترح الحساب ده على مستندات البيع والخدمة بالعملة دي.",
+      "حسابين بنفس العملة من غير افتراضي: موظف الأوردرات بيختار بالعادة والفلوس بتقع في الحساب الغلط."
+     ],
+     [
+      "Bank Branch No. وBank Account No. وSWIFT Code وIBAN Code",
+      "معرّفات البنك نفسه، بتستخدمها ملفات الدفع وبتتطبع على الكشوف. Learn بيعلّمها كحقول حساسة.",
+      "IBAN غلط يبقى دفع لشركة تانية. ومراقبة الحقل بتلقط التعديل، مش الغلطة."
+     ],
+     [
+      "Last Check No. وLast Remittance Advice No.",
+      "العدّادات اللي ورا الشيكات المطبوعة وإشعارات التحويل.",
+      "أرقام متكررة بتعمل شيك مكرر، وLast Remittance Advice No. ناقص بيوقف تصدير EFT في أمريكا الشمالية."
+     ],
+     [
+      "Transit No.",
+      "رقم العبور اللي بعض صيغ التصدير بتطلبه.",
+      "التصدير بيفشل في آخر خطوة في تشغيل الدفعات، بعد ما الدفعات اتجهزت."
+     ],
+     [
+      "Balance وBalance (LCY) وBalance Last Statement",
+      "نتايج للقراية بس من قيود البنك المرحّلة، مش خانات بتكتب فيها.",
+      "مفيش طريقة تكتب رصيد افتتاحي هنا، فالناس بترحّله في الأستاذ العام وبتكسر المطابقة."
+     ]
+    ]
    },
    {
     "kind": "table",
