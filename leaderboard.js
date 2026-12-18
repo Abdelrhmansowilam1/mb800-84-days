@@ -275,7 +275,7 @@
     function rankTag(r) {
         var k = (window.MBRANK && window.MBRANK.ofRow) ? window.MBRANK.ofRow(r) : null;
         if (!k) return '';
-        return '<span class="lbrank' + (k.cooled ? ' cooled' : '') + '">' + escapeHtml(k.name) + (k.cooled ? ' \u00b7 cooling' : '') + '</span>';
+        return '<span class="lbrank' + (k.cooled ? ' cooled' : '') + '" dir="rtl">' + escapeHtml(k.name) + (k.cooled ? ' \u00b7 \u0646\u0627\u0632\u0644' : '') + '</span>';
     }
     function escapeHtml(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

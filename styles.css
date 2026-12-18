@@ -1507,7 +1507,7 @@ button, .btn{ border-radius:10px; }
 }
 .standtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .standtop .kicker { margin: 0; }
-.rankname { font-size: 23px; line-height: 1.15; font-weight: 650; margin: 3px 0 0; letter-spacing: -0.01em; }
+.rankname { font-size: 23px; line-height: 1.15; font-weight: 650; margin: 3px 0 0; letter-spacing: -0.01em; text-align: left; }
 .rankpts { color: var(--ink-2); font-size: 14px; margin: 0; }
 .rankbar { margin: 11px 0 8px; }
 .cool {
@@ -1530,5 +1530,7 @@ button, .btn{ border-radius:10px; }
 .titlechip { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #1c1b1a; color: #fff; }
 
 /* ---------- rank on the board, under the name ---------- */
-.lbrank { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-top: 2px; letter-spacing: .02em; }
+.rankwhy { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin: 2px 0 6px; text-align: left; }
+.cool-ar { display: block; margin-top: 5px; font-size: 13px; line-height: 1.55; text-align: left; }
+.lbrank { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 2px; text-align: left; }
 .lbrank.cooled { color: #8a6a1f; }

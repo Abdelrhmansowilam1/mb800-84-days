@@ -124,19 +124,19 @@
        minus what idle days take, never below the first rank. Nothing is ever taken off
        the points, and one finished thing puts the rank back. */
     var RANKS = [
-        { p: 0, name: 'Junior Consultant', why: 'The fundamentals, and a process you can follow.' },
-        { p: 150, name: 'Associate Consultant', why: 'The core of the product, and a process you can walk.' },
-        { p: 350, name: 'Consultant', why: 'You configure a company and answer for what you set up.' },
-        { p: 650, name: 'Senior Consultant', why: 'The harder processes, on your own.' },
-        { p: 1000, name: 'Lead Consultant', why: 'Functional and technical, end to end.' },
-        { p: 1500, name: 'Solution Architect', why: 'A requirement turned into a design that holds.' },
-        { p: 2200, name: 'Practice Lead', why: 'The whole track, mastered.' }
+        { p: 0, name: 'مبتدئ', why: 'الأساسيات، وأول خطوة في الطريق.' },
+        { p: 150, name: 'متدرّب', why: 'فهمت السيستم وبتتعامل مع الأساسيات.' },
+        { p: 350, name: 'ممارس', why: 'بتنفّذ مهام وبتتعامل مع سيناريوهات حقيقية.' },
+        { p: 650, name: 'أخصائي', why: 'فهمك أعمق، وبتعرف تحل مشاكل وتربط أجزاء السيستم.' },
+        { p: 1000, name: 'استشاري', why: 'بتفكر في الحل وبتفهم احتياج البيزنس.' },
+        { p: 1500, name: 'استشاري أول', why: 'بتتعامل مع السيناريوهات المعقدة لوحدك.' },
+        { p: 2200, name: 'خبير BC', why: 'مرجع في Business Central وفاهم السيستم كله.' }
     ];
     var TITLES = {
-        f: { name: 'Functional Consultant', when: 'all 84 MB-800 days' },
-        t: { name: 'AL Technical Specialist', when: 'the 24 technical days' },
-        m: { name: 'AL Developer', when: 'all 49 MB-820 days' },
-        all: { name: 'Business Central Professional', when: 'all 157 days' }
+        f: { name: 'استشاري MB-800', when: 'all 84 MB-800 days' },
+        t: { name: 'متخصص AL', when: 'the 24 technical days' },
+        m: { name: 'مطوّر MB-820', when: 'all 49 MB-820 days' },
+        all: { name: 'مرجع Business Central', when: 'all 157 days' }
     };
     function levelFor(points) {
         var i = RANKS.length - 1;
@@ -223,30 +223,32 @@
         var done = kind === 'f' ? state.done.length >= DAYS.length : (kind === 't' ? state.tdone.length >= TECHDAYS.length : state.mdone.length >= M820.length);
         if (!done) return '';
         var t = kind === 'f' ? TITLES.f : (kind === 't' ? TITLES.t : TITLES.m);
-        return '<div class="chiprow"><span class="mk ok big">\u2713 Track complete \u00b7 ' + esc(t.name) + '</span></div>';
+        return '<div class="chiprow"><span class="mk ok big">\u2713 Track complete \u00b7 <bdi>' + esc(t.name) + '</bdi></span></div>';
     }
     function trackLine(label, done, total, href, title) {
         var complete = done >= total;
         var pct = Math.round(done / Math.max(1, total) * 100);
         return '<a class="rankcard' + (complete ? ' complete' : '') + '" href="' + href + '">' +
             '<span class="rc-name">' + esc(label) + '</span>' +
-            '<span class="rc-val">' + (complete ? '\u2713 ' + esc(title) : done + ' of ' + total + ' days') + '</span>' +
+            '<span class="rc-val">' + (complete ? '\u2713 <bdi>' + esc(title) + '</bdi>' : done + ' of ' + total + ' days') + '</span>' +
             '<span class="rc-bar"><span style="width:' + pct + '%"></span></span></a>';
     }
     function standingHtml() {
         var r = rankInfo(), t = titlesEarned(), i;
         var h = '<section class="stand">' +
-            '<div class="standtop"><div><p class="kicker">Your standing</p><p class="rankname">' + esc(r.name) + '</p></div>' +
+            '<div class="standtop"><div><p class="kicker">Your standing</p><p class="rankname" dir="rtl">' + esc(r.name) + '</p></div>' +
             '<p class="rankpts"><strong>' + r.points + '</strong> points' + (r.streak ? ' \u00b7 ' + r.streak + '-day streak' : '') + '</p></div>' +
             '<div class="bar rankbar"><span style="width:' + r.pct + '%"></span></div>' +
+            '<p class="rankwhy" dir="rtl">' + esc(r.why) + '</p>' +
             '<p class="small">' + (r.decay
-                ? 'Your points still earn <strong>' + esc(r.earnedName) + '</strong>. One finished thing puts the rank back.'
-                : (r.nextName ? r.toNext + ' points to <strong>' + esc(r.nextName) + '</strong>. ' + esc(r.why) : 'Top rank reached. ' + esc(r.why))) + '</p>' +
-            (r.decay ? '<p class="cool">' + r.idle + ' days without study, so the rank is cooling (' + r.decay + ' level' + (r.decay === 1 ? '' : 's') + '). Nothing is taken off your points.</p>' : '') +
+                ? 'Your points still earn <strong dir="rtl">' + esc(r.earnedName) + '</strong>. One finished thing puts the rank back.'
+                : (r.nextName ? r.toNext + ' points to <strong dir="rtl">' + esc(r.nextName) + '</strong>.' : 'Top rank reached.')) + '</p>' +
+            (r.decay ? '<p class="cool">' + r.idle + ' days without study, so the rank is cooling (' + r.decay + ' level' + (r.decay === 1 ? '' : 's') + '). Nothing is taken off your points.' +
+                '<span class="cool-ar" dir="rtl">اللقب نازل درجة بعد ' + r.idle + ' يوم منقطعين، والنقاط زي ما هي. خلّص حاجة واحدة ويرجع.</span></p>' : '') +
             '<div class="trackrow">' +
-            trackLine('MB-800 functional', state.done.length, DAYS.length, '#/plan', TITLES.f.name) +
+            trackLine('MB-800', state.done.length, DAYS.length, '#/plan', TITLES.f.name) +
             trackLine('Technical (AL)', state.tdone.length, TECHDAYS.length, '#/technical', TITLES.t.name) +
-            trackLine('MB-820 developer', state.mdone.length, M820.length, '#/mb820', TITLES.m.name) +
+            trackLine('MB-820', state.mdone.length, M820.length, '#/mb820', TITLES.m.name) +
             '</div>' +
             '<div class="titlechips">';
         if (t.length) { for (i = 0; i < t.length; i++) h += '<span class="titlechip">' + esc(t[i].name) + '</span>'; }
@@ -255,9 +257,9 @@
     }
     function rankLineHtml() {
         var r = rankInfo();
-        return '<div class="chiprow"><span class="mk ok">' + esc(r.name) + '</span>' +
+        return '<div class="chiprow"><span class="mk ok"><bdi>' + esc(r.name) + '</bdi></span>' +
             '<span class="mk">' + r.points + ' points</span>' +
-            (r.decay ? '<span class="mk">earned: ' + esc(r.earnedName) + '</span>' : '') +
+            (r.decay ? '<span class="mk">earned: <bdi>' + esc(r.earnedName) + '</bdi></span>' : '') +
             (r.streak ? '<span class="mk">' + r.streak + '-day streak</span>' : '') + '</div>';
     }
     /* The board works every row's rank out from the row itself, so an old row needs no new field. */
