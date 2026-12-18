@@ -6777,6 +6777,53 @@ var DAYCONTENT = {
     "ar": "الـcustomer card هي عقد مش مجرد بيانات تواصل. فيها سياسة البيع لعميل واحد: مين هو، وأنهي posting groups بتحدد فلوسه تروح فين، وأد إيه مدة السداد، وإزاي يتفكّر، وإيه اللي يحصل لو دفع أقل شوية. لو الحقول دي صح، موظف الأوردرات مش هيفكر في المحاسبة. ولو واحد منها غلط، كل فاتورة للعميل ده بتشيل الغلطة بهدوء لحد ما حد يطابق الـledger. بيانات التواصل هي السهلة؛ الأربع أكواد هي الشغل."
    },
    {
+    "h": "Five fields decide whether the card is right",
+    "en": "A customer card has fifty fields and five of them decide whether the ledger is right. Customer Posting Group picks the receivables account. Gen. Bus. Posting Group, combined with the item's product group, picks the income and cost accounts. Payment Terms Code sets the due date and therefore the reminder clock and the discount date. Reminder Terms Code decides whether a reminder can be created at all. Credit Limit and Blocked decide whether the next order is allowed. The test that takes four minutes: create the customer, post one invoice for 1,000 with terms 30D, run the customer statement, and read the entry: the receivable account must be the one you intended, the due date must be 30 days after the posting date, and the reminder must be creatable. If all three are true, the other forty-five fields are detail.",
+    "ar": "كارت العميل فيه خمسين خانة، وخمسة منهم بيقرروا إذا كان الأستاذ صح. مجموعة ترحيل العميل بتختار حساب المدينين. ومجموعة ترحيل الأعمال، مع مجموعة منتج الصنف، بتختار حساب الإيراد والتكلفة. وشرط الدفع بيحدد تاريخ الاستحقاق وبالتالي ساعة التذكير وتاريخ الخصم. وشرط التذكير بيقرر هل ينفع يتعمل تذكير أصلاً. والحد الائتماني والحجب بيقرروا هل الأوردر الجاي مسموح. والاختبار اللي بياخد أربع دقايق: اعمل العميل، ورحّل فاتورة بـ1,000 بشرط 30D، وطلّع كشف الحساب، واقرا القيد: حساب المدينين لازم يكون اللي إنت قاصده، وتاريخ الاستحقاق بعد الترحيل بـ30 يوم، والتذكير ينفع يتعمل. لو التلاتة صح، فالـ45 خانة الباقية تفاصيل.",
+    "rowsAr": [
+     [
+      "مجموعة ترحيل العميل",
+      "حساب المدينين وحساب رسوم الخدمة وحساب خصم الدفع للعميل ده.",
+      "فاضية بتوقف أول فاتورة بخطأ ترحيل قدام العميل. وغلط، المدين يقعد في حساب مراقبة غلط والتقرير مبيطابقش."
+     ],
+     [
+      "مجموعة ترحيل الأعمال",
+      "مع مجموعة منتج الصنف بتختار حساب الإيراد والتكلفة من General Posting Setup.",
+      "نفس الصنف بيتباع لمجموعتين عملاء بيرحّل على حسابين إيراد. لو غلط، الإيراد بيتقسم على حسابات والتقرير يبقى بلا معنى."
+     ],
+     [
+      "شرط الدفع",
+      "فورمولا تاريخ الاستحقاق، وبالتالي ساعة التذكير وتاريخ الخصم.",
+      "شرط 30D والعقد بيقول 60D بيخلّي كل تذكير بدري وكل مكالمة تحصيل محرجة."
+     ],
+     [
+      "طريقة الدفع",
+      "الطريقة اللي بتتقترح على سطور يومية الدفع ومطلوب بيانات بنك العميل.",
+      "يومية القبض بتقترح طريقة غلط، وتشغيل الخصم المباشر بيتخطى العميل."
+     ],
+     [
+      "شرط التذكير",
+      "أنهي مستويات تذكير تنطبق وكام تذكير مسموح.",
+      "فاضي وبيزنس سنترال بيرفض يعمل تذكير للعميل خالص. ومليان بشروط غلط، المستوى 2 بيطلع كأنه 1 على طول."
+     ],
+     [
+      "شرط الرسوم المالية",
+      "طريقة الفايدة والنسبة والفترة والرسم المستخدمين في مذكرات الرسوم.",
+      "مفيش كود، مفيش فايدة، والعميل يكتشف ده بعد سنة من العملاء اللي بيدفعوا متأخر."
+     ],
+     [
+      "الحد الائتماني والحجب",
+      "هل العميل يقدر ياخد أوردر تاني، وهل أي مستند ينفع يترحّل أصلاً.",
+      "حد ائتماني فاضي يعني بلا حد. وعميل محجوب وعنده أوردر مفتوح بيوقف المخزن يوم الشحن."
+     ],
+     [
+      "الأسعار شاملة الضريبة وأكواد الخصم والمجموعات",
+      "إزاي الأسعار والخصومات بتتحسب على كل سطر للعميل ده.",
+      "تشغيل «الأسعار شاملة الضريبة» على عميل B2B بيخلّي كل عرض سعر أعلى 14% من اللي قصده العميل."
+     ]
+    ]
+   },
+   {
     "kind": "table",
     "h": "The fields on the Customer Card that change what gets posted",
     "en": "Each of these is a decision someone made in a workshop and wrote down in a field.",
@@ -6904,7 +6951,39 @@ var DAYCONTENT = {
     "kind": "text",
     "h": "Finance charges: two methods, one formula",
     "en": "A finance charge memo is how you charge interest without sending a reminder. The Finance Charge Terms card asks for an Interest Calculation Method and an Interest Calculation scope, and the method changes the arithmetic completely. Average Daily Balance is the overdue amount times the overdue days, divided by the Interest Period in days, times the rate, divided by 100, so the period must be a nonzero number of days. Balance Due is simply the overdue amount times the rate, with no proration by days. Grace Period only decides when an entry becomes eligible for a charge; it does not move the start of the interest calculation.",
-    "ar": "الـfinance charge memo هي طريقتك تحسب فايدة من غير ما تبعت إنذار. كارد الـFinance Charge Terms بيطلب Interest Calculation Method ونطاق Interest Calculation، والطريقة بتغيّر الحساب تمامًا. الـAverage Daily Balance هي المبلغ المتأخر × أيام التأخير ÷ الـInterest Period بالأيام × النسبة ÷ 100، فالـperiod لازم يكون عدد أيام مش صفر. والـBalance Due هي المبلغ المتأخر × النسبة، من غير تقسيم على الأيام. الـGrace Period بتحدد بس امتى الـentry تبقى مؤهلة للرسم؛ هي مش بتحرّك بداية حساب الفايدة."
+    "ar": "الـfinance charge memo هي طريقتك تحسب فايدة من غير ما تبعت إنذار. كارد الـFinance Charge Terms بيطلب Interest Calculation Method ونطاق Interest Calculation، والطريقة بتغيّر الحساب تمامًا. الـAverage Daily Balance هي المبلغ المتأخر × أيام التأخير ÷ الـInterest Period بالأيام × النسبة ÷ 100، فالـperiod لازم يكون عدد أيام مش صفر. والـBalance Due هي المبلغ المتأخر × النسبة، من غير تقسيم على الأيام. الـGrace Period بتحدد بس امتى الـentry تبقى مؤهلة للرسم؛ هي مش بتحرّك بداية حساب الفايدة.",
+    "rowsAr": [
+     [
+      "طريقة حساب الفايدة",
+      "Average Daily Balance",
+      "الرسم بيكبر مع عدد الأيام، فالعميل اللي بيدفع بعد 45 يوم بيدفع أكتر من اللي بيدفع بعد 35."
+     ],
+     [
+      "فترة الفايدة (أيام)",
+      "30",
+      "النسبة متسعّرة لكل فترة 30 يوم. صفر هنا بيخلّي الحساب مستحيل."
+     ],
+     [
+      "نسبة الفايدة",
+      "1.5",
+      "1.5% لكل فترة فايدة، مش في السنة."
+     ],
+     [
+      "فترة السماح",
+      "10D",
+      "القيد بيبقى مؤهل بعد 10 أيام من الاستحقاق؛ والفايدة لسه بتتحسب من تاريخ الاستحقاق."
+     ],
+     [
+      "الحد الأدنى (بالعملة المحلية)",
+      "500",
+      "الفايدة بتتحسب بس لما المبلغ المتأخر يعدّي الحد ده. ده حد، مش رسم."
+     ],
+     [
+      "الرسم",
+      "12,000 × 45 ÷ 30 × 1.5 ÷ 100 = 270",
+      "270 جنيه فايدة، وبيترحّلوا بس لو Post Interest متشغّل."
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -7068,8 +7147,55 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The vendor card is the purchase policy for one supplier",
-    "en": "A vendor card does for purchasing what the customer card does for sales: it holds the rules that every purchase document copies. The posting groups decide which payable account the debt lands in, the payment terms and method decide when and how money leaves, the lead time calculation feeds planning, and the order address decides where the goods actually arrive. The card also holds the vendor's bank account, which is the field a fraudster wants, so treat an edit there as a change with consequences rather than data entry. Two more fields carry weight on a real project: the Purchaser Code, because a purchase without an owner is approved by whoever is nearest the screen, and the Currency Code, because a foreign vendor with no currency creates rate differences in the payable that somebody has to explain.",
-    "ar": "كارد المورد بيعمل للمشتريات اللي كارد العميل بيعمله للمبيعات: بيشيل القواعد اللي كل مستند شراء بينسخها. الـposting groups بتحدد حساب الـpayables اللي المديونية تنزل فيه، وشروط وطريقة الدفع بتحدد الفلوس تخرج إمتى وإزاي، والـlead time calculation بتغذي التخطيط، وعنوان الأوردر بيحدد البضاعة توصل فين فعلًا. الكارد كمان فيه حساب بنك المورد، وهو الحقل اللي أي نصّاب عايزه، فاعتبر أي تعديل فيه تغيير له نتائج مش مجرد إدخال بيانات. فيه كمان حقلين مهمين في أي مشروع حقيقي: الـPurchaser Code، لأن شراء من غير مسؤول بيتوافق عليه اللي أقرب للشاشة، والـCurrency Code، لأن مورد أجنبي من غير عملة بيعمل فروق عملة في الـpayable حد لازم يفسّرها."
+    "en": "A vendor card does for purchasing what the customer card does for sales: it holds the rules that every purchase document copies. The posting groups decide which payable account the debt lands in, the payment terms and method decide when and how money leaves, the lead time calculation feeds planning, and the order address decides where the goods actually arrive. The card also holds the vendor's bank account, which is the field a fraudster wants, so treat an edit there as a change with consequences rather than data entry. Two more fields carry weight on a real project: the Purchaser Code, because a purchase without an owner is approved by whoever is nearest the screen, and the Currency Code, because a foreign vendor with no currency creates rate differences in the payable that somebody has to explain. And the same rule as sales applies: the card is copied onto the document, so a wrong card is a wrong month, not a wrong line.",
+    "ar": "كارد المورد بيعمل للمشتريات اللي كارد العميل بيعمله للمبيعات: بيشيل القواعد اللي كل مستند شراء بينسخها. الـposting groups بتحدد حساب الـpayables اللي المديونية تنزل فيه، وشروط وطريقة الدفع بتحدد الفلوس تخرج إمتى وإزاي، والـlead time calculation بتغذي التخطيط، وعنوان الأوردر بيحدد البضاعة توصل فين فعلًا. الكارد كمان فيه حساب بنك المورد، وهو الحقل اللي أي نصّاب عايزه، فاعتبر أي تعديل فيه تغيير له نتائج مش مجرد إدخال بيانات. فيه كمان حقلين مهمين في أي مشروع حقيقي: الـPurchaser Code، لأن شراء من غير مسؤول بيتوافق عليه اللي أقرب للشاشة، والـCurrency Code، لأن مورد أجنبي من غير عملة بيعمل فروق عملة في الـpayable حد لازم يفسّرها.ونفس قاعدة البيع بتنطبق: الكارت بيتنسخ على المستند، فكارت غلط يبقى شهر غلط مش سطر غلط."
+   },
+   {
+    "h": "The four fields that decide where a purchase lands",
+    "en": "Purchasing has the same logic as sales with one difference that catches people: the same item can post to two different accounts depending on why it was bought. The four fields: Vendor Posting Group decides the payable account; Gen. Bus. Posting Group combined with the item's product group decides the purchase and inventory accounts; Payment Terms and Method decide when and how money leaves; Lead Time Calculation decides the date the order desk promises. Set them in that order, because the first two are the ones that stop a document from posting and the last two are the ones that cost money quietly. Example with numbers: a parts supplier with Gen. Bus. Posting Group Domestic and items in product group Parts gives one row in General Posting Setup; buying the same part for a cost centre instead of for stock needs a second row, and the missing row is what a purchase invoice error message is really about.",
+    "ar": "الشراء فيه نفس منطق البيع مع فرق واحد بيلخبط الناس: نفس الصنف يقدر يرحّل على حسابين مختلفين حسب هو اتشرى ليه. والأربع خانات: مجموعة ترحيل المورد بتقرر حساب الدائنين؛ ومجموعة ترحيل الأعمال مع مجموعة منتج الصنف بتقرر حساب الشراء والمخزون؛ وشروط الدفع والطريقة بتقرروا إمتى وإزاي الفلوس تخرج؛ وحساب الـlead time بيقرر التاريخ اللي موظف الأوردرات بيوعد بيه. ظبّطهم بالترتيب ده، لأن أول اتنين هما اللي بيوقفوا المستند عن الترحيل، وآخر اتنين هما اللي بيكلّفوا فلوس بهدوء. مثال بالأرقام: مورد قطع غيار بمجموعة أعمال «محلي» وأصناف في مجموعة منتجات «قطع» بيدّي سطر واحد في General Posting Setup؛ وشراء نفس القطعة لمركز تكلفة بدل المخزون محتاج سطر تاني، والسطر الناقص هو اللي رسالة خطأ فاتورة الشراء بتتكلم عنه فعلاً.",
+    "rowsAr": [
+     [
+      "مجموعة ترحيل المورد",
+      "حساب الدائنين وحساب رسوم الخدمة وحساب خصم الدفع للمورد ده.",
+      "فاضية بتوقف أول فاتورة بخطأ ترحيل. وغلط، الدائن يقعد في حساب مراقبة غلط وتقرير الدائنين مبيطابقش."
+     ],
+     [
+      "مجموعة ترحيل الأعمال",
+      "مع مجموعة منتج الصنف بتختار حساب الشراء والمخزون من General Posting Setup.",
+      "نفس القطعة المشترية للمخزون وللمركز تكلفة بترحّل على حسابين محدش خطط لهم."
+     ],
+     [
+      "شرط الدفع وطريقة الدفع",
+      "فورمولا الاستحقاق والطريقة اللي بتتقترح على سطور يومية الدفع.",
+      "شروط غلط بتخلّي كل دفعة بدري أو متأخرة، والدفع البدري بيكلّف العميل كاش مكانش محتاجه."
+     ],
+     [
+      "كود العملة",
+      "عملة كل مستند شراء للمورد ده وقيوده.",
+      "مورد بالعملة المحلية مستخدم في شراء باليورو بيعمل فروق سعر في الدائن ومشكلة مطابقة آخر الشهر."
+     ],
+     [
+      "كود المشتري",
+      "المشتري المسؤول، وفلتر ليستة شغله.",
+      "مشتريات من غير مسؤول بتتعتمد من أقرب واحد للشاشة."
+     ],
+     [
+      "حساب الـlead time",
+      "الفورمولا اللي بيتحسب بيها تاريخ الاستلام الموعود.",
+      "lead time صفر معناه التخطيط بيوعد بمخزون يوم الأوردر، وموظف الأوردرات بيبيع مخزون لسه مجاش."
+     ],
+     [
+      "كود عنوان الأوردر وكود المراسلة",
+      "فين البضاعة بتتسلّم، وفين الدفع بيتبعت.",
+      "بضاعة بتتسلّم لعنوان الفواتير، أو دفعة بتروح لشركة تابعة مش قادرة تحصّلها."
+     ],
+     [
+      "الأسعار شاملة الضريبة والحجب",
+      "إزاي أسعار السطور بتتقري، وهل ينفع نستخدم المورد أصلاً.",
+      "تشغيلها على مورد B2B بتضخّم كل سطر شراء، ومورد محجوب بيوقف المخزن يوم التسليم."
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -7193,7 +7319,24 @@ var DAYCONTENT = {
     "kind": "text",
     "h": "Where the money for a purchase actually lands",
     "en": "A purchase line takes its accounts from three fields that all have to be right: the vendor's Gen. Bus. Posting Group, the item's Gen. Prod. Posting Group, and the Inventory Posting Group on the item combined with the location. General Posting Setup holds the pair of the first two and names the purchase account and the direct cost applied account. Inventory Posting Setup holds the third plus the location and names the inventory account. One wrong field and the same part bought twice sits in two accounts, and the stock valuation no longer adds up to the inventory account.",
-    "ar": "سطر الشراء بياخد حساباته من تلات حقول لازم كلهم يكونوا صح: الـGen. Bus. Posting Group بتاع المورد، والـGen. Prod. Posting Group بتاع الصنف، والـInventory Posting Group بتاع الصنف مع الـlocation. الـGeneral Posting Setup فيه تركيبة الأولين وبيسمّي حساب الشراء وحساب الـdirect cost applied. والـInventory Posting Setup فيه التالت مع الـlocation وبيسمّي حساب المخزون. حقل واحد غلط، والصنف الواحد اللي اتشرا مرتين ينزل في حسابين، وتقييم المخزون مايتطابقش مع حساب المخزون."
+    "ar": "سطر الشراء بياخد حساباته من تلات حقول لازم كلهم يكونوا صح: الـGen. Bus. Posting Group بتاع المورد، والـGen. Prod. Posting Group بتاع الصنف، والـInventory Posting Group بتاع الصنف مع الـlocation. الـGeneral Posting Setup فيه تركيبة الأولين وبيسمّي حساب الشراء وحساب الـdirect cost applied. والـInventory Posting Setup فيه التالت مع الـlocation وبيسمّي حساب المخزون. حقل واحد غلط، والصنف الواحد اللي اتشرا مرتين ينزل في حسابين، وتقييم المخزون مايتطابقش مع حساب المخزون.",
+    "rowsAr": [
+     [
+      "رقم فاتورة المورد",
+      "رقم فاتورة المورد نفسه",
+      "الدفع المكرر. نفس فاتورة المورد مش بتترحّل مرتين لنفس المورد."
+     ],
+     [
+      "رقم المستند الخارجي",
+      "مرجع على سطور يومية عامة من نوع فاتورة أو إشعار دائن أو رسوم أو تذكير",
+      "أثر الورق لما القيد مجاش من مستند شراء."
+     ],
+     [
+      "رقم أمر المورد ومرجعك",
+      "رقم أمر المورد ومرجع داخلي",
+      "إنك تلاقي الأمر بعدين. ولا واحد منهم بيغطي إلزام الـExt. Doc. No."
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -7355,6 +7498,11 @@ var DAYCONTENT = {
     "ar": "لما العميل يدفع، Business Central بتكتب customer ledger entry، وdetailed customer ledger entry للتطبيق، وG/L entries للحسابات. ونفس الحكاية في ناحية الموردين. كل view بيجاوب على سؤال مختلف، والاستشاري اللي مش عارف يتنقل بينهم بينتهي إنه يصدّر لإكسل عشان يثبت حاجة النظام عارفها أصلًا. العادة اللي تبنيها من دلوقتي: اسأل نفسك أنهي واحد من التلاتة بيجاوب على سؤالك قبل ما تفتح صفحة، لأن الصفحة الغلط هي اللي بتضيّع ساعة: الـledger entry بتقولك الرصيد، والـdetailed entry بتقولك التطبيق، والـG/L entry بتقولك المحاسبة."
    },
    {
+    "h": "Apply the payment, then read three pages in order",
+    "en": "The payment itself is the easy part; the skill is reading what it did. Post the cash receipt, then open Customer Ledger Entries: the invoice Remaining Amount drops and the payment entry shows the amount applied. Then Detailed Customer Ledger Entries: the pair is there, invoice and payment, with the amount applied and the date. Then G/L Entries filtered on the document number: the bank account and the receivables account, with the balancing entry. Three pages, three questions, and the same three on the vendor side with the same names. Why the order matters: a client who says the invoice is still open is looking at page one, and a client who says the ledger does not match the subledger is comparing page three with page one, which is the one comparison that finds a real problem. Example with numbers: an invoice of 12,000 paid 11,900 with a payment tolerance of 100 closes fully, and page two shows 12,000 applied rather than 11,900, which is the line people misread as an error.",
+    "ar": "الدفعة نفسها الجزء السهل؛ المهارة إنك تقرا عملت إيه. رحّل إيصال القبض، وبعدها افتح Customer Ledger Entries: المبلغ المتبقي في الفاتورة بيقل وقيد الدفع بيبان بالمبلغ المطبق. وبعدها Detailed Customer Ledger Entries: الزوج موجود، الفاتورة والدفعة، بالمبلغ المطبق والتاريخ. وبعدها G/L Entries مفلترة على رقم المستند: حساب البنك وحساب المدينين، مع قيد الموازنة. تلات صفحات وتلات أسئلة، ونفس التلاتة على ناحية المورد بنفس الأسماء. وليه الترتيب مهم: العميل اللي بيقول إن الفاتورة لسه مفتوحة بيبص على الصفحة الأولى، واللي بيقول إن الأستاذ مش مطابق للتفصيلي بيقارن التالتة بالأولى، وده المقارنة الوحيدة اللي بتكشف مشكلة حقيقية. مثال بالأرقام: فاتورة 12,000 اتدفعت 11,900 بسماحية دفع 100 بتتقفل بالكامل، والصفحة التانية بتوري 12,000 مطبّق مش 11,900، وده السطر اللي الناس بتقراه غلط."
+   },
+   {
     "kind": "table",
     "h": "The three ledgers, and the question each one answers",
     "en": "Open them from the customer or vendor card, from the ledger entry itself, or with Find Entries.",
@@ -7388,6 +7536,33 @@ var DAYCONTENT = {
       "Bank Account Ledger Entries",
       "The bank side of every payment and receipt, before any reconciliation",
       "What has actually hit the bank account in Business Central, as opposed to what the bank shows?"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Customer Ledger Entries (وVendor Ledger Entries)",
+      "كل قيد مرحّل للحساب بنوع المستند والمبلغ والمبلغ المتبقي وتاريخ الاستحقاق وOpen",
+      "العميل مديون بكام، وأنهي مستند؟"
+     ],
+     [
+      "Detailed Customer Ledger Entries (وDetailed Vendor Ledger Entries)",
+      "تفاصيل التطبيق: أنهي قيد اتطبق على أنهي، بالمبلغ المطبق والتاريخ",
+      "الدفعة دي قفلت أنهي فاتورة فعلاً، وقد إيه منها؟"
+     ],
+     [
+      "G/L Entries",
+      "قيود المحاسبة اللي الحركة عملتها، بالحساب والمبلغ وقيد الموازنة",
+      "الحساب ده وقع فين، والأستاذ بيقول نفس حكاية التفصيلي؟"
+     ],
+     [
+      "Find Entries",
+      "كل قيد مرحّل جاي من مستند واحد، على مستوى العميل والمورد والصنف والأستاذ",
+      "المستند ده راح فين، في شاشة واحدة من غير ما تفتح أربع صفحات؟"
+     ],
+     [
+      "Bank Account Ledger Entries",
+      "ناحية البنك من كل دفعة وكل قبض، قبل أي مطابقة",
+      "إيه اللي ضرب حساب البنك فعلاً في بيزنس سنترال، مقابل اللي البنك بيوريه؟"
      ]
     ]
    },
@@ -7598,8 +7773,65 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What a review day is for",
-    "en": "Days 32 to 34 gave you customers, vendors, ledgers and journals. Today is ten complaints a client would actually send, and the skill being tested is not recall, it is knowing which page answers the complaint. Write your answer before you read the fix. A scenario you get wrong today is a support ticket you will not be able to close in a year. Work on paper, not on a screen, because the screen gives you the answer one click before you have committed to your own.",
-    "ar": "أيام 32-34 أدّتك العملاء والموردين والـledgers والـjournals. النهارده عشر شكاوى عميل ممكن يبعتها فعلًا، والمهارة اللي بتتختبر مش الحفظ، هي إنك تعرف أنهي صفحة تجاوب على الشكوى. اكتب إجابتك قبل ما تقرا الحل. السيناريو اللي تغلط فيه النهارده هو ticket مش هتقدر تقفله بعد سنة. اشتغل على ورق، مش على شاشة، لأن الشاشة بتديك الإجابة كليك واحد قبل ما تلتزم بإجابتك."
+    "en": "Days 32 to 34 gave you customers, vendors, ledgers and journals. Today is ten complaints a client would actually send, and the skill being tested is not recall, it is knowing which page answers the complaint. Write your answer before you read the fix. A scenario you get wrong today is a support ticket you will not be able to close in a year. Work on paper, not on a screen, because the screen gives you the answer one click before you have committed to your own. Every complaint here is a page, a field and a sentence the client already said.",
+    "ar": "أيام 32-34 أدّتك العملاء والموردين والـledgers والـjournals. النهارده عشر شكاوى عميل ممكن يبعتها فعلًا، والمهارة اللي بتتختبر مش الحفظ، هي إنك تعرف أنهي صفحة تجاوب على الشكوى. اكتب إجابتك قبل ما تقرا الحل. السيناريو اللي تغلط فيه النهارده هو ticket مش هتقدر تقفله بعد سنة. اشتغل على ورق، مش على شاشة، لأن الشاشة بتديك الإجابة كليك واحد قبل ما تلتزم بإجابتك.كل شكوى هنا صفحة وخانة وجملة العميل قالها خلاص."
+   },
+   {
+    "h": "How to run this one in thirty-five minutes",
+    "en": "Same shape as the earlier reviews: ten minutes writing one answer per complaint with the answers covered, fifteen minutes marking yourself and naming the day behind each miss, five minutes redoing the two worst, five minutes writing the two facts you had to guess. This week's complaints are the ones a support desk hears in the first month of a live system, and the skill being tested is not the fix, it is the first page you open. An answer that starts with the right page is worth more than an answer that starts with the right setting, because the page is how you get to the setting with the client watching. If you cannot name the page in one sentence, the day behind it needs the ten minutes, not the complaint.",
+    "ar": "نفس الشكل: عشر دقايق تكتب إجابة لكل شكوى والإجابات مغطّاة، وخمستاشر دقيقة تصحح لنفسك وتسمّي اليوم اللي ورا كل غلطة، وخمس دقايق تعيد أسوأ اتنين، وخمس دقايق تكتب الحقيقتين اللي اضطررت تخمّنهم. شكاوى الأسبوع ده هي اللي مكتب الدعم بيسمعها في أول شهر من نظام شغّال، والمهارة اللي بتتختبر مش التصليح، هي أول صفحة تفتحها. إجابة بتبدأ بالصفحة الصح أغلى من إجابة بتبدأ بالإعداد الصح، لأن الصفحة هي الطريق للإعداد والعميل بيبص. ولو مش قادر تسمّي الصفحة في جملة، فاليوم اللي وراها محتاج العشر دقايق مش الشكوى.",
+    "rowsAr": [
+     [
+      "1",
+      "عميل دفع 3,980 في فاتورة 4,000 والفاتورة لسه مفتوحة بـ20.",
+      "General Ledger Setup، تاب Application، وبعدها كارت العميل"
+     ],
+     [
+      "2",
+      "نفس الدفعة الناقصة قفلت على عميل تاني ومقفلتش على ده.",
+      "كارت العميل، خانة Application Method"
+     ],
+     [
+      "3",
+      "العميل بياخد تذكير مستوى 3 كل أسبوع.",
+      "Reminder Terms، وMax. No of Reminders"
+     ],
+     [
+      "4",
+      "مذكرة الرسوم حسبت 18% لشهر واحد.",
+      "Finance Charge Terms، Interest Rate وInterest Period"
+     ],
+     [
+      "5",
+      "عميل يورو دفع ناقص 8 ومفيش سماحية اشتغلت.",
+      "تشغيل Change Payment Tolerance، وCurrency Code"
+     ],
+     [
+      "6",
+      "أول فاتورة لعميل جديد مش بترحّل.",
+      "مجموعة ترحيل العميل على الكارت، وبعدها General Posting Setup"
+     ],
+     [
+      "7",
+      "حساب البنك باليورو عمره ما بيطابق كشف البنك.",
+      "كارت حساب البنك، خانة Currency Code"
+     ],
+     [
+      "8",
+      "عميل بيقول دفع مرتين على فاتورة واحدة.",
+      "Customer Ledger Entries، وبعدها Detailed Customer Ledger Entries"
+     ],
+     [
+      "9",
+      "فاتورة مورد مستحقة ناقصة من Suggest Vendor Payments.",
+      "Vendor Ledger Entries، وOn Hold وApplies-to ID"
+     ],
+     [
+      "10",
+      "يومية الدفع بتقترح موردين مش المفروض يتدفعوا النهاردة.",
+      "Vendor Ledger Entries، Due Date وOn Hold، وبعدها Payment Terms Code"
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -7664,6 +7896,11 @@ var DAYCONTENT = {
     ]
    },
    {
+    "h": "The seven things week 5 must leave you with",
+    "en": "One: the customer card and the vendor card are policies, and five fields on each decide whether the ledger is right. Two: reminder terms and finance charge terms are two different setups, and a missing reminder terms code means no reminder can be created at all. Three: a payment is read on three pages, ledger entries, detailed ledger entries and G/L entries, in that order. Four: a payment tolerance is a setup decision, not a rounding accident, and it is why a short payment closes. Five: journal templates carry the shape, batches carry the workspace, and the batch wins where both can hold a value. Six: bank account records keep their own ledger, and the posting group is what connects them to the G/L. Seven: the first page you open is the skill, and it is also what the exam phrases as which page should you use. Say each one in one sentence without opening the product.",
+    "ar": "واحد: كارت العميل وكارت المورد سياسات، وخمس خانات في كل واحد بتقرر إذا كان الأستاذ صح. اتنين: شروط التذكير وشروط الرسوم المالية إعدادين مختلفين، وشرط تذكير ناقص معناه إن مفيش تذكير ينفع يتعمل خالص. تلاتة: الدفعة بتتقري في تلات صفحات: قيود الحساب، والتفصيلية، وقيود الأستاذ، بالترتيب ده. أربعة: سماحية الدفع قرار إعداد مش حادثة تقريب، وهي سبب إن الدفعة الناقصة بتقفل. خمسة: الـtemplates شايلة الشكل والـbatches شايلة مساحة الشغل، والـbatch بيغلب في أي قيمة الاتنين يقدروا يشيلوها. ستة: سجلات حسابات البنك ليها أستاذ خاص بيها، ومجموعة الترحيل هي اللي بتوصلها بالأستاذ العام. سبعة: أول صفحة تفتحها هي المهارة، وهي نفسها اللي الامتحان بيصيغها كـ«أنهي صفحة تستخدم». قول كل واحدة في جملة من غير ما تفتح المنتج."
+   },
+   {
     "kind": "table",
     "h": "The field behind each complaint",
     "en": "If you can name this column from memory by the end of the day, the week has landed.",
@@ -7722,6 +7959,58 @@ var DAYCONTENT = {
       "10",
       "The batch on the journal line",
       "General Journal Batches and the posted entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "Max Pmt. Tolerance Amount وPayment Tolerance %",
+      "General Ledger Setup، وبعدها Change Payment Tolerance"
+     ],
+     [
+      "2",
+      "Application Method",
+      "كارت العميل، تاب Payments"
+     ],
+     [
+      "3",
+      "Max. No of Reminders وفترة السماح بتاعة المستوى الأعلى",
+      "Reminder Terms وReminder Levels"
+     ],
+     [
+      "4",
+      "Interest Rate وInterest Period (Days)",
+      "Finance Charge Terms"
+     ],
+     [
+      "5",
+      "Currency Code في تشغيل Change Payment Tolerance",
+      "Change Payment Tolerance"
+     ],
+     [
+      "6",
+      "Customer Posting Group وGen. Bus. Posting Group",
+      "كارت العميل، وبعدها General Posting Setup"
+     ],
+     [
+      "7",
+      "Currency Code على كارت حساب البنك",
+      "كارت حساب البنك"
+     ],
+     [
+      "8",
+      "Applies-to ID وRemaining Amount",
+      "Customer Ledger Entries وDetailed Customer Ledger Entries"
+     ],
+     [
+      "9",
+      "On Hold وApplies-to ID على قيد المورد",
+      "Vendor Ledger Entries"
+     ],
+     [
+      "10",
+      "الـbatch على سطر اليومية",
+      "General Journal Batches والقيود المرحّلة"
      ]
     ]
    },
@@ -7864,6 +8153,28 @@ var DAYCONTENT = {
       "Below 5",
       "The week did not land",
       "Redo day 32 and day 34 before day 36, and keep today's paper answers"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "9 لـ10",
+      "تقدر تشيل الأسبوع ده في مشروع",
+      "كمّل، وارجع للاتنين اللي غلطت فيهم بعد أسبوع"
+     ],
+     [
+      "7 لـ8",
+      "الإعداد موجود والعملية مهزوزة",
+      "أعد سيناريوهات العملية على داتا بتاعتك"
+     ],
+     [
+      "5 لـ6",
+      "إنت بتتعرّف على الصفحات مش الحقول",
+      "اقرا جداول أيام 32 لـ34 تاني، وبعدها أعد اليوم ده"
+     ],
+     [
+      "أقل من 5",
+      "الأسبوع مادخلش",
+      "أعد يوم 32 ويوم 34 قبل يوم 36، واحتفظ بإجابات النهاردة الورقية"
      ]
     ]
    }
