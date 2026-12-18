@@ -40363,7 +40363,39 @@ var DAYCONTENT = {
       "Calling SetLoadFields after the Find"
      ]
     ],
-    "ar": "undefinedوالأسبوع اللي مش قادر تلخصه في ست جمل هو أسبوع اتمرنت فيه مش اتعلمت."
+    "ar": "undefinedوالأسبوع اللي مش قادر تلخصه في ست جمل هو أسبوع اتمرنت فيه مش اتعلمت.",
+    "rowsAr": [
+     [
+      "يوم 29 HttpClient",
+      "النداء متزامن، فمحتاج timeout، ومكان في الكود المستخدم اختاره، وقرار عن اللي يحصل لما البيانات متوصلش",
+      "تحط النداء في validation trigger، أو تسيب الـbase address في ثابت"
+     ],
+     [
+      "يوم 30 JSON",
+      "حلّل، متقسّمش؛ حدّد النوع، متحوّلش؛ افحص، متفترضش",
+      "تقرا سعر بـGetText وتحوّله بنفسك"
+     ],
+     [
+      "يوم 31 صفحات API",
+      "صفحة API عقد له نسخة؛ وODataKeyFields بيقرر إذا كان Power Automate يقدر يقراها",
+      "تحاول تعمل extension لصفحة API، أو تستخدم No. كمفتاح"
+     ],
+     [
+      "يوم 32 الإجراءات",
+      "لو المتصل عنده سجل، bound؛ ولو عنده نية، unbound",
+      "تعلن bound action في pageextension وتستغرب الـ404"
+     ],
+     [
+      "يوم 33 Isolated Storage",
+      "درج الـextension بيملكه، بأربع scopes، لحالة محدش بيعمل عنها تقارير",
+      "تخزّن watermark لكل شركة في Module scope"
+     ],
+     [
+      "يوم 34 الأداء",
+      "اعرف كودك محتاج إيه قبل ما يطلبه، في الحقول وفي البنية التحتية",
+      "تنادي SetLoadFields بعد الـFind"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -40444,6 +40476,43 @@ var DAYCONTENT = {
       "A watermark",
       "Contains, then Get, then work, then Set only on success, with a scope that matches the run's coverage and a Delete action for support",
       "the integration codeunit"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "نداء خارجي",
+      "اعمل الكلاينت، وظبط الـbase address من الإعداد، وظبط timeout، وضيف header التفويض، وابعت، وافحص كود الحالة، واقرا الجسم في Text، وبعدها حلّله",
+      "codeunit 50170، بيتنادى من إجراء على صفحة"
+     ],
+     [
+      "قراية JSON",
+      "JsonObject.ReadFrom للجسم، GetArray للليستة، لوب لحد Count ناقص واحد، GetObject لكل عنصر، GetText وGetDecimal لكل حقل، وContains قبل أي حقل اختياري",
+      "codeunit 50170"
+     ],
+     [
+      "صفحة API",
+      "PageType API، وpublisher وgroup وversion، واسم الكيان واسم الـentity set، وODataKeyFields SystemId، وDelayedInsert true، وrepeater بحقول camelCase",
+      "page 50106"
+     ],
+     [
+      "bound action",
+      "إجراء على الصفحة بـServiceEnabled، وبارامتر WebServiceActionContext، وTestField للتحقق، والشغل، وبعدها SetObjectType وSetObjectId وAddEntityKey لو عمل حاجة، وSetResultCode",
+      "page 50106"
+     ],
+     [
+      "unbound action",
+      "إجراء public على codeunit منشور، والبارامترات هي العقد، من غير ServiceEnabled، وكل تحويل محمي لوحده",
+      "codeunit للإجراءات"
+     ],
+     [
+      "لوب سجل جزئي",
+      "SetLoadFields قبل الـFind، وليستة الحقول مطابقة لجسم اللوب، وAddLoadFields لما إجراء مساعد يحتاج واحد زيادة، ومن غير إدخالات جواه",
+      "codeunit الولاء"
+     ],
+     [
+      "watermark",
+      "Contains، وبعدها Get، وبعدها الشغل، وبعدها Set عند النجاح بس، بـscope مطابق لتغطية التشغيل، وإجراء Delete للدعم",
+      "codeunit التكامل"
      ]
     ]
    },
@@ -40539,6 +40608,58 @@ var DAYCONTENT = {
       "A page opened with OpenNew, OpenEdit or OpenView, a page captured with Trap, or a page passed to a PageHandler or ModalPageHandler",
       "They try to test a codeunit's internals through a test page"
      ]
+    ],
+    "rowsAr": [
+     [
+      "ServiceEnabled attribute بيعمل إيه؟",
+      "بيعرض إجراء صفحة كـOData bound action، وبيشتغل بس على كائن الصفحة نفسه",
+      "بيحطوه في pageextension ويتوقعوا إنه يشتغل"
+     ],
+     [
+      "DataScope الافتراضي لـIsolatedStorage.Set؟",
+      "Module، يعني كل الشركات وكل مستخدمي الـextension",
+      "بيفترضوا Company لأن التطبيق عادة بيشتغل لكل شركة"
+     ],
+     [
+      "SetLoadFields بيعمل إيه في استدعاء SetLoadFields سابق؟",
+      "بيغطي عليه؛ وAddLoadFields هو اللي بيضيف",
+      "بيفترضوا إن الاتنين بيضيفوا"
+     ],
+     [
+      "أنهي كائنات بتدعم DataAccessIntent؟",
+      "التقارير وصفحات API وكائنات الاستعلام",
+      "بيجربوها على codeunit ومش شايفين أثر"
+     ],
+     [
+      "حقل Option شكله إيه في metadata الـAPI؟",
+      "Edm.String، من غير ليستة قيم قانونية",
+      "بيفترضوا إن شكل الـenum بيظهر للـoptions كمان"
+     ],
+     [
+      "transaction بتاعة method اختبار بترجع إمتى؟",
+      "افتراضيًا كل method بتشتغل في transaction بتاعتها؛ وTransactionModel وTestIsolation بيتحكموا في السلوك",
+      "بيفترضوا إن مفيش حاجة بتتعمل commit، وده صح بس مع الـisolation الصح"
+     ],
+     [
+      "DelayedInsert بيعمل إيه على صفحة API؟",
+      "بيأجّل الإدخال لحد ما الكيان كله، بما فيه الـsubpages، يكتمل",
+      "بيسيبوه مقفول وبياخدوا سجلات نص-مبنية بتفشل في التحقق بعدين"
+     ],
+     [
+      "إجراء bound action لازم يتعلن فين؟",
+      "على كائن الصفحة نفسه، بـServiceEnabled؛ والـpageextension مش هيعرضه",
+      "بيفترضوا إن أي إجراء على الـextension ينفع يتعرض"
+     ],
+     [
+      "ReadOnly في DataAccessIntent بتضمن إيه؟",
+      "بس إن الكود محتاج قراية، فممكن يستخدم اتصال للقراية فقط؛ مش إن النسخة الثانوية بتتستخدم",
+      "بيوعدوا العميل بأداء replica ومش قادرين يوفروه"
+     ],
+     [
+      "أنهي تلات كائنات test page يقدر يشغّلها؟",
+      "صفحة مفتوحة بـOpenNew أو OpenEdit أو OpenView، أو صفحة متلقطّة بـTrap، أو صفحة متبعتة لـPageHandler أو ModalPageHandler",
+      "بيحاولوا يختبروا جوه codeunit من خلال test page"
+     ]
     ]
    },
    {
@@ -40573,7 +40694,9 @@ var DAYCONTENT = {
       "en": "Reviewing only the code and not the decisions. Cost: a design you cannot defend in six months, which is the same as a design you will be asked to rewrite.",
       "ar": "تراجع الكود بس ومش القرارات. التكلفة: تصميم مش قادر تدافع عنه بعد ست شهور، وده نفسه تصميم هيطلبوا منك تعيده."
      }
-    ]
+    ],
+    "en": "undefined And a gap you can name in one sentence is a gap you can close in an hour.",
+    "ar": "undefinedوالفجوة اللي تقدر تسميها في جملة هي فجوة تقدر تقفلها في ساعة."
    },
    {
     "kind": "text",
