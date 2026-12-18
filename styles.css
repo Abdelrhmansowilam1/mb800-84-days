@@ -1597,3 +1597,10 @@ html { scroll-padding-top: 130px; }
   .lbtable td, .lbtable th { font-size: 13px; padding: 9px 6px; }
   .lbtable td:first-child, .lbtable th:first-child { width: 28px; }
 }
+
+/* on a phone the mastery rows are cards: every number keeps its label */
+@media (max-width: 560px) {
+  .mtable td[data-label] { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 3px 0; text-align: right; }
+  .mtable td[data-label]::before { content: attr(data-label); color: var(--ink-3); font-size: 13px; font-weight: 500; text-align: left; }
+  .mtable td:first-child { font-size: 16px; padding: 0 0 6px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+}

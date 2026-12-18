@@ -264,7 +264,12 @@
         var rows = masteryRows(), i, h = '<h1>Mastery</h1><p class="secnote">Four different things per area: what you finished, what you answered, what you got right, and what is still due for review.</p><div class="ctablewrap"><table class="ctable mtable"><thead><tr><th>Area</th><th class="n">Days done</th><th class="n">Answered</th><th class="n">Right</th><th class="n">Right %</th><th class="n">Due now</th></tr></thead><tbody>';
         for (i = 0; i < rows.length; i++) {
             var r = rows[i], pct = r.marked ? Math.round(r.right / r.marked * 100) : 0;
-            h += '<tr><td>' + esc(r.area) + '</td><td class="n">' + r.done + ' / ' + r.days + '</td><td class="n">' + r.marked + ' / ' + r.q + '</td><td class="n">' + r.right + '</td><td class="n">' + (r.marked ? pct + '%' : '—') + '</td><td class="n">' + (r.due || '—') + '</td></tr>';
+            h += '<tr><td>' + esc(r.area) + '</td>' +
+                '<td class="n" data-label="Days done">' + r.done + ' / ' + r.days + '</td>' +
+                '<td class="n" data-label="Questions">' + r.marked + ' / ' + r.q + '</td>' +
+                '<td class="n" data-label="Right">' + r.right + '</td>' +
+                '<td class="n" data-label="Right %">' + (r.marked ? pct + '%' : '—') + '</td>' +
+                '<td class="n" data-label="Due now">' + (r.due || '—') + '</td></tr>';
         }
         h += '</tbody></table></div>';
         var log = (state().mockLog || []).slice().sort(function (a, b) { return b.at - a.at; });
@@ -274,7 +279,10 @@
             h += '<div class="ctablewrap"><table class="ctable mtable"><thead><tr><th>Date</th><th>Paper</th><th class="n">Score</th><th class="n">Out of 1000</th></tr></thead><tbody>';
             for (i = 0; i < log.length; i++) {
                 var L2 = log[i];
-                h += '<tr><td>' + new Date(L2.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</td><td>' + esc(String(L2.key || '').toUpperCase()) + '</td><td class="n">' + L2.score + ' / ' + L2.total + '</td><td class="n">' + (L2.scaled || 0) + '</td></tr>';
+                h += '<tr><td>' + new Date(L2.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</td>' +
+                    '<td data-label="Paper">' + esc(String(L2.key || '').toUpperCase()) + '</td>' +
+                    '<td class="n" data-label="Score">' + L2.score + ' / ' + L2.total + '</td>' +
+                    '<td class="n" data-label="Out of 1000">' + (L2.scaled || 0) + '</td></tr>';
             }
             h += '</tbody></table></div>';
         }
