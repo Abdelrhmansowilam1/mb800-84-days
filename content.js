@@ -3743,7 +3743,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Map an old chart to a clean one, without copying the mess",
-    "en": "Northwind's task is the common one: an old Navision chart with 400 accounts, half of them for departments that should be dimensions.",
+    "en": "Northwind's task is the common one: an old Navision chart with 400 accounts, half of them for departments that should be dimensions. And a chart that nobody can read is a chart where every new request adds an account, which is how the 900 arrives.",
     "items": [
      {
       "en": "Export the old chart and sort it by balance, not by number. The accounts with real balances are the ones that must map cleanly; the rest is history you can park.",
@@ -3765,7 +3765,8 @@ var DAYCONTENT = {
       "en": "Before sign-off, run the uncategorized view and the balance sheet. Zero uncategorized accounts and a statement that balances are the two proofs the mapping worked.",
       "ar": "قبل الاعتماد، شغّل view الحسابات غير المصنّفة والميزانية. صفر حسابات غير مصنّفة وميزانية متوازنة هما الإثباتين إن الـmapping نجح."
      }
-    ]
+    ],
+    "ar": "undefined والشجرة اللي محدش يقدر يقراها هي شجرة كل طلب جديد بيضيف فيها حساب، وده الطريق للـ900."
    },
    {
     "kind": "list",
@@ -3925,7 +3926,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Categorize, then generate, then prove it",
-    "en": "The page is the deliverable, and the generated report is the proof. Do it in this order and you can show the client a statement in one sitting.",
+    "en": "The page is the deliverable, and the generated report is the proof. Do it in this order and you can show the client a statement in one sitting. And generate in a sandbox first: a wrong category is invisible until a statement is printed and someone reads the wrong section.",
     "items": [
      {
       "en": "Open the G/L Account Categories page and look at what is already mapped. Business Central includes basic financial reporting out of the box, so most standard accounts are already in a category.",
@@ -3955,7 +3956,8 @@ var DAYCONTENT = {
       "en": "Turn on the change log for table 570 (G/L Account Category) if the client will edit categories after go-live, so you can answer who changed the statement layout and when.",
       "ar": "شغّل الـchange log على الجدول 570 (G/L Account Category) لو العميل هيعدّل الفئات بعد الـgo-live، عشان تجاوب مين غيّر شكل القوائم وامتى."
      }
-    ]
+    ],
+    "ar": "undefined وولّد في sandbox الأول: الفئة الغلط مش بتبان لحد ما القائمة تتطبع وحد يقرا القسم الغلط."
    },
    {
     "kind": "list",
@@ -3981,7 +3983,9 @@ var DAYCONTENT = {
       "en": "No change log on categories. Cost: a statement line moves between sections after a review, and nobody can prove when.",
       "ar": "مفيش change log على الفئات. التكلفة: سطر في القائمة ينقل بين الأقسام بعد مراجعة، ومحدش يقدر يثبت امتى."
      }
-    ]
+    ],
+    "en": "undefined The client signs the statement, and the statement comes from the categories.",
+    "ar": "undefined العميل بيمضي على القائمة، والقائمة بتيجي من الفئات."
    },
    {
     "kind": "text",
