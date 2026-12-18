@@ -17077,8 +17077,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A prepayment is an invoice, not a note in a field",
-    "en": "A prepayment is invoiced and posted against a sales or purchase order before the final invoice exists. That is the whole point: the deposit becomes an accounting fact with a document number, a VAT treatment and a place on the balance sheet, instead of a line in someone's email. The prepaid amount belongs to the buyer until they receive the goods, so sales prepayments sit in a liability account until the items ship, and purchase prepayments sit in an asset account until the items are received.",
-    "ar": "الـprepayment بتتعملها فاتورة وتترحّل على الأوردر قبل الفاتورة النهائية. ده بيت القصيد: العربون يبقى واقعة محاسبية برقم مستند ومعالجة VAT ومكان في الميزانية، بدل سطر في إيميل حد. المبلغ المدفوع ملك المشتري لحد ما يستلم البضاعة، فالـsales prepayment يقعد في حساب التزامات لحد الشحن، والـpurchase prepayment يقعد في حساب أصول لحد الاستلام."
+    "en": "A prepayment is invoiced and posted against a sales or purchase order before the final invoice exists. That is the whole point: the deposit becomes an accounting fact with a document number, a VAT treatment and a place on the balance sheet, instead of a line in someone's email. The prepaid amount belongs to the buyer until they receive the goods, so sales prepayments sit in a liability account until the items ship, and purchase prepayments sit in an asset account until the items are received. The order knows the percentage, the ledger knows the money, and neither one is a comment field.",
+    "ar": "الـprepayment بتتعملها فاتورة وتترحّل على الأوردر قبل الفاتورة النهائية. ده بيت القصيد: العربون يبقى واقعة محاسبية برقم مستند ومعالجة VAT ومكان في الميزانية، بدل سطر في إيميل حد. المبلغ المدفوع ملك المشتري لحد ما يستلم البضاعة، فالـsales prepayment يقعد في حساب التزامات لحد الشحن، والـpurchase prepayment يقعد في حساب أصول لحد الاستلام.الأوردر عارف النسبة، والدفاتر عارفة الفلوس، ومفيش واحدة فيهم حقل تعليق."
+   },
+   {
+    "h": "A prepayment is money recorded as a document, not a note on an order",
+    "en": "When a customer pays before delivery, the money has to exist in the ledger as a payment, attached to the order it belongs to, and the order has to know how much of it has been used. That is what the prepayment percentage, the prepayment invoice and the prepayment ledger entry together do: the percentage sets the expectation, the invoice creates the claim, and the entry proves the money arrived. Nothing about it is a text field, which is why a note saying the customer paid a deposit changes no report at all. How to take a 30 percent deposit on a large order: on the sales order set the Prepayment % on the lines or in the header, post the prepayment invoice the system proposes, register the customer's payment against it, and then the order carries a prepayment that will be deducted when the final invoice posts. Why the deduction matters: without it the customer is invoiced the full amount and owes money they already paid, and the collections team chases a customer who is right. Example with numbers: a 60,000 order at 30 percent is a 18,000 prepayment invoice, and the final invoice posts 42,000 with the 18,000 applied, so the customer balance moves by 60,000 in total and nothing is left sitting in a suspense account at year end.",
+    "ar": "لما العميل يدفع قبل التسليم، الفلوس لازم تبقى موجودة في الدفاتر كدفعة، مربوطة بالأوردر اللي تخصه، والأوردر لازم يعرف قد إيه منها اتستخدم. وده اللي نسبة الدفعة المقدمة وفاتورة الدفعة وقيد الدفعة بيعملوه مع بعض: النسبة بتحدد التوقع، والفاتورة بتعمل المطالبة، والقيد بيثبت إن الفلوس وصلت. ومفيش حاجة منها حقل نص، وده سبب إن ملاحظة بتقول إن العميل دفع عربون مش بتغيّر أي تقرير خالص. وإزاي تاخد عربون 30% على أوردر كبير: على أمر البيع حط Prepayment % على السطور أو في الرأس، ورحّل فاتورة الدفعة اللي النظام بيقترحها، وسجّل دفع العميل عليها، وبعدها الأوردر بيشيل دفعة مقدمة هتتخصم لما الفاتورة النهائية تترحّل. وليه الخصم مهم: من غيره العميل بيتفوتر المبلغ كامل ويبقى عليه فلوس دفعها خلاص، وفريق التحصيل بيجري ورا عميل عنده حق. مثال بالأرقام: أوردر 60,000 بنسبة 30% يبقى فاتورة دفعة مقدمة 18,000، والفاتورة النهائية بترحّل 42,000 والـ18,000 متطبقة، فرصيد العميل بيتحرك 60,000 إجمالاً ومفيش حاجة قاعدة في حساب معلّق آخر السنة."
    },
    {
     "kind": "table",
@@ -17124,6 +17129,43 @@ var DAYCONTENT = {
       "Customer Posting Groups",
       "Invoice Rounding Account",
       "Required when a 100% prepayment needs off-setting rounding entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "General Posting Setup",
+      "Sales Prepayments Account",
+      "حساب الالتزام اللي بيشيل عرابين العملاء لحد ما البضاعة تتشحن"
+     ],
+     [
+      "General Posting Setup",
+      "Purch. Prepayments Account",
+      "حساب الأصل اللي بيشيل عرابينك عند الموردين لحد ما البضاعة توصل"
+     ],
+     [
+      "Sales & Receivables Setup، الأرقام المسلسلة",
+      "Posted Prepmt. Inv. Nos. وPosted Prepmt. Cr. Memo Nos.",
+      "ترقيم فواتير الدفعات المرحّلة وإشعارات دائن الدفعات"
+     ],
+     [
+      "Purchases & Payables Setup، الأرقام المسلسلة",
+      "Posted Prepmt. Inv. Nos. وPosted Prepmt. Cr. Memo Nos.",
+      "نفس السلسلتين على ناحية الشراء"
+     ],
+     [
+      "كارت العميل أو المورد، تاب Payments",
+      "Prepayment %",
+      "النسبة الافتراضية للطرف ده، على كل الأصناف"
+     ],
+     [
+      "كارت الصنف",
+      "Sales Prepayment Percentages",
+      "نسبة لكل صنف، أو لكل عميل، أو لكل مجموعة أسعار عملاء"
+     ],
+     [
+      "Customer Posting Groups",
+      "Invoice Rounding Account",
+      "مطلوب لما دفعة مقدمة 100% تحتاج قيود تقريب للموازنة"
      ]
     ]
    },
@@ -17192,6 +17234,24 @@ var DAYCONTENT = {
      [
       "Additional items added after the deposit was invoiced",
       "A second prepayment invoice can be posted for the addition"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الصنف والعميل الاتنين عندهم نسبة دفعة مقدمة",
+      "تركيبة الصنف والعميل، لأنها الأكثر تحديدًا"
+     ],
+     [
+      "كارت العميل بس فيه نسبة",
+      "النسبة دي، على كل سطر للعميل ده"
+     ],
+     [
+      "رأس الأوردر اتغير بالإيد",
+      "النسبة اللي على الأوردر هي اللي تكسب للسطور اللي بتغطيها"
+     ],
+     [
+      "أصناف زيادة اتضافت بعد ما العربون اتفوتر",
+      "ينفع تترحّل فاتورة دفعة مقدمة تانية للإضافة"
      ]
     ]
    },
@@ -17272,8 +17332,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Procure to pay is a chain, and the break tells you the fix",
-    "en": "Quote, order, receipt, invoice, payment. Each document exists for a reason and each one can be wrong in its own way. When someone says the purchase is broken, the first useful question is which link broke: did the goods arrive and not the paperwork, or the paperwork and not the goods, or both and the amounts disagree. The answer decides whether you post a receipt, an invoice, a credit memo or a correction.",
-    "ar": "عرض سعر، أوردر، استلام، فاتورة، دفع. كل مستند موجود لسبب، وكل واحد ممكن يبقى غلط بطريقته. لما حد يقول الشراء باظ، أول سؤال مفيد هو أنهي حلقة اتكسرت: البضاعة وصلت والمستندات لأ، ولا المستندات وصلت والبضاعة لأ، ولا الاتنين والمبالغ مختلفة. الإجابة هي اللي بتحدد تعمل receipt ولا invoice ولا credit memo ولا تصحيح."
+    "en": "Quote, order, receipt, invoice, payment. Each document exists for a reason and each one can be wrong in its own way. When someone says the purchase is broken, the first useful question is which link broke: did the goods arrive and not the paperwork, or the paperwork and not the goods, or both and the amounts disagree. The answer decides whether you post a receipt, an invoice, a credit memo or a correction. A complaint is a location, not a mystery.",
+    "ar": "عرض سعر، أوردر، استلام، فاتورة، دفع. كل مستند موجود لسبب، وكل واحد ممكن يبقى غلط بطريقته. لما حد يقول الشراء باظ، أول سؤال مفيد هو أنهي حلقة اتكسرت: البضاعة وصلت والمستندات لأ، ولا المستندات وصلت والبضاعة لأ، ولا الاتنين والمبالغ مختلفة. الإجابة هي اللي بتحدد تعمل receipt ولا invoice ولا credit memo ولا تصحيح.الشكوى عنوان، مش لغز."
+   },
+   {
+    "h": "Read the chain backwards from the complaint",
+    "en": "Procure to pay is a chain: requisition or order, receipt, purchase invoice, payment, and each link leaves a different set of entries behind. When something goes wrong, the complaint tells you which link broke, and reading backwards from the complaint is faster than reading forwards from the start. The customer's complaint is about a balance, a document, or a payment, and those three words point at three different places: a balance question is a ledger entry, a document question is a posting, a payment question is an application. How to diagnose one properly: write the complaint as a sentence, name the document type it mentions, open that document, then follow it with Find Entries before you open any setup page. Why that order: setup pages are where guesses go to become changes, and a change made to explain a symptom is the expensive kind of fix. Example with numbers: a supplier says 14,000 is still open on an invoice you know was paid. Find Entries on the invoice shows a payment applied for 12,000 and 2,000 unapplied, so the fix is to apply the remaining 2,000 from the payment journal entry, not to post a new payment and not to change any setup. And the document that fixes a break is almost never the document that caused it.",
+    "ar": "Procure to pay سلسلة: طلب أو أمر، واستلام، وفاتورة شراء، ودفع، وكل حلقة بتسيب مجموعة قيود مختلفة. ولما حاجة تغلط، الشكوى بتقولك أنهي حلقة اتكسرت، والقراءة من الشكوى للخلف أسرع من القراءة من الأول للقدّام. شكوى العميل عن رصيد، أو مستند، أو دفعة، والتلات كلمات دول بيشاوروا على تلات أماكن مختلفة: سؤال رصيد يبقى قيد دفتر، وسؤال مستند يبقى ترحيل، وسؤال دفعة يبقى تطبيق. وإزاي تشخّص واحدة صح: اكتب الشكوى جملة، وسمّي نوع المستند اللي بتذكره، وافتح المستند ده، وبعدها اتبعه بـFind Entries قبل ما تفتح أي صفحة إعداد. وليه الترتيب ده: صفحات الإعداد هي المكان اللي التخمين بيتحول فيه لتغيير، والتغيير اللي بيتعمل عشان يفسّر عرض هو التصليح الغالي. مثال بالأرقام: مورد بيقول 14,000 لسه مفتوحين على فاتورة إنت عارف إنها اتدفعت. Find Entries على الفاتورة بيوري دفعة متطبقة بـ12,000 و2,000 غير متطبقة، فالتصليح إنك تطبق الـ2,000 الباقيين من قيد يومية الدفع، مش إنك ترحّل دفعة جديدة ولا تغيّر أي إعداد.والمستند اللي بيصلّح الكسر تقريبًا عمره ما هو المستند اللي عمله."
    },
    {
     "kind": "table",
@@ -17315,7 +17380,44 @@ var DAYCONTENT = {
       "Release, or the approval and prepayment checks behind it",
       "Anything accounting"
      ]
+    ],
+    "rowsAr": [
+     [
+      "البضاعة وصلت ومفيش فاتورة",
+      "استلام مرحّل على الأوردر",
+      "التكلفة ولا الضريبة ولا شروط الدفع"
+     ],
+     [
+      "تسليمين وفاتورة واحدة",
+      "Get Receipt Lines على الفاتورة عشان تسحب الاستلامين",
+      "كمية عمرها ما اتستلمت"
+     ],
+     [
+      "وصل أكتر من المطلوب",
+      "over-receipt في حدود الـtolerance في كود الـOver-Receipt",
+      "كمية مطلوبة اتكتبت غلط"
+     ],
+     [
+      "الفاتورة غلط وغير مدفوعة",
+      "Cancel أو Correct على الفاتورة المرحّلة",
+      "دفعة متطبقة خلاص"
+     ],
+     [
+      "الفاتورة غلط ومدفوعة",
+      "إشعار دائن شراء",
+      "الفاتورة الأصلية، اللي بتفضل في الدفاتر"
+     ],
+     [
+      "أوردر مش راضي يروح للمخزن",
+      "Release، أو فحوص الاعتماد والدفعة المقدمة وراه",
+      "أي حاجة محاسبية"
+     ]
     ]
+   },
+   {
+    "h": "The four questions that solve any scenario on this chain",
+    "en": "One: which document is the complaint about, and does it exist as a posted document or only as an order. Two: what should the entries be, in one sentence, before you look at what they are. Three: what is the difference between the two, in an amount and a document type. Four: what is the smallest document that closes that difference. Those four questions take four minutes and they replace the twenty minutes of clicking that usually follows a vague complaint. And they protect you from the mistake that costs the most on this chain, which is fixing a symptom by changing a setup: a setup change affects every future document, and the client will not connect the two events when the next report is wrong.",
+    "ar": "واحد: الشكوى عن أنهي مستند، وهو موجود كمستند مرحّل ولا أوردر بس. اتنين: المفروض القيود تبقى إيه، في جملة، قبل ما تبص على هي إيه. تلاتة: الفرق بين الاتنين قد إيه، بمبلغ ونوع مستند. أربعة: إيه أصغر مستند بيقفل الفرق ده. الأربع أسئلة دول بياخدوا أربع دقايق وبيغيّروا العشرين دقيقة كليكات اللي عادة بتيجي بعد شكوى غامضة. وبيحمّوك من الغلطة الأغلى على السلسلة، وهي إنك تصلّح عرض بتغيير إعداد: تغيير الإعداد بيأثر على كل مستند جاي، والعميل مش هيربط الحدثين لما التقرير الجاي يطلع غلط."
    },
    {
     "kind": "table",
@@ -17387,6 +17489,68 @@ var DAYCONTENT = {
       "A credit memo was posted but the vendor balance did not change",
       "The credit memo was not applied",
       "Apply it to the open invoice on the vendor ledger entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "استلام اترحّل لـ8 وحدات والمطلوب 10 وصلوا",
+      "خانة Qty. to Receive اتكتبت من بوليصة الشحن مش من الأوردر",
+      "رحّل استلام تاني للفرق، أو اعكس الاستلام ورحّل 10"
+     ],
+     [
+      "2",
+      "استلامين وفاتورة واحدة، والفاتورة بتغطي واحد بس",
+      "الفاتورة اتعملت من الأوردر من غير سحب الاستلامات",
+      "استخدم Get Receipt Lines على الفاتورة، أو فوتر من الاستلامات"
+     ],
+     [
+      "3",
+      "المورد ورّد 105 والمطلوب 100 والاستلام بيرفض",
+      "مفيش over-receipt tolerance",
+      "ظبط Over-Receipt Code بنسبة tolerance وعيّنه على كارت الصنف أو المورد"
+     ],
+     [
+      "4",
+      "فاتورة شراء اترحّلت وتكلفة الصنف مش المتفق عليها",
+      "السطر خد التكلفة من كارت الصنف مش من سطر الشراء",
+      "صحّح تكلفة الوحدة على سطر الشراء قبل الترحيل، وبعدها عدّل تكلفة الصنف لو اترحّلت"
+     ],
+     [
+      "5",
+      "الفاتورة مش بترحّل لأن الاستلام مارحّلش",
+      "السلسلة مكسورة عند الاستلام",
+      "رحّل الاستلام الأول، أو فوتر بالاستلام في نفس الخطوة"
+     ],
+     [
+      "6",
+      "فاتورة شراء مرحّلة بكمية غلط، وغير مدفوعة",
+      "الفاتورة نفسها",
+      "الغيها ورحّل واحدة مصححة، أو اعمل إشعار دائن تصحيحي"
+     ],
+     [
+      "7",
+      "فاتورة شراء مرحّلة غلط، والمورد اتدفع خلاص",
+      "الدفعة، اللي بقت محتاجة تتعالج كمان",
+      "رحّل إشعار دائن شراء، وبعدها طبقه على القيد المفتوح أو اطلب رد المبلغ"
+     ],
+     [
+      "8",
+      "أمر شراء مش راضي يتعمل release",
+      "workflow اعتماد، أو شرط دفعة مقدمة",
+      "اعتمد الطلب، أو فوتر الدفعة المقدمة الأول"
+     ],
+     [
+      "9",
+      "فاتورة دفعة مقدمة اترحّلت والأوردر لسه مش بيرحّل",
+      "Check Prepmt. when Posting، ودفعة مقدمة غير مدفوعة",
+      "ادفع الدفعة، أو اقفل الفحص بشكل متعمد للتدفق ده"
+     ],
+     [
+      "10",
+      "إشعار دائن اترحّل ورصيد المورد ماغيرش",
+      "الإشعار ماتطبقش",
+      "طبقه على الفاتورة المفتوحة في قيود الموردين"
      ]
     ]
    },
@@ -17490,8 +17654,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A payment is two facts, and the second one is optional",
-    "en": "Posting a payment creates ledger entries: money out of the bank, the customer or vendor balance reduced. Applying is a second, separate act that connects that payment to the invoice it settles. That is why a payment can be posted, the bank balance correct, and the invoice still sitting open. If you learn one thing today, learn to check both: the ledger entry and the application.",
-    "ar": "ترحيل الدفعة بيعمل قيود: فلوس خرجت من البنك، ورصيد العميل أو المورد قل. أما الـapplying فهو خطوة تانية منفصلة بتربط الدفعة بالفاتورة اللي بتسددها. عشان كده ممكن الدفعة تترحّل ورصيد البنك يبقى صح والفاتورة تفضل مفتوحة. لو هتتعلم حاجة واحدة النهاردة، اتعلم تتأكد من الاتنين: القيد والتطبيق."
+    "en": "Posting a payment creates ledger entries: money out of the bank, the customer or vendor balance reduced. Applying is a second, separate act that connects that payment to the invoice it settles. That is why a payment can be posted, the bank balance correct, and the invoice still sitting open. If you learn one thing today, learn to check both: the ledger entry and the application. A payment sitting unapplied is cash the ledger has and the aging report has not.",
+    "ar": "ترحيل الدفعة بيعمل قيود: فلوس خرجت من البنك، ورصيد العميل أو المورد قل. أما الـapplying فهو خطوة تانية منفصلة بتربط الدفعة بالفاتورة اللي بتسددها. عشان كده ممكن الدفعة تترحّل ورصيد البنك يبقى صح والفاتورة تفضل مفتوحة. لو هتتعلم حاجة واحدة النهاردة، اتعلم تتأكد من الاتنين: القيد والتطبيق.الدفعة القاعدة من غير تطبيق هي كاش الدفاتر شايفاه وتقرير الأعمار مش شايفه."
+   },
+   {
+    "h": "Recording the money and applying it are two separate jobs",
+    "en": "Registering a customer payment tells the ledger that cash arrived; applying it tells the system which invoices it settles. The first moves the bank account and the receivables control account, and it is unavoidable. The second is a decision about which invoices are now closed, and it can be done automatically, by the payment application rules, or by hand. Why the split exists: one transfer of 30,000 can cover three invoices and a credit memo, and the bank does not tell you how to split it, so somebody has to decide. How to apply by hand: open the customer ledger entries, select the payment and the invoices, and use Apply Entries, then Post Application; the Remaining Amount on each entry tells you whether you got it right, and the totals must land on zero. Why you never leave a payment unapplied at month end: an unapplied payment makes the aging report wrong and the customer statement wrong at the same time, and the customer who reconciles their statement will call you. Example with numbers: a 30,000 transfer against invoices of 12,000, 9,000 and 7,000 leaves 2,000 unapplied, which is either a fourth invoice or an overpayment, and the answer changes what you tell the customer. Route one is a list, route two is a journal you control, and route three is the one that talks to the bank file.",
+    "ar": "تسجيل دفعة العميل بيقول للدفاتر إن الكاش وصل؛ وتطبيقها بيقول للنظام أنهي فواتير اتسددت. الأول بيحرّك حساب البنك وحساب مراقبة المدينين، ومفيش مفر منه. والتاني قرار بأنهي فواتير بقت مقفولة، وينفع يتعمل أوتوماتيك بقواعد تطبيق الدفع، أو بالإيد. وليه الفصل موجود: تحويل واحد 30,000 ينفع يغطي تلات فواتير وإشعار دائن، والبنك مش بيقولك تقسمه إزاي، فلازم حد يقرر. وإزاي تطبق بالإيد: افتح قيود العملاء، اختار الدفعة والفواتير، واستخدم Apply Entries، وبعدها Post Application؛ وRemaining Amount على كل قيد بيقولك عملتها صح ولا لأ، والإجماليات لازم تقفل على صفر. وليه عمرك ما تسيب دفعة غير متطبقة آخر الشهر: الدفعة غير المتطبقة بتخلّي تقرير الأعمار غلط وكشف العميل غلط في نفس الوقت، والعميل اللي بيطابق كشفه هيكلمك. مثال بالأرقام: تحويل 30,000 مقابل فواتير 12,000 و9,000 و7,000 بيسيب 2,000 غير متطبقة، ودي يا فاتورة رابعة يا دفع زيادة، والإجابة بتغيّر اللي تقوله للعميل.المسار الأول ليستة، والتاني يومية إنت متحكم فيها، والتالت هو اللي بيكلم ملف البنك."
    },
    {
     "kind": "table",
@@ -17517,6 +17686,23 @@ var DAYCONTENT = {
       "Payment Journal",
       "The payment journal, or Suggest Vendor Payments",
       "Paying vendors, refunds, and anything you export to a bank file"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Register Customer Payments (تسجيل مدفوعات العملاء)",
+      "ليستة مستندات مرحّلة فيها خانة Payment Made",
+      "تسجيل مدفوعات عملاء كتير بسرعة، سطر لكل فاتورة"
+     ],
+     [
+      "Cash Receipt Journal",
+      "يومية سطور بتملاها وتطبقها وقت الترحيل",
+      "مدفوعات عايز تتحكم فيها سطر بسطر، بـApplies-to Doc. No. وAmount to Apply"
+     ],
+     [
+      "Payment Journal",
+      "يومية الدفع، أو Suggest Vendor Payments",
+      "دفع الموردين والمرتجعات وأي حاجة بتصدّرها لملف بنك"
      ]
     ]
    },
@@ -17554,7 +17740,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "One bank transfer covering three invoices",
-    "en": "The lump-sum case, and it has three rules that are easy to break.",
+    "en": "The lump-sum case, and it has three rules that are easy to break. And the field that decides the split is Amount to Apply, not the payment amount.",
     "items": [
      {
       "en": "Select Payment Made on every line that belongs to this transfer. All lines must be for the same customer in the Name field.",
@@ -17576,7 +17762,8 @@ var DAYCONTENT = {
       "en": "If the money in the bank does not match any line, the document is probably not posted yet. Find it, post it, then come back.",
       "ar": "لو الفلوس في البنك مش مطابقة لأي سطر، غالبًا المستند لسه مش مرحّل. لاقيه، رحّله، وارجع."
      }
-    ]
+    ],
+    "ar": "undefinedوالحقل اللي بيحدد التقسيم هو Amount to Apply، مش مبلغ الدفعة."
    },
    {
     "kind": "text",
@@ -17696,8 +17883,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Four tools, four different problems",
-    "en": "Correction in Business Central is not one button. Unapplying moves a payment from one invoice to another. A reversing entry undoes a journal posting. Undo takes back a receipt or shipment that was never invoiced. Dimension Correction rewrites the dimensions on entries that are already posted. Reaching for the wrong one is the most common way to turn a five-minute fix into a week of cleaning up.",
-    "ar": "التصحيح في Business Central مش زرار واحد. الـunapply بينقل دفعة من فاتورة لفاتورة. الـreversing entry بيلغي ترحيل جورنال. الـUndo بيرجّع استلام أو شحنة لسه ما اتعملهمش فاتورة. والـDimension Correction بيعيد كتابة الأبعاد على قيود مرحّلة بالفعل. تستخدم الأداة الغلط، وده أشهر طريق يخلي تصحيح خمس دقايق يبقى أسبوع تنضيف."
+    "en": "Correction in Business Central is not one button. Unapplying moves a payment from one invoice to another. A reversing entry undoes a journal posting. Undo takes back a receipt or shipment that was never invoiced. Dimension Correction rewrites the dimensions on entries that are already posted. Reaching for the wrong one is the most common way to turn a five-minute fix into a week of cleaning up. The smallest document is usually the cheapest one to explain later.",
+    "ar": "التصحيح في Business Central مش زرار واحد. الـunapply بينقل دفعة من فاتورة لفاتورة. الـreversing entry بيلغي ترحيل جورنال. الـUndo بيرجّع استلام أو شحنة لسه ما اتعملهمش فاتورة. والـDimension Correction بيعيد كتابة الأبعاد على قيود مرحّلة بالفعل. تستخدم الأداة الغلط، وده أشهر طريق يخلي تصحيح خمس دقايق يبقى أسبوع تنضيف.أصغر مستند عادة هو الأرخص في الشرح بعدين."
+   },
+   {
+    "h": "Fixing a posting is choosing the smallest document that puts the books right",
+    "en": "Four tools, and the rule that picks between them is size: the smallest document that makes the ledger true. Apply Entries moves a payment to a different invoice without touching money. Reverse a journal posting puts the opposite entries in the same period, keeping the original visible. Undo a receipt reverses a receipt and its value entries, and it is the only one that touches stock. A dimension correction changes the analysis of an entry without changing the amount, and it depends on the dimension being allowed to change after posting at all. How to choose under pressure: ask whether money moved, whether stock moved, and whether the amount is right. Money moved and amount right means apply. Amount wrong means reverse and repost. Stock moved wrongly means undo the receipt. Only the analysis wrong means correct the dimension. Why this matters more than speed: each of these leaves a different audit trail, and the trail is what the next person reads to understand what happened. Example with numbers: a 5,000 payment applied to the wrong invoice is two Apply Entries clicks and no new entries; a 5,000 expense posted to the wrong account is a reversing entry of 5,000 and a new 5,000 entry, so the account shows both and the net is right. Pick by what moved: money, stock, or only the analysis.",
+    "ar": "أربع أدوات، والقاعدة اللي بتختار بينهم هي الحجم: أصغر مستند بيخلّي الدفاتر صح. Apply Entries بتنقل دفعة لفاتورة تانية من غير ما تلمس فلوس. وReverse journal posting بيحط القيود العكسية في نفس الفترة، وبيسيب الأصل ظاهر. وUndo receipt بيعكس استلام وقيود قيمته، وهو الوحيد اللي بيلمس المخزون. وتصحيح البُعد بيغيّر تحليل القيد من غير ما يغيّر المبلغ، وبيعتمد على إن البُعد أصلاً ينفع يتغيّر بعد الترحيل. وإزاي تختار تحت الضغط: اسأل فلوس اتحركت؟ مخزون اتحرك؟ المبلغ صح؟ فلوس اتحركت والمبلغ صح يبقى تطبيق. المبلغ غلط يبقى عكس وأعد الترحيل. مخزون اتحرك غلط يبقى undo للاستلام. التحليل بس غلط يبقى صحّح البُعد. وليه ده أهم من السرعة: كل واحد من دول بيسيب أثر مراجعة مختلف، والأثر هو اللي اللي بعده بيقراه عشان يفهم حصل إيه. مثال بالأرقام: دفعة 5,000 متطبقة على فاتورة غلط تبقى كليكين Apply Entries ومن غير قيود جديدة؛ ومصروف 5,000 مرحّل على حساب غلط يبقى قيد عكسي 5,000 وقيد جديد 5,000، فالحساب بيوري الاتنين والصافي صح.اختار باللي اتحرك: فلوس، ولا مخزون، ولا التحليل بس."
    },
    {
     "kind": "table",
@@ -17728,6 +17920,28 @@ var DAYCONTENT = {
       "Dimension Correction",
       "A wrong dimension on posted G/L entries",
       "Only if the user has the D365 DIM CORRECTION permission, and blocked dimensions stay blocked"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Unapply (Apply Entries وبعدها Unapply)",
+      "دفعة متطبقة على فاتورة غلط",
+      "بينقل تطبيق بس؛ الفلوس اتحركت خلاص"
+     ],
+     [
+      "Reverse Transaction على قيد دفتر",
+      "قيد جاي من ترحيل يومية",
+      "اليوميات بس، والقيد ينفع يتعكس مرة واحدة"
+     ],
+     [
+      "Undo Receipt أو Undo Shipment",
+      "استلام أو شحنة مرحّلة ومش مفوترة",
+      "كميات أصناف وموارد بس، ومش مع عملة تقارير إضافية"
+     ],
+     [
+      "Dimension Correction",
+      "بُعد غلط على قيود أستاذ مرحّلة",
+      "لو المستخدم عنده D365 DIM CORRECTION، والأبعاد المقفولة تفضل مقفولة"
      ]
     ]
    },
@@ -17811,6 +18025,11 @@ var DAYCONTENT = {
       "ar": "لو الاستلام عدّى من warehouse receipt، السطر التصحيحي بيظهر على الـposted warehouse receipt كمان."
      }
     ]
+   },
+   {
+    "h": "The two fixes that look identical and are not",
+    "en": "Reversing a journal posting and undoing a receipt both produce opposite entries, and people treat them as the same operation. The difference is what they touch: a reversal writes ledger entries and leaves stock alone, an undo writes ledger entries and item entries, and only the second one can be blocked by a cost adjustment that already happened. So when a receipt must go, check the item ledger first for anything that depends on it, because an undo on top of a later adjustment leaves two problems where there was one. The practical rule: reverse financial postings freely, undo physical ones carefully.",
+    "ar": "عكس قيد يومية وundo لاستلام الاتنين بيعملوا قيود عكسية، والناس بتعاملهم كأنهم نفس العملية. الفرق في اللي بيلمسوه: العكس بيكتب قيود دفاتر ويسيب المخزون، والـundo بيكتب قيود دفاتر وقيود أصناف، والتاني بس ينفع يتوقف بسبب تعديل تكلفة حصل خلاص. فلما استلام لازم يتشال، بص على قيود الأصناف الأول لأي حاجة متعتمدة عليه، لأن undo فوق تعديل لاحق بيسيب مشكلتين مكان مشكلة واحدة. والقاعدة العملية: اعكس الترحيلات المالية براحتك، واعمل undo للمادية بحرص."
    },
    {
     "kind": "steps",
@@ -17928,6 +18147,11 @@ var DAYCONTENT = {
     "ar": "إنت مش بتعدّل حساب البنك. إنت بتربط كل سطر في كشف البنك بقيود حساب البنك اللي إنت رحّلتها قبل كده. البرنامج بيقدم تلات طرق: Match Automatically، و Reconcile with Copilot (خاصية preview بالذكاء الاصطناعي)، و Match Manually بتحديد سطور من الناحيتين. علامة Applied هي دليلك إن فيه ربط."
    },
    {
+    "h": "Reconciliation is a proof, and the proof has one sentence",
+    "en": "Bank reconciliation is the process of proving that the bank statement and the bank account ledger describe the same money. The sentence that decides everything is: the statement ending balance, plus or minus the entries the bank has not seen yet, equals the ledger balance. Every difference you meet is one of three: something the bank knows and you do not, like a fee or interest; something you know and the bank does not, like a cheque written and not cleared; or a mistake, which is the only one that needs a document. How to reconcile a month in order: import or enter the statement lines, match each one to a ledger entry, then post the differences that need documents, and only then accept the reconciliation. Why you cannot post a difference to make it balance: the tolerance on the bank account setup exists to allow rounding, not to absorb a missing payment, and a forced balance hides the missing payment until the following month. Example with numbers: statement 84,300, ledger 84,180, and the 120 is a bank fee with no document, so posting the fee from the reconciliation brings the ledger to 84,300 and the proof closes with one entry instead of an adjustment nobody can explain.",
+    "ar": "مطابقة البنك هي إثبات إن كشف البنك ودفتر حساب البنك بيوصفوا نفس الفلوس. والجملة اللي بتحكم كل حاجة: رصيد نهاية الكشف، زائد أو ناقص القيود اللي البنك لسه ماشفهاش، يساوي رصيد الدفتر. وكل فرق تقابله واحد من تلاتة: حاجة البنك عارفها وإنت لأ، زي عمولة أو فايدة؛ حاجة إنت عارفها والبنك لأ، زي شيك اتكتب ومارحّلش؛ أو غلطة، وهي الوحيدة اللي محتاجة مستند. وإزاي تطابق شهر بالترتيب: استورد أو أدخل سطور الكشف، وطابق كل سطر مع قيد في الدفتر، وبعدها رحّل الفروق اللي محتاجة مستندات، وبعد كده بس اقبل المطابقة. وليه مش ينفع ترحّل فرق عشان يتوازن: الـtolerance في إعداد حساب البنك موجود للتقريب، مش عشان يمتص دفعة ناقصة، والرصيد المفروض بيتخفي الدفعة الناقصة لحد الشهر اللي بعده. مثال بالأرقام: الكشف 84,300 والدفتر 84,180، والـ120 عمولة بنك من غير مستند، فترحيل العمولة من المطابقة بيوصّل الدفتر لـ84,300 والإثبات بيقفل بقيد واحد بدل تعديل محدش يقدر يفسّره."
+   },
+   {
     "kind": "table",
     "h": "The three matching routes",
     "en": "Start with automatic, finish by hand, and never post while a difference exists.",
@@ -17951,6 +18175,23 @@ var DAYCONTENT = {
       "Match Manually",
       "You select lines in both panes and choose Match Manually",
       "The bank wrote the reference differently, or one transfer covers several entries"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Match Automatically",
+      "بيربط سطور الكشف بقيود الدفتر بالمبلغ والتاريخ والنص",
+      "الحالة العادية، معظم السطور"
+     ],
+     [
+      "Reconcile with Copilot",
+      "خيار مطابقة بمساعدة الذكاء الاصطناعي، جزء من preview الـbank reconciliation assist",
+      "لما المطابقة الأوتوماتيك تسيب near-misses كتير"
+     ],
+     [
+      "Match Manually",
+      "تختار سطور من الناحيتين وتختار Match Manually",
+      "البنك كتب المرجع بشكل مختلف، أو تحويل واحد بيغطي كذا قيد"
      ]
     ]
    },
@@ -18028,6 +18269,23 @@ var DAYCONTENT = {
       "The amount or the name was typed differently on one side",
       "Match manually after reviewing the information, or correct the mismatch"
      ]
+    ],
+    "rowsAr": [
+     [
+      "معاملة موجودة في بيزنس سنترال ومش في الكشف",
+      "البنك لسه ماعالجهاش",
+      "سيبها outstanding وطابقها الشهر الجاي"
+     ],
+     [
+      "سطر كشف من غير مستند أو سطر يومية وراه",
+      "عمولات بنك أو فوايد أو مصاريف محدش رحّلها",
+      "استخدم Transfer to General Journal، كمّل السطر، رحّله، وبعدها طابقه"
+     ],
+     [
+      "الاتنين موجودين والمبالغ مختلفة",
+      "المبلغ أو الاسم اتكتب مختلف على ناحية",
+      "طابق يدوي بعد مراجعة المعلومات، أو صحّح الفرق"
+     ]
     ]
    },
    {
@@ -18056,6 +18314,11 @@ var DAYCONTENT = {
       "ar": "افتح صفحة المصالحة تاني: القيد الجديد بيظهر في الناحية اليمين، جاهز للمطابقة."
      }
     ]
+   },
+   {
+    "h": "What the client should be able to read without you",
+    "en": "A finished reconciliation leaves three things: a statement balance, a ledger balance, and a list of differences with a document against each one. If the client cannot read those three and see why they agree, the reconciliation is not finished, whatever the system says. The habit worth building: after you accept the reconciliation, print or export the difference list and leave it in the month's folder, so the next month starts from evidence instead of from memory. And the number to watch is the count of unmatched statement lines, not the difference amount, because a difference of zero with four unmatched lines is a reconciliation that will break next month.",
+    "ar": "المطابقة الخلصت بتسيب تلات حاجات: رصيد كشف، ورصيد دفتر، وليستة فروق مع مستند قصاد كل واحد. لو العميل مش قادر يقرا التلاتة ويشوف ليه متطابقين، المطابقة مش خلصت، مهما قال النظام. والعادة اللي تستاهل تتبني: بعد ما تقبل المطابقة، اطبع أو صدّر ليستة الفروق وسيبها في فولدر الشهر، عشان الشهر الجاي يبدأ من دليل مش من ذاكرة. والرقم اللي تراقبه هو عدد سطور الكشف غير المتطابقة، مش مبلغ الفرق، لأن فرق صفر مع أربع سطور غير متطابقة مطابقة هتتكسر الشهر الجاي."
    },
    {
     "kind": "list",
