@@ -41447,6 +41447,23 @@ var DAYCONTENT = {
       "An extension can emit to its own resource and to the environment's, depending on the scope it uses when it logs",
       "The publisher who is also the partner for that customer, which is the common case for per-tenant extensions"
      ]
+    ],
+    "rowsAr": [
+     [
+      "مستوى البيئة",
+      "بيتظبط على البيئة عشان يبعت telemetry لـApplication Insights resource",
+      "أدمن العميل والشريك: تسجيلات الدخول، وإجراءات العميل، وأحداث البيزنس، ونداءات التكامل، والتحقق من API metadata، وصحة البيئة عمومًا"
+     ],
+     [
+      "مستوى التطبيق أو الامتداد",
+      "connection string لـApplication Insights في app.json بتاع الامتداد",
+      "الناشر: استخدام تطبيقه، والأخطاء جوه تطبيقه، ومشاكل الأداء في كوده، قبل ما شريك يشتكي"
+     ],
+     [
+      "الاتنين مع بعض",
+      "الامتداد يقدر يبعت لموارده وللبيئة، حسب الـscope اللي بيستخدمه وقت التسجيل",
+      "الناشر اللي هو كمان الشريك للعميل ده، وهي الحالة الشائعة للـper-tenant extensions"
+     ]
     ]
    },
    {
@@ -41508,6 +41525,58 @@ var DAYCONTENT = {
       "Report execution",
       "Which report ran, for whom, and how long it took",
       "Whether the complaint is about one report or about the environment"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "التفويض",
+      "محاولات الدخول، نجاح أو فشل، وسبب الفشل، ونوع المستخدم",
+      "الفرق بين مشكلة صلاحيات ومشكلة ترخيص أو باسورد، من غير ما تسأل المستخدم"
+     ],
+     [
+      "إجراءات العميل",
+      "استخدام ميزات العميل",
+      "هل المستخدم عمل الحاجة اللي بيقول إنه عملها فعلاً"
+     ],
+     [
+      "أحداث البيزنس",
+      "دورة حياة الاشتراك وتنفيذه",
+      "هل الحدث كان مشترك وقت ما الكود توقعه"
+     ],
+     [
+      "التحقق من API metadata",
+      "أخطاء metadata صفحات API وقت توليد الـAPI",
+      "ليه تكامل الشريك اتكسر بعد ديبلوي، قبل ما يبعت سكرين شوت"
+     ],
+     [
+      "تكامل Azure Functions",
+      "الطلبات لـAzure Functions من بيزنس سنترال",
+      "هل النداء خرج من بيزنس سنترال أصلاً"
+     ],
+     [
+      "أسرار App key vault",
+      "جلب الأسرار من Azure Key Vaults بالامتدادات",
+      "هل الفشل في السر ولا في الخدمة اللي وراه"
+     ],
+     [
+      "تغييرات إعداد الـchangelog",
+      "التغييرات في إعداد change log",
+      "ليه أثر المراجعة فيه فجوة محدش فاكر إنه عملها"
+     ],
+     [
+      "دورة حياة الـAgent واستهلاك الـAI",
+      "إنشاء وإعداد الـAgent، وCopilot Credits المستهلكة بالميزات الخاضعة للفاتورة على الاستهلاك",
+      "منين جت التكلفة والنشاط، لما العميل يسأل"
+     ],
+     [
+      "استعلامات SQL الطويلة وعمليات AL الطويلة",
+      "معرّف الحدث ووقت التنفيذ، ومنهم تحسب إمتى العملية بدأت",
+      "هل الصفحة البطيئة هي الداتابيز ولا كود AL ولا الشبكة بينهم"
+     ],
+     [
+      "تنفيذ التقارير",
+      "أنهي تقرير اشتغل، ولمين، وخد قد إيه",
+      "هل الشكوى عن تقرير واحد ولا عن البيئة"
      ]
     ]
    },
@@ -41625,6 +41694,38 @@ var DAYCONTENT = {
       "Was this the same session as the error?",
       "Filter on the session identifier column",
       "From Business Central version 24, the server and browser components align on GUIDs logged to the session_Id column, which is what makes one story out of two events"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "حصل إيه للمستخدم ده في الساعة دي؟",
+      "traces، ونافذة وقت، وفلتر على بُعد المستخدم، مرتب بالـtimestamp",
+      "فلتر بالهوية قبل ما تفلتر بالنص"
+     ],
+     [
+      "إيه أكتر حاجة بتفشل؟",
+      "traces، ونافذة وقت، وsummarize count بعمود الرسالة",
+      "جمّع قبل ما تقرا، وإلا هتقرا أربعين سطر متطابق"
+     ],
+     [
+      "استعلام الـSQL ده خد قد إيه؟",
+      "فلتر على eventId لاستعلامات SQL الطويلة، واستخرج executionTime، واحسب وقت البداية timestamp ناقص executionTime",
+      "الـtimestamp وقت ما الحدث اتسجّل مش وقت ما بدأ"
+     ],
+     [
+      "الأخطاء بدأت مع الديبلوي؟",
+      "traces، ونافذة أوسع، وcount لكل ساعة",
+      "سلّم في الـcount لكل ساعة معناه release؛ وخط مستوي معناه باج موجود من الأول"
+     ],
+     [
+      "التقرير اشتغل، وخد قد إيه؟",
+      "traces مفلترة على حدث تنفيذ التقرير، وprojecting بُعد وقت التنفيذ",
+      "الـtimestamp نهاية الحدث، فاطرح وقت التنفيذ تجيب البداية"
+     ],
+     [
+      "دي كانت نفس الجلسة بتاعة الخطأ؟",
+      "فلتر على عمود session identifier",
+      "من إصدار 24، السيرفر والمتصفح بيتفقوا على GUIDs متسجلة في عمود session_Id، وده اللي بيخلّي حدثين قصة واحدة"
      ]
     ]
    },
