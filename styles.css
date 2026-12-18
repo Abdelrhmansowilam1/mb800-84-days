@@ -1275,3 +1275,11 @@ input[type="date"] { width: auto; min-width: 190px; }
 
 .examprompt { margin: 0 0 22px; }
 .examprompt[hidden] { display: none; }
+
+/* one plain line under each section heading: what the section is */
+.secnote { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); margin: -2px 0 14px; max-width: 64ch; }
+@media (max-width: 640px) {
+  .secnote { font-size: 14px; margin-bottom: 12px; }
+  .syncblock .syncrow { gap: 8px; }
+  .syncblock .syncrow > .small { flex: 1 1 100%; }
+}

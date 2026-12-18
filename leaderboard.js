@@ -266,8 +266,7 @@
                 '<option value="mb820"' + (t === 'mb820' ? ' selected' : '') + '>MB-820 developer</option></select>' +
                 '<button type="button" class="primary" data-lbsave="1">' + (state.name ? 'Save' : 'Join the board') + '</button>' +
                 (state.name ? '<button type="button" class="ghostbtn" data-lbleave="1">Leave the board</button>' : '') + '</div>' +
-                '<p class="small">Your name, your track, days finished, labs done by hand and your streak. Nothing else, no account, no email.' +
-                (state.name ? ' Leaving the board deletes your row and clears the name from this device.' : '') + '</p>';
+                (state.name ? '<p class="small">Leaving the board deletes your row and clears the name from this device. Your progress stays.</p>' : '');
         }
     };
     function trackLabel(t) { return t === 'tech' ? 'Technical' : (t === 'mb820' ? 'MB-820' : 'MB-800'); }

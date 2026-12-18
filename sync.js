@@ -179,7 +179,7 @@
        record and the person would think their progress was gone. */
     function restore(code) {
         var c = normCode(code);
-        if (!c) { st.error = 'A code is at least 8 characters.'; if (rerender) rerender(); return Promise.resolve(false); }
+        if (!c) { st.error = 'Type the 8-character code first.'; if (rerender) rerender(); return Promise.resolve(false); }
         return fetchRemote(c).then(function (res) {
             if (!res.found) { st.error = 'That code has nothing saved yet.'; if (rerender) rerender(); return false; }
             st.code = c; save(); st.last = '';
@@ -231,30 +231,30 @@
         restore: restore,
         auto: autoSync,
         view: function () {
-            if (!st.code) {
-                return (st.error ? '<p class="small syncwarn">' + esc(st.error) + '</p>' : '') +
-                    '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
-                    '<button type="button" class="primary" data-syncrestore="1">Restore my progress</button></div>' +
-                    '<p class="small">Got a code from another device? Type it here and everything you did there comes down to this one.</p>';
-            }
             var nmv = (window.LB && LB.name) ? LB.name() : '';
-            var h = '<div class="row"><label class="small" for="syncname">Your name on the board</label>' +
+            var status = st.busy ? 'Syncing\u2026' : (st.error ? 'Not synced: ' + esc(st.error) : (st.info || 'Ready'));
+            var h = '<div class="syncrow"><label class="small" for="syncname">Your name on the board</label>' +
                 '<input id="syncname" type="text" maxlength="24" placeholder="First name is enough" value="' + esc(nmv) + '">' +
-                '<button type="button" data-syncname="1">Save the name</button></div>' +
-                '<div class="syncrow"><code class="synccode" id="synccodeval">' + st.code + '</code>' +
-                '<button type="button" data-synccopy="1">Copy the code</button>' +
-                '<button type="button" class="primary" data-synclink="1">Copy my link</button>' +
-                '<span class="small">' + (st.busy ? 'Syncing\u2026' : (st.error ? 'Not synced: ' + esc(st.error) : (st.info || 'Ready'))) + '</span></div>' +
-                '<p class="small">Save this link on any device and it opens already synced: <code class="smallcode">' + esc(myLink()) + '</code></p>' +
-                '<p class="small">The code alone works too. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
+                '<button type="button" data-syncname="1">Save the name</button>' +
+                '<span class="small">' + status + '</span></div>' +
+                '<p class="small">Your name, your track, the days you finished, the labs you did by hand and your streak. Nothing else.</p>';
+            if (st.code) {
+                h += '<div class="syncrow"><span class="small">Your code</span>' +
+                    '<code class="synccode" id="synccodeval">' + st.code + '</code>' +
+                    '<button type="button" data-synccopy="1">Copy the code</button>' +
+                    '<button type="button" class="primary" data-synclink="1">Copy my link</button></div>' +
+                    '<p class="small"><strong>Save this link and open it on any device</strong> and your progress comes with it. The link and the code are the same thing: the link carries the 8 characters inside it, so you open it in one tap instead of typing them.</p>' +
+                    '<p class="small">Your link: <code class="smallcode">' + esc(myLink()) + '</code></p>';
+            }
+            h += '<div class="syncrow"><label class="small" for="synccode">Got a code from another device?</label>' +
+                '<input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
+                '<button type="button" class="primary" data-syncrestore="1">Bring my progress here</button></div>' +
+                '<p class="small">Type the code that device showed you and everything you did there comes down to this one. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
                 '<div class="syncgoogle">' +
                 (st.gEmail && googleUsable()
                     ? '<p class="small">Signed in with Google as <strong>' + esc(st.gEmail) + '</strong>. Your progress is saved to that account, so any device you sign in on has it.</p>'
-                    : '<p class="small">Or keep it with your Google account: sign in once and every device that signs in with it has your progress.</p><div id="gbtn"></div>') +
-                '</div>' +
-                '<div class="row"><input id="synccode" type="text" maxlength="12" placeholder="Use a different code" aria-label="Another sync code">' +
-                '<button type="button" data-syncrestore="1">Switch to it</button></div>' +
-                '<p class="small">The name and the code travel together, so the same row on the board follows you from device to device.</p>';
+                    : '<p class="small">Or keep it with your Google account: sign in once and every device that signs in with it has your progress, name and board row included.</p><div id="gbtn"></div>') +
+                '</div>';
             return h;
         }
     };

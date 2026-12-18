@@ -785,7 +785,8 @@
                 });
             }
         }, 0);
-        return '<section class="block syncblock"><h2>Sync across devices</h2>' + SYNC.view() + '</section>';
+        return '<section class="block syncblock"><h2>Sync across devices</h2>' +
+            '<p class="secnote">Your progress lives in this browser. This is how you carry it to another device.</p>' + SYNC.view() + '</section>';
     }
 
     /* ---------- leaderboard points: one function, computed from stored facts only ----------
@@ -853,6 +854,7 @@
         }, 25000);
         return '<h1>The board</h1>' +
             '<p class="meta">Ranked by points, worked out from what each person marked done</p>' +
+            '<p class="secnote">Your row belongs to this device: it does not follow you to another one by itself. Sign in with Google and the same row follows you there, and Leave the board removes it.</p>' +
             lbLegend() + lbInner();
     }
     /* The "someone passed you" banner sits under the header on every page, so it
@@ -907,7 +909,7 @@
         h += syncBlock();
 
         /* today */
-        h += '<section class="block"><h2>Today</h2><div class="statgrid">' +
+        h += '<section class="block"><h2>Today</h2><p class="secnote">What you did today on this device, from midnight.</p><div class="statgrid">' +
             '<div class="stat"><b>' + fmtMin(today.secs) + '</b><span>studied today</span></div>' +
             '<div class="stat"><b>' + today.marked + '</b><span>' + (today.marked === 1 ? 'question marked' : 'questions marked') + '</span></div>' +
             '<div class="stat ok"><b>' + today.got + '</b><span>got it</span></div>' +
@@ -919,7 +921,7 @@
         h += '</section>';
 
         /* tomorrow */
-        h += '<section class="block"><h2>What to do tomorrow</h2>';
+        h += '<section class="block"><h2>What to do tomorrow</h2><p class="secnote">The weakest area you have measured, and the exact questions to redo first.</p>';
         if (!scored.length) {
             h += '<p class="note">Nothing marked yet, so there is no weak area to name. Start with ' + (nt ? '<a href="' + nt.href + '">' + esc(nt.label) + '</a>' : 'the next day') +
                 ' and answer the check at the end of it. One marked day is enough for this page to say something true.</p>';
@@ -945,7 +947,7 @@
         h += '</section>';
 
         /* weak areas */
-        h += '<section class="block"><h2>Your areas</h2>';
+        h += '<section class="block"><h2>Your areas</h2><p class="secnote">Right answers per area, worked out from the questions you marked.</p>';
         if (!scored.length) h += '<p class="small">No area has been measured yet.</p>';
         else {
             h += '<table class="areatable"><tbody>';
@@ -966,7 +968,7 @@
         h += '</section>';
 
         /* mocks */
-        h += '<section class="block"><h2>Mock exams</h2>';
+        h += '<section class="block"><h2>Mock exams</h2><p class="secnote">The papers you sat, scored out of 1000.</p>';
         var anyMock = false;
         for (var mk in state.mock) {
             if (!Object.prototype.hasOwnProperty.call(state.mock, mk)) continue;
@@ -985,7 +987,7 @@
         h += '</section>';
 
         /* everything wrong */
-        h += '<section class="block"><h2>What you got wrong</h2>';
+        h += '<section class="block"><h2>What you got wrong</h2><p class="secnote">Every question you marked partly or missed, newest first.</p>';
         if (!wrong.length) h += '<p class="small">Nothing marked as partly or missed. Either you are solid or you have not marked anything yet, and the top of this page says which.</p>';
         else {
             h += '<p class="small">' + wrong.length + ' question' + (wrong.length === 1 ? '' : 's') + ' partly or missed, newest first. Tap a day to go back to it.</p>';
@@ -1006,7 +1008,7 @@
         h += '</section>';
 
         /* time */
-        h += '<section class="block"><h2>Time, last seven days</h2><div class="weekbars">';
+        h += '<section class="block"><h2>Time, last seven days</h2><p class="secnote">Minutes counted while a page of this site is open, day by day.</p><div class="weekbars">';
         var T = ensureTime(), maxv = 1;
         var days = [];
         for (i = 6; i >= 0; i--) {
@@ -2704,6 +2706,9 @@
                 state.examDateAt = Date.now();
                 state.examAsked = true;
                 save(); flushSave();
+                toast('Exam date saved.');
+            } else {
+                toast('Pick a date first.');
             }
             render();
             return;
@@ -2923,7 +2928,7 @@
             if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
             return d.toLocaleDateString('en-GB', o) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
         };
-        var h = '<section class="block"><h2>The countdown</h2>';
+        var h = '<section class="block"><h2>The countdown</h2><p class="secnote">Days left until your exam date. The date stays on this device.</p>';
         if (n === null) {
             h += '<p class="note">No exam date set. Add it and this page counts the days for you.</p>';
         } else {
