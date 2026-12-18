@@ -24049,6 +24049,53 @@ var DAYCONTENT = {
       "Set them instead of deleting a field you no longer use",
       "Deleting a field from a live table is a schema change the customer's data cannot survive; marking it obsolete keeps the schema and hides the field."
      ]
+    ],
+    "rowsAr": [
+     [
+      "DataClassification",
+      "CustomerContent أو EndUserIdentifiableInformation أو AccountData أو SystemMetadata، لكل حقل",
+      "AS0016 في تحقق Marketplace، ومراجعة خصوصية مش قادر تجاوبها. والـFlowFields والـFlowFilters بتتظبط SystemMetadata أوتوماتيك"
+     ],
+     [
+      "Caption",
+      "الكلمات اللي المستخدم بيشوفها",
+      "حقل بيوري اسمه في AL في الواجهة، وده اللي بيخلّي TierThreshold يظهر على شاشة العميل"
+     ],
+     [
+      "ToolTip",
+      "الجملة اللي بتظهر عند الـhover، بما فيها الوحدة",
+      "Decimal أو Integer مش بيقول للمستخدم حاجة. والـtooltips على مستوى الجدول بتتورّث لكل صفحة بتستخدم الحقل"
+     ],
+     [
+      "InitValue",
+      "الافتراضي للسجل الجديد",
+      "حقل فاضي المستخدم بيملاه بحاجة غلط، أو Boolean محدش قرر حالته الابتدائية"
+     ],
+     [
+      "TableRelation",
+      "الجدول اللي القيمة لازم تيجي منه",
+      "نص حر في مكان كان متوقع مفتاح صحيح، والسجلات اليتيمة اللي بتتبع كده"
+     ],
+     [
+      "Editable",
+      "false لما القيمة بتتظبط بالكود",
+      "مستخدم بيعدّل حقل كودك بيعتمد عليه، وده بيظهر بعدين كترحيل مش متوازن"
+     ],
+     [
+      "NotBlank",
+      "true لما الحقل مطلوب",
+      "سجل بيتحفظ من غير القيمة اللي باقي المنطق بيفترضها"
+     ],
+     [
+      "FieldClass",
+      "Normal للبيانات اللي بتخزنها؛ وFlowField وFlowFilter للقيم المحسوبة والمفلترة",
+      "FlowField بـDataClassification تحطها بإيدك سطر ضايع: الـFlowFields والـFlowFilters SystemMetadata أوتوماتيك، ومش بتخزن بيانات"
+     ],
+     [
+      "ObsoleteState / ObsoleteReason",
+      "ظبطهم بدل ما تمسح حقل مش بتستخدمه",
+      "مسح حقل من جدول شغّال تغيير schema بيانات العميل مش هتعيش معاه؛ وتعليمه obsolete بيحفظ الـschema ويخفي الحقل"
+     ]
     ]
    },
    {
@@ -24128,6 +24175,36 @@ var DAYCONTENT = {
      [
       "Add a procedure that reads your own fields",
       "Call a base table's internal procedure from your app; it is not part of the contract you are allowed to use"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "تضيف حقول جديدة بأرقام في نطاقك",
+      "تمسح أو تغيّر اسم حقل في جدول أساسي؛ والمحاولة إنك تعلمه Obsolete، وده بيخفيه من غير ما يكسر الـschema"
+     ],
+     [
+      "تضيف مفاتيح فيها حقول إنت ضفتها",
+      "تغيّر نوع بيانات حقل أساسي موجود"
+     ],
+     [
+      "تظبط خصائص معينة على حقولك، وعلى بعض الحقول الأساسية",
+      "تعدّل سورس .al للجدول الأساسي أو ملف symbols؛ والتغيير بيضيع عند تنزيل الـsymbols الجاي"
+     ],
+     [
+      "تضيف triggers على حقولك، زي OnValidate",
+      "تعمل extension لجدول الـExtensible بتاعه false، أو أي جدول system أو virtual"
+     ],
+     [
+      "تضيف إجراءات وقسم var بتاعك",
+      "تضيف حقل لجدول مش extensible وتستنى المترجم يقولك السبب بكلام واضح"
+     ],
+     [
+      "تظبط DataClassification وCaption على حقولك",
+      "تغيّر Caption حقل أساسي بشكل بيغيّر report label تطبيقات تانية بتعتمد عليه"
+     ],
+     [
+      "تضيف إجراء بيقرا حقولك",
+      "تنادي إجراء داخلي في جدول أساسي من تطبيقك؛ مش جزء من العقد المسموح لك تستخدمه"
      ]
     ]
    },
@@ -26196,6 +26273,48 @@ var DAYCONTENT = {
       "RoleCenter",
       "The home page for a role, with cues and activities",
       "A Role Center with no profile behind it, so nobody sees it until day 17"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Card",
+      "عرض وتعديل سجل واحد، زي سجل الإعداد بتاعك",
+      "Card من غير UsageCategory صفحة المستخدم مش لاقيها في البحث، ومطوّر بس يفتحها بالـID"
+     ],
+     [
+      "List",
+      "تصفح وفلترة سجلات كتير، بـrepeater",
+      "تبني List والمطلوب Card، لأن البيانات بانت لك ليستة وعند المستخدم سجل واحد"
+     ],
+     [
+      "Document",
+      "رأس وسطوره مع بعض، زي أوردر",
+      "جدولين ملهمش علاقة بيتحطوا في Document page واحدة؛ الجدول التاني محتاج علاقة حقيقية مش نوع صفحة"
+     ],
+     [
+      "WorkSheet",
+      "يومية أو worksheet المستخدم بيملاها سطر سطر",
+      "WorkSheet page سطورها مش سجلات مؤقتة، فيومية متروكة بتسيب زبالة وراها"
+     ],
+     [
+      "NavigatePage",
+      "دليل assisted setup بيمشي المستخدم على خطوات",
+      "تلجأ لـwizard وحقل واحد يكفي، وتدفع تمنها في الصيانة مع كل إصدار"
+     ],
+     [
+      "API",
+      "endpoint خدمة ويب، عمره ما بيظهر في الواجهة",
+      "تحاول تعمل extension لصفحة API بـpage extension؛ صفحة API مش بتتمدد كده، بتعمل صفحة API جديدة"
+     ],
+     [
+      "PromptDialog",
+      "تفاعل Copilot بمنطقة الـprompt",
+      "تستخدمها قبل يوم 48 وتقابل ميزة preview في نص أسبوع مبتدئ"
+     ],
+     [
+      "RoleCenter",
+      "الصفحة الرئيسية لدور، بـcues وأنشطة",
+      "Role Center من غير profile وراها، فمحدش بيشوفها لحد يوم 17"
      ]
     ]
    },
