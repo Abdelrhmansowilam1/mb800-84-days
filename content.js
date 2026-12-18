@@ -179,8 +179,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Fit-to-standard before fit-gap",
-    "en": "Fit-to-standard compares the client's process with the standard process the product already has, so you adopt the product's way where it is good and adapt only where it is not. Fit-gap is the second pass: what is left after you have honestly tried the standard. Doing gap analysis first is how a project rebuilds the old system in a new product, with all the design, coding, testing, training and documentation that implies.",
-    "ar": "fit-to-standard معناه تقارن عملية العميل بالعملية القياسية الموجودة في المنتج، فتاخد طريقة المنتج لو كويسة وتغيّر بس لو مش كويسة. والـfit-gap بعد كده: اللي فضل بعد ما جرّبت القياسي بجد. لو بدأت بالـgap، هتبني النظام القديم في منتج جديد، بكل تصميم وبرمجة واختبار وتدريب وتوثيق."
+    "en": "Fit-to-standard compares the client's process with the standard process the product already has, so you adopt the product's way where it is good and adapt only where it is not. Fit-gap is the second pass: what is left after you have honestly tried the standard. What it is, in practice: a workshop where you walk the client's real steps and, for each step, write FIT (the standard does it) or GAP (it does not), with the setting that makes the FIT true written next to it. Why it matters: doing gap analysis first is how a project rebuilds the old system in a new product, with all the design, coding, testing, training and documentation that implies, and every one of those gaps is a permanent cost the client pays again at every upgrade. How you run it, in this order: 1) pick one level-2 process from the catalog; 2) walk the steps with the people who do the work, in their words; 3) ask one question per step, does the standard do this; 4) write FIT plus the setting, or GAP plus an owner and a date; 5) only after the workshop, decide what each gap becomes. Example with numbers: order-to-cash on 22 steps came out 17 FIT and 5 GAP, and of those five only one needed an extension. If you had started from the gap list the client wrote, you would have built four of those five as customisations on day one.",
+    "ar": "الـfit-to-standard معناه تقارن عملية العميل بالعملية القياسية اللي في المنتج، فتاخد طريقة المنتج لو كويسة وتغيّر بس لو مش كويسة. والـfit-gap بعد كده: اللي فضل بعد ما جرّبت القياسي بجد. إيه هو عمليًا: ورشة بتمشي فيها خطوات العميل الحقيقية، وبتكتب جنب كل خطوة FIT (القياسي بيعملها) أو GAP (مش بيعملها)، ومع الـFIT بتكتب الإعداد اللي بيخليها تشتغل. ليه مهم: لو بدأت بالـgap analysis، المشروع بيعيد بناء النظام القديم في منتج جديد، وده معناه تصميم وبرمجة واختبار وتدريب وتوثيق، وكل gap بتبقى تكلفة دايمة العميل بيدفعها مع كل upgrade. إزاي بتعملها بالترتيب: ١) اختار عملية واحدة من المستوى التاني من الكتالوج. ٢) امشي الخطوات مع الناس اللي بتنفذها بكلامهم. ٣) اسأل سؤال واحد لكل خطوة: القياسي بيعملها؟ ٤) اكتب FIT + الإعداد، أو GAP + مسؤول وتاريخ. ٥) بعد الورشة بس، قرر كل gap هتبقى إيه. مثال بالأرقام: order-to-cash على ٢٢ خطوة طلع ١٧ FIT و٥ GAP، ومن الخمسة واحد بس محتاج extension. لو كنت بدأت بقائمة الـgaps اللي العميل كتبها، كنت هتبني أربعة من الخمسة كتخصيص من أول يوم."
    },
    {
     "kind": "table",
@@ -208,7 +208,7 @@ var DAYCONTENT = {
       "Whatever tool you use, number the processes and never renumber them mid-project. The number is what people say in meetings."
      ]
     ],
-    "ar": "الكتالوج فيه مئات العمليات القياسية مرقّمة، وتنزّله من aka.ms/BusinessProcessCatalog وبيتحدّث 4 مرات في السنة على الأقل، فاكتب النسخة اللي استخدمتها في وثايق المشروع. وتقدر تحمّله template في Azure DevOps أو ترسمه في Mavim."
+    "ar": "الكتالوج فيه مئات العمليات القياسية المرقّمة والهرمية، بتنزّله من aka.ms/BusinessProcessCatalog، ومايكروسوفت بتحدّثه ٤ مرات في السنة على الأقل، فاكتب رقم النسخة اللي استخدمتها في وثايق المشروع. وتقدر تحمّله كـtemplate في Azure DevOps فتبقى العمليات والـrequirements في مكان واحد."
    },
    {
     "kind": "steps",
@@ -217,21 +217,22 @@ var DAYCONTENT = {
     "items": [
      {
       "en": "Start with the level-2 process areas that are in scope. One workshop per area, with the people who do the work in that area.",
-      "ar": "ابدأ بمجالات العمليات (level 2) اللي في النطاق، وورشة لكل مجال مع الناس اللي بتعمل الشغل فعلاً."
+      "ar": "ابدأ بمناطق المستوى التاني اللي في النطاق. ورشة واحدة لكل منطقة، مع الناس اللي بتنفذ الشغل فيها."
      },
      {
       "en": "Walk the process at the level the users speak: the steps they do, in their words, with the document each step produces.",
-      "ar": "امشي في العملية بالمستوى اللي المستخدمين بيتكلموا بيه: خطواتهم بكلامهم، والمستند اللي كل خطوة بتطلّعه."
+      "ar": "امشي العملية بالمستوى اللي المستخدمين بيتكلموا بيه: الخطوات اللي بيعملوها بكلامهم، والمستند اللي كل خطوة بتطلعه."
      },
      {
       "en": "For each step, ask one question: does the standard process do this? If yes, write FIT and move on. If no, write GAP and keep going. Do not design the gap in the workshop.",
-      "ar": "لكل خطوة اسأل سؤال واحد: العملية القياسية بتعمل ده؟ لو أيوه اكتب FIT وكمّل. لو لأ اكتب GAP وكمّل. ماتصمّمش الحل في الورشة."
+      "ar": "لكل خطوة اسأل سؤال واحد: القياسي بيعملها؟ لو أيوه اكتب FIT وكمّل، ولو لأ اكتب GAP وكمّل، ومتحاولش تصمم الحل في الورشة."
      },
      {
       "en": "Then, and only then, take each GAP through the four-way decision: configure, extend, change the process, or out of scope. Write the decision and the name of the person who made it.",
-      "ar": "وبعد كده بس، خد كل GAP على القرار الرباعي: إعداد، extension، تغيير العملية، أو بره النطاق. واكتب القرار واسم اللي قرر."
+      "ar": "وبعد كده بس، خد كل GAP على القرار الرباعي: إعداد، extension، تغيير العملية، أو بره النطاق."
      }
-    ]
+    ],
+    "ar": "الترتيب مهم: من الواسع للضيق، وعمره ما يكون العكس. ابدأ بمناطق المستوى التاني اللي في النطاق، ورشة لكل منطقة مع الناس اللي بتنفذ الشغل نفسه، وامشي العملية بالمستوى اللي المستخدمين بيتكلموا بيه، واسأل لكل خطوة: القياسي بيعملها؟ لو أيوه اكتب FIT وكمّل، ولو لأ اكتب GAP وكمّل، ومتحاولش تصمم الحل وإنت في الورشة."
    },
    {
     "kind": "table",
@@ -263,7 +264,8 @@ var DAYCONTENT = {
       "A written line in the out-of-scope list, agreed with the client, with a date to revisit."
      ]
     ],
-    "ar": "كل GAP لازم تنتهي بواحدة من أربعة: إعداد، extension، تغيير العملية، أو بره النطاق. وأصعب واحدة هي تغيير العملية، وهي أكتر إجابة صح."
+    "ar": "كل GAP لازم تنتهي بواحدة من أربعة: إعداد، extension، تغيير العملية، أو بره النطاق. وأصعب واحدة هي تغيير العملية، وهي أكتر إجابة صح.",
+    "en": "Every gap has to end in one of four decisions, and they are not equal in cost: a setting, an extension, a change to the process, or out of scope. The hardest one is changing the process, and it is the answer that is right most often. A gap with no decision next to it is not a gap, it is an open risk with a date on it."
    },
    {
     "kind": "list",
@@ -271,17 +273,19 @@ var DAYCONTENT = {
     "items": [
      {
       "en": "One ID per requirement, and the same ID appears in four places: the requirement list, the design, the test case, and the go-live checklist. Four places, one number, no interpretation.",
-      "ar": "رقم واحد لكل متطلب، ونفس الرقم بيظهر في أربع أماكن: قائمة المتطلبات، التصميم، حالة الاختبار، وتشيك ليست الـgo-live. أربع أماكن ورقم واحد ومن غير تفسير."
+      "ar": "رقم واحد لكل متطلب، ونفس الرقم بيظهر في أربع أماكن: قائمة المتطلبات، والتصميم، وحالة الاختبار، وقائمة التشغيل."
      },
      {
       "en": "A test case that has no requirement behind it proves the system works in general, which nobody doubted. A requirement with no test case is a promise nobody checked.",
-      "ar": "حالة اختبار من غير متطلب وراها بتثبت إن النظام شغال عموماً، وده محدش شكّ فيه. ومتطلب من غير حالة اختبار = وعد محدش اتأكد منه."
+      "ar": "حالة اختبار من غير متطلب وراها بتثبت إن النظام شغال عمومًا، وده محدش كان شاكك فيه. ومتطلب من غير حالة اختبار = وعد محدش اتأكد منه."
      },
      {
       "en": "The go-live checklist reads the requirement list from the bottom up. If an ID has no evidence, it is not ready, whatever the meeting says.",
-      "ar": "تشيك ليست الـgo-live بتقرا قائمة المتطلبات من الآخر للأول. أي رقم من غير دليل مش جاهز، مهما كان رأي الاجتماع."
+      "ar": "قائمة يوم الإطلاق بتتقرأ من تحت لفوق. لو رقم مالوش دليل، يبقى المتطلب مات في الطريق."
      }
-    ]
+    ],
+    "en": "The ID is the whole point of traceability. One ID per requirement appears in four places: the requirement list, the design, the test case, and the go-live checklist. A test case with no requirement behind it proves the system works in general, which nobody doubted. A requirement with no test case is a promise nobody checked. And at go-live, the checklist reads the requirement list out loud, one ID at a time.",
+    "ar": "الـID هو كل فكرة التتبّع. رقم واحد لكل متطلب بيظهر في أربع أماكن: قائمة المتطلبات، والتصميم، وحالة الاختبار، وقائمة التشغيل يوم الإطلاق. حالة اختبار من غير متطلب وراها بتثبت إن النظام شغال عمومًا، وده محدش كان شاكك فيه. ومتطلب من غير حالة اختبار = وعد محدش اتأكد منه. ويوم الإطلاق، القائمة بتتقرأ بالـID واحد واحد."
    },
    {
     "kind": "list",
@@ -289,31 +293,38 @@ var DAYCONTENT = {
     "items": [
      {
       "en": "Skipping the catalog and inventing the process list from interviews. Cost: you miss the processes nobody thought to mention, usually the ones at month end.",
-      "ar": "تسيب الكتالوج وتعمل قائمة العمليات من المقابلات. التكلفة: تفوتك العمليات اللي محدش فكر يذكرها، وغالباً اللي في آخر الشهر."
+      "ar": "تسيب الكتالوج وتألّف قائمة العمليات من المقابلات. التكلفة: تفوّت العمليات اللي محدش فكر يذكرها، وغالبًا بتاعة آخر الشهر."
      },
      {
       "en": "Designing the gap in the workshop. Cost: a solution agreed by people who have not seen the data, quoted before anyone estimated it.",
-      "ar": "تصمّم الـgap في الورشة. التكلفة: حل اتفق عليه ناس مشافتش الداتا، واتسعّر قبل ما حد يقدّره."
+      "ar": "تصمّم الـgap وإنت في الورشة. التكلفة: حل اتفق عليه ناس مشافتش الداتا، واتسعّر قبل ما حد يقدّر شغله."
      },
      {
       "en": "Letting one person decide 'out of scope' in the room. Cost: it comes back in week nine as a blocker, with no owner.",
-      "ar": "تسيب واحد يقول «ده بره النطاق» في الورشة. التكلفة: يرجع في الأسبوع التاسع كعائق ومن غير صاحب."
+      "ar": "تسيب شخص واحد يقرر «بره النطاق» في القاعة. التكلفة: ترجع في الأسبوع التاسع كعائق، وبتكلفة أعلى."
      },
      {
       "en": "Numbering requirements by page or by screen. Cost: when the design changes, the numbers stop meaning anything and traceability dies.",
-      "ar": "ترقّم المتطلبات بالصفحة أو الشاشة. التكلفة: لما التصميم يتغيّر الأرقام تبقى بلا معنى والتتبع يموت."
+      "ar": "ترقّم المتطلبات بالصفحة أو بالشاشة. التكلفة: لما التصميم يتغير الأرقام بتضيع ويتكرر الشغل."
      },
      {
       "en": "Writing 'FIT' without a note of how. Cost: at build time nobody remembers which setting made it a fit, and it gets re-analysed.",
-      "ar": "تكتب FIT من غير ملاحظة إزاي. التكلفة: وقت البناء محدش فاكر أنهي إعداد خلّاه fit، وبيتعاد تحليله."
+      "ar": "تكتب FIT من غير ملاحظة إزاي. التكلفة: وقت البناء محدش فاكر أنهي إعداد خلى الخطوة تشتغل."
      }
-    ]
+    ],
+    "en": "Five mistakes, and what each one costs in money or in trust:",
+    "ar": "خمس أخطاء، وكل واحدة بتكلف فلوس أو ثقة:"
    },
    {
     "kind": "text",
     "h": "The numbers on a real-shaped example",
     "en": "Northwind, one workshop on order-to-cash: 22 process steps walked, 17 marked FIT with the setting written next to each, 5 GAPs. Of the five: two configure (credit limit check, delivery date control), one extend (a customer-specific price rule that standard price lists cannot express), one change the process (the client wanted to invoice before shipping; standard and the auditor both say ship first), one out of scope (a customer portal, deferred to phase two). Five gaps, four different decisions, and each one has a name and a date next to it.",
-    "ar": "نورث ويند، ورشة order-to-cash: 22 خطوة، 17 FIT مكتوب جنبها الإعداد، و5 GAP. منهم اتنين إعداد، واحد extension، واحد تغيير عملية (كان عايز يفوتر قبل الشحن، والقياسي والمراجع بيقولوا اشحن الأول)، وواحد بره النطاق. خمس مشاكل وأربع قرارات مختلفة، وكل واحد جنبه اسم وميعاد."
+    "ar": "نورث ويند، ورشة order-to-cash: ٢٢ خطوة، ١٧ FIT مكتوب جنبها الإعداد اللي بيخليها تشتغل، و٥ GAP. من الخمسة: اتنين إعداد (حد الائتمان، والتحكم في تاريخ التسليم)، وواحد extension (قاعدة سعر لعميل معيّن قوائم الأسعار القياسية مش بتعبر عنها)، وواحد تغيير عملية (العميل كان عايز يفوتر قبل الشحن، والقياسي والمراجع بيقولوا اشحن الأول)، وواحد بره النطاق (بوابة عملاء، اتأجلت للمرحلة التانية). خمس gaps، أربع قرارات مختلفة، وكل واحدة ليها اسم وتاريخ جنبها."
+   },
+   {
+    "h": "What the workshop leaves behind",
+    "en": "A workshop that ends with opinions written on a whiteboard leaves nothing you can build from. What it has to leave is four lists and one number per line. The FIT list: every step the standard covers, with the exact setting that makes it true written next to it, because 'standard handles it' is not an instruction to anyone. The GAP list: every step it does not cover, each with one of the four decisions, an owner and a date. The out-of-scope list: what the client agreed is phase two, with the name of the person who agreed. The open list: the steps nobody in the room could answer, which is usually the most useful page of the four because it tells you who else you have to meet. Example with numbers: a two-hour order-to-cash workshop on 22 steps produced 17 FIT lines with a setting each, 5 GAP lines, 1 out-of-scope line and 2 open lines, and the two open lines needed one extra meeting with the warehouse lead, which found a third gap nobody had mentioned.",
+    "ar": "الورشة اللي بتخلص بآراء على السبورة مبتسيبش حاجة تقدر تبني عليها. اللي لازم تيسيبه أربع قوايم ورقم واحد لكل سطر. قائمة الـFIT: كل خطوة القياسي بيغطيها، ومعاها الإعداد بالظبط اللي بيخليها تشتغل، لأن «القياسي بيعملها» مش تعليمات لحد. قائمة الـGAP: كل خطوة مش مغطاة، وكل واحدة بالقرار من الأربعة ومعاها مسؤول وتاريخ. قائمة بره النطاق: اللي العميل وافق إنه مرحلة تانية، مع اسم اللي وافق. وقائمة المفتوح: الخطوات اللي محدش في القاعة عرف يرد عليها، ودي غالبًا أهم صفحة في الأربعة لأنها بتقولك مين لسه محتاج تقابله. مثال بالأرقام: ورشة order-to-cash مدتها ساعتين على ٢٢ خطوة طلعت ١٧ سطر FIT لكل واحد إعداد، و٥ سطور GAP، وسطر واحد بره النطاق، وسطرين مفتوحين، والسطرين المفتوحين احتاجوا اجتماع زيادة مع مسؤول المخزن، واكتشف gap تالت محدش كان ذكره."
    }
   ],
   "exercises": [
@@ -359,8 +370,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A company is not an environment",
-    "en": "An environment is the thing that hosts the service and the database; a company is a data container inside it. One environment can hold several companies, and a user can switch between them without signing out. That distinction explains most of the confusion around 'we will make a test company': a test company in the production environment still lives in production, with the same users, the same extensions and the same nightly job queue.",
-    "ar": "الـenvironment هو اللي مستضيف الخدمة وقاعدة البيانات، والـcompany حاوية داتا جواه. environment واحد ممكن فيه أكتر من company، والمستخدم بينقل بينهم من غير ما يخرج. والفرق ده هو سبب أغلب اللبس في «هنعمل شركة تيست»: شركة تيست جوه بيئة production لسه في production، بنفس المستخدمين والـextensions والـjob queue."
+    "en": "An environment is the thing that hosts the service and the database; a company is a data container inside it. One environment can hold several companies, and a user can switch between them without signing out. What it is: the environment is the box, the company is the folder inside the box, and the data, the users and the extensions belong to the box. Why it matters: it explains most of the confusion around 'we will make a test company' — a test company in the production environment still lives in production, with the same users, the same extensions and the same nightly job queue. How you work with it, in this order: 1) decide which environment the work belongs in (sandbox for building and testing, production for the client's real data); 2) create the company inside that environment; 3) choose the data option deliberately; 4) write down the environment and the company name in the project documentation, because 'the test company' is not an address. Example with numbers: one sandbox environment holding three companies (build, test, demo) costs nothing extra in licences beyond the sandbox itself, while three environments means three extension deployments and three upgrade windows every release. Write both names down: in a support call, the environment and the company are two different answers, and giving the wrong one costs an hour.",
+    "ar": "الـenvironment هو اللي مستضيف الخدمة وقاعدة البيانات، والـcompany حاوية داتا جواه. environment واحد ممكن فيه أكتر من company، والمستخدم بينقل بينهم من غير ما يخرج. إيه هو: الـenvironment هو الصندوق، والـcompany الفولدر اللي جواه، والداتا والمستخدمين والـextensions بتاعة الصندوق. ليه مهم: ده يفسّر أغلب اللبس في «هنعمل شركة تجريبية» — شركة تجريبية جوه بيئة الإنتاج لسه عايشة في الإنتاج، بنفس المستخدمين ونفس الـextensions ونفس الـjob queue اللي بيشتغل بالليل. إزاي تشتغل صح بالترتيب: ١) قرر الشغل بتاع أنهي بيئة (sandbox للبناء والاختبار، production لداتا العميل الحقيقية). ٢) اعمل الشركة جوه البيئة دي. ٣) اختار نوع الداتا بقرار واعي. ٤) اكتب اسم البيئة والشركة في وثايق المشروع، لأن «الشركة التجريبية» مش عنوان. مثال بالأرقام: sandbox واحد فيه تلات شركات (بناء، اختبار، ديمو) مش بيكلّف تراخيص زيادة غير الـsandbox نفسه، بينما تلات بيئات معناهم تلات نشر extensions وتلات نوافذ upgrade مع كل إصدار. واكتب الاتنين: في أي مكالمة دعم، البيئة والشركة إجابتين مختلفتين، ولو أديت الغلط بتخسر ساعة."
+   },
+   {
+    "h": "What the tenant actually gives you",
+    "en": "The admin center has an Environments tab, and every environment in it is either production or sandbox. A production environment is where the business runs its day: it sits on performance tiers with a guaranteed level of availability and support, and it is backed up automatically and frequently. A sandbox is the opposite by design: you can deploy apps straight from Visual Studio Code, attach a debugger, break it and delete it, then start again. The allowance matters when you plan: the Essential and Premium subscriptions give each customer one production environment and three sandbox environments at no extra charge, and each extra production environment you buy brings three more sandboxes and 4 GB extra tenant-wide database capacity. So the cheap way to give a project a build company, a test company and a demo company is three companies in one sandbox, not three environments. And one sandbox behaviour that catches people out: outbound HTTP calls from extensions are blocked by default and have to be approved per extension on the Extension Management page before anything can call an outside service.",
+    "ar": "في الـadmin center فيه تاب Environments، وكل بيئة فيه إما production أو sandbox. بيئة الإنتاج هي اللي البيزنس بيشتغل فيها يوميًا: على performance tiers بمستوى توفّر ودعم مضمون، وبتتعملها نسخ احتياطي أوتوماتيك وباستمرار. والـsandbox العكس بالتصميم: بتنشر عليها extensions من Visual Studio Code على طول، وبتوصل debugger، وبتكسرها وتمسحها وتبدأ من الأول. والحصة بتفرق في التخطيط: اشتراك Essential وPremium بيدي كل عميل بيئة إنتاج واحدة وتلات بيئات sandbox من غير فلوس زيادة، وكل بيئة إنتاج زيادة بتشتريها بتجيب معاها تلات sandboxes و٤ جيجا زيادة في سعة قاعدة بيانات الـtenant. يعني الطريقة الرخيصة إنك تدي المشروع شركة بناء وشركة اختبار وشركة ديمو هي تلات شركات في sandbox واحد، مش تلات بيئات. وسلوك واحد في الـsandbox بيلخبط الناس: نداءات HTTP الخارجة من الـextensions مقفولة افتراضيًا ولازم تتوافق لكل extension من صفحة Extension Management قبل ما أي حاجة تكلّم خدمة برّه."
    },
    {
     "kind": "table",
@@ -387,7 +403,8 @@ var DAYCONTENT = {
       "Learning, demos and testing a process end to end. Never the starting point for a real client: you inherit fake open items that break every reconciliation."
      ]
     ],
-    "ar": "تلات بدايات: شركة فاضية (إعداد من الأول، أنضف بداية وأكتر شغل)، أو setup data بس (هيكل شغال من غير حركات)، أو evaluation data (داتا كرونس للتعلم والديمو، وعمرها ما تكون بداية لعميل حقيقي لأنها بتورّيك بنود مفتوحة وهمية)."
+    "ar": "تلات بدايات: شركة فاضية (إعداد من الأول، أنضف بداية وأكتر شغل)، أو setup data بس (هيكل شغال من غير حركات)، أو evaluation data (داتا كرونس للتعلم والديمو، وعمرها ما تكون بداية لعميل حقيقي لأنها بتورّيك بنود مفتوحة وهمية).",
+    "en": "Three ways to start a company, and when each is right: an empty company (set up from nothing — the cleanest start and the most work, and the only honest start for a real client), setup data only (a working skeleton with the chart of accounts, posting groups and number series but no transactions), or evaluation data (sample data for learning and demos, which is never the start of a real client company because it puts fake open invoices in the aged report on day one)."
    },
    {
     "kind": "steps",
@@ -396,25 +413,26 @@ var DAYCONTENT = {
     "items": [
      {
       "en": "Search (Alt+Q) → Companies, then New, or use the Assisted Setup guide for a new company. Give it a name you will still recognise in six months, not 'Test2'.",
-      "ar": "من البحث (Alt+Q) → Companies → New، أو من Assisted Setup. اختار اسم هتفهمه بعد 6 شهور، مش Test2."
+      "ar": "من البحث (Alt+Q) افتح Companies واختار New، أو استخدم Assisted Setup لشركة جديدة. سمّيها باسم هتعرفه بعد ست شهور، مش Test2."
      },
      {
       "en": "Choose the data option deliberately (empty, setup data, evaluation data) and write down which one you chose and why.",
-      "ar": "اختار نوع الداتا بقرار واعي (فاضية، setup data، evaluation) واكتب اخترت إيه وليه."
+      "ar": "اختار نوع الداتا بقرار واعي (فاضية، setup data، evaluation data) واكتب اخترت إيه وليه."
      },
      {
       "en": "Open the Assisted Setup page: Settings icon → Assisted Setup, or search for it. It lists the guided setups the product ships with: company details, chart of accounts, currencies, payment terms, users and permissions.",
-      "ar": "افتح Assisted Setup: أيقونة الإعدادات → Assisted Setup أو ابحث عنها. فيها الإعدادات الموجّهة الجاهزة: بيانات الشركة، شجرة الحسابات، العملات، شروط الدفع، المستخدمين والصلاحيات."
+      "ar": "افتح صفحة Assisted Setup: أيقونة الإعدادات → Assisted Setup، أو ابحث عنها. بتعرض الإعدادات الموجّهة اللي المنتج بيقترحها."
      },
      {
       "en": "Work through the Get Started checklist that appears for a new company. Its steps vary by country and by any industry functionality you added, so it is also a quick way to see what your localisation expects.",
-      "ar": "امشي على تشيك ليست Get Started اللي بتظهر للشركة الجديدة. خطواتها بتختلف بالبلد وبأي وظائف قطاعية مضافة، فهي كمان طريقة سريعة تشوف الـlocalisation بتاعتك متوقعة إيه."
+      "ar": "امشي قائمة Get Started اللي بتظهر للشركة الجديدة. خطواتها بتختلف حسب الدولة والنسخة."
      },
      {
       "en": "Then the five that make it usable: chart of accounts, posting groups, dimensions, number series, and users with permission sets. Nothing posts sensibly before those five exist.",
-      "ar": "وبعدها الخمسة اللي بيخلّوها تنفع: شجرة الحسابات، مجموعات الترحيل، الأبعاد، الأرقام المسلسلة، والمستخدمين بصلاحياتهم. مفيش ترحيل منطقي قبل الخمسة دول."
+      "ar": "وبعدها الخمسة اللي بيخلوها قابلة للاستخدام: شجرة الحسابات، ومجموعات الترحيل، والأبعاد، والأرقام المسلسلة، وصلاحيات المستخدم."
      }
-    ]
+    ],
+    "ar": "الطريق واحد في العميل وفي الـsandbox: من البحث (Alt+Q) افتح Companies واختار New، أو استخدم Assisted Setup لشركة جديدة، وسمّيها باسم هتعرفه بعد ست شهور مش «Test2». اختار نوع الداتا بقرار واكتب اللي اخترته وليه، وبعدها افتح صفحة Assisted Setup (أيقونة الإعدادات → Assisted Setup أو ابحث عنها) وامشي الإعدادات الموجّهة اللي المنتج بيقترحها."
    },
    {
     "kind": "list",
@@ -422,25 +440,27 @@ var DAYCONTENT = {
     "items": [
      {
       "en": "Create companies in a sandbox, not in the client's production environment. A company cannot be deleted cleanly once it has posted entries.",
-      "ar": "اعمل الشركات في sandbox مش في production بتاع العميل. الشركة اللي فيها قيود مش بتتمسح بنضافة."
+      "ar": "اعمل الشركات في sandbox، مش في بيئة إنتاج العميل. الشركة اللي عليها قيود مرحّلة مش بتتمسح بنضافة."
      },
      {
       "en": "A new company inherits nothing from the one you were in: no chart of accounts, no number series, no posting groups. That is the point, and it is also why an empty company is not 'ready'.",
-      "ar": "الشركة الجديدة مش بتورث حاجة: لا شجرة حسابات ولا أرقام مسلسلة ولا مجموعات ترحيل. وده المقصود، وده كمان سبب إن الشركة الفاضية مش «جاهزة»."
+      "ar": "الشركة الجديدة مش بتورث حاجة من اللي كنت فيها: لا شجرة حسابات ولا أرقام مسلسلة ولا مجموعات ترحيل."
      },
      {
       "en": "Extensions are installed per environment, not per company. A test company does not give you a test extension.",
-      "ar": "الـextensions بتتثبّت على البيئة مش على الشركة. شركة تيست مش بتديك extension تيست."
+      "ar": "الـextensions بتتثبّت على مستوى البيئة مش الشركة. شركة تجريبية مش بتعزلك عن تخصيصات الإنتاج."
      },
      {
       "en": "The user's permissions follow the company: check the permission sets in the new company before you assume a user can see it.",
-      "ar": "صلاحيات المستخدم بتتطبّق على الشركة: اتأكد من الـpermission sets في الشركة الجديدة قبل ما تفترض إن المستخدم شايفها."
+      "ar": "صلاحيات المستخدم بتتبع الشركة: راجع الـpermission sets في الشركة الجديدة قبل ما تسلّم."
      },
      {
       "en": "Trial and demo environments are for evaluation, and they expire. Do not build a client's setup in one and call it done.",
-      "ar": "بيئات الـtrial والـdemo للتجربة وبينتهي أجلها. ماتبنيش إعداد عميل فيها وتقول خلصت."
+      "ar": "بيئات التجربة والديمو للتقصّي وليها صلاحية تنتهي. متبنيش عليها شغل عميل حقيقي."
      }
-    ]
+    ],
+    "en": "Rules that keep you out of trouble:",
+    "ar": "قواعد بتحميك من المشاكل: اعمل الشركات في sandbox مش في بيئة إنتاج العميل، لأن الشركة اللي عليها قيود مرحّلة مش بتتمسح بنضافة. والشركة الجديدة مش بتورث حاجة من اللي كنت فيها: لا شجرة حسابات ولا أرقام مسلسلة ولا مجموعات ترحيل — وده المقصود، وهو نفسه سبب إن الشركة الفاضية مش «جاهزة». والـextensions بتتثبّت على مستوى البيئة مش الشركة، فشركة تجريبية في الإنتاج بتشوف نفس التخصيصات اللي المستخدمين شايفينها."
    },
    {
     "kind": "list",
@@ -448,31 +468,33 @@ var DAYCONTENT = {
     "items": [
      {
       "en": "Creating the test company in production 'just to check something'. Cost: users see it, someone posts in it, and it can never be deleted.",
-      "ar": "تعمل شركة تيست في production «بس أشوف حاجة». التكلفة: المستخدمين بيشوفوها، وحد يترحّل فيها، وعمرها ما تتمسح."
+      "ar": "تعمل الشركة التجريبية في الإنتاج «بس عشان نتأكد من حاجة». التكلفة: المستخدمين بيشوفوها، وحد بيرحّل فيها، ومبتتمسحش تاني."
      },
      {
       "en": "Starting a real client from evaluation data because it 'looks more alive'. Cost: fake open invoices in the aged report on day one.",
-      "ar": "تبدأ عميل حقيقي من evaluation data عشان «شكلها حيّة». التكلفة: فواتير مفتوحة وهمية في تقرير الأعمار من أول يوم."
+      "ar": "تبدأ عميل حقيقي بداتا evaluation لأنها «شكلها حيّ». التكلفة: فواتير مفتوحة وهمية في تقرير الأعمار من أول يوم."
      },
      {
       "en": "Skipping the chart of accounts because a package will bring it. Cost: the package brings accounts without the client's structure, and you redo the mapping.",
-      "ar": "تسيب شجرة الحسابات لأن باكدج هيجيبها. التكلفة: الباكدج بيجيب حسابات من غير هيكل العميل، وتعيد الـmapping."
+      "ar": "تسيب شجرة الحسابات لباكدج. التكلفة: الباكدج بتحط حسابات من غير هيكل العميل."
      },
      {
       "en": "One company for two legal entities 'to save money'. Cost: intercompany entries posted by hand and a consolidation nobody can explain.",
-      "ar": "شركة واحدة لكيانين قانونيين «توفير». التكلفة: قيود بين الشركتين بالإيد وتجميع محدش يقدر يفسّره."
+      "ar": "شركة واحدة لكيانين قانونيين «توفيرًا». التكلفة: قيود بين الشركات بيتعملها يدوي، وتقارير ضريبية ملهاش معنى."
      },
      {
       "en": "Naming companies after the environment. Cost: in six months nobody knows which one the accountant is using.",
-      "ar": "تسمّي الشركات على اسم البيئة. التكلفة: بعد 6 شهور محدش عارف المحاسب شغال على أنهي واحدة."
+      "ar": "تسمّي الشركات على اسم البيئة. التكلفة: بعد ست شهور محدش عارف المحاسب شغال في أنهي واحدة."
      }
-    ]
+    ],
+    "en": "Five mistakes, and what each one costs:",
+    "ar": "خمس أخطاء وكل واحدة بتكلف: تعمل الشركة التجريبية في الإنتاج «بس عشان نتأكد من حاجة» — المستخدمين بيشوفوها، وحد بيرحّل فيها، ومبتتمسحش تاني. أو تبدأ عميل حقيقي بداتا evaluation لأنها «شكلها حيّ» — فواتير مفتوحة وهمية في تقرير الأعمار من أول يوم. أو تسيب شجرة الحسابات لباكدج — الباكدج بتحط حسابات من غير هيكل العميل. أو تنسى إن الأرقام المسلسلة مش موجودة فالترحيل بيقف. أو تدي المستخدم صلاحيات واسعة عشان «يخلص شغله» فتبقى مشكلة أمنية من أول أسبوع."
    },
    {
     "kind": "text",
     "h": "What 'ready' looks like on day one",
-    "en": "A company is ready to post when five things are true: a chart of accounts with categories, general posting setup filled for the business and product groups you will use, two global dimensions chosen, number series for the documents you will create, and a user with a permission set that lets them do their job and nothing else. Everything else is refinement. If you can post one sales invoice and read its three entries, the skeleton is right.",
-    "ar": "الشركة بقت جاهزة للترحيل لما خمس حاجات يبقوا صح: شجرة حسابات بفئاتها، general posting setup مليان للمجموعات اللي هتستخدمها، بُعدين global مختارين، أرقام مسلسلة للمستندات، ومستخدم بصلاحيات تخليه يعمل شغله وبس. والباقي تحسين. ولو قدرت ترحّل فاتورة بيع واحدة وتقرا قيودها التلاتة، الهيكل سليم."
+    "en": "A company is ready to post when five things are true: a chart of accounts with categories, general posting setup filled for the business and product groups you will use, two global dimensions chosen, number series for the documents you will create, and a user with a permission set that lets them do their job and nothing else. Everything else is refinement. The test is not a checklist: post one sales invoice and read its three entries — the customer ledger entry, the item ledger entry and the G/L entries. If those three agree, the skeleton is right and the rest is detail.",
+    "ar": "الشركة بقت جاهزة للترحيل لما خمس حاجات يبقوا صح: شجرة حسابات بفئاتها، وgeneral posting setup مليان للمجموعات اللي هتستخدمها، وبُعدين global مختارين، وأرقام مسلسلة للمستندات اللي هتنشئها، ومستخدم بصلاحيات تخليه يعمل شغله وبس. أي حاجة تانية تحسين. ولو قدرت ترحّل فاتورة بيع واحدة وتقرا قيودها التلاتة، فهيكل الشركة صح."
    }
   ],
   "exercises": [
@@ -501,6 +523,10 @@ var DAYCONTENT = {
    {
     "title": "Use trial and sandbox demo environments",
     "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/demo-environment-trial"
+   },
+   {
+    "title": "Managing production and sandbox environments in the admin center",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/tenant-admin-center-environments"
    }
   ]
  },
