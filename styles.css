@@ -1708,3 +1708,21 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 .cblock .cmore { margin: 2px 0 0; padding: 0; background: none; border: 0; font: inherit; font-weight: 600;
   color: var(--accent-ink); cursor: pointer; text-decoration: underline; }
 .cblock .cmore:hover { text-decoration: none; }
+
+/* --- mobile nav: one row that scrolls sideways, never a second line --- */
+@media (max-width: 719px) {
+  #nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* a soft edge so it reads as scrollable rather than cut off */
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav > *, #nav a, .navtab { flex: 0 0 auto; white-space: nowrap; }
+}

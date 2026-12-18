@@ -544,13 +544,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What a configuration package is, and what it is not",
-    "en": "A configuration package is a reusable set of setup data and master data that you export from one company and apply to another. It exists so a tested setup is not rebuilt by hand for every customer, and so a partner can ship one package per functional area: one for manufacturing, one for sales, one for service, applied only where the customer bought that area. What it is not is a migration tool for a company that is already live. Microsoft's own guidance is blunt about it: use packages when you set up a company for the first time, and for a company in production use an XMLport instead, because importing large volumes through a package can hurt performance for every user in the tenant while it runs.",
-    "ar": "الـconfiguration package هي مجموعة إعدادات وبيانات رئيسية بتتصدّر من شركة وتتطبّق على شركة تانية. وجودها عشان الإعداد اللي اتجرّب مايتبنيش بالإيد كل مرة، وعشان الشريك يسلّم باكدج لكل منطقة: واحد للتصنيع، وواحد للمبيعات، وواحد للخدمة، ويتطبّق اللي العميل اشتراه بس. اللي هي مش هي: أداة هجرة لشركة شغالة لايف. إرشاد مايكروسوفت واضح: استخدمها أول مرة تظبط شركة، وللشركة في الإنتاج استخدم XMLport، لأن استيراد كميات كبيرة بالباكدج بيأثر على أداء كل مستخدمي الـtenant وهو شغال."
+    "en": "A configuration package is a reusable set of setup data and master data that you export from one company and apply to another. It exists so a tested setup is not rebuilt by hand for every customer, and so a partner can ship one package per functional area: one for manufacturing, one for sales, one for service, applied only where the customer bought that area. What it is not is a migration tool for a company that is already live. Microsoft's own guidance is blunt about it: use packages when you set up a company for the first time, and for a company in production use an XMLport instead, because importing large volumes through a package can hurt performance for every user in the tenant while it runs. Why a partner builds them at all: the same forty setup tables get filled in for every customer, and every time they are filled by hand one of them is filled wrong in a way nobody notices until the first month end. A package turns that into one tested file you apply, so the second customer starts from the same numbers the first one proved. How you build one, in order: 1) configure a reference company completely and post at least one of every document type; 2) open the Configuration Worksheet and add the tables, grouped into areas; 3) pull the tables in bulk with Get Tables and set the filters; 4) export to Excel or .rapidstart; 5) validate until the error count is zero; 6) apply to an empty company and check the result on the application pages, not on the package page. The example is at the end of this day: 41 tables, 1,900 customers, 70 minutes against two days of keying.",
+    "ar": "الـconfiguration package هي مجموعة إعدادات وبيانات رئيسية بتتصدّر من شركة وتتطبّق على شركة تانية. وجودها عشان الإعداد اللي اتجرّب مايتبنيش بالإيد كل مرة، وعشان الشريك يسلّم باكدج لكل منطقة: واحد للتصنيع، وواحد للمبيعات، وواحد للخدمة، ويتطبّق اللي العميل اشتراه بس. اللي هي مش هي: أداة هجرة لشركة شغالة لايف. إرشاد مايكروسوفت واضح: استخدمها أول مرة تظبط شركة، وللشركة في الإنتاج استخدم XMLport، لأن استيراد كميات كبيرة بالباكدج بيأثر على أداء كل مستخدمي الـtenant وهو شغال. وليه الشريك بيعملها أصلاً: نفس الأربعين جدول إعداد بيتعبّوا لكل عميل، وكل مرة تتعبّى بالإيد واحد منهم بيتعبّى غلط ومحدش بياخد باله غير في آخر الشهر. الباكدج بتحوّل ده لملف واحد متجرّب بتطبّقه، فالعميل التاني يبدأ من نفس الأرقام اللي الأول أثبتها. وإزاي تبنيها بالترتيب: ١) ظبّط شركة مرجعية كاملة ورحّل فيها مستند من كل نوع على الأقل. ٢) افتح Configuration Worksheet وضيف الجداول مجمّعة في areas. ٣) اسحب الجداول بالجملة بـGet Tables وظبّط الفلاتر. ٤) صدّر لإكسل أو لملف .rapidstart. ٥) تحقق لحد ما عدد الأخطاء يبقى صفر. ٦) طبّق على شركة فاضية وبص على النتيجة في صفحات التطبيق مش صفحة الباكدج. والمثال في آخر اليوم: ٤١ جدول و١٬٩٠٠ عميل و٧٠ دقيقة مقابل يومين إدخال بالإيد."
    },
    {
     "kind": "table",
     "h": "Six things that decide whether the package imports at all",
-    "en": "Every one of these is on the setup or apply page, and every one of them fails quietly enough to cost you a day.",
+    "en": "Every one of these is on the setup or apply page, and every one of them fails quietly enough to cost you a day. The six, in the order they bite:",
     "cols": [
      "The thing",
      "The rule",
@@ -587,7 +587,8 @@ var DAYCONTENT = {
       "Exclude Configuration Tables on the Config. Package Card keeps the configuration questionnaires, the configuration templates and the worksheet tables out of the package.",
       "You ship your own questionnaire and your worksheet into the customer's company."
      ]
-    ]
+    ],
+    "ar": "كل واحدة من دول موجودة في صفحة الإعداد أو التطبيق، وكل واحدة بتفشل بهدوء بشكل يكلفك يوم. الستة بالترتيب اللي بيوجعوك بيه:"
    },
    {
     "kind": "steps",
@@ -662,7 +663,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Which value wins when two mappings exist",
-    "en": "You only need this table when a field arrives with the wrong value and the mapping looks correct.",
+    "en": "You only need this table when a field arrives with the wrong value and the mapping looks correct. The rule has three cases:",
     "cols": [
      "The situation",
      "What Business Central uses"
@@ -688,7 +689,8 @@ var DAYCONTENT = {
       "Practical read of the four rows",
       "A value that did not come across is almost always a related table missing from the package, not a broken mapping."
      ]
-    ]
+    ],
+    "ar": "الجدول ده محتاجه لما حقل يوصل بقيمة غلط والمابنج شكله صح. القاعدة ليها تلات حالات:"
    },
    {
     "kind": "list",
@@ -715,6 +717,11 @@ var DAYCONTENT = {
       "ar": "مش تفحص الـdimensions والـdefaults بعد التطبيق. التكلفة: أول 200 فاتورة تترحّل من غير dimension وتصلّحهم بقيد في آخر الشهر."
      }
     ]
+   },
+   {
+    "h": "The check that proves it worked",
+    "en": "An apply that reports no errors is not proof. The proof is on five application pages, and it takes ten minutes: open General Posting Setup and confirm the lines you sent are there with the accounts you sent; open one customer card and read the three things a package most often loses, the general business posting group, the VAT business posting group and the dimension defaults; open a new sales order for that customer and confirm the dimension defaults arrive without anyone typing them; post one invoice and confirm the number series resolves instead of stopping with an empty No.; and count the records in the destination against the source count you wrote down before you started. If the five pass, the package did what you paid it to do. If the count is short, the missing rows are almost always the ones whose prerequisite table was not in the package.",
+    "ar": "التطبيق اللي مبيقولش أخطاء مش دليل. الدليل في خمس صفحات تطبيق، وبياخد عشر دقايق: افتح General Posting Setup واتأكد إن السطور اللي بعتها موجودة بالحسابات اللي بعتها؛ وافتح كارت عميل واحد واقرا التلات حاجات اللي الباكدج بتضيّعها أكتر من غيرها: مجموعة الترحيل العامة، ومجموعة ترحيل الضريبة، والـdimension defaults؛ وافتح أمر بيع جديد للعميل ده واتأكد إن الأبعاد الافتراضية بتيجي من غير ما حد يكتبها؛ ورحّل فاتورة واحدة واتأكد إن الرقم المسلسل بيمشي بدل ما يقف بخانة No. فاضية؛ وعُدّ السجلات في الهدف وقارنها بالعدد اللي كتبته من المصدر قبل ما تبدأ. لو الخمسة عدّوا، يبقى الباكدج عملت اللي اتدفعت عشانه. ولو العدد ناقص، السطور الناقصة دايمًا هي اللي جدول أساسها مش في الباكدج."
    },
    {
     "kind": "text",
@@ -762,13 +769,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Three routes, and the question that picks one",
-    "en": "Every data move into Business Central is one of three routes. Route one: copy setup values from an existing company in the same tenant. Route two: a configuration package or an Excel workbook, which is setup plus master data. Route three: the built-in cloud migration tools, which are for moving a whole on-premises system into Business Central online. The question that picks the route is not 'how much data' but 'what is the source'. Same tenant and only setup needed: copy. Different system and master data only: package or Excel. The customer already runs Business Central, NAV, GP, SL or another SQL database and wants everything: migration tools. Getting this wrong at the start is the most expensive mistake in the list, because a package is not built to carry history and a migration tool is not built to be quick.",
-    "ar": "أي نقل بيانات لبيزنس سنترال واحد من تلات طرق. الطريق الأول: تنسخ قيم إعدادات من شركة موجودة في نفس الـtenant. الطريق التاني: configuration package أو وركبوك إكسل، وده إعدادات + بيانات رئيسية. الطريق التالت: أدوات الـcloud migration المدمجة، ودي لنقل نظام on-premises كامل لبيزنس سنترال أونلاين. السؤال اللي بيختار الطريق مش «قد إيه داتا» لكن «المصدر إيه». نفس الـtenant ومحتاج إعدادات بس: انسخ. نظام تاني وبيانات رئيسية بس: باكدج أو إكسل. العميل شغال أصلاً على بيزنس سنترال أو NAV أو GP أو SL أو داتابيز SQL وعايز كل حاجة: أدوات الهجرة. الغلط هنا في الأول أغلى غلطة في القائمة، لأن الباكدج مش معمول يشيل تاريخ، وأداة الهجرة مش معمولة تبقى سريعة."
+    "en": "Every data move into Business Central is one of three routes. Route one: copy setup values from an existing company in the same tenant. Route two: a configuration package or an Excel workbook, which is setup plus master data. Route three: the built-in cloud migration tools, which are for moving a whole on-premises system into Business Central online. The question that picks the route is not 'how much data' but 'what is the source'. Same tenant and only setup needed: copy. Different system and master data only: package or Excel. The customer already runs Business Central, NAV, GP, SL or another SQL database and wants everything: migration tools. Getting this wrong at the start is the most expensive mistake in the list, because a package is not built to carry history and a migration tool is not built to be quick. Why the route decision comes first: everything downstream inherits it. A package cannot carry ledger history, so choosing it for a customer who needs five years of transaction detail means discovering that in week six. A migration tool carries history but is built to move a whole system, so choosing it for six setup tables means an upgrade path, a version check and a cut-over plan for a job a workbook would finish in an afternoon. How you pick, in order: 1) name the source system exactly, including its version; 2) name what has to move — setup only, setup plus master data, or setup plus master data plus open balances and history; 3) check the source against the supported list; 4) only then choose the tool, and write the choice down with the reason.",
+    "ar": "أي نقل بيانات لبيزنس سنترال واحد من تلات طرق. الطريق الأول: تنسخ قيم إعدادات من شركة موجودة في نفس الـtenant. الطريق التاني: configuration package أو وركبوك إكسل، وده إعدادات + بيانات رئيسية. الطريق التالت: أدوات الـcloud migration المدمجة، ودي لنقل نظام on-premises كامل لبيزنس سنترال أونلاين. السؤال اللي بيختار الطريق مش «قد إيه داتا» لكن «المصدر إيه». نفس الـtenant ومحتاج إعدادات بس: انسخ. نظام تاني وبيانات رئيسية بس: باكدج أو إكسل. العميل شغال أصلاً على بيزنس سنترال أو NAV أو GP أو SL أو داتابيز SQL وعايز كل حاجة: أدوات الهجرة. الغلط هنا في الأول أغلى غلطة في القائمة، لأن الباكدج مش معمول يشيل تاريخ، وأداة الهجرة مش معمولة تبقى سريعة. وليه قرار الطريق هو الأول: كل حاجة بعده بتورثه. الباكدج مش بتشيل تاريخ قيود، فاختيارها لعميل محتاج خمس سنين تفاصيل معناه إنك تكتشف ده في الأسبوع السادس. وأداة الهجرة بتشيل التاريخ بس معمولة تنقل نظام كامل، فاختيارها لستة جداول إعدادات معناه مسار upgrade وفحص نسخة وخطة cut-over لشغل وركبوك كان هيخلصه في نص يوم. وإزاي تختار بالترتيب: ١) سمّي النظام المصدر بالظبط بنسخته. ٢) سمّي اللي لازم ينتقل — إعدادات بس، ولا إعدادات وبيانات رئيسية، ولا إعدادات وبيانات رئيسية وأرصدة مفتوحة وتاريخ. ٣) قارن المصدر بالقائمة المدعومة. ٤) بعد كده بس اختار الأداة، واكتب اختيارك مع السبب."
    },
    {
     "kind": "table",
     "h": "The supported migration paths, as Microsoft documents them",
-    "en": "Prerequisite for every row below: the on-premises database is SQL Server 2016 or later, with compatibility level 130 or higher.",
+    "en": "Prerequisite for every row below: the on-premises database is SQL Server 2016 or later, with compatibility level 130 or higher. Then the supported paths are:",
     "cols": [
      "The customer runs",
      "What the documented path is"
@@ -806,7 +813,8 @@ var DAYCONTENT = {
       "A non-SQL source, or QuickBooks",
       "Use configuration packages and templates to bring the data into Business Central on-premises, then the cloud migration tool to move it online. For QuickBooks, Microsoft also publishes its own apps."
      ]
-    ]
+    ],
+    "ar": "شرط أساسي لكل سطر تحت: داتابيز الـon-premises تكون SQL Server 2016 أو أحدث، وcompatibility level 130 أو أعلى. والمسارات المدعومة بعد كده هي:"
    },
    {
     "kind": "steps",
@@ -834,7 +842,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The five data waves, in this order",
-    "en": "This order is not a preference. Each wave needs the one before it to exist before its own records can validate.",
+    "en": "This order is not a preference. Each wave needs the one before it to exist before its own records can validate:",
     "cols": [
      "Wave",
      "What is in it",
@@ -866,7 +874,8 @@ var DAYCONTENT = {
       "Prior-year or prior-system documents the business actually reads.",
       "Only what someone will query. History is the wave that quietly triples a project's timeline and nobody ever opens it."
      ]
-    ]
+    ],
+    "ar": "الترتيب ده مش تفضيل. كل موجة محتاجة اللي قبلها موجود عشان سجلاتها تتحقق:"
    },
    {
     "kind": "steps",
@@ -894,6 +903,11 @@ var DAYCONTENT = {
       "ar": "خلّي المصدر read-only وقت الـcut-over، وسيبه read-only لحد ما التشغيل المتوازي يخلص. نظامين شغالين معناها رقمين مختلفين ومفيش مسؤول عن ولا واحد."
      }
     ]
+   },
+   {
+    "h": "Cut-over day, in order",
+    "en": "The migration is the part everyone plans; the cut-over is the part that decides whether the numbers are trusted. In order: the source goes read-only, and stays read-only until the parallel period ends; the last delta runs (whatever was created since the previous run, which is why every earlier run has to be repeatable); the reconciliation page is filled and signed before any user starts working; then users are switched, and the first transaction each module posts is watched, not left to the end of the week. Two things make a cut-over fail: two live systems at once, and a go-live on the last day of a month, when the first thing the new system has to do is a close it has never done.",
+    "ar": "الهجرة هي الجزء اللي الكل بيخطط له؛ والـcut-over هو اللي بيقرر إذا كانت الأرقام هتتثق ولا لأ. بالترتيب: المصدر يبقى read-only، ويفضل read-only لحد ما فترة التشغيل المتوازي تخلص؛ وآخر delta بيتشغّل (أي حاجة اتخلقت من آخر مرة، وده سبب إن كل تشغيل قبله لازم يكون قابل للتكرار)؛ وصفحة المطابقة تتملى وتتوقّع قبل ما أي مستخدم يبدأ شغل؛ وبعدها المستخدمين ينتقلوا، وأول حركة بيرحّلها كل موديول بتتشاف، مش تنساب لآخر الأسبوع. وحاجتين بيفشّلوا أي cut-over: نظامين شغالين في نفس الوقت، وإطلاق في آخر يوم في الشهر، لأن أول حاجة النظام الجديد هيعملها تبقى قفل شهر عمره ما عمله."
    },
    {
     "kind": "list",
