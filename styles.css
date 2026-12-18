@@ -643,10 +643,12 @@ td.num a:hover { text-decoration: underline; }
 .snap-big { margin: 18px 0 22px; padding: 14px 16px; border-radius: 14px; }
 .snap .kicker { color: var(--accent); margin-bottom: 6px; }
 .snaplead { font-size: 14px; line-height: 21px; margin: 0; color: var(--ink-2); }
-.snapnums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0 4px; }
-.snapnums .sn { display: flex; flex-direction: column; gap: 4px; width: auto; height: auto; min-width: 0; padding: 12px 14px; border: 1px solid #e6e2da; border-radius: 12px; background: #fff; font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--ink-3); }
-.snapnums .sn b { display: block; font-size: 21px; line-height: 24px; font-variant-numeric: tabular-nums; margin: 0; color: var(--ink); }
-@media (max-width: 720px) { .snapnums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.snapnums { display: flex; flex-wrap: nowrap; gap: 10px; margin: 10px 0 4px; }
+.snapnums .sn { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; width: auto; height: auto; min-width: 0; padding: 12px 14px; border: 1px solid #e6e2da; border-radius: 12px; background: #fff; font-size: 12.5px; line-height: 17px; font-weight: 500; color: var(--ink-3); overflow-wrap: anywhere; }
+.snapnums .sn b { display: block; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.15; font-variant-numeric: tabular-nums; margin: 0; color: var(--ink); }
+/* four in a row down to 680px, then 2x2, then one column on the narrowest phones */
+@media (max-width: 679px) { .snapnums { flex-wrap: wrap; } .snapnums .sn { flex: 1 1 calc(50% - 5px); } }
+@media (max-width: 399px) { .snapnums .sn { flex: 1 1 100%; } }
 .snapnums .ok b { color: var(--accent); }
 .snapnums .mid b { color: #b8801f; }
 .snapnums .bad b { color: #b4442b; }
