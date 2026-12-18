@@ -18397,6 +18397,33 @@ var DAYCONTENT = {
     "ar": "لما بتشتري باليورو وتدفع باليورو بعدين، مبلغ العملة المحلية اللي هتدفعه فعلاً مش معروف يوم ترحيل الفاتورة. آخر الشهر الفاتورة المفتوحة بتبقى بمبلغ محلي مختلف، والفرق ده unrealized gain or loss لأن محدش دفع حاجة لسه. ويوم الدفع البنك بيدي السعر الحقيقي، فالمبلغ الـunrealized بيتعكس، والـrealized gain or loss بيتسجل بدله."
    },
    {
+    "h": "One balance, two dates, and the difference is a rate you did not choose",
+    "en": "A foreign currency balance changes in lari every day the rate moves, and the ledger does not follow it, because the ledger keeps the original rate until something happens. Realized gain or loss happens when something happens: an invoice is settled, a payment is applied, and the difference between the invoice rate and the payment rate becomes final in the income statement. Unrealized gain or loss happens when nothing happens: month end arrives, the balance is still open, and the rate is different, so the balance is restated and the difference sits in a revaluation account until the balance closes. Why the split matters to a client: only the realized one is money; the unrealized one is an opinion about today's rate and it can reverse next month. How to adjust a EUR vendor balance at month end: run Adjust Exchange Rates for the period, choose the currency and the date, and check that the batch posts to the unrealized gain/loss accounts in the currency setup rather than to the vendor balance itself. Example with numbers: a 10,000 EUR invoice at 4.90 is 49,000 GEL. At month end the rate is 5.05, so the balance is restated to 50,500 and 1,500 goes to the unrealized loss account. When it is paid at 5.05, the same 1,500 becomes realized, and the two entries together never double count it.",
+    "ar": "رصيد بالعملة الأجنبية بيتغير باللاري كل يوم السعر يتحرك، والدفاتر مش بتمشي وراه، لأن الدفاتر بتحفظ السعر الأصلي لحد ما حاجة تحصل. الربح أو الخسارة المحققة بتحصل لما حاجة تحصل: فاتورة تتسدد، دفعة تتطبق، والفرق بين سعر الفاتورة وسعر الدفع يبقى نهائي في قائمة الدخل. والربح أو الخسارة غير المحققة بتحصل لما مفيش حاجة تحصل: آخر الشهر بييجي، والرصيد لسه مفتوح، والسعر مختلف، فالرصيد بيتعاد تقييمه والفرق يقعد في حساب إعادة تقييم لحد ما الرصيد يتقفل. وليه الفصل مهم للعميل: المحقق بس هو فلوس؛ وغير المحقق رأي في سعر النهاردة وينفع ينعكس الشهر الجاي. وإزاي تظبط رصيد مورد باليورو آخر الشهر: شغّل Adjust Exchange Rates للفترة، واختار العملة والتاريخ، واتأكد إن الـbatch بيرحّل على حسابات الربح والخسارة غير المحققة في إعداد العملة مش على رصيد المورد نفسه. مثال بالأرقام: فاتورة 10,000 يورو بسعر 4.90 تبقى 49,000 لاري. آخر الشهر السعر 5.05، فالرصيد بيتعاد تقييمه لـ50,500 و1,500 تروح لحساب الخسارة غير المحققة. ولما تتسدد بـ5.05، نفس الـ1,500 تبقى محققة، والقيدين مع بعض عمرهم ما بيعدّوا الحساب مرتين.",
+    "rowsAr": [
+     [
+      "فاتورة مرحّلة بـ1.123",
+      "سعر المستند 1.123، ومبلغ العملة المحلية على المستند",
+      "1000 يورو، 1123 لاري"
+     ],
+     [
+      "آخر الشهر، 31 يناير",
+      "Adjust Exchange Rates بيشتغل بسعر Adjustment Exch. Rate Amount 1.125",
+      "ربح غير محقق 2"
+     ],
+     [
+      "الدفع يوم 15 فبراير",
+      "تعديل غير المحقق بيتعكس عند الدفع",
+      "ربح غير محقق -2"
+     ],
+     [
+      "نفس الدفعة",
+      "السعر الحقيقي وقت الدفع بيعمل الرقم النهائي",
+      "الخسارة أو الربح المحقق بيترحّل"
+     ]
+    ]
+   },
+   {
     "kind": "table",
     "h": "Realized versus unrealized, in one table",
     "en": "The documentation walks a 1000 EUR invoice through the month. The numbers below are that example, and they show the shape of the entries you will see.",
@@ -18425,6 +18452,28 @@ var DAYCONTENT = {
       "The same payment",
       "The real rate at payment produces the final figure",
       "The realized loss or gain is posted"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Currency Code وStarting Date",
+      "أنهي عملة ومن إمتى السعر ينطبق"
+     ],
+     [
+      "Currency Amount وRelational Currency Amount",
+      "زوج السعر، مثلاً 1 يورو مقابل قيمته باللاري"
+     ],
+     [
+      "Adjustment Exch. Rate Amount",
+      "السعر اللي الـbatch job بيستخدمه"
+     ],
+     [
+      "Relational Adjmt Exch. Rate Amt",
+      "السعر العلائقي اللي نفس الـbatch job بيستخدمه"
+     ],
+     [
+      "المبالغ في الـbatch job",
+      "Currency Amount = Amount / Adjustment Exch. Rate Amount * Relational Adjmt Exch. Rate Amt"
      ]
     ]
    },
@@ -18579,8 +18628,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "An asset is a card, a book, and a journal",
-    "en": "The Fixed Asset Card holds the asset: number, description, class, department, location, and its Depreciation Method. A depreciation book holds how that asset is depreciated: method, number of years, and the accounts. You must set up and assign a depreciation book before you can acquire the asset. Acquisition itself is a posting: you record the acquisition cost against a G/L account, a bank account or a vendor by posting an acquisition transaction from the Fixed Asset G/L Journal, or through the Assisted Fixed Asset Acquisition page which builds those lines for you.",
-    "ar": "كارت الـFixed Asset شايل الأصل: الرقم والوصف والكلاس والإدارة والمكان و Depreciation Method. والـdepreciation book شايل إزاي الأصل ده بيتهلك: الطريقة وعدد السنين والحسابات. لازم تعمل وتخصّص depreciation book قبل ما تقدر تعمل acquisition. والـacquisition نفسه ترحيل: بتسجل تكلفة الشراء على حساب G/L أو بنك أو مورد بترحيل حركة acquisition من Fixed Asset G/L Journal، أو من صفحة Assisted Fixed Asset Acquisition اللي بتبني السطور دي لك."
+    "en": "The Fixed Asset Card holds the asset: number, description, class, department, location, and its Depreciation Method. A depreciation book holds how that asset is depreciated: method, number of years, and the accounts. You must set up and assign a depreciation book before you can acquire the asset. Acquisition itself is a posting: you record the acquisition cost against a G/L account, a bank account or a vendor by posting an acquisition transaction from the Fixed Asset G/L Journal, or through the Assisted Fixed Asset Acquisition page which builds those lines for you. And the number the client quotes in the meeting is the book value, not the cost.",
+    "ar": "كارت الـFixed Asset شايل الأصل: الرقم والوصف والكلاس والإدارة والمكان و Depreciation Method. والـdepreciation book شايل إزاي الأصل ده بيتهلك: الطريقة وعدد السنين والحسابات. لازم تعمل وتخصّص depreciation book قبل ما تقدر تعمل acquisition. والـacquisition نفسه ترحيل: بتسجل تكلفة الشراء على حساب G/L أو بنك أو مورد بترحيل حركة acquisition من Fixed Asset G/L Journal، أو من صفحة Assisted Fixed Asset Acquisition اللي بتبني السطور دي لك.والرقم اللي العميل بيقوله في الاجتماع هو قيمة الدفتر، مش التكلفة."
+   },
+   {
+    "h": "The card holds the plan, the book holds the postings, the journal holds the proof",
+    "en": "A fixed asset card is a promise about the future: acquisition cost, depreciation method, useful life, and the book value that results. The depreciation book is the version of that promise for a set of books, because a company can depreciate the same forklift differently for tax and for management. The journal is where the monthly posting lands, and it is the only one of the three that changes the ledger. How to acquire a forklift: create the card with the acquisition cost and the depreciation book fields, then post the acquisition cost through a purchase invoice or an item journal of type Fixed Asset, and check that the book value equals the cost on day one. Why the book value surprises people: depreciation starts from the depreciation starting date, not from the purchase date, and the first month can be a full month or a partial one depending on the setup. Example with numbers: a 240,000 forklift over 60 months straight line is 4,000 a month; after 12 months the accumulated depreciation is 48,000 and the book value is 192,000, and if the client expected 240,000 minus a year of use at a different rate, the difference is the method, not a mistake.",
+    "ar": "كارت الأصل الثابت وعد عن المستقبل: تكلفة الاقتناء وطريقة الإهلاك والعمر الإنتاجي وقيمة الدفتر الناتجة. ودفتر الإهلاك هو نسخة الوعد ده لمجموعة دفاتر، لأن الشركة ينفع تهلك نفس الكلارك بشكل مختلف للضرائب وللإدارة. واليومية هي اللي الترحيل الشهري بينزل فيها، وهي الوحيدة من التلاتة اللي بتغيّر الأستاذ. وإزاي تقتني كلارك: اعمل الكارت بتكلفة الاقتناء وحقول دفتر الإهلاك، وبعدها رحّل تكلفة الاقتناء من فاتورة شراء أو يومية أصناف نوعها Fixed Asset، واتأكد إن قيمة الدفتر بتساوي التكلفة أول يوم. وليه قيمة الدفتر بتفاجئ الناس: الإهلاك بيبدأ من تاريخ بداية الإهلاك مش من تاريخ الشراء، وأول شهر ينفع يبقى شهر كامل أو جزئي حسب الإعداد. مثال بالأرقام: كلارك 240,000 على 60 شهر بالقسط الثابت يبقى 4,000 في الشهر؛ وبعد 12 شهر الإهلاك المتراكم 48,000 وقيمة الدفتر 192,000، ولو العميل كان مستني 240,000 ناقص سنة استخدام بمعدل تاني، فالفرق في الطريقة مش غلطة."
    },
    {
     "kind": "table",
@@ -18606,6 +18660,23 @@ var DAYCONTENT = {
       "Manual",
       "Nothing is calculated; you enter depreciation yourself in the fixed asset G/L journal",
       "Land and assets that are not depreciated"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Straight-Line",
+      "نفس المبلغ كل فترة على عمر الدفتر",
+      "القوائم المالية، ومعظم المعدات"
+     ],
+     [
+      "Declining-Balance",
+      "نسبة من قيمة الدفتر الباقية، فبتقل مع الوقت",
+      "الإقرار الضريبي والإهلاك المعجّل"
+     ],
+     [
+      "Manual",
+      "مفيش حاجة بتتحسب؛ إنت بتدخل الإهلاك في يومية الأصول الثابتة",
+      "الأراضي والأصول اللي مش بتتهلك"
      ]
     ]
    },
@@ -18643,7 +18714,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Run depreciation for the month",
-    "en": "One batch job does the work, and it deliberately skips some assets.",
+    "en": "One batch job does the work, and it deliberately skips some assets. Depreciation is a plan, and the plan only changes when someone changes it.",
     "items": [
      {
       "en": "Search for Calculate Depreciation and open the batch job.",
@@ -18665,7 +18736,8 @@ var DAYCONTENT = {
       "en": "If an entry is wrong, use Cancel FA Ledger Entries to cancel it, then run Calculate Depreciation again. The correction is posted as fixed asset error ledger entries.",
       "ar": "لو قيد غلط، استخدم Cancel FA Ledger Entries لإلغائه، وبعدها شغّل Calculate Depreciation تاني. التصحيح بيترحّل كـfixed asset error ledger entries."
      }
-    ]
+    ],
+    "ar": "undefinedالإهلاك خطة، والخطة مبتتغيرش غير لما حد يغيّرها."
    },
    {
     "kind": "text",
@@ -18781,8 +18853,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Moving stock is two postings, not one",
-    "en": "A transfer order ships out of one location and receives into another. Between those two events the goods are nowhere in particular, and Business Central handles that honestly with an in-transit location: a temporary location you name on the order. Until the receipt is posted, the stock sits in transit and is unavailable. Direct Transfer removes the second posting and the waiting, and it also removes your ability to undo a shipment.",
-    "ar": "الـtransfer order بيشحن من مكان ويستلم في مكان تاني. بين الحدثين البضاعة مش في مكان محدد، والبرنامج بيتعامل مع ده بصدق عن طريق in-transit location: مكان مؤقت بتسميه على الأوردر. لحد ما الاستلام يترحّل، البضاعة في الطريق ومش متاحة. والـDirect Transfer بيشيل الترحيل التاني والانتظار، وبيشيل معاهم قدرتك على عمل undo للشحنة."
+    "en": "A transfer order ships out of one location and receives into another. Between those two events the goods are nowhere in particular, and Business Central handles that honestly with an in-transit location: a temporary location you name on the order. Until the receipt is posted, the stock sits in transit and is unavailable. Direct Transfer removes the second posting and the waiting, and it also removes your ability to undo a shipment. One move, two documents, and a quantity that exists in two places for a few hours.",
+    "ar": "الـtransfer order بيشحن من مكان ويستلم في مكان تاني. بين الحدثين البضاعة مش في مكان محدد، والبرنامج بيتعامل مع ده بصدق عن طريق in-transit location: مكان مؤقت بتسميه على الأوردر. لحد ما الاستلام يترحّل، البضاعة في الطريق ومش متاحة. والـDirect Transfer بيشيل الترحيل التاني والانتظار، وبيشيل معاهم قدرتك على عمل undo للشحنة.حركة واحدة، مستندين، وكمية موجودة في مكانين لكام ساعة."
+   },
+   {
+    "h": "A transfer order is a shipment and a receipt wearing one number",
+    "en": "Moving stock between two locations is two postings, and the transfer order is the document that holds both. Ship posts the quantity out of the from-location and, if the in-transit location is set up, puts it in transit rather than in the destination. Receive posts it into the to-location and takes it out of transit. Why the in-transit step exists: the goods are physically nowhere the client can sell them, and pretending they arrived at the destination the moment they left the warehouse makes the stock report lie for a day. How to move stock to the van: create the transfer order with the from and to locations, set the quantity, ship it, and receive it when the van is loaded, and check the item ledger shows two entries rather than one. Why direct transfer costs you the audit trail: with Direct Transfer switched on, one posting moves the quantity and no in-transit entry exists, which is fine for a shelf-to-shelf move inside one room and wrong for anything that leaves the building. Example with numbers: 200 units at 15 move from MAIN to VAN, so the shipment takes 3,000 of value out of MAIN, transit holds 3,000 for the hours in between, and the receipt puts 3,000 into VAN, and the total inventory value never changed. The transit location is not paperwork; it is the only honest place for goods that are on a van.",
+    "ar": "نقل المخزون بين موقعين ترحيلين، وأمر التحويل هو المستند اللي شايل الاتنين. الـShip بيرحّل الكمية خارج من الموقع المصدر، ولو موقع الـin-transit متظبط، بيحطها في النقل مش في الوجهة. والـReceive بيرحّلها في موقع الوجهة ويطلّعها من النقل. وليه خطوة النقل موجودة: البضاعة فعليًا مش في مكان العميل يقدر يبيعها منه، وتخيّل إنها وصلت الوجهة في نفس لحظة ما خرجت من المخزن بيخلّي تقرير المخزون يكذب يوم. وإزاي تنقل مخزون للعربية: اعمل أمر تحويل بالموقعين، وحط الكمية، واشحنها، واستلمها لما العربية تتحمّل، واتأكد إن قيود الأصناف بتوري قيدين مش واحد. وليه التحويل المباشر بيضيّع أثر المراجعة: لما Direct Transfer متفعّل، ترحيل واحد بينقل الكمية ومفيش قيد نقل، وده كويس لنقل من رف لرف في نفس الأوضة وغلط لأي حاجة بتخرج من المبنى. مثال بالأرقام: 200 وحدة بـ15 بتتنقل من MAIN لـVAN، فالشحنة بتطلّع 3,000 قيمة من MAIN، والنقل بيشيل 3,000 للساعات اللي بينهم، والاستلام بيحط 3,000 في VAN، وإجمالي قيمة المخزون عمره ما اتغير.موقع النقل مش ورق؛ هو المكان الأمين الوحيد لبضاعة على عربية."
    },
    {
     "kind": "table",
@@ -18837,12 +18914,56 @@ var DAYCONTENT = {
       "No",
       "No"
      ]
+    ],
+    "rowsAr": [
+     [
+      "موقع النقل",
+      "مطلوب",
+      "مش مستخدم",
+      "اختياري"
+     ],
+     [
+      "ترحيل استلام من غير شحنة",
+      "أيوه",
+      "لأ",
+      "لأ"
+     ],
+     [
+      "عكس شحنة",
+      "أيوه، لو لسه ما استلمتش",
+      "لأ",
+      "لأ"
+     ],
+     [
+      "ترحيل جزئي",
+      "أيوه",
+      "لأ",
+      "أيوه، بس Qty. to Ship لازم يساوي Qty. to Receive"
+     ],
+     [
+      "قيود الأصناف",
+      "4: تحويل من، تحويل للنقل، تحويل من النقل، تحويل إلى",
+      "2: تحويل من، تحويل إلى",
+      "4، بموقع النقل أو بموقع فاضي"
+     ],
+     [
+      "المستندات المرحّلة",
+      "شحنة تحويل مرحّلة واستلام تحويل مرحّل",
+      "تحويل مباشر مرحّل",
+      "شحنة تحويل مرحّلة واستلام تحويل مرحّل"
+     ],
+     [
+      "تغيير lot أو serial عند الاستلام",
+      "أيوه",
+      "لأ",
+      "لأ"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Move stock from the main warehouse to the van",
-    "en": "The Northwind case, done with an in-transit location so the van can be checked on arrival.",
+    "en": "The Northwind case, done with an in-transit location so the van can be checked on arrival. Ship first, receive second, and never let the van be the only record of what moved.",
     "items": [
      {
       "en": "Search for Transfer orders and choose New. Fill Transfer-from Code and Transfer-to Code.",
@@ -18872,12 +18993,13 @@ var DAYCONTENT = {
       "en": "Check the quantity in transit is now zero and the destination location holds the stock.",
       "ar": "اتأكد إن الكمية في الطريق بقت صفر والمكان المستلم شايل المخزون."
      }
-    ]
+    ],
+    "ar": "undefinedاشحن الأول واستلم بعدها، وعمرك ما تسيب العربية هي السجل الوحيد للي اتنقل."
    },
    {
     "kind": "steps",
     "h": "Fix a wrong quantity before it is received",
-    "en": "This is the only window where a transfer quantity can be taken back.",
+    "en": "This is the only window where a transfer quantity can be taken back. And the item ledger is the only place that can tell you where the stock actually is.",
     "items": [
      {
       "en": "Open the Posted Transfer Shipment.",
@@ -18895,7 +19017,8 @@ var DAYCONTENT = {
       "en": "If the receipt was already posted, this action is gone. You are now in correction territory, not transfer territory.",
       "ar": "لو الاستلام اترحّل خلاص، الإجراء ده مش موجود. إنت دلوقتي في منطقة التصحيح، مش في منطقة التحويل."
      }
-    ]
+    ],
+    "ar": "undefinedوقيود الأصناف هي المكان الوحيد اللي يقولك المخزون فين فعلاً."
    },
    {
     "kind": "text",
@@ -18980,13 +19103,18 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Month end has an order, and the order is the answer",
-    "en": "Cash, currency and assets fail in a predictable sequence, and they have to be fixed in a predictable sequence. Payments must be applied before you reconcile the bank, the bank must reconcile before you trust the cash balance, currency adjustment comes after every foreign document for the period is posted, and depreciation runs after assets are acquired and disposed. Do them out of order and you will redo them.",
-    "ar": "الكاش والعملات والأصول بتفشل بترتيب متوقع، ولازم تتصلح بترتيب متوقع. الدفعات لازم تتطبق قبل ما تطابق البنك، والبنك لازم يتطابق قبل ما تثق في رصيد الكاش، وتعديل العملة بيجي بعد ترحيل كل مستند أجنبي للفترة، والإهلاك بيتشغّل بعد شراء الأصول واستبعادها. اعملهم بترتيب غلط وهتعيدهم."
+    "en": "Cash, currency and assets fail in a predictable sequence, and they have to be fixed in a predictable sequence. Payments must be applied before you reconcile the bank, the bank must reconcile before you trust the cash balance, currency adjustment comes after every foreign document for the period is posted, and depreciation runs after assets are acquired and disposed. Do them out of order and you will redo them. Every month end that runs late runs late for the same four reasons, and none of them is accounting. The sequence is the answer, and the sequence is written down before the month ends, not invented on the last day.",
+    "ar": "الكاش والعملات والأصول بتفشل بترتيب متوقع، ولازم تتصلح بترتيب متوقع. الدفعات لازم تتطبق قبل ما تطابق البنك، والبنك لازم يتطابق قبل ما تثق في رصيد الكاش، وتعديل العملة بيجي بعد ترحيل كل مستند أجنبي للفترة، والإهلاك بيتشغّل بعد شراء الأصول واستبعادها. اعملهم بترتيب غلط وهتعيدهم.كل إقفال شهر بيتأخر بيتأخر لنفس الأربع أسباب، ومفيش واحد منهم محاسبة.الترتيب هو الإجابة، والترتيب بيتكتب قبل ما الشهر يخلص، مش بيتخترع في آخر يوم."
+   },
+   {
+    "h": "Month end is a sequence, and every step depends on the one before it",
+    "en": "The order is not a preference, it is a dependency chain. You cannot revalue a foreign balance before the invoices for the month are posted, you cannot depreciate an asset before its acquisition is posted, and you cannot reconcile the bank before the payments are in the journal. So the sequence is: post everything that belongs to the month, then the adjustments that depend on those postings, then the reports that prove the result. How to work the sequence in a real client: write the list before the last week of the month, assign each step to a name and a date, and run the same list every month, because a month-end that changes shape every month is a month-end that closes late. Why the proof step is the one people skip: closing without a trial balance that balances and a bank reconciliation that closes is not closing, it is stopping. Example with numbers: a client with 3 currencies, 40 assets and two bank accounts has roughly 14 steps, and the four that take the longest are the ones that need a document from someone else, which is why those four go first in the list. Move the four external steps to day one and the close stops being a fire.",
+    "ar": "الترتيب مش تفضيل، هو سلسلة اعتماد. مش ينفع تعيد تقييم رصيد أجنبي قبل ما فواتير الشهر تترحّل، ولا تهلك أصل قبل ما اقتناؤه يترحّل، ولا تطابق البنك قبل ما المدفوعات تكون في اليومية. فالترتيب: رحّل كل حاجة تخص الشهر، وبعدها التعديلات اللي بتعتمد على الترحيلات دي، وبعدها التقارير اللي بتثبت النتيجة. وإزاي تشتغل السلسلة عند عميل حقيقي: اكتب الليستة قبل آخر أسبوع في الشهر، وحدّد لكل خطوة اسم وتاريخ، وشغّل نفس الليستة كل شهر، لأن شهر بيتغير شكله كل شهر هو شهر بيتقفل متأخر. وليه خطوة الإثبات هي اللي الناس بتتخطاها: تقفل من غير ميزان مراجعة متوازن ومطابقة بنك مقفولة مش إقفال، ده توقف. مثال بالأرقام: عميل عنده 3 عملات و40 أصل وحسابين بنك عنده تقريبًا 14 خطوة، والأربعة اللي بتاخد أطول وقت هي اللي محتاجة مستند من حد تاني، وعشان كده الأربعة دول بيبقوا أول الليستة.انقل الأربع خطوات الخارجية لأول يوم والإقفال بيبطّل حرايق."
    },
    {
     "kind": "table",
     "h": "The order of month-end work",
-    "en": "Five steps, and each one depends on the one before it.",
+    "en": "Five steps, and each one depends on the one before it. The scenarios are all versions of a missing document, a doubled document or a document in the wrong month.",
     "cols": [
      "Step",
      "What you do",
@@ -19018,7 +19146,40 @@ var DAYCONTENT = {
       "Run Calculate Depreciation for the period",
       "Profit is overstated by the month's depreciation"
      ]
+    ],
+    "ar": "undefinedالسيناريوهات كلها نسخ من مستند ناقص أو مستند متكرر أو مستند في الشهر الغلط.",
+    "rowsAr": [
+     [
+      "1",
+      "رحّل كل مستند الفترة واتأكد إن مفيش حاجة سايبة غير مرحّلة في يومية",
+      "البنك وتعديل العملة الاتنين بيفوتوا قيود"
+     ],
+     [
+      "2",
+      "طبّق كل دفعة على المستند اللي بتسدده",
+      "الفواتير تبان مفتوحة، والتذكيرات تطلع، والمطابقة مش بتقدر تطابق"
+     ],
+     [
+      "3",
+      "طابق حساب البنك وحلّ كل Difference",
+      "رصيد الكاش في الميزانية يبقى تخمين"
+     ],
+     [
+      "4",
+      "شغّل Adjust Exchange Rates لكل رصيد أجنبي مفتوح",
+      "الأرصدة الأجنبية بتتحسب بسعر الشهر اللي فات"
+     ],
+     [
+      "5",
+      "شغّل Calculate Depreciation للفترة",
+      "الربح مبالغ فيه بإهلاك الشهر"
+     ]
     ]
+   },
+   {
+    "h": "The three questions that find any month-end problem",
+    "en": "One: which posting is missing, and who owes it. Two: which posting exists twice, and what does the duplicate look like in the ledger. Three: which posting is in the wrong period, and what date would move it. Almost every late close is one of those three, and each one has a different fix: a missing posting is a chase, a duplicate is a reversal, and a wrong period is a date question that the client has to answer because moving it changes two months. And the habit that makes the next close easier: keep a running list of everything you had to chase this month, because that list is the client's to-do list for the next one. Write the three questions on a sticky note and the scenarios stop looking like fourteen different problems.",
+    "ar": "واحد: أنهي ترحيل ناقص، ومين عليه. اتنين: أنهي ترحيل موجود مرتين، والتكرار شكله إيه في الدفاتر. تلاتة: أنهي ترحيل في الفترة الغلط، وأنهي تاريخ ينقله. تقريبًا كل إقفال متأخر واحد من التلاتة دول، وكل واحد ليه تصليح مختلف: الترحيل الناقص مطاردة، والتكرار عكس، والفترة الغلط سؤال تاريخ العميل لازم يجاوبه لأن نقله بيغيّر شهرين. والعادة اللي بتخلّي الإقفال الجاي أسهل: سيب ليستة بكل حاجة اضطررت تجري وراها الشهر ده، لأن الليستة دي هي to-do العميل للشهر اللي بعده.اكتب التلات أسئلة على ورقة والسيناريوهات بتبطّل تبان أربعتاشر مشكلة مختلفة."
    },
    {
     "kind": "table",
@@ -19090,6 +19251,68 @@ var DAYCONTENT = {
       "Stock is short by one shipment and both locations look right",
       "A transfer was shipped and never received",
       "Find the transfer order, receive it, or undo the shipment if nothing was received"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "1",
+      "عميل بيقول دفع والفاتورة لسه مفتوحة",
+      "الدفعة اترحّلت وعمرها ما اتطبقت",
+      "افتح قيود العملاء، طبّق الدفعة، أو اعمل unapply وأعد التطبيق لو راحت لفاتورة غلط"
+     ],
+     [
+      "2",
+      "رصيد البنك والأستاذ مش متطابقين",
+      "ترحيل مباشر على حساب البنك في الأستاذ، أو حساب أستاذ واحد لحسابين بنك",
+      "اقرا تحذير Test Report، لاقي الترحيلات المباشرة، وانقلها من يومية بحساب موازنة"
+     ],
+     [
+      "3",
+      "سطر كشف عمولة بنك ومفيش قيد وراه",
+      "محدش رحّل العمولة",
+      "Transfer to General Journal، كمّل السطر، رحّل، وبعدها طابق"
+     ],
+     [
+      "4",
+      "تحويل مجمّع مش بيرحّل كدفعة واحدة",
+      "قيم Date Received مختلفة، أو عملاء مختلفين على السطور",
+      "عميل واحد، تاريخ واحد، ومبالغ بتجمع للتحويل"
+     ],
+     [
+      "5",
+      "رصيد مورد اليورو لسه بسعر الشهر اللي فات",
+      "Adjust Exchange Rates ماشتغلش، أو سعر التعديل ماتحدّثش",
+      "حط Adjustment Exch. Rate Amount، شغّل الـbatch job، واتأكد من القيود غير المحققة"
+     ],
+     [
+      "6",
+      "خسارة محققة بتظهر مرتين في قائمة الدخل",
+      "حد رحّل عكس يدوي للقيد غير المحقق",
+      "اعكس القيد اليدوي؛ الدفعة أصلاً بتعكس المبلغ غير المحقق لوحدها"
+     ],
+     [
+      "7",
+      "إهلاك الشهر ناقص على أصل واحد",
+      "الأصل blocked أو inactive أو مبيع أو بطريقة Manual",
+      "افحص حالة الكارت وطريقة الإهلاك، وبعدها شغّل Calculate Depreciation تاني"
+     ],
+     [
+      "8",
+      "أصل مش بينفع يتقتنى خالص",
+      "مفيش دفتر إهلاك متعيّن",
+      "عيّن الدفتر في تاب Depreciation Book، وبعدها اقتني"
+     ],
+     [
+      "9",
+      "استبعاد رحّل مكسب محدش يقدر يفسّره",
+      "الأصل ماتقسمش، أو قيمة الدفتر غلط لأن الإهلاك اتخطى",
+      "افحص قيمة الدفتر الأول، وبعدها اقسّم وأعد الترحيل لو جزء بس اتباع"
+     ],
+     [
+      "10",
+      "المخزون ناقص شحنة والموقعين شكلهم صح",
+      "تحويل اتشحن وعمره ما اتستلم",
+      "لاقي أمر التحويل، استلمه، أو اعكس الشحنة لو مفيش حاجة اتستلمت"
      ]
     ]
    },
@@ -19193,8 +19416,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A count is evidence; an adjustment is a posting",
-    "en": "You physically count items, and then you use journals to post the actual quantities to the general ledger. The count itself changes nothing. That separation is why two people can count on Monday and the finance manager can post on Wednesday, and why a wrong count is still recoverable before it is posted.",
-    "ar": "إنت بتعدّ الأصناف بالإيد، وبعدها بتستخدم جورنالات لترحيل الكميات الحقيقية للـgeneral ledger. العدّ نفسه مش بيغيّر حاجة. الفصل ده هو اللي بيخلي اتنين يعدّوا يوم الاتنين والمدير المالي يرحّل يوم الأربع، وبيخلي العدّ الغلط لسه قابل للتصحيح قبل الترحيل."
+    "en": "You physically count items, and then you use journals to post the actual quantities to the general ledger. The count itself changes nothing. That separation is why two people can count on Monday and the finance manager can post on Wednesday, and why a wrong count is still recoverable before it is posted. A count nobody signed is a rumour with a number on it.",
+    "ar": "إنت بتعدّ الأصناف بالإيد، وبعدها بتستخدم جورنالات لترحيل الكميات الحقيقية للـgeneral ledger. العدّ نفسه مش بيغيّر حاجة. الفصل ده هو اللي بيخلي اتنين يعدّوا يوم الاتنين والمدير المالي يرحّل يوم الأربع، وبيخلي العدّ الغلط لسه قابل للتصحيح قبل الترحيل.جرد محدش وقّعه إشاعة عليها رقم."
+   },
+   {
+    "h": "Counting is a document, and adjusting is a decision",
+    "en": "A physical inventory count produces a document that says what is on the shelf, signed by the person who counted. The adjustment is a separate posting that says the books were wrong, and it needs a reason and an approval. Keeping the two apart is what makes the count worth doing, because a count that goes straight into an adjustment leaves no evidence of what was counted, only of what was changed. How to adjust one item after a count: enter the counted quantity in the physical inventory journal, calculate the difference, and post it with the reason code the client agreed, so the item ledger shows the adjustment and the count document stays with it. Why the expensive items are counted more often: a cycle count that hits the top 100 items every month finds the errors while they are still small, and the cheap items can wait for the annual count. Example with numbers: 480 units counted against 500 on the books at 15 each is a 300 write-off, and the number worth watching is not the 300 but the count of items with a difference, because six items off by one is a process problem and one item off by 300 is a theft problem.",
+    "ar": "الجرد الفعلي بيطلّع مستند بيقول اللي على الرف، ومعاه توقيع اللي عدّ. والتعديل ترحيل منفصل بيقول إن الدفاتر كانت غلط، ومحتاج سبب واعتماد. والفصل بينهم هو اللي بيخلّي الجرد يستاهل، لأن جرد بيروح على طول في تعديل مابيسيبش دليل على اللي اتعد، بس على اللي اتغير. وإزاي تعدّل صنف واحد بعد جرد: أدخل الكمية المعدودة في يومية الجرد الفعلي، واحسب الفرق، ورحّله بكود السبب اللي العميل وافق عليه، فقيود الأصناف بتوري التعديل ومستند الجرد بيفضل معاه. وليه الأصناف الغالية بتتعد أكتر: جرد دوري بيضرب أعلى 100 صنف كل شهر بيلقط الأخطاء وهي لسه صغيرة، والرخيصة تقدر تستنى الجرد السنوي. مثال بالأرقام: 480 وحدة معدودة مقابل 500 في الدفاتر بـ15 للوحدة تبقى شطب 300، والرقم اللي يستاهل المراقبة مش الـ300 لكن عدد الأصناف اللي فيها فرق، لأن ستة أصناف بفرق واحد مشكلة إجراءات وصنف واحد بفرق 300 مشكلة سرقة."
    },
    {
     "kind": "table",
@@ -19226,6 +19454,28 @@ var DAYCONTENT = {
       "The same as the item journal, for lines you post again and again",
       "Recurring material consumption"
      ]
+    ],
+    "rowsAr": [
+     [
+      "يومية الأصناف",
+      "قيود الأصناف والكميات، من غير مستندات",
+      "الفاقد والتلف ونتيجة جرد والمخزون الافتتاحي"
+     ],
+     [
+      "يومية إعادة تصنيف الأصناف",
+      "خصائص على قيود الأصناف: الأبعاد وأكواد الحملات وأكواد الـbin والموقع والأرقام التسلسلية والـlot وتواريخ الانتهاء",
+      "نقل bin، تصحيح بُعد، إعادة تسمية lot"
+     ],
+     [
+      "يومية أصناف المخزن",
+      "قيود مخزن في الإعدادات المتقدمة بالـdirected put-away والـpick",
+      "تغييرات كمية موجبة وسالبة غير مخططة جوه الـbins"
+     ],
+     [
+      "يومية الأصناف القياسية",
+      "زي يومية الأصناف، لسطور بترحّلها مرارًا",
+      "استهلاك مواد متكرر"
+     ]
     ]
    },
    {
@@ -19254,6 +19504,11 @@ var DAYCONTENT = {
       "ar": "بعد التعديل، أعد تقييم المخزون. تغيير كمية من غير تغيير قيمة بيسيب حساب المخزون غلط."
      }
     ]
+   },
+   {
+    "h": "The three journals, and the one people use for the wrong job",
+    "en": "The item journal adjusts quantities and values for reasons you know, like damage or a write-off. The physical inventory journal records a count and posts the difference against it, which is the only one that keeps the counted number. The reclassification journal moves an item from one item number to another when the stock was right and the classification was wrong. Using the item journal for a count is the common mistake, because it records the adjustment without recording what was counted, and next month nobody can tell whether the shelf was wrong or the book was. Example with numbers: 40 units of a discontinued item that should be 30 units of its replacement is a reclassification of 40, not an adjustment of minus 40 plus 40, and the item ledger then shows one movement instead of two that look like a loss and a gain. And the count document is the only thing that can prove the number to an auditor a year later.",
+    "ar": "يومية الأصناف بتعدّل كميات وقيم لأسباب إنت عارفها، زي التلف أو الشطب. ويومية الجرد الفعلي بتسجّل عدّ وترحّل الفرق عليه، وهي الوحيدة اللي بتحفظ الرقم المعدود. ويومية إعادة التصنيف بتنقل صنف من رقم لرقم لما المخزون يكون صح والتصنيف غلط. واستخدام يومية الأصناف للجرد هو الغلط الشائع، لأنها بتسجّل التعديل من غير ما تسجّل اللي اتعد، والشهر الجاي محدش يعرف الرف كان غلط ولا الدفاتر. مثال بالأرقام: 40 وحدة من صنف متوقف المفروض تبقى 30 وحدة من بديله إعادة تصنيف 40، مش تعديل ناقص 40 وزائد 40، فقيود الأصناف بتوري حركة واحدة بدل اتنين شكلهم خسارة ومكسب.ومستند الجرد هو الحاجة الوحيدة اللي تقدر تثبت الرقم لمراجع بعد سنة."
    },
    {
     "kind": "steps",
