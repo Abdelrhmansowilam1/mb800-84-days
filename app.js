@@ -124,20 +124,28 @@
        minus what idle days take, never below the first rank. Nothing is ever taken off
        the points, and one finished thing puts the rank back. */
     var RANKS = [
-        { p: 0, name: 'مبتدئ', why: 'الأساسيات، وأول خطوة في الطريق.' },
-        { p: 150, name: 'متدرّب', why: 'فهمت السيستم وبتتعامل مع الأساسيات.' },
-        { p: 350, name: 'ممارس', why: 'بتنفّذ مهام وبتتعامل مع سيناريوهات حقيقية.' },
-        { p: 650, name: 'أخصائي', why: 'فهمك أعمق، وبتعرف تحل مشاكل وتربط أجزاء السيستم.' },
-        { p: 1000, name: 'استشاري', why: 'بتفكر في الحل وبتفهم احتياج البيزنس.' },
-        { p: 1500, name: 'استشاري أول', why: 'بتتعامل مع السيناريوهات المعقدة لوحدك.' },
-        { p: 2200, name: 'خبير BC', why: 'مرجع في Business Central وفاهم السيستم كله.' }
+        { p: 0, name: 'Apprentice', why: 'الأساسيات، وأول خطوة في الطريق.' },
+        { p: 150, name: 'Trainee', why: 'فهمت السيستم وبتتعامل مع الأساسيات.' },
+        { p: 350, name: 'Practitioner', why: 'بتنفّذ مهام وبتتعامل مع سيناريوهات حقيقية.' },
+        { p: 650, name: 'Specialist', why: 'فهمك أعمق، وبتعرف تحل مشاكل وتربط أجزاء السيستم.' },
+        { p: 1000, name: 'Consultant', why: 'بتفكر في الحل وبتفهم احتياج البيزنس.' },
+        { p: 1500, name: 'Senior Consultant', why: 'بتتعامل مع السيناريوهات المعقدة لوحدك.' },
+        { p: 2200, name: 'BC Expert', why: 'مرجع في Business Central وفاهم السيستم كله.' }
     ];
     var TITLES = {
-        f: { name: 'استشاري MB-800', when: 'all 84 MB-800 days' },
-        t: { name: 'متخصص AL', when: 'the 24 technical days' },
-        m: { name: 'مطوّر MB-820', when: 'all 49 MB-820 days' },
-        all: { name: 'مرجع Business Central', when: 'all 157 days' }
+        f: { name: 'MB-800 Consultant', when: 'all 84 MB-800 days' },
+        t: { name: 'AL Specialist', when: 'the 24 technical days' },
+        m: { name: 'MB-820 Developer', when: 'all 49 MB-820 days' },
+        all: { name: 'Business Central Authority', when: 'all 157 days' }
     };
+    /* Everything this site hands out is a badge from this site. It is not a Microsoft
+       credential, and it never says it is. The note travels with every title and with
+       the board, because that is where other people see the name. */
+    var BADGE_EN = 'Site badge \u00b7 not a Microsoft certification';
+    var BADGE_AR = '\u0634\u0627\u0631\u0629 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0645\u0634 \u0634\u0647\u0627\u062f\u0629 \u0645\u0627\u064a\u0643\u0631\u0648\u0633\u0648\u0641\u062a';
+    function badgeNote() {
+        return '<span class="badge-note">' + BADGE_EN + '<span class="badge-ar" dir="rtl">' + BADGE_AR + '</span></span>';
+    }
     function levelFor(points) {
         var i = RANKS.length - 1;
         while (i > 0 && points < RANKS[i].p) i--;
@@ -223,7 +231,7 @@
         var done = kind === 'f' ? state.done.length >= DAYS.length : (kind === 't' ? state.tdone.length >= TECHDAYS.length : state.mdone.length >= M820.length);
         if (!done) return '';
         var t = kind === 'f' ? TITLES.f : (kind === 't' ? TITLES.t : TITLES.m);
-        return '<div class="chiprow"><span class="mk ok big">\u2713 Track complete \u00b7 <bdi>' + esc(t.name) + '</bdi></span></div>';
+        return '<div class="chiprow"><span class="mk ok big">\u2713 Track complete \u00b7 <bdi>' + esc(t.name) + '</bdi></span>' + badgeNote() + '</div>';
     }
     function trackLine(label, done, total, href, title) {
         var complete = done >= total;
@@ -231,18 +239,19 @@
         return '<a class="rankcard' + (complete ? ' complete' : '') + '" href="' + href + '">' +
             '<span class="rc-name">' + esc(label) + '</span>' +
             '<span class="rc-val">' + (complete ? '\u2713 <bdi>' + esc(title) + '</bdi>' : done + ' of ' + total + ' days') + '</span>' +
+            (complete ? '<span class="rc-note">' + BADGE_EN + '</span>' : '') +
             '<span class="rc-bar"><span style="width:' + pct + '%"></span></span></a>';
     }
     function standingHtml() {
         var r = rankInfo(), t = titlesEarned(), i;
         var h = '<section class="stand">' +
-            '<div class="standtop"><div><p class="kicker">Your standing</p><p class="rankname" dir="rtl">' + esc(r.name) + '</p></div>' +
+            '<div class="standtop"><div><p class="kicker">Your standing</p><p class="rankname">' + esc(r.name) + '</p></div>' +
             '<p class="rankpts"><strong>' + r.points + '</strong> points' + (r.streak ? ' \u00b7 ' + r.streak + '-day streak' : '') + '</p></div>' +
             '<div class="bar rankbar"><span style="width:' + r.pct + '%"></span></div>' +
             '<p class="rankwhy" dir="rtl">' + esc(r.why) + '</p>' +
             '<p class="small">' + (r.decay
-                ? 'Your points still earn <strong dir="rtl">' + esc(r.earnedName) + '</strong>. One finished thing puts the rank back.'
-                : (r.nextName ? r.toNext + ' points to <strong dir="rtl">' + esc(r.nextName) + '</strong>.' : 'Top rank reached.')) + '</p>' +
+                ? 'Your points still earn <strong>' + esc(r.earnedName) + '</strong>. One finished thing puts the rank back.'
+                : (r.nextName ? r.toNext + ' points to <strong>' + esc(r.nextName) + '</strong>.' : 'Top rank reached.')) + '</p>' +
             (r.decay ? '<p class="cool">' + r.idle + ' days without study, so the rank is cooling (' + r.decay + ' level' + (r.decay === 1 ? '' : 's') + '). Nothing is taken off your points.' +
                 '<span class="cool-ar" dir="rtl">اللقب نازل درجة بعد ' + r.idle + ' يوم منقطعين، والنقاط زي ما هي. خلّص حاجة واحدة ويرجع.</span></p>' : '') +
             '<div class="trackrow">' +
@@ -251,7 +260,7 @@
             trackLine('MB-820', state.mdone.length, M820.length, '#/mb820', TITLES.m.name) +
             '</div>' +
             '<div class="titlechips">';
-        if (t.length) { for (i = 0; i < t.length; i++) h += '<span class="titlechip">' + esc(t[i].name) + '</span>'; }
+        if (t.length) { for (i = 0; i < t.length; i++) h += '<span class="titleitem"><span class="titlechip"><bdi>' + esc(t[i].name) + '</bdi></span>' + badgeNote() + '</span>'; }
         else h += '<span class="small">A whole track earns its title and keeps it, whatever the rank does.</span>';
         return h + '</div></section>';
     }
@@ -260,7 +269,7 @@
         return '<div class="chiprow"><span class="mk ok"><bdi>' + esc(r.name) + '</bdi></span>' +
             '<span class="mk">' + r.points + ' points</span>' +
             (r.decay ? '<span class="mk">earned: <bdi>' + esc(r.earnedName) + '</bdi></span>' : '') +
-            (r.streak ? '<span class="mk">' + r.streak + '-day streak</span>' : '') + '</div>';
+            (r.streak ? '<span class="mk">' + r.streak + '-day streak</span>' : '') + badgeNote() + '</div>';
     }
     /* The board works every row's rank out from the row itself, so an old row needs no new field. */
     window.MBRANK = {
@@ -1031,7 +1040,9 @@
         var st = lbStats();
         return '<div class="note lblegend"><strong>How points work</strong> a day finished 10 \u00b7 a lab done by hand 5 \u00b7 an auto question right 1 \u00b7 a full mock 25 (and 25 more at 700+) \u00b7 your streak 2 a day, up to 20. Nothing is counted twice: it is worked out from what you marked, every time.</div>' +
             '<p class="small">You right now: <strong>' + st.points + '</strong> points \u00b7 ' + st.days + ' days \u00b7 ' + st.labs + ' labs \u00b7 ' +
-            st.correct + ' questions right \u00b7 ' + st.mocks + ' mocks \u00b7 streak ' + st.streak + '</p>';
+            st.correct + ' questions right \u00b7 ' + st.mocks + ' mocks \u00b7 streak ' + st.streak + '</p>' +
+            '<p class="small boardnote">Ranks and badges on this board belong to this site: they are not Microsoft certifications, and a pass on the practice paper here is not a passed exam. ' +
+            '<span dir="rtl">\u0627\u0644\u0623\u0644\u0642\u0627\u0628 \u0648\u0627\u0644\u0634\u0627\u0631\u0627\u062a \u0647\u0646\u0627 \u0645\u0646 \u0627\u0644\u0645\u0648\u0642\u0639\u060c \u0645\u0634 \u0634\u0647\u0627\u062f\u0627\u062a \u0645\u0627\u064a\u0643\u0631\u0648\u0633\u0648\u0641\u062a\u060c \u0648\u0627\u0644\u0646\u062c\u0627\u062d \u0641\u064a \u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0647\u0646\u0627 \u0645\u0634 \u0646\u062c\u0627\u062d \u0641\u064a \u0627\u0645\u062a\u062d\u0627\u0646 \u0645\u0627\u064a\u0643\u0631\u0648\u0633\u0648\u0641\u062a.</span></p>';
     }
     function viewLeaderboard() {
         if (lbPoll) clearInterval(lbPoll);
@@ -2398,7 +2409,7 @@
             var h = '<p class="switchrow"><a href="#/mock"' + (key === 'mb800' ? ' class="on"' : '') + '>MB-800 mock' + (state.mock && state.mock.mb800 ? ' \u2713' : '') + '</a>' +
                 '<a href="#/mock820"' + (key === 'mb820' ? ' class="on"' : '') + '>MB-820 mock' + (state.mock && state.mock.mb820 ? ' \u2713' : '') + '</a></p>' +
                 '<h1>' + esc(cfg.title) + '</h1>' +
-                (state.mock && state.mock[key] ? '<div class="chiprow"><span class="mk ok">\u2713 Sat \u00b7 ' + state.mock[key].scaled + '/1000</span></div>' : '') +
+                (state.mock && state.mock[key] ? '<div class="chiprow"><span class="mk ok">\u2713 Practice exam passed \u00b7 ' + state.mock[key].scaled + '/1000</span><span class="badge-note">Practice paper on this site, not the Microsoft exam.</span></div>' : '') +
                 '<p class="meta accent">' + total + ' questions \u00b7 ' + cfg.minutes + ' minutes \u00b7 pass 700 out of 1000</p>' +
                 '<p>' + esc(cfg.blurb) + ' This paper is written to the skill areas Microsoft publishes for the exam, in the question shapes the exam uses. It is not a real paper and nothing in it is copied from one.</p>' +
                 '<p>Give yourself the full ' + cfg.minutes + ' minutes, no notes, and mark every guess on paper as you go. A correct guess is still a gap.</p>' +
@@ -2410,7 +2421,7 @@
                 '<p class="small">Question shapes in the paper: one best answer, choose two or three, build a list in the right order, and one case study set (a scenario, then questions on it, the way the real exam delivers them).</p>' +
                 '<p class="small">Official things worth opening before or after: the <a href="' + cfg.practice + '" target="_blank" rel="noopener">Microsoft Practice Assessment</a> (free, needs a Microsoft sign-in), the <a href="' + cfg.sandbox + '" target="_blank" rel="noopener">exam sandbox</a> (the real exam interface, no sign-in), and the <a href="' + cfg.guide + '" target="_blank" rel="noopener">study guide</a>.</p>';
             var last = state.mock && state.mock[key];
-            if (last) h += '<p class="note"><strong>Last sat:</strong> ' + esc(last.takenAt) + '. Starting again replaces that result.</p>';
+            if (last) h += '<p class="note"><strong>Last practice exam:</strong> ' + esc(last.takenAt) + '. Starting again replaces that result.</p>';
             h += '<div class="row"><button class="primary" type="button" data-mock-start="' + key + '">Start the ' + cfg.minutes + ' minutes</button></div>';
             return h;
         }

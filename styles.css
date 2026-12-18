@@ -1534,3 +1534,10 @@ button, .btn{ border-radius:10px; }
 .cool-ar { display: block; margin-top: 5px; font-size: 13px; line-height: 1.55; text-align: left; }
 .lbrank { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 2px; text-align: left; }
 .lbrank.cooled { color: #8a6a1f; }
+
+/* ---------- a site badge says what it is, wherever it is shown ---------- */
+.badge-note { display: block; font-size: 11px; line-height: 1.4; color: var(--ink-3); margin-top: 3px; }
+.badge-note .badge-ar { display: block; margin-top: 1px; }
+.titleitem { display: inline-flex; flex-direction: column; gap: 2px; }
+.rc-note { display: block; font-size: 10.5px; line-height: 1.35; color: var(--ink-3); margin: -4px 0 8px; }
+.boardnote { margin-top: 6px; }
