@@ -15617,6 +15617,11 @@ var DAYCONTENT = {
     "ar": "عرض سعر الشراء موجود عشان المشتري يسجّل المورد عرض عليه إيه قبل ما الشركة تلتزم بالشراء. بيتعمل بنفس طريقة أمر الشراء، وبيشيل رقم عرض بيفضل مع الأمر والفاتورة، وبيتشال من قاعدة البيانات لما تحوّله. اللي ماعندهوش هو طريق مباشر لفاتورة شراء، وده الفرق الوحيد عن ناحية المبيعات اللي الناس بتتعثر فيه في الـworkshop."
    },
    {
+    "h": "A purchase quote reserves nothing and promises nothing",
+    "en": "A purchase quote is the supplier's offer written into Business Central: lines, quantities, unit costs, a date, and a number you can point to when the price changes on the invoice. It does not create a commitment, it does not reserve stock, and it does not touch the payables account. The order is the commitment, and the difference between the two documents is the whole reason both exist. How to run two suppliers against each other without confusing yourself: create one quote per supplier with the same lines and the same requested date, then compare unit cost, lead time and payment terms on the same page, and only then make the order from the winning quote with Make Order. Why the requested date has to be identical on both: comparing a quote that arrives in three days with one that arrives in twelve is comparing price against time, and the client will pick the cheap one and then complain about the delay. Example with numbers: supplier A quotes 480 for 200 units with delivery in 10 days, supplier B quotes 505 with delivery in 4 days, and the honest comparison is 96,000 against 101,000 plus six days of production time, which is a decision the client has to make, not you.",
+    "ar": "عرض سعر الشراء هو عرض المورد مكتوب في بيزنس سنترال: سطور وكميات وتكاليف وحدة وتاريخ ورقم تقدر تشاور عليه لما السعر يتغير في الفاتورة. مش بيعمل التزام، ومش بيحجز مخزون، ومش بيلمس حساب الدائنين. الأوردر هو الالتزام، والفرق بين المستندين هو سبب وجود الاتنين. وإزاي تقارن موردين مع بعض من غير ما تلخبط نفسك: اعمل عرض لكل مورد بنفس السطور ونفس التاريخ المطلوب، وبعدها قارن تكلفة الوحدة ومدة التوريد وشروط الدفع على نفس الصفحة، وبعد كده بس اعمل الأوردر من العرض الكسبان بـMake Order. وليه التاريخ المطلوب لازم يكون واحد في الاتنين: مقارنة عرض بيوصل في تلات أيام بعرض بيوصل في اتناشر يوم هي مقارنة سعر بوقت، والعميل هيختار الرخيص وبعدها يشتكي من التأخير. مثال بالأرقام: المورد أ عرض 480 لـ200 وحدة تسليم 10 أيام، والمورد ب عرض 505 تسليم 4 أيام، والمقارنة الأمينة 96,000 مقابل 101,000 زائد ستة أيام إنتاج، وده قرار العميل مش قرارك."
+   },
+   {
     "kind": "table",
     "h": "What a purchase quote carries, and what it cannot do",
     "en": "The second row is the one that answers a client question in the first meeting.",
@@ -15645,6 +15650,28 @@ var DAYCONTENT = {
       "Contacts",
       "A quote can be made for a contact who is not a vendor yet",
       "The vendor record is created on conversion or release, using a vendor template chosen by territory code, country/region code and contact type"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "التحويل",
+      "Make Order بيحوّل العرض لأمر شراء، والعرض بيتشال من قاعدة البيانات",
+      "رقم العرض بيفضل على الأوردر والفاتورة في خانة Quote No.، فالأثر الورقي سليم"
+     ],
+     [
+      "مباشرة لفاتورة",
+      "عرض سعر الشراء مش بينفع يتحوّل على طول لفاتورة شراء",
+      "لو العميل عايز شراء بفاتورة بس، العرض مستند غلط والفاتورة أو أمر الشراء هو الصح"
+     ],
+     [
+      "المحتوى",
+      "المورد والسطور والكميات والتكلفة المباشرة وتواريخ التسليم وشروط الدفع",
+      "العرض أد ما هو كويس بقدر كتابة المشتري، فـPDF المورد يفضل هو المرجع"
+     ],
+     [
+      "جهات الاتصال",
+      "العرض ينفع يتعمل لجهة اتصال لسه مش مورد",
+      "سجل المورد بيتعمل وقت التحويل أو الترحيل، بـvendor template بيتحدد بكود المنطقة وكود البلد ونوع جهة الاتصال"
      ]
     ]
    },
@@ -15743,6 +15770,28 @@ var DAYCONTENT = {
       "Document after conversion",
       "The quote stays in the system",
       "The quote is removed from the database"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "عرض لأوردر",
+      "Make Order",
+      "Make Order"
+     ],
+     [
+      "عرض لفاتورة مباشرة",
+      "أيوه، بـMake Invoice على العرض",
+      "لأ. بتحوّل لأوردر، أو تبدأ من فاتورة شراء"
+     ],
+     [
+      "الرقم اللي بيتنقل",
+      "Quote No. على الأوردر والفاتورة",
+      "Quote No. على الأوردر والفاتورة"
+     ],
+     [
+      "المستند بعد التحويل",
+      "العرض بيفضل في النظام",
+      "العرض بيتشال من قاعدة البيانات"
      ]
     ]
    },
@@ -15880,6 +15929,11 @@ var DAYCONTENT = {
     "ar": "أمر الشراء ممكن يتستلم أو يتفوتر أو الاتنين، والحدثين مستقلين. الـQuantity to Receive والـQuantity to Invoice حقول منفصلة على السطر، وبكده التسليم يوصل النهارده والفاتورة توصل الشهر الجاي. ولحد ما الفاتورة تتعمل post، التكلفة في الـledger تكلفة متوقعة، وعشان كده حساب المخزون وتقييم المخزون ممكن يختلفوا كام أسبوع من غير ما يكون فيه حاجة غلط."
    },
    {
+    "h": "Two postings, two dates, and the gap between them is the client's question",
+    "en": "Posting a receipt writes the item ledger entry, moves the quantity into stock and creates the value entry that will carry the cost. Posting the purchase invoice writes the vendor ledger entry and the payables balance. The gap between them is normal and is exactly what the three-way match exists to police: what was ordered, what was received, what was billed. How to receive a short delivery: on the order line set Qty. to Receive to what actually arrived, post the receipt, and leave the line open so the rest can arrive later. Why you never receive the full quantity and adjust afterwards: an adjustment is a second posting that nobody reconciles, and the three-way match then compares an invoice against a receipt that was never true. Example with numbers: 100 units ordered at 12, 80 arrive, so the receipt posts 80 at 960 cost and the order stays open with 20. The invoice arrives for 100 units and 1,200, the match finds the 20-unit gap, and the answer is a credit memo or a second delivery, not a manual journal entry.",
+    "ar": "ترحيل الاستلام بيكتب قيد الصنف، وبيحرّك الكمية للمخزون، وبيعمل قيد القيمة اللي هيشيل التكلفة. وترحيل فاتورة الشراء بيكتب قيد المورد ورصيد الدائنين. والفجوة بينهم طبيعية وهي بالظبط اللي المطابقة الثلاثية موجودة عشانها: إيه اللي اتعمل أوردر، وإيه اللي اتاستلم، وإيه اللي اتفوتر. وإزاي تستلم تسليم ناقص: على سطر الأوردر خلّي Qty. to Receive باللي وصل فعلاً، ورحّل الاستلام، وسيب السطر مفتوح عشان الباقي يوصل بعدين. وليه عمرك ما تستلم الكمية كلها وتعدّل بعدها: التعديل ترحيل تاني محدش بيطابقه، والمطابقة الثلاثية بتقارن فاتورة باستلام عمره ما كان صح. مثال بالأرقام: 100 وحدة أوردر بـ12، وصل 80، فالاستلام بيرحّل 80 بتكلفة 960 والأوردر يفضل مفتوح بـ20. والفاتورة بتوصل بـ100 وحدة و1,200، والمطابقة بتلاقي فرق الـ20، والإجابة إشعار دائن أو تسليم تاني، مش قيد يومية يدوي."
+   },
+   {
     "kind": "table",
     "h": "The receiving fields that decide what posts",
     "en": "The third row is the one that turns a delivery argument into a two-minute fix.",
@@ -15918,6 +15972,38 @@ var DAYCONTENT = {
       "Undo receipt",
       "Posts a reversing entry for the received quantity",
       "Used without checking the invoice, the stock and the payable disagree"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Qty. to Receive",
+      "الكمية اللي بتستلمها الآن، وينفع تكون أقل من المطلوبة",
+      "لو سبتها بالكمية المطلوبة، الاستلام بيرحّل بضاعة مش على الرصيف والمخزون بيروح تحت الصفر"
+     ],
+     [
+      "Qty. to Invoice",
+      "الكمية اللي بتفوترها، وينفع تختلف عن المستلمة",
+      "فوترت أكتر من المستلم، المستحق بقى على بضاعة ما اتسلمتش"
+     ],
+     [
+      "Over-Receipt Quantity",
+      "الكمية المستلمة فوق المطلوبة، على سطور الشراء وسطور استلام المخزن",
+      "استخدمتها من غير كود over-receipt، الاستلام بيترفض والسواق بيستنى"
+     ],
+     [
+      "Post (استلام بس)",
+      "بيعمل قيود أصناف وقيود قيمة، ويسيب دفتر المورد",
+      "لو اخلطتها بـreceive and invoice، المستحق بيتعمل شهر بدري"
+     ],
+     [
+      "Post (استلام وفاتورة)",
+      "بيعمل قيود الأصناف والقيمة وقيد المورد وقيود الأستاذ",
+      "استخدمتها قبل ما التكلفة النهائية تتحدد، قيمة المخزون تبقى غلط لحد التعديل اللي بعده"
+     ],
+     [
+      "Undo receipt",
+      "بيرحّل قيد عكسي للكمية المستلمة",
+      "استخدمتها من غير ما تفحص الفاتورة، المخزون والمستحق بيتخالفوا"
      ]
     ]
    },
@@ -16138,6 +16224,11 @@ var DAYCONTENT = {
     "ar": "الشراء بيتكرر بنفس طريقة البيع: نفس التغليف بيتطلب شهريًا، واتفاق سنوي بيتطلب على دفعات، واشتراك بيتدفع سنة مقدمًا. الأدوات هي نفس التلاتة، وكل واحدة بتتصرف بشكل مختلف شوية في الناحية دي. الـrecurring purchase lines كمان مبتشيلش أسعار. والـblanket purchase orders مش ممكن تستلم بزيادة. والمصروف المؤجل محتاج حساب balance sheet خاص بيه، والـjournals فيها قيد على source code مش موجود في ناحية المبيعات."
    },
    {
+    "h": "The purchase side repeats too, and it repeats differently",
+    "en": "Recurring purchase lines are the supplier's version of recurring sales lines: the same lines on a schedule, generated for you to review and post, which is the difference that matters, because a purchase you did not want still has to be reversed. A blanket purchase order is the agreed quantity over a period with call-offs, and like its sales twin it does not reserve stock, so the warehouse is not protected by it. A deferred expense is the mirror of deferred revenue: the invoice posts now and the cost spreads over periods, which is what turns a 12-month subscription paid up front into twelve months of cost in the right place. How to decide which one: ask whether the client is repeating a habit, agreeing a quantity, or buying a period of time. Why the review step on recurring lines is not optional: unlike a sales invoice, a purchase that posts by itself creates a payable and a cost with no one having looked at it. Example with numbers: packaging at 1,800 a month on a recurring code is 21,600 a year and each order gets reviewed before posting; the same spend on a deferral would be one 21,600 invoice spreading 1,800 a month, which is the same monthly cost in the report but a different cash date.",
+    "ar": "السطور المتكررة في الشراء هي نسخة المورد من السطور المتكررة في البيع: نفس السطور بجدول، بتتولّد لك عشان تراجعها وترحّلها، وده الفرق المهم، لأن عملية شراء مش عايزها لسه محتاجة تتلغي. والـblanket purchase order هو الكمية المتفق عليها خلال فترة مع call-offs، وزيه زي توأمه في البيع مش بيحجز مخزون، فالمخزن مش محمي بيه. والمصروف المؤجل هو مراية الإيراد المؤجل: الفاتورة تترحّل الآن والتكلفة تتوزع على فترات، وده اللي بيحوّل اشتراك 12 شهر مدفوع مقدمًا لـ12 شهر تكلفة في مكانها الصح. وإزاي تقرر أنهي واحدة: اسأل العميل بيكرر عادة، ولا بيتفق على كمية، ولا بيشتري فترة وقت. وليه خطوة المراجعة في السطور المتكررة مش اختيارية: على عكس فاتورة بيع، شراء بيرحّل لوحده بيعمل مستحق وتكلفة من غير ما حد يبص. مثال بالأرقام: تغليف بـ1,800 في الشهر على كود متكرر يبقى 21,600 في السنة وكل أوردر بيتراجع قبل الترحيل؛ ونفس المصروف على deferral يبقى فاتورة واحدة 21,600 بتوزّع 1,800 شهريًا، نفس التكلفة الشهرية في التقرير بس تاريخ دفع مختلف."
+   },
+   {
     "kind": "table",
     "h": "Which purchase tool for which job",
     "en": "The third column is the one that saves a workshop argument.",
@@ -16181,6 +16272,43 @@ var DAYCONTENT = {
       "Recurring lines and prices",
       "Prices and discounts are calculated on the document, never stored on the recurring line",
       "A buyer who expects the agreed price on the recurring line will quote the supplier's old price"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "سطور شراء متكررة",
+      "بتخزّن سطور بتدخلها على مستندات الشراء، متعيّنة لمورد، بإعدادات صلاحية وتسليم",
+      "الأسعار والخصومات بتتحسب على مستند الشراء الفعلي بعد إدخال السطور، فمفيش حاجة مجمّدة"
+     ],
+     [
+      "Blanket purchase order",
+      "بيمسك الاتفاق طويل الأجل بسطر لكل call-off، وبيطلع أوامر شراء لما كل دفعة تستحق",
+      "الأوردر اللي بيتعمل من blanket purchase order مش ينفع يتستلم زيادة، مهما كان كود الـover-receipt"
+     ],
+     [
+      "Deferral template على سطر شراء",
+      "بيبعت المصروف لحساب ميزانية وبيطلقه لقائمة الدخل فترة بفترة",
+      "حساب المصروف المؤجل لازم يكون نوعه Balance Sheet، ويوميات البيع والشراء محتاجة source codes مختلفة"
+     ],
+     [
+      "سطر blanket متوصل من أوردر",
+      "سطر أمر البيع ينفع يشيل رقم الـblanket لما الأوردر مش معمول منه",
+      "في الشراء الرابط هو اللي بيخلّي الكمية المستلمة على الاتفاق صح"
+     ],
+     [
+      "حذف blanket order مفوتر",
+      "أوامر الشراء المفوترة بتفضل لحد ما حد يحذفها واحدة واحدة أو يشغّل الـbatch job",
+      "لو سيبتها في الليستة، بتضخّم كل تقارير الاتفاقات المفتوحة"
+     ],
+     [
+      "اعتماد الـover-receipt",
+      "Approval Required على كود الـover-receipt محتاج workflow وراه",
+      "من غير الـworkflow الخانة بتوعد برقابة مش شغالة"
+     ],
+     [
+      "السطور المتكررة والأسعار",
+      "الأسعار والخصومات بتتحسب على المستند، وعمرها ما بتتخزن على السطر المتكرر",
+      "المشتري اللي مستني السعر المتفق عليه على السطر المتكرر هينقل سعر المورد القديم"
      ]
     ]
    },
@@ -16395,8 +16523,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "An invoice is a claim, and a credit memo is the correction",
-    "en": "Posting a sales invoice creates a claim on the customer, revenue in the ledger, a VAT entry and an item ledger entry. Nothing about that can be edited afterwards. The only honest ways to change it are a credit memo that reverses it, or the cancel and correct actions that exist for a narrow case: an invoice that is unpaid and not fully shipped. Everything else in this day is about knowing which of those you are allowed to use, because using the wrong one leaves two errors instead of one.",
-    "ar": "post لفاتورة بيع بينشئ مطالبة على العميل، وإيراد في الـledger، وVAT entry، وitem ledger entry. ومفيش حاجة من دي ممكن تتعدّل بعد كده. الطرق الأمينة لتغييرها هي credit memo بتعكسها، أو أزرار cancel وcorrect اللي موجودة لحالة ضيقة: فاتورة غير مدفوعة وغير مشحونة بالكامل. وباقي اليوم ده عن معرفة أنهي واحدة مسموح لك تستخدمها، لأن استخدام الغلط بيسيب غلطتين بدل واحدة."
+    "en": "Posting a sales invoice creates a claim on the customer, revenue in the ledger, a VAT entry and an item ledger entry. Nothing about that can be edited afterwards. The only honest ways to change it are a credit memo that reverses it, or the cancel and correct actions that exist for a narrow case: an invoice that is unpaid and not fully shipped. Everything else in this day is about knowing which of those you are allowed to use, because using the wrong one leaves two errors instead of one. Cancel and Correct are not editing tools: they post a second document, and that second document is what the auditor reads. The original stays visible, marked, and the correcting document carries the reason in its own lines.",
+    "ar": "post لفاتورة بيع بينشئ مطالبة على العميل، وإيراد في الـledger، وVAT entry، وitem ledger entry. ومفيش حاجة من دي ممكن تتعدّل بعد كده. الطرق الأمينة لتغييرها هي credit memo بتعكسها، أو أزرار cancel وcorrect اللي موجودة لحالة ضيقة: فاتورة غير مدفوعة وغير مشحونة بالكامل. وباقي اليوم ده عن معرفة أنهي واحدة مسموح لك تستخدمها، لأن استخدام الغلط بيسيب غلطتين بدل واحدة.والـCancel والـCorrect مش أدوات تعديل: بيرحّلوا مستند تاني، والمستند التاني ده هو اللي المراجع بيقراه.والأصل بيفضل ظاهر ومعلّم، والمستند المصحح بيشيل السبب في سطوره."
+   },
+   {
+    "h": "Three buttons, three different promises to the tax office",
+    "en": "Cancel marks the posted invoice as cancelled and reverses its entries, which is allowed while nothing has been paid and the customer has not been sent anything that matters. Correct creates a corrective invoice that references the original, so the trail shows both documents. Create Corrective Credit Memo does the same job as Correct but leaves you holding a credit memo you can post on its own date. The choice is not a style preference: cancelling makes the original disappear from the customer's statement, correcting leaves both documents visible, and once the customer has paid or the period is closed, only the credit memo path is honest. How to pick: has the customer seen the invoice, has money moved, and is the period still open. Why this order matters: a cancelled invoice in a closed period is a mismatch between the ledger and the tax filing that the auditor will find, and the fix afterwards is a written explanation rather than a click. Example with numbers: a 24,000 invoice posted with the wrong price should be 22,800. If the customer has not paid and the period is open, cancel and repost; if they paid, post a 1,200 credit memo and let the payment stand.",
+    "ar": "Cancel بيعلّم الفاتورة المرحّلة إنها ملغية وبيعكس قيودها، وده مسموح طالما مفيش دفع حصل والعميل ماخدش حاجة مهمة. وCorrect بيعمل فاتورة تصحيحية بتشاور على الأصل، فالأثر بيوري المستندين. وCreate Corrective Credit Memo بيعمل نفس شغل Correct بس بيسيب في إيدك إشعار دائن تقدر ترحّله بتاريخه. والاختيار مش تفضيل ذوق: الإلغاء بيخلّي الأصل يختفي من كشف العميل، والتصحيح بيسيب المستندين ظاهرين، ولو العميل دفع أو الفترة اتقفلت، مسار الإشعار الدائن هو الأمين بس. وإزاي تختار: العميل شاف الفاتورة؟ فلوس اتحركت؟ الفترة لسه مفتوحة؟ وليه الترتيب ده مهم: فاتورة ملغية في فترة مقفولة بتبقى عدم تطابق بين الأستاذ والإقرار الضريبي والمراجع هيلاقيه، والتصليح بعدها شرح مكتوب مش كليك. مثال بالأرقام: فاتورة 24,000 اترحّلت بسعر غلط والمفروض 22,800. لو العميل مدفعش والفترة مفتوحة، الغي وأعد الترحيل؛ ولو دفع، رحّل إشعار دائن 1,200 وسيب الدفع زي ما هو."
    },
    {
     "kind": "table",
@@ -16428,12 +16561,34 @@ var DAYCONTENT = {
       "The invoice is partly or fully paid",
       "You must create the credit memo manually, optionally through a sales return order, and reimburse the customer"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Cancel",
+      "الفاتورة المرحّلة غير مدفوعة ومش متشحنة بالكامل",
+      "إشعار دائن بيع تصحيحي بيتعمل ويترحّل أوتوماتيك لإلغاء الفاتورة، والأصل بيبان عليه Canceled وPaid الاتنين متعلمين"
+     ],
+     [
+      "Correct",
+      "نفس الشرط، وعايز فاتورة بديلة",
+      "الفاتورة بتتلغي بنفس الطريقة، وفاتورة جديدة بنفس المعلومات بتتعمل برقم مختلف، إلا لو الفاتورة جاية من أمر بيع، فتلغي وتكمّل من الأوردر"
+     ],
+     [
+      "Create Corrective Credit Memo",
+      "أي وقت، حتى بعد الدفع",
+      "إشعار دائن بيع جديد بنفس المعلومات تقدر تعدّله قبل الترحيل، وبيتطبق على الفاتورة الأصلية وقت الترحيل"
+     ],
+     [
+      "ولا حاجة من الفاتورة",
+      "الفاتورة مدفوعة جزئيًا أو بالكامل",
+      "لازم تعمل الإشعار الدائن يدوي، واختياريًا من خلال أمر مرتجع بيع، وترد للعميل"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Cancel an unpaid invoice that was posted by mistake",
-    "en": "Today's case: an invoice for 12,000 posted to the wrong customer an hour ago, nothing shipped.",
+    "en": "Today's case: an invoice for 12,000 posted to the wrong customer an hour ago, nothing shipped. And the rule of thumb: if money moved, you correct; if nothing moved and the period is open, you cancel.",
     "items": [
      {
       "en": "Open Posted Sales Invoices and check the Canceled field first. If it is already Yes, someone has corrected or cancelled it, and a second attempt will only confuse the trail.",
@@ -16455,7 +16610,8 @@ var DAYCONTENT = {
       "en": "If a prepayment invoice was posted for this sale, correct or cancel the prepayment too. A cancelled invoice with a live prepayment is a balance that nobody can explain at month end.",
       "ar": "لو كانت فيه فاتورة prepayment اتعملت للبيعة دي، صححها أو الغيها كمان. فاتورة ملغية ومعاها prepayment شغال رصيد محدش يقدر يفسّره آخر الشهر."
      }
-    ]
+    ],
+    "ar": "undefinedوالقاعدة العملية: لو فلوس اتحركت تصحّح؛ ولو مفيش حاجة اتحركت والفترة مفتوحة تلغي."
    },
    {
     "kind": "steps",
@@ -16546,6 +16702,28 @@ var DAYCONTENT = {
       "All three",
       "A credit memo against a deferred document",
       "The schedule shrinks with the credit; if it does not, the deferral is attached to something the credit did not touch"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "يوم 23: الـdeferral template نفسه",
+      "أي سطر بيع أو شراء شايل الـtemplate",
+      "Calc. Method وعدد الفترات وplaceholders الـPeriod Desc عشان القيود تتقرا صح"
+     ],
+     [
+      "يوم 55: تأجيلات البيع",
+      "خدمة سنوية 36,000 متفاوتة مقدّمًا",
+      "12 فترة، وحساب الميزانية يساوي الجزء غير المعترف به، وقائمة الدخل بتاخد فترة كل شهر"
+     ],
+     [
+      "يوم 59: تأجيلات الشراء",
+      "اشتراك 48,000 مدفوع سنة مقدمًا",
+      "نفس الجدول على ناحية المصروف، بحساب مصروف مؤجل نوعه Balance Sheet"
+     ],
+     [
+      "التلاتة",
+      "إشعار دائن على مستند مؤجل",
+      "الجدول بيصغر مع الإشعار؛ لو مبيصغرش، الـdeferral متعلق بحاجة الإشعار ملمسهاش"
      ]
     ]
    },
@@ -16667,8 +16845,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Two different problems, two different tools",
-    "en": "A posted document that is wrong is not the same problem as an order that will not move forward. The first is an accounting question: what do I do about entries that already exist. The second is a status question: why is this document stuck. Mixing them up is how people post credit memos they did not need, or try to edit a released order for an hour.",
-    "ar": "مستند مرحّل وفيه غلط مش نفس مشكلة أوردر واقف مش عارف يكمّل. الأولى سؤال محاسبي: أعمل إيه في قيود موجودة بالفعل. والتانية سؤال حالة: المستند واقف ليه. الخلط بينهم هو اللي بيخلي ناس ترحّل credit memos مش محتاجاها، أو تحاول تعدّل أوردر Released ساعة كاملة."
+    "en": "A posted document that is wrong is not the same problem as an order that will not move forward. The first is an accounting question: what do I do about entries that already exist. The second is a status question: why is this document stuck. Mixing them up is how people post credit memos they did not need, or try to edit a released order for an hour. The client says cancel when they mean unlock, and says unlock when they mean cancel, and the two sentences lead to different pages, different permissions and different audit entries. One touches the workflow, the other touches the ledger, and only one of them can be undone by asking someone with the right permission.",
+    "ar": "مستند مرحّل وفيه غلط مش نفس مشكلة أوردر واقف مش عارف يكمّل. الأولى سؤال محاسبي: أعمل إيه في قيود موجودة بالفعل. والتانية سؤال حالة: المستند واقف ليه. الخلط بينهم هو اللي بيخلي ناس ترحّل credit memos مش محتاجاها، أو تحاول تعدّل أوردر Released ساعة كاملة.العميل بيقول ألغي وهو قاصد يفك القفل، وبيقول فك القفل وهو قاصد يلغي، والجملتين بيوصلوا لصفحات وصلاحيات وقيود مراجعة مختلفة.واحد بيلمس الـworkflow والتاني بيلمس الدفاتر، وواحد بس منهم ينفع يترجع بسؤال حد عنده الصلاحية."
+   },
+   {
+    "h": "Cancelling is about the ledger, releasing is about the workflow",
+    "en": "These are two unrelated problems that people describe with the same word. Cancel changes what the books say about a document that was already posted, and it is a posting action with an audit trail. Release changes whether a document can still be edited, and it is a workflow state: released means no more changes, reopen means changes are allowed again. A document that cannot be edited is usually released, approved, or blocked by a posting date, and none of those is a reason to cancel anything. How to handle the common call: ask whether the document is posted. If it is not posted, the answer is release and reopen, or a workflow step, and nothing reaches the ledger. If it is posted, the answer is cancel, correct, or a credit memo, and the ledger gets a second entry that someone will have to explain. Why mixing the two is expensive: cancelling an unposted order does nothing useful, and reopening a posted invoice is not possible at all, so the client's request has to be translated before you touch a button. Example with numbers: an order for 40,000 that the warehouse cannot change is a release problem, solved in one action with no entries; a posted invoice for 40,000 that should have been 38,000 is a credit memo for 2,000, and the audit trail shows both.",
+    "ar": "دي مشكلتين ملهومش علاقة ببعض والناس بتوصفهم بنفس الكلمة. Cancel بيغيّر اللي الدفاتر بتقوله عن مستند اترحّل خلاص، وهو إجراء ترحيل له أثر مراجعة. وRelease بيغيّر إذا كان المستند لسه ينفع يتعدّل، وهو حالة workflow: مرحّل للتنفيذ معناها مفيش تعديل، وreopen معناها التعديل مسموح تاني. والمستند اللي مش بينفع يتعدّل غالبًا release أو approved أو متقفل بتاريخ ترحيل، ومفيش واحدة من دول سبب تلغي أي حاجة. وإزاي تتعامل مع المكالمة الشائعة: اسأل المستند اترحّل ولا لأ. لو مارحّلش، الإجابة release وreopen أو خطوة workflow، ومفيش حاجة بتوصل للأستاذ. ولو اترحّل، الإجابة cancel أو correct أو إشعار دائن، والأستاذ بياخد قيد تاني حد هيضطر يفسّره. وليه خلط الاتنين غالي: إلغاء أوردر مارحّلش مش بيعمل حاجة مفيدة، وإعادة فتح فاتورة مرحّلة مستحيلة أصلاً، فطلب العميل لازم يترجم قبل ما تلمس زرار. مثال بالأرقام: أوردر 40,000 المخزن مش قادر يعدّله مشكلة release، بتتحل بإجراء واحد من غير قيود؛ وفاتورة مرحّلة 40,000 المفروض كانت 38,000 تبقى إشعار دائن 2,000، وأثر المراجعة بيوري الاتنين."
    },
    {
     "kind": "table",
@@ -16695,12 +16878,29 @@ var DAYCONTENT = {
       "Creates a new sales credit memo with the same information that you can adjust before posting, and it applies to the original invoice when posted.",
       "The invoice is paid, or it was posted from an order you should continue from, or you want to control the credit yourself"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Cancel",
+      "بيلغي الفاتورة المرحّلة ويعمل ويرحّل إشعار دائن بيع تصحيحي أوتوماتيك لإلغائها. وCanceled وPaid بيتعلموا على الأصل.",
+      "الفاتورة غير مدفوعة ومش متشحنة بالكامل، ومش عايز فاتورة بديلة"
+     ],
+     [
+      "Correct",
+      "بيلغي الفاتورة بنفس الطريقة، ويعمل فاتورة بيع جديدة بنفس المعلومات عشان تصلّحها. الفاتورة الجديدة برقم مختلف.",
+      "الفاتورة غير مدفوعة ومش متشحنة بالكامل، وعايز تعيد إصدارها مصححة"
+     ],
+     [
+      "Create Corrective Credit Memo",
+      "بيعمل إشعار دائن بيع جديد بنفس المعلومات تقدر تعدّله قبل الترحيل، وبيتطبق على الفاتورة الأصلية وقت الترحيل.",
+      "الفاتورة مدفوعة، أو اترحّلت من أوردر المفروض تكمّل منه، أو عايز تتحكم في الإشعار بنفسك"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Cancel a posted sales invoice",
-    "en": "Six clicks, and the audit trail stays intact: the original invoice stays with Canceled set to Yes, and the credit memo that voided it sits beside it.",
+    "en": "Six clicks, and the audit trail stays intact: the original invoice stays with Canceled set to Yes, and the credit memo that voided it sits beside it. Say the ledger sentence back to the client before you act, and the call ends in half the time.",
     "items": [
      {
       "en": "Search for Posted Sales Invoices and open the list.",
@@ -16726,7 +16926,8 @@ var DAYCONTENT = {
       "en": "If a prepayment invoice was posted against this invoice, correct or cancel the prepayment too.",
       "ar": "لو كان فيه prepayment invoice مرحّلة على الفاتورة دي، صحّح أو الغِ الـprepayment كمان."
      }
-    ]
+    ],
+    "ar": "undefinedقول جملة الدفاتر للعميل قبل ما تتحرك، والمكالمة بتخلص في نص الوقت."
    },
    {
     "kind": "steps",
@@ -16779,6 +16980,23 @@ var DAYCONTENT = {
       "A posted prepayment invoice still unpaid",
       "Status sits at Pending Prepayment, and posting is blocked",
       "The customer ledger, then Check Prepmt. when Posting on the setup"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "workflow اعتماد",
+      "المستند مش بيطلع من Open، وفيه سطر اعتماد",
+      "Requests to Approve، أو حالة Enabled في الـworkflow"
+     ],
+     [
+      "دفعة مقدمة مطلوبة متفوترتش",
+      "الحالة واقفة على Pending Prepayment",
+      "رحّل فاتورة الدفعة المقدمة على الأوردر"
+     ],
+     [
+      "فاتورة دفعة مقدمة مرحّلة ولسه مدفوعة",
+      "الحالة واقفة على Pending Prepayment، والترحيل متوقف",
+      "دفتر العملاء، وبعدها Check Prepmt. when Posting في الإعداد"
      ]
     ]
    },
