@@ -46,7 +46,8 @@
     }
 
     var KEY = 'mb800.v1';
-    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null, lastStudyAt: null };
+    var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null, lastStudyAt: null,
+      notes: {}, bm: {}, review: {}, mockLog: [], practice: null, practiceWrong: {} };
 
     function load() {
         try {
@@ -76,6 +77,12 @@
                 state.firstSeen = parsed.firstSeen || null;
                 state.lastSeen = parsed.lastSeen || null;
                 state.lastStudyAt = parsed.lastStudyAt || null;
+                state.notes = parsed.notes || {};
+                state.bm = parsed.bm || {};
+                state.review = parsed.review || {};
+                state.mockLog = parsed.mockLog || [];
+                state.practice = parsed.practice || null;
+                state.practiceWrong = parsed.practiceWrong || {};
             }
         } catch (e) { /* storage unavailable: keep working in memory */ }
     }
@@ -298,6 +305,14 @@
             ['#/external', 'Community questions (unofficial)', 'ExamTopics questions, labelled, in their own section', 'EX']
         ], match: ['/mock', '/mock820', '/external'] },
         { key: 'job', label: 'Job', href: '#/craft', match: ['/craft'] },
+        { key: 'study', label: 'Study', sep: true, items: [
+            ['#/review', 'Review queue', 'questions coming back on a schedule', 'RV'],
+            ['#/practice', 'Practice', 'questions by area, without a whole paper', 'PR'],
+            ['#/search', 'Search', 'every lesson and every question', 'SR'],
+            ['#/notes', 'Notes', 'what you wrote next to a day', 'NT'],
+            ['#/mastery', 'Mastery', 'per area: done, answered, right, due', 'MS'],
+            ['#/backup', 'Backup', 'take a copy, restore on any device', 'BK']
+        ], match: ['/review', '/practice', '/search', '/notes', '/mastery', '/backup'] },
         { key: 'board', label: 'Board', sep: true, href: '#/leaderboard', match: ['/leaderboard'] },
         { key: 'report', label: 'Report', href: '#/report', match: ['/report'] },
         { key: 'map', label: 'Map', href: '#/map', match: ['/map'] }
@@ -642,6 +657,7 @@
         var firstMark = !state.marks[id];
         state.marks[id] = value;
         state.marksAt[id] = Date.now();
+        if (window.STUDY && STUDY.schedule) STUDY.schedule(id, value);
         if (firstMark) creditQuestionTime(id);
         save();
         autoRefresh(id, value);
@@ -954,6 +970,12 @@
         if (d.examAsked !== undefined) state.examAsked = !!d.examAsked;
         if (d.nameAt !== undefined) state.nameAt = d.nameAt;
         if (d.msSeen) state.msSeen = d.msSeen;
+        /* an empty map from the server never wipes what is already here */
+        if (d.notes && typeof d.notes === 'object' && Object.keys(d.notes).length) state.notes = d.notes;
+        if (d.review && typeof d.review === 'object' && Object.keys(d.review).length) state.review = d.review;
+        if (Array.isArray(d.mockLog) && d.mockLog.length) state.mockLog = d.mockLog;
+        if (d.practiceWrong && typeof d.practiceWrong === 'object' && Object.keys(d.practiceWrong).length) state.practiceWrong = d.practiceWrong;
+        if (d.bm && typeof d.bm === 'object' && Object.keys(d.bm).length) state.bm = d.bm;
         if (d.lbWatch && window.LB && LB.applyWatch) LB.applyWatch(d.lbWatch);
         save(); flushSave();
         if (window.LB && LB.applyRemote && (d.lbName || d.lbTrack || d.lbId)) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
@@ -1040,6 +1062,33 @@
             return '<p class="small boardsync ok">Signed in as <strong>' + esc(SYNC.email()) + '</strong>. Your name, your row and your progress follow this account on every device you sign in on.</p>';
         }
         return '<div class="boardsync"><p class="small"><strong>Your row is saved in this browser.</strong> Sign in with Google here, and on your phone, and the same row and progress follow you to both.</p><div data-gbtn></div></div>';
+    }
+    /* Every day page ends with the reader's own words about that day. */
+    function notesBlock(path) {
+        var m = path.match(/^\/(day|technical|mb820)\/(\d+)$/);
+        if (!m) return '';
+        var kind = m[1] === 'day' ? 'd' : (m[1] === 'technical' ? 't' : 'm');
+        var key = kind + m[2];
+        if (!state.notes) state.notes = {};
+        var txt = state.notes[key] || '';
+        return '<section class="block notesblock"><h2>Your notes on this day</h2>' +
+            '<p class="secnote">In your own words, so the next time you open this day you start from where you stopped.</p>' +
+            '<textarea class="notebox" data-notekey="' + key + '" rows="4" placeholder="What clicked, what did not, what to try in the sandbox next.">' + esc(txt) + '</textarea>' +
+            '<p class="small"><span id="notestate">' + (txt ? 'Saved.' : '') + '</span> · <a href="#/notes">all your notes</a></p></section>';
+    }
+    /* Restoring a backup replaces the study state and keeps the device keys. */
+    function applyBackup(s2) {
+        for (var k in s2) {
+            if (!Object.prototype.hasOwnProperty.call(s2, k)) continue;
+            if (k === 'rev') continue;
+            state[k] = s2[k];
+        }
+        state.lastSeen = new Date().toISOString();
+        save(); flushSave();
+    }
+    function nextDayNumber() {
+        for (var i = 0; i < DAYS.length; i++) if (state.done.indexOf(DAYS[i].n) < 0) return DAYS[i].n;
+        return null;
     }
     function mountGoogle() {
         if (!window.SYNC || !SYNC.googleConfig) return;
@@ -1929,7 +1978,7 @@
             '<span class="accent">' + fmtMin(ensureTime().byDay[n] || 0) + ' on this day</span></div>' +
             '<div class="bar"><span style="width:' + Math.round(stepDoneCount(n, steps) / Math.max(1, steps.length) * 100) + '%"></span></div>' +
             '<p class="small" style="margin:8px 0 0">Week ' + week.w + ' · ' + esc(week.heading) + ' · ' + state.done.length + ' of ' + DAYS.length + ' days done overall' + (isDone(n) ? ' · this day is marked done' : '') + '</p>' +
-            '<p class="small" style="margin:6px 0 0">The clock counts while a page here is open in a tab you can see, 15 seconds at a time, and it stops on Pause.</p>' +
+
             '</div>' +
             '<div class="row"><button class="primary continue" type="button" data-continue="1">' + esc(continueLabel) + '</button></div>';
 
@@ -2538,6 +2587,9 @@
         mockRun.result = { score: right, total: paper.length, scaled: Math.round((right / paper.length) * 1000), byArea: byArea, takenAt: takenAt, at: Date.now() };
         if (!state.mock) state.mock = {};
         state.mock[mockRun.key] = mockRun.result;
+        if (!state.mockLog) state.mockLog = [];
+        state.mockLog.push({ key: mockRun.key, at: mockRun.result.at, score: mockRun.result.score, total: mockRun.result.total, scaled: mockRun.result.scaled });
+        if (state.mockLog.length > 40) state.mockLog = state.mockLog.slice(-40);
         state.lastStudyAt = Date.now();
         save();
         render();
@@ -3312,6 +3364,7 @@
         else if (path === '/leaderboard') app.innerHTML = viewLeaderboard();
         else if (path === '/report') app.innerHTML = viewReport();
         else if (path === '/map') app.innerHTML = viewMap();
+        else if (window.STUDY && STUDY.has(path)) app.innerHTML = STUDY.view(path);
         else app.innerHTML = '<h1>Not found</h1><p><a href="#/">Start here</a></p>';
         renderNamePrompt(path);
         renderExamPrompt(path);
@@ -3334,6 +3387,15 @@
         if (window.LB) {
             if (path === '/leaderboard') { if (LB.opened) LB.opened(); LB.refresh(); }
             LB.sync();
+        }
+        if (path === '/' || path === '') {
+            var oldT = document.getElementById('todaywrap');
+            if (oldT && oldT.parentNode) oldT.parentNode.removeChild(oldT);
+            var heroEl = document.querySelector('#app .hero');
+            if (heroEl && window.STUDY) heroEl.insertAdjacentHTML('afterend', '<div id="todaywrap">' + STUDY.todayCard() + '</div>');
+        }
+        if (window.STUDY && /^\/(day|technical|mb820)\//.test(path)) {
+            app.insertAdjacentHTML('beforeend', notesBlock(path));
         }
         mountGoogle();
         if (window.SYNC && SYNC.pending && SYNC.pending() && app) {
@@ -3368,7 +3430,78 @@
         save();
     });
 
+    /* ---------- study tools: one listener for their buttons ---------- */
+    document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        while (t && t !== document.body && !(t.getAttribute && (t.getAttribute('data-searchgo') !== null || t.getAttribute('data-rv') || t.getAttribute('data-pracstart') !== null || t.getAttribute('data-prac') !== null || t.getAttribute('data-pracwrong') !== null || t.getAttribute('data-bkexport') !== null))) t = t.parentNode;
+        if (!t || t === document.body) return;
+        if (t.getAttribute('data-searchgo') !== null) {
+            var q = (el('sq') || {}).value || '';
+            location.hash = '#/search?q=' + encodeURIComponent(q.trim());
+            render();
+            return;
+        }
+        if (t.getAttribute('data-rv')) {
+            var qid = t.getAttribute('data-qid');
+            var v = t.getAttribute('data-rv');
+            state.marks[qid] = v; state.marksAt[qid] = Date.now();
+            STUDY.schedule(qid, v);
+            save(); render();
+            return;
+        }
+        if (t.getAttribute('data-pracstart') !== null) {
+            var exam = (el('pexam') || {}).value || '';
+            var areaSel = (el('parea') || {}).value || '';
+            var n = parseInt((el('pcount') || {}).value || '10', 10);
+            state.practice = { items: STUDY.set(n, exam, areaSel, false), answers: {}, done: 0, right: 0 };
+            save(); render(); return;
+        }
+        if (t.getAttribute('data-pracwrong') !== null) {
+            state.practice = { items: STUDY.set(20, '', '', true), answers: {}, done: 0, right: 0 };
+            save(); render(); return;
+        }
+        if (t.getAttribute('data-prac') !== null) {
+            var pi = parseInt(t.getAttribute('data-prac'), 10), po = parseInt(t.getAttribute('data-opt'), 10);
+            var st2 = state.practice; if (!st2 || !st2.items[pi]) return;
+            var qq = st2.items[pi];
+            if (st2.answers[qq.id] !== undefined) return;
+            st2.answers[qq.id] = po; st2.done = (st2.done || 0) + 1;
+            if (po === qq.answer) st2.right = (st2.right || 0) + 1;
+            else { if (!state.practiceWrong) state.practiceWrong = {}; state.practiceWrong[qq.id] = 1; }
+            state.lastStudyAt = Date.now();
+            save(); render(); return;
+        }
+        if (t.getAttribute('data-bkexport') !== null) { STUDY.exportFile(); return; }
+    }, true);
+    document.addEventListener('input', function (ev) {
+        var k = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-notekey');
+        if (!k) return;
+        if (!state.notes) state.notes = {};
+        state.notes[k] = ev.target.value;
+        var st3 = el('notestate');
+        if (st3) st3.textContent = 'Saving…';
+        clearTimeout(window.__noteT);
+        window.__noteT = setTimeout(function () { save(); flushSave(); var s4 = el('notestate'); if (s4) s4.textContent = 'Saved.'; }, 500);
+    });
+    document.addEventListener('change', function (ev) {
+        if (ev.target && ev.target.id === 'bkfile' && ev.target.files && ev.target.files[0]) STUDY.importFile(ev.target.files[0]);
+    });
+
+    /* offline: the shell is cached, so the site opens without a connection */
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.APPX = {
+        state: state, save: save, render: render, esc: esc, toast: toast,
+        DAYS: DAYS, TECHDAYS: TECHDAYS, M820: M820, LESSONS: LESSONS,
+        techByN: techByN, mbByN: mbByN, dayByN: dayByN,
+        MOCKQ: (D.mockExam || []), MOCK820Q: MOCK820Q,
+        nextDay: nextDayNumber, streak: lbStreakDays, applyBackup: applyBackup,
+        firstUnfinished: firstUnfinished
+    };
     mergeQuiz();
     load();
     if (window.LB) LB.boot(lbStats, lbRepaint, paintBanner);

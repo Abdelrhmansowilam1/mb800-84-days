@@ -109,6 +109,31 @@ function maxMap(a, b) {
   Object.keys(b || {}).forEach(k => { out[k] = Math.max(Number(out[k]) || 0, Number(b[k]) || 0); });
   return out;
 }
+/* notes: the longer text wins per day; review: the later date wins per question */
+function mergeText(a, b) {
+  const out = Object.assign({}, a || {});
+  Object.keys(b || {}).forEach(k => { const x = String((a || {})[k] || ''), y = String(b[k] || ''); out[k] = y.length >= x.length ? y : x; });
+  return out;
+}
+function mergeReview(a, b) {
+  const out = Object.assign({}, a || {});
+  Object.keys(b || {}).forEach(k => {
+    const x = (a || {})[k] || {}, y = b[k] || {};
+    out[k] = (Number(y.at) || 0) >= (Number(x.at) || 0) ? y : x;
+  });
+  return out;
+}
+function mergeLog(a, b) {
+  const seen = {}, out = [];
+  (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(e => {
+    if (!e || !e.at) return;
+    const k = e.key + ':' + e.at;
+    if (seen[k]) return;
+    seen[k] = 1; out.push(e);
+  });
+  out.sort((x, y) => x.at - y.at);
+  return out.slice(-40);
+}
 function mergeLab(a, b) {
   const out = {};
   const keys = new Set(Object.keys(a || {}).concat(Object.keys(b || {})));
@@ -179,6 +204,11 @@ function merge(oldS, newS) {
       open: Object.assign({}, o.open || {}, n.open || {}),
       seen: Object.assign({}, o.seen || {}, n.seen || {}),
       /* someone pressed "leave the board": that beats any name still lying around */
+      notes: mergeText(o.notes, n.notes),
+      review: mergeReview(o.review, n.review),
+      mockLog: mergeLog(o.mockLog, n.mockLog),
+      practiceWrong: Object.assign({}, o.practiceWrong || {}, n.practiceWrong || {}),
+      bm: Object.assign({}, o.bm || {}, n.bm || {}),
       lbId: (n.lbLeft === true) ? null : (o.lbId || n.lbId || null),
       lbName: (n.lbLeft === true) ? null : (newerName.lbName || o.lbName || n.lbName || null),
       lbTrack: (n.lbLeft === true) ? null : (newerName.lbTrack || o.lbTrack || n.lbTrack || null),

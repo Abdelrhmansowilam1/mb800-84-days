@@ -1,0 +1,14 @@
+{
+  "name": "BC study · MB-800 + MB-820",
+  "short_name": "BC study",
+  "description": "84 days of MB-800 and 49 days of MB-820, with the labs, the questions and the review queue.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f6f5c",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
