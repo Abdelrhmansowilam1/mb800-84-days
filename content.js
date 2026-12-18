@@ -42403,7 +42403,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Turn code analysis on, and fix the first warning for real",
-    "en": "The Learn walkthrough uses a deliberately silly violation to prove the tool works. Do the same, then fix the real ones in your own project.",
+    "en": "The Learn walkthrough uses a deliberately silly violation to prove the tool works. Do the same, then fix the real ones in your own project. Turn it on, then fix the first warning properly rather than suppressing it, because the first suppression teaches the team that warnings are noise and the second one hides a real bug.",
     "items": [
      {
       "en": "Open the Command Palette with Ctrl+Shift+P and choose either User Settings or Workspace Settings. Under Extensions, find the AL Language extension configuration and the Code Analyzers section, and choose Edit in settings.json.",
@@ -42449,7 +42449,8 @@ var DAYCONTENT = {
       "en": "Keep the count of issues as a number you track, not a number you feel. 'Down from 214 to 180 this sprint' is a sentence a manager can act on; 'the code is cleaner now' is not.",
       "ar": "خلي عدد المشاكل رقم بتتابعه مش إحساس. \"نزل من 214 لـ180 في الـsprint ده\" جملة مدير يقدر يتصرف عليها؛ \"الكود بقى أنضف\" لأ."
      }
-    ]
+    ],
+    "ar": "undefinedشغّله، وبعدها صلّح أول تحذير بجد بدل ما تكتمه، لأن أول كتم بيعلم الفريق إن التحذيرات دوشة، والتاني بيخفي باج حقيقي."
    },
    {
     "kind": "table",
@@ -42529,7 +42530,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "A CI pipeline you can set up in an afternoon",
-    "en": "AL-Go is a template, not a framework you assemble. The steps below are the documented starting point; the pipeline work is deciding what runs and who reads the failure.",
+    "en": "AL-Go is a template, not a framework you assemble. The steps below are the documented starting point; the pipeline work is deciding what runs and who reads the failure. The pipeline needs three steps and no more: build, run the analyzers, run the tests. Everything beyond that is a decision you make after the first week.",
     "items": [
      {
       "en": "Choose the template that matches the deliverable: AL-Go-PTE for a per-tenant extension, AL-Go-AppSource for a Marketplace app. Starting from the wrong one means undoing settings you did not know you had.",
@@ -42563,7 +42564,8 @@ var DAYCONTENT = {
       "en": "Fixing warnings by suppressing them in bulk. Cost: a clean build that hides exactly the defects the analyzers exist to find, and a team that believes it is done.",
       "ar": "تصلّح التحذيرات بكتمها بالجملة. التكلفة: build نضيف بيخبي بالظبط العيوب اللي الـanalyzers موجودة عشانها، وفريق مقتنع إنه خلص."
      }
-    ]
+    ],
+    "ar": "undefinedالـpipeline محتاج تلات خطوات ومش أكتر: build، وشغّل الـanalyzers، وشغّل الاختبارات. وأي حاجة بعد كده قرار بتاخده بعد أول أسبوع."
    },
    {
     "kind": "list",
@@ -42704,6 +42706,38 @@ var DAYCONTENT = {
       "Marketplace apps update to the latest version; Microsoft apps always update to the latest compatible version",
       "Never uninstalled from production unless it blocks the upgrade during the Enforced Update Period; may be updated if a newer version is staged for the target version"
      ]
+    ],
+    "rowsAr": [
+     [
+      "مين بيعرّفه",
+      "الـid والإصدار",
+      "الـid والإصدار والبيئة اللي بيتنشر عليها"
+     ],
+     [
+      "نفس الـid والإصدار بمحتوى مختلف في بيئتين",
+      "مش مسموح",
+      "مسموح، بمصاريف إدارة زيادة"
+     ],
+     [
+      "مين بيتحكم في النشر وسحب النشر",
+      "مش إنت: بيئات تانية في الخدمة ممكن تستخدمه، ومش تقدر تجبر sync",
+      "إنت، لأنه خاص ببيئتك، وتقدر تجبر sync"
+     ],
+     [
+      "يعتمد على إيه",
+      "تطبيقات global بس",
+      "تطبيقات global، أو PTEs تانية، أو DEV extensions"
+     ],
+     [
+      "يعيش فين",
+      "الإنتاج والـsandbox",
+      "الإنتاج والـsandbox"
+     ],
+     [
+      "وقت upgrade إصدار رئيسي",
+      "تطبيقات Marketplace بتتحدث لآخر إصدار؛ وتطبيقات مايكروسوفت دايمًا بتتحدث لآخر إصدار متوافق",
+      "عمره ما بيتشال من الإنتاج إلا لو بيمنع الـupgrade في فترة الـEnforced Update Period؛ وينفع يتحدث لو إصدار أحدث اتعمل stage للإصدار الهدف"
+     ]
     ]
    },
    {
@@ -42748,7 +42782,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Online against on-premises: the differences that change your design",
-    "en": "The platform documents which features are unavailable or conditional on-premises. Reading this list before you design saves a rewrite, and each row here is a design decision, not a deployment detail.",
+    "en": "The platform documents which features are unavailable or conditional on-premises. Reading this list before you design saves a rewrite, and each row here is a design decision, not a deployment detail. And every one of those rows is a sentence for the proposal, not just a technical note.",
     "cols": [
      "Feature",
      "On-premises reality",
@@ -42795,12 +42829,55 @@ var DAYCONTENT = {
       "Not supported on-premises",
       "Demo scripts that use Tell Me across Microsoft content, or prediction features, need a different path"
      ]
+    ],
+    "ar": "undefinedوكل سطر من دول جملة في العرض، مش مجرد ملاحظة تقنية.",
+    "rowsAr": [
+     [
+      "Standard REST API",
+      "on-premises مش ينفع يتوصل من Microsoft Graph ولا من endpoint api.businesscentral.dynamics.com؛ بتتصل مباشرة زي الـweb services",
+      "أي URL تكامل في التوثيق بتاعك لازم يكون خاص بالبيئة، وIT العميل لازم تعرضه"
+     ],
+     [
+      "بيئات sandbox للتطوير",
+      "الـsandbox اللي تجربة المطوّر الجديدة بتستهدفه مش بتتوصل بنشر on-premises",
+      "الـCI pipeline واستراتيجية الاختبار بتاعتك بيتغير شكلهم لعملاء on-premises"
+     ],
+     [
+      "Excel add-in وتقارير Excel المالية",
+      "محتاج Microsoft Entra ID كآلية مصادقة",
+      "عميل من غير Entra مش يقدر يستخدم تجربة Excel بالكتابة الراجعة، ومادة التدريب لازم تقول كده"
+     ],
+     [
+      "تقارير ورسوم Power BI",
+      "محتاجة Microsoft Entra ID للتكامل",
+      "تصميم تقارير بيفترض Power BI المدمج مش بينزل on-premises"
+     ],
+     [
+      "إدارة Power Automate",
+      "بتشتغل لو اتصلت بـMicrosoft Entra ID من Assisted Setup guide، حتى لو النشر مش بيستخدم Entra كمصادقة عامة",
+      "التكامل ممكن، ونموذج المصادقة العام مش عائق لوحده"
+     ],
+     [
+      "Outlook add-in",
+      "محتاج Microsoft Entra ID، أو NAVUserPassword لما Exchange Server يكون on-premises",
+      "تكامل البريد محادثة ترخيص وهوية، مش تقنية بس"
+     ],
+     [
+      "Sales and Inventory Forecast وImage Analyzer والتنبؤ بالتدفق النقدي",
+      "محتاجة اشتراك Azure Machine Learning أو خدمة Computer Vision",
+      "ميزة AI في تصميمك معناها اشتراك Azure العميل لازم يشتريه"
+     ],
+     [
+      "البحث داخل المنتج والتنبؤ بالتأخر في السداد",
+      "مش مدعومة on-premises",
+      "سكريبتات الديمو اللي بتستخدم Tell Me على محتوى مايكروسوفت، أو ميزات التنبؤ، محتاجة مسار تاني"
+     ]
     ]
    },
    {
     "kind": "table",
     "h": "Choosing the type from the customer situation",
-    "en": "Four situations that come up in almost every project. The right answer is the one that survives the customer's next upgrade, not the one that is quickest to publish today.",
+    "en": "Four situations that come up in almost every project. The right answer is the one that survives the customer's next upgrade, not the one that is quickest to publish today. And the customer situation decides the type, not the other way round, because a global app cannot be fixed for one tenant at midnight.",
     "cols": [
      "The situation",
      "The type",
@@ -42826,6 +42903,29 @@ var DAYCONTENT = {
       "You are trying something in a sandbox before anyone signs",
       "DEV extension",
       "It is meant for development, it is yours to publish and unpublish, and it never becomes the customer's problem"
+     ]
+    ],
+    "ar": "undefinedوحالة العميل هي اللي بتحدد النوع، مش العكس، لأن global app مش ينفع يتصلّح لعميل واحد نص الليل.",
+    "rowsAr": [
+     [
+      "عميل واحد محتاج حقل وصفحة لعملية عنده",
+      "Per-tenant extension",
+      "هو بيملكه، ويقدر يطلب منك تغييره، والـupgrade الجاي مش هيشيله"
+     ],
+     [
+      "نفس الميزة مفيدة لعشرين شركة وعايز تبيعها",
+      "Marketplace app",
+      "بتتنشر مرة، وبتتحدث مركزيًا، وبتتراجع قبل ما حد يركبها"
+     ],
+     [
+      "كود شريك متخصص في التطبيق الأساسي محتاج مكوّن",
+      "Global app من الـEmbed ISV",
+      "هو النوع الوحيد اللي يناسب قاعدة متخصصة بالكود، والـISV بتتحكم في دورته"
+     ],
+     [
+      "بتجرب حاجة في sandbox قبل ما حد يوقّع",
+      "DEV extension",
+      "مقصود للتطوير، وهو بتاعك تنشره وتسحبه، وعمره ما يبقى مشكلة العميل"
      ]
     ]
    },
