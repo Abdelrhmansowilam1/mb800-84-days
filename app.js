@@ -1016,11 +1016,12 @@
     function lbInner() {
         if (!window.LB) return '<p class="small">The leaderboard could not start in this browser.</p>';
         var h = '<div id="lbbody">';
+        /* the board is worth reading before you join it */
+        h += '<div id="lblist" style="margin-top:4px">' + LB.view() + '</div>';
         if (!LB.hasName()) {
-            h += '<p class="lead">Put your name on the board. It shows your track, the days you finished, the labs you did by hand and your streak \u2014 nothing else.</p>' + LB.form(myTrackGuess());
+            h += '<p class="lead" style="margin-top:16px">Put your name on the board. It shows your track, the days you finished, the labs you did by hand and your streak \u2014 nothing else.</p>' + LB.form(myTrackGuess());
         } else {
             h += LB.form(myTrackGuess());
-            h += '<div id="lblist" style="margin-top:14px">' + LB.view() + '</div>';
         }
         return h + '</div>';
     }
@@ -1072,8 +1073,9 @@
         var box = el('lbbody');
         if (!box || !window.LB) return;
         var h = '';
-        if (!LB.hasName()) h += '<p class="lead">Put your name on the board. It shows your track, the days you finished, the labs you did by hand and your streak \u2014 nothing else.</p>' + LB.form(myTrackGuess());
-        else h += LB.form(myTrackGuess()) + '<div id="lblist" style="margin-top:14px">' + LB.view() + '</div>';
+        h += '<div id="lblist" style="margin-top:4px">' + LB.view() + '</div>';
+        if (!LB.hasName()) h += '<p class="lead" style="margin-top:16px">Put your name on the board. It shows your track, the days you finished, the labs you did by hand and your streak \u2014 nothing else.</p>' + LB.form(myTrackGuess());
+        else h += LB.form(myTrackGuess());
         box.innerHTML = h;
     }
 
@@ -3223,12 +3225,22 @@
     }
     function renderNamePrompt(path) {
         var slot = el('namepromptinline');
-        if (!slot) return;
         var home = (path === '/' || path === '' || path === undefined);
         var named = !!state.nameAt || (window.LB && LB.name && LB.name());
         var show = home && !named && !state.nameAsked;
-        slot.innerHTML = show ? nameCardHtml() : '';
-        slot.hidden = !show;
+        var old = el('namepromptunder');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        if (!slot) return;
+        slot.innerHTML = '';
+        slot.hidden = true;
+        if (!show) return;
+        var hero = document.querySelector('#app .hero');
+        if (hero) {
+            hero.insertAdjacentHTML('afterend', '<div id="namepromptunder" class="nameprompt">' + nameCardHtml() + '</div>');
+            return;
+        }
+        slot.innerHTML = nameCardHtml();
+        slot.hidden = false;
     }
     /* The one-time question sits under the home hero, never above a page's own title. */
     function renderExamPrompt(path) {

@@ -73,6 +73,8 @@
             st.gEmail = p.email || '';
         } catch (e) { st.gEmail = ''; }
         save();
+        /* the page says "signed in" the moment Google answers, not on the next render */
+        if (rerender) rerender();
         googlePush();
     }
     var gClientId = '';
