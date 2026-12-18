@@ -1700,3 +1700,11 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
 /* dark theme: filled accent surfaces carry dark ink so the label stays readable */
 
 [data-theme="dark"] .foot, [data-theme="dark"] .small, [data-theme="dark"] .meta { color: var(--ink-3); }
+
+/* long day blocks: the first sentence stays, the rest opens on click */
+.cblock.clong .cfull { display: none; }
+.cblock.clong.open .cfull { display: block; }
+.cblock .csum { margin: 0 0 6px; }
+.cblock .cmore { margin: 2px 0 0; padding: 0; background: none; border: 0; font: inherit; font-weight: 600;
+  color: var(--accent-ink); cursor: pointer; text-decoration: underline; }
+.cblock .cmore:hover { text-decoration: none; }

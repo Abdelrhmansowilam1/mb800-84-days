@@ -15,13 +15,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What an implementation is, in one paragraph",
-    "en": "An implementation delivers a new capability for end-to-end business transactions using the application. The first step is defining scope: the set of capabilities and outcomes the client wants. Scope written as a list of features is a list nobody can test. Scope written as business processes is something a user can read, a consultant can configure against, and a client can sign.",
-    "ar": "التنفيذ معناه إنك تسلّم قدرة جديدة على عمليات من أولها لآخرها. أول خطوة هي تحديد الـscope: القدرات والنتايج اللي العميل عايزها. لو كتبت الـscope كقائمة features، محدش يقدر يختبره؛ لو كتبته كعمليات بيزنس، المستخدم يقراه والكونسلتنت يظبط عليه والعميل يوقّع."
+    "en": "An implementation delivers a new capability for end-to-end business transactions in Business Central. What it is: you take one process the client runs today (order to cash, procure to pay, stock to shelf) and you make it run inside the product, with the people, the approvals and the documents it needs. Why it matters: what you agree at the start is what you are measured against at the end, so the first deliverable is scope, the set of capabilities and outcomes the client wants. Scope written as a list of features (\"purchasing, inventory, dimensions\") is a list nobody can test. Scope written as business processes is something a user can read, a consultant can configure against, and a client can sign. How you do it, in this order: 1) choose processes, not modules; 2) write each process as steps with a role beside each step; 3) name the document that closes each step in Business Central (purchase order, receipt, invoice, payment); 4) get the client to sign that list before anyone opens a setup page. Example with numbers: \"we need purchasing\" becomes \"120 purchase orders a month, automatic approval up to EGP 50,000 and the finance manager above it, goods received into two locations, and a three-way match before payment\". Now the 120 orders, the approval limit and the two locations are testable on day one.",
+    "ar": "التنفيذ معناه إنك تسلّم قدرة جديدة تشغّل عملية كاملة من أولها لآخرها جوه Business Central. إيه هو: تاخد عملية العميل بيشتغلها النهاردة (من الأوردر للتحصيل، من طلب الشراء للدفع، من الاستلام للرف) وتخليها تشتغل جوه البرنامج بالناس والموافقات والمستندات اللي محتاجاها. ليه مهم: اللي بتتفق عليه في الأول هو اللي هتتحاسب عليه في الآخر، فأول مخرج هو الـscope: القدرات والنتايج اللي العميل عايزها. الـscope لو اتكتب قائمة features (شراء، مخزون، أبعاد) محدش يقدر يختبره؛ ولو اتكتب عمليات بيزنس، المستخدم يقراه والكونسلتنت يظبط عليه والعميل يوقّع. إزاي بتعمله بالترتيب: ١) اختار عمليات مش موديولات. ٢) اكتب كل عملية خطوات وحط جنب كل خطوة الدور المسؤول. ٣) سمّي المستند اللي بيقفل كل خطوة في Business Central (أمر شراء، استلام، فاتورة، دفعة). ٤) خد توقيع العميل على القائمة دي قبل ما حد يفتح صفحة إعداد. مثال بالأرقام: «عايزين شراء» تبقى «١٢٠ أمر شراء شهريًا، موافقة تلقائية لحد ٥٠,٠٠٠ جنيه وفوقها المدير المالي، استلام في مخزنين، ومطابقة ثلاثية قبل الدفع». كده الـ١٢٠ أمر وحد الموافقة والمخزنين بقوا قابلين للاختبار من أول يوم."
    },
    {
     "kind": "table",
     "h": "The four phases, and what you hand over at each",
-    "en": "The Success by Design implementation guide names these phases and puts reviews inside them. Your partner may run its own methodology: the phases still map onto these four, and the handover at each one is the same.",
+    "en": "The Success by Design implementation guide names these phases and puts reviews inside them. Your partner may run its own methodology, but the phases still map onto these four, and the handover at each one is the same. Read the table as four promises: what you promise at the end of each phase, and what the client promises back.",
     "cols": [
      "Phase",
      "What happens",
@@ -49,18 +49,18 @@ var DAYCONTENT = {
       "A handover pack: what was built, how to support it, what is out of scope, and the open list."
      ]
     ],
-    "ar": "أربع مراحل: Initiate (النطاق وخريطة العمليات)، Implement (إعداد وبناء واختبار)، Prepare (جاهزية وcutover وتدريب)، Operate (دعم وتحسين). وكل مرحلة ليها تسليم واضح، مش اجتماع."
+    "ar": "دليل Success by Design بيسمّي المراحل دي وبيحط جواها مراجعات. الشريك ممكن يشتغل بمنهجية تانية، بس المراحل بتترجم لنفس الأربعة، والتسليم في كل مرحلة واحد. اقرأ الجدول كأربع وعود: إنت بتوعد بإيه في آخر كل مرحلة، والعميل بيوعد بإيه في المقابل."
    },
    {
     "kind": "text",
     "h": "Why processes, and not a requirements list",
-    "en": "The guide gives five reasons a process is a better unit than a requirement: users understand processes because they are expressed in the language they know; processes are richer in context than a requirement list; they show the connections between business units, roles and systems; they are naturally hierarchical, so the same process can be shown at three levels of detail; and they show where the data and the people feed back into each other.",
-    "ar": "ليه العمليات أحسن من قائمة متطلبات: المستخدم بيفهمها، وفيها context أكتر، وبتوضّح الترابط بين الأقسام والأدوار والأنظمة، وبتتكتب على أكتر من مستوى تفصيل، وبتوضّح فين الداتا والنا س بيرجعوا لبعض."
+    "en": "The guide gives five reasons a process is a better unit than a requirement: users understand processes because they are expressed in the language they know; processes are richer in context than a requirement list; they show where two departments hand work to each other, which is where implementations actually break; they can be tested end to end; and they survive a change of tool. A requirement list answers \"what do you want\", a process answers \"how does your business actually run\".",
+    "ar": "الدليل بيقول خمس أسباب إن العملية وحدة أفضل من المتطلب: المستخدم بيفهم العملية لأنها مكتوبة بلغته؛ والعملية أغنى بالسياق من قائمة متطلبات؛ وبتوريك مكان تسليم الشغل بين إدارتين — وده بالظبط المكان اللي التنفيذ بيقع فيه؛ وينفع تختبرها من أولها لآخرها؛ وبتفضل صالحة لو الأداة اتغيرت. قائمة المتطلبات بتجاوب «إنت عايز إيه»، والعملية بتجاوب «شغلك ماشي إزاي فعلًا»."
    },
    {
     "kind": "steps",
     "h": "A discovery interview that produces something",
-    "en": "The interview has three layers. Do them in this order, because the first layer earns you the right to ask the third.",
+    "en": "The interview has three layers. Do them in this order, because the first layer earns you the right to ask the third: the work (what happens, in what order, who does it), then the friction (where it waits, where it gets redone, where it gets lost), then the numbers (how many, how often, how long, how much).",
     "items": [
      {
       "en": "Layer 1, the work: 'Walk me through one order from the moment the customer asks to the moment the money arrives.' Let them talk. Write the steps as they say them, with the person who does each step.",
@@ -78,7 +78,8 @@ var DAYCONTENT = {
       "en": "Close the interview by reading the steps back to them and asking: what did I get wrong? That one question is where the real process usually appears.",
       "ar": "اقفل المقابلة بأنك تقرا الخطوات عليه وتسأله: أنا غلطت في إيه؟ السؤال ده هو اللي بيطلّع العملية الحقيقية."
      }
-    ]
+    ],
+    "ar": "المقابلة تلات طبقات، وامشِ بالترتيب ده لأن الطبقة الأولى هي اللي بتكسبك حق إنك تسأل التالتة: الشغل نفسه (بيحصل إيه، بترتيب إيه، مين بيعمله)، وبعدها الاحتكاك (فين بيستنى، وفين بيتعمل تاني، وفين بيضيع)، وبعدها الأرقام (كام، وكل قد إيه، وفي قد إيه، وبكام)."
    },
    {
     "kind": "list",
@@ -96,7 +97,9 @@ var DAYCONTENT = {
       "en": "Two or three open questions with a date on them. An interview with no open questions means you did not ask about the exceptions.",
       "ar": "سؤالين أو تلاتة مفتوحين وعليهم ميعاد. مقابلة من غير أسئلة مفتوحة معناها إنك ماسألتش عن الاستثناءات."
      }
-    ]
+    ],
+    "en": "Leave the room with these three, or the interview did not happen: the process written as steps with a role on each step, the volumes behind it, and the name of the person who decides when the two versions disagree.",
+    "ar": "متخرجش من المقابلة غير بتلاتة، وإلا تبقى المقابلة محصلتش: العملية مكتوبة خطوات وجنب كل خطوة الدور المسؤول، والأحجام والأرقام اللي وراها، واسم الشخص اللي بيحسم لما الرأيين يختلفوا."
    },
    {
     "kind": "list",
@@ -122,13 +125,15 @@ var DAYCONTENT = {
       "en": "No numbered process list. By week six nobody can tell whether 'the pricing thing' is in scope. Cost: an argument in the last week of the project.",
       "ar": "مفيش قائمة عمليات مرقّمة. في الأسبوع السادس محدش يعرف «موضوع الأسعار» داخل النطاق ولا لأ. التكلفة: خلاف في آخر أسبوع."
      }
-    ]
+    ],
+    "en": "Five mistakes that cost real money: interviewing only the manager, so the work as done never appears; writing the requirement instead of the process; leaving without volumes; letting one person speak for a department; and agreeing to a customisation in the interview before anyone has seen the standard process.",
+    "ar": "خمس أخطاء بتكلف فلوس حقيقية: إنك تقابل المدير بس فالشغل الحقيقي مبيظهرش؛ وإنك تكتب المتطلب بدل العملية؛ وإنك تخرج من غير أرقام؛ وإنك تسيب شخص واحد يتكلم باسم إدارة كاملة؛ وإنك توافق على تخصيص (customization) في المقابلة قبل ما حد يشوف العملية القياسية."
    },
    {
     "kind": "text",
     "h": "Sizing it once, on paper",
-    "en": "A distributor with 40 users, three sales channels and one warehouse: three discovery interviews (owner and sales manager, finance manager, warehouse lead), 14 level-2 processes in the catalog, of which 11 are standard and three touch stock. That produces roughly 40 requirements before any workshop. If you had demoed instead, you would have collected 40 wishes and no volumes, and the three stock processes are exactly where the volume matters.",
-    "ar": "موزّع 40 مستخدم وتلات قنوات بيع ومخزن واحد: تلات مقابلات، 14 عملية في الكتالوج، 11 منهم قياسي وتلاتة بيمسّوا المخزون. الناتج تقريباً 40 متطلب قبل أي workshop. ولو كنت عملت demo، كنت جمعت 40 أمنية من غير أحجام، والتلات عمليات بتوع المخزون هما بالظبط اللي الأحجام فيهم مهمة."
+    "en": "A distributor with 40 users, three sales channels and one warehouse: three discovery interviews (owner and sales manager, finance manager, warehouse lead), 14 level-2 processes in the catalog of which 11 are standard and 3 need configuration, two that need a decision from the owner. That is a scope you can price, plan and test, written on one page after three conversations.",
+    "ar": "موزّع عنده ٤٠ مستخدم وتلات قنوات بيع ومخزن واحد: تلات مقابلات (المالك ومدير المبيعات، المدير المالي، مسؤول المخزن)، ١٤ عملية من المستوى التاني في الكتالوج، ١١ منها قياسية و٣ محتاجة إعداد، واتنين محتاجين قرار من المالك. ده scope تقدر تسعّره وتخطّطه وتختبره، مكتوب في صفحة واحدة بعد تلات مقابلات."
    }
   ],
   "exercises": [

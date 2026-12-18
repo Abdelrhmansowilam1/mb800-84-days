@@ -587,8 +587,16 @@
         var h = '', i, j, k;
         for (i = 0; i < c.blocks.length; i++) {
             var b = c.blocks[i];
-            h += '<div class="cblock"><h4>' + esc(b.h) + '</h4>';
-            if (b.en) h += '<p>' + esc(b.en) + '</p>';
+            /* a long block shows its first sentence and opens on click, so the day stays readable */
+            var longBlock = b.en && b.en.split(/\s+/).length > 110;
+            var lead = '', rest = '';
+            if (longBlock) {
+                var cut = b.en.indexOf('. ');
+                if (cut > 0) { lead = b.en.slice(0, cut + 1); rest = b.en.slice(cut + 2); } else { lead = b.en; }
+            }
+            h += '<div class="cblock' + (longBlock ? ' clong' : '') + '"><h4>' + esc(b.h) + '</h4>';
+            if (longBlock) h += '<p class="csum">' + esc(lead) + '</p><div class="cfull">';
+            if (b.en && (!longBlock || rest)) h += '<p>' + esc(longBlock ? rest : b.en) + '</p>';
             if (b.cols && b.rows) {
                 h += '<div class="ctablewrap"><table class="ctable"><thead><tr>';
                 for (k = 0; k < b.cols.length; k++) h += '<th>' + esc(b.cols[k]) + '</th>';
@@ -610,6 +618,7 @@
                 h += steps ? '</ol>' : '</ul>';
             }
             if (b.ar) h += '<div class="ar"><p>' + esc(b.ar) + '</p></div>';
+            if (longBlock) h += '</div><button type="button" class="cmore" data-cmore>Read more</button>';
             h += '</div>';
         }
         return h;
@@ -3569,6 +3578,16 @@
     });
 
     /* ---------- study tools: one listener for their buttons ---------- */
+    document.addEventListener('click', function (ev) {
+        var ct = ev.target;
+        while (ct && ct !== document.body && !(ct.getAttribute && ct.getAttribute('data-cmore') !== null)) ct = ct.parentNode;
+        if (!ct || ct === document.body) return;
+        var box = ct.parentNode;
+        if (!box || !box.classList) return;
+        box.classList.toggle('open');
+        ct.textContent = box.classList.contains('open') ? 'Show less' : 'Read more';
+    });
+
     document.addEventListener('click', function (ev) {
         var t = ev.target;
         while (t && t !== document.body && !(t.getAttribute && (t.getAttribute('data-searchgo') !== null || t.getAttribute('data-rv') || t.getAttribute('data-pracstart') !== null || t.getAttribute('data-prac') !== null || t.getAttribute('data-pracwrong') !== null || t.getAttribute('data-bkexport') !== null))) t = t.parentNode;
