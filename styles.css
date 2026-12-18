@@ -1589,3 +1589,11 @@ html { scroll-padding-top: 130px; }
 .todayitem.hot { border-color: var(--accent); background: var(--accent-soft); }
 @media (max-width: 560px) { .todaygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mtable td, .mtable th { font-size: 13.5px; }
+
+/* the board fits a phone: the two least important columns go, the rest stays */
+@media (max-width: 560px) {
+  .lbtable th:nth-child(6), .lbtable td:nth-child(6),
+  .lbtable th:nth-child(7), .lbtable td:nth-child(7) { display: none; }
+  .lbtable td, .lbtable th { font-size: 13px; padding: 9px 6px; }
+  .lbtable td:first-child, .lbtable th:first-child { width: 28px; }
+}
