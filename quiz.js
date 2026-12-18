@@ -379,7 +379,7 @@ var QUIZ = {
     {"type": "tf", "q": "Every location must have a stockkeeping unit before stock can be received there.", "answer": false, "why": "A SKU is optional and only needed when the item behaves differently at that place. Requiring one everywhere creates maintenance nobody asked for."},
   ],
   'd44': [
-    {"type": "mc", "q": "Two price lines could apply to one order line. Which wins?", "options": ["The most specific one, then the valid dates, then the quantity break", "The cheapest one", "The most recently created one", "The one with the highest minimum quantity"], "answer": 0, "why": "Specificity first, then dates, then quantity. Knowing the precedence is what lets you explain a price to a customer instead of guessing."},
+    {"type": "mc", "q": "Two price lines could apply to one order line. Which wins?", "options": ["The most specific one, whatever its dates", "The lowest price that is actually applicable", "The most recently created one", "The one with the highest minimum quantity"], "answer": 1, "why": "Business Central does not rank by specificity: it picks the lowest unit price among the lines that apply for that date and quantity, then applies line discounts. Being able to point at that rule is what explains a price to a customer."},
     {"type": "tf", "q": "Prices typed into a spreadsheet and applied by hand keep the client's commercial policy in the system.", "answer": false, "why": "Then the policy lives in a spreadsheet, and every order depends on somebody remembering. Price lists are how policy becomes data."},
   ],
   'd45': [
@@ -401,7 +401,7 @@ var QUIZ = {
     {"type": "tf", "q": "If a subledger does not reconcile to its G/L account, the first aged report is fiction.", "answer": true, "why": "The reconciliation is the proof that the two views are the same money. Skipping it means the client finds out at the first audit, or at the first dispute."},
   ],
   'd49': [
-    {"type": "mc", "q": "Two price lines could apply and the client swears the wrong one was used. What settles it?", "options": ["The precedence: most specific first, then valid dates, then quantity", "Who created the price line last", "Which price is lower", "The order of the lines on the order"], "answer": 0, "why": "Precedence, written down and reproducible. Pricing answers come from the rules, and being able to point at them ends the argument."},
+    {"type": "mc", "q": "Two price lines could apply and the client swears the wrong one was used. What settles it?", "options": ["Who created the price line last", "Which price is lower among the lines that apply", "The order of the lines on the order", "The most specific description"], "answer": 1, "why": "The rule is reproducible: the lowest applicable price wins for that date and quantity. Pointing at the rule, and at the lines that matched, is what ends the argument."},
     {"type": "tf", "q": "An opening balance that does not reconcile is usually a posting problem, not a missing subledger entry.", "answer": false, "why": "It is almost always the subledger: the G/L number was posted without the entries behind it, or the entries went to a different account."},
   ],
   'd50': [
@@ -422,7 +422,7 @@ var QUIZ = {
   ],
   'd54': [
     {"type": "mc", "q": "A shipment was posted against the wrong order. What is the correct path?", "options": ["Undo the shipment with a corrective posting, then ship the right order", "Delete the posted shipment", "Create a new order and ignore the old one", "Change the quantity on the posted shipment"], "answer": 0, "why": "Posted entries are corrected, not deleted. Undoing the shipment puts the stock back; the wrong order then has nothing against it."},
-    {"type": "tf", "q": "Two shipments can be combined onto one invoice only when they belong to the same customer and order context.", "answer": true, "why": "Combine what belongs on one invoice, not everything that happens to be un-invoiced. Otherwise the customer receives a document nobody can explain."},
+    {"type": "tf", "q": "Two posted shipments can be combined onto one invoice when they belong to the same customer.", "answer": true, "why": "Combine Shipments works per customer, so shipments from more than one order can land on one invoice. The invoice then has to be explainable to the customer, which is the real limit."},
   ],
   'd55': [
     {"type": "mc", "q": "The client re-types the same twelve monthly consumable lines every month. What removes that?", "options": ["Recurring lines on the sales document", "A new customer card", "A blanket order", "A payment term"], "answer": 0, "why": "Recurring lines fill the document with the standard set. A blanket order is the other mechanic: an agreement with call-offs against it."},
@@ -536,7 +536,7 @@ var QUIZ = {
   ],
   'd82': [
     {"type": "mc", "q": "What is the menu-path drill for?", "options": ["Speed: finding pages from memory, then using Tell Me for the rest", "Memorising every field", "Learning shortcuts only", "Testing the licence"], "answer": 0, "why": "The exam assumes you know where things live. Twenty pages from memory is the drill, and Tell Me covers the rest honestly."},
-    {"type": "tf", "q": "Tell Me is acceptable in the exam and in the job.", "answer": true, "why": "It is a search box, not a cheat. What is not acceptable is not knowing the page exists."},
+    {"type": "tf", "q": "Tell Me is fine in the job, and the exam still expects you to know that the page exists.", "answer": true, "why": "It is a search box, not a cheat. What the exam punishes is not knowing a page exists at all, which is why the menu-path drill comes before the Tell Me habit."},
   ],
   'd83': [
     {"type": "mc", "q": "The day before the exam, what is the right workload?", "options": ["One light pass over your three weak points, then logistics and rest", "A full mock exam", "A new topic", "Nothing at all"], "answer": 0, "why": "Light review, then the practical facts: appointment, identification, test setup. A full mock the day before buys anxiety, not marks."},
