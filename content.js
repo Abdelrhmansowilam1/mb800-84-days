@@ -23200,6 +23200,38 @@ var DAYCONTENT = {
       "5-10%",
       "App types, online versus on-premises, the update lifecycle of a customization, and what Marketplace validation rejects."
      ]
+    ],
+    "rowsAr": [
+     [
+      "تطوير كائنات بـAL",
+      "30-35%",
+      "table extension محتاج مفتاح ثانوي وflowfield: أنهي snippet وأنهي خاصية وأنهي trigger. والتقارير والـcodeunits والـqueries والـpermission sets كلهم هنا"
+     ],
+     [
+      "تكامل بيزنس سنترال مع تطبيقات تانية",
+      "15-20%",
+      "codeunit بينادي REST endpoint بـHttpClient، ويحلل JSON، ويعرض API page، أو يخزّن مفتاح في Isolated Storage"
+     ],
+     [
+      "تطوير تجارب مستخدم ومنطق بـAL",
+      "15-20%",
+      "الصفحات والـprofiles والـviews وأنماط المستندات وأنواع البيانات ومعالجة الأخطاء والـaccess modifiers والجمل اللي بتعمل الشغل"
+     ],
+     [
+      "تركيب وتطوير ونشر لبيزنس سنترال",
+      "10-15%",
+      "الـworkspace والمانيفست: إعدادات app.json، وconfigurations الـlaunch.json، وتحليل الكود، والـdependencies، والنشر، والـsnapshots"
+     ],
+     [
+      "اختبار ومراقبة كود AL",
+      "10-15%",
+      "codeunits الاختبار والـTest Toolkit، والـtelemetry: أنهي إشارة تروح Application Insights، وإيه اللي حدث مخصص بيشيله"
+     ],
+     [
+      "تصميم حلول بيزنس سنترال",
+      "5-10%",
+      "أنواع التطبيقات، والأونلاين مقابل on-premises، ودورة تحديث التخصيص، وإيه اللي تحقق Marketplace بيرفضه"
+     ]
     ]
    },
    {
@@ -23301,6 +23333,48 @@ var DAYCONTENT = {
       "You",
       "Keeps .alpackages and build output out of source control. Committing symbols is how a repository reaches a gigabyte."
      ]
+    ],
+    "rowsAr": [
+     [
+      "app.json",
+      "إنت",
+      "الهوية وعقد الترجمة: الـid والاسم والناشر والإصدار، وidRange أو idRanges، والـdependencies، وإصدارات application وplatform، والـruntime، وميزات زي TranslationFile"
+     ],
+     [
+      "launch.json",
+      "إنت",
+      "أنهي بيئة بتنشر عليها وإيه اللي بيفتح بعدها: environmentType وenvironmentName وstartupObjectId وstartupObjectType وbreakOnError وbreakOnRecordWrite وschemaUpdateMode"
+     ],
+     [
+      ".alpackages",
+      "الأداة",
+      "ملفات الـsymbols اللي بتترجم عليها. امسحها ونزّلها تاني لما البيئة تتحدث؛ وعمرك ما تعملها commit كأنها سورس"
+     ],
+     [
+      "rad.json",
+      "الأداة",
+      "سجل الكائنات الأساسية اللي تطبيقك عدّلها. مايكروسوفت بتقول ماتعدّلهوش، وعملية النشر بتقراه"
+     ],
+     [
+      "فولدر Translations",
+      "إنت",
+      "ملف .xlf بالـlabels بتاعتك، بيتولد لما ميزة TranslationFile تكون مفعّلة. ويرجع يوم 43"
+     ],
+     [
+      ".vscode/settings.json",
+      "إنت",
+      "إعدادات الـworkspace زي al.assemblyProbingPaths وقواعد تحليل الكود؛ وpipeline يوم 40 بيقرا نفس الـanalyzers"
+     ],
+     [
+      "NorthwindExt.al",
+      "إنت",
+      "أول ملف كائنات ليك، كائن واحد لكل ملف بالعُرف، فاسم الملف واسم الكائن يتطابقوا والمراجع يلاقيه"
+     ],
+     [
+      ".gitignore",
+      "إنت",
+      "بيخلّي .alpackages ومخرجات البناء برّه source control. عمل commit للـsymbols هو الطريق اللي بيوصّل الريبو لجيجابايت"
+     ]
     ]
    },
    {
@@ -23385,6 +23459,38 @@ var DAYCONTENT = {
       "Design Business Central solutions",
       "5-10%",
       "41 and 42, plus the review day 28"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "تركيب وتطوير ونشر",
+      "10-15%",
+      "من 1 لـ7، وبعدها 40 لـsource control وCI/CD وتحليل الكود"
+     ],
+     [
+      "تطوير تجارب مستخدم ومنطق بـAL",
+      "15-20%",
+      "من 8 لـ17، و21، ومن 43 لـ45"
+     ],
+     [
+      "تطوير كائنات بـAL",
+      "30-35%",
+      "من 3 لـ5، و12، ومن 15 لـ20، ومن 22 لـ27"
+     ],
+     [
+      "تكامل بيزنس سنترال مع تطبيقات تانية",
+      "15-20%",
+      "من 29 لـ35"
+     ],
+     [
+      "اختبار ومراقبة كود AL",
+      "10-15%",
+      "من 36 لـ39"
+     ],
+     [
+      "تصميم حلول بيزنس سنترال",
+      "5-10%",
+      "41 و42، ويوم المراجعة 28"
      ]
     ]
    }
@@ -23509,6 +23615,68 @@ var DAYCONTENT = {
       "Optional, default false and empty",
       "A consumer app cannot see a type you thought you had shared, or an Internal object becomes visible to an app you did not intend, and AppSourceCop warns about it."
      ]
+    ],
+    "rowsAr": [
+     [
+      "id",
+      "الـGUID الفريد للتطبيق. بيتولد مرة واحدة وقت إنشاء المشروع",
+      "تغييره بعد الإطلاق بيسيب البيانات الموجودة مربوطة بهوية التطبيق القديمة: الجداول بتتقرا فاضية"
+     ],
+     [
+      "name وpublisher",
+      "مفتاح الـdependency اللي تطبيقات تانية بتستخدمه. الاتنين جزء من طريقة تعريف الـdependency",
+      "تغيير أي واحد بيجبر التطبيقات التابعة تنزّل symbols وتعتمد ترجمة جديدة؛ وتغيير الاسم من غير رفع الإصدار هو الطريق اللي بيكسر pipeline في ليلة"
+     ],
+     [
+      "version",
+      "إصدار الباكدج بصيغة X.Y.Z.W",
+      "نشر نفس الإصدار فوق تطبيق مركّب بيترفض؛ يا ترفع الإصدار يا تشيل التطبيق الأول، والشيل ممكن ياخد البيانات معاه"
+     ],
+     [
+      "idRange أو idRanges",
+      "أرقام الكائنات اللي المترجم بيقبلها. استخدم واحد منهم، مش الاتنين، وممنوع نطاقات متداخلة",
+      "كائن برّه النطاق خطأ ترجمة. والنطاقات المتداخلة خطأ ترجمة كمان"
+     ],
+     [
+      "application",
+      "الإصدار المدعوم من باكدج system وbase application، مثلاً 23.1.0.0. ده بديل إنك تعرّف System Application وBase Application كـdependencies صريحة",
+      "إصدار أقل من إصدار البيئة الهدف mismatch في الـsymbols أو النشر؛ وأعلى بكتير مش هينشر خالص"
+     ],
+     [
+      "platform",
+      "أقل إصدار لباكدج المنصة، مطلوب لما يبقى فيه reference لكائنات system",
+      "ناقص وهو مطلوب: خطأ ترجمة على كائن system إنت ماكنتش عارف إنك لمسته"
+     ],
+     [
+      "runtime",
+      "الـruntime اللي المشروع بيستهدفه. 13.0 لـ2024 release wave 1 و18.0 لـ2026 release wave 2، وبينهم 14.0 و15.0 و16.0 و17.0",
+      "استهداف runtime السيرفر مش بيدعمه: النشر بيترفض، أو ميزة استخدمتها مش موجودة وقت التشغيل"
+     ],
+     [
+      "target",
+      "Cloud افتراضيًا؛ وOnPrem بيفتح APIs مقيدة في العادي و.NET interop",
+      "تسيب Cloud وإنت بتستخدم API للـon-prem بس، أو تحط OnPrem لتطبيق لازم يشتغل في الخدمة"
+     ],
+     [
+      "features",
+      "TranslationFile بيولّد فولدر Translations والـ.xlf؛ وGenerateCaptions بيملا الـcaptions الناقصة",
+      "مفيش ملف ترجمة، فيوم 43 مفيش حاجة يترجمها، وكل label يفضل إنجليزي"
+     ],
+     [
+      "dependencies",
+      "تطبيقات تانية كودك بيترجم عليها، بـid وname وpublisher وأقل إصدار",
+      "dependency ناقصة خطأ ترجمة على نوع شايفه في الـsymbols بس مش قادر تعمل له reference"
+     ],
+     [
+      "brief وdescription وprivacyStatement وEULA وhelp وurl وlogo",
+      "مش إلزامية للترجمة؛ كلها مطلوبة لتقديم على Marketplace",
+      "تطبيق بيتركب تمام من لابتوبك وبيترفض عند التقديم عشان privacy statement ناقص"
+     ],
+     [
+      "propagateDependencies وinternalsVisibleTo",
+      "اختيارية، الافتراضي false وفاضية",
+      "تطبيق مستهلك مش شايف نوع إنت فاكرك شاركه، أو كائن Internal بيبان لتطبيق ماكنتش قاصده، وAppSourceCop بيحذر منه"
+     ]
     ]
    },
    {
@@ -23616,6 +23784,63 @@ var DAYCONTENT = {
       "disableHttpRequestTimeout",
       "\"false\"",
       "Set to true to 'fix' a slow publish: the client stops waiting, the server keeps going, and the next publish fails because the previous one is still running."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "type",
+      "none، ولازم تكون \"al\"",
+      "configuration متلزوق من محرر تاني بيفشل قبل ما يوصل لبيزنس سنترال"
+     ],
+     [
+      "request",
+      "none، و\"launch\" للنشر والتشغيل",
+      "\"attach\" في configuration بتستخدمه للنشر: مفيش حاجة بتتنشر وإنت بتنقّح البناء القديم"
+     ],
+     [
+      "environmentType",
+      "مطلوب",
+      "OnPrem على sandbox سحابي هو التعارض الكلاسيكي؛ والخطأ بيتكلم عن السيرفر مش عن الإعداد"
+     ],
+     [
+      "environmentName",
+      "\"sandbox\"",
+      "sandbox تانية باسم مختلف بتنشر في مكان مش مفيد، والمتصفح بيفتح بيانات tenant غلط"
+     ],
+     [
+      "startupObjectId",
+      "none",
+      "من غيره كل نشر بينزل على الـRole Center، وتصرف اليوم كله تتنقل لصفحتك"
+     ],
+     [
+      "breakOnError",
+      "\"All\"",
+      "سايبها All وإنت بتختبر try function: الـdebugger بيقف على خطأ كودك اتعمل عشان يبلعه"
+     ],
+     [
+      "breakOnRecordWrite",
+      "\"None\"",
+      "محطوطة All على روتين ترحيل: الـdebugger بيقف على كل كتابة وعمرك ما بتوصل لسطرك"
+     ],
+     [
+      "schemaUpdateMode",
+      "\"Synchronize\"",
+      "Recreate بيشيل الجدول ويبنيه من جديد: سريع، وبيمسح البيانات اللي كنت بتختبر بيها"
+     ],
+     [
+      "dependencyPublishingOption",
+      "\"Default\"",
+      "Strict هو اللي عايزه في workspace فيه كذا مشروع: بيفشل لما تطبيق يعتمد على مشروع البداية ومش في الـworkspace"
+     ],
+     [
+      "useVsCodeAuthentication",
+      "\"true\" لاتصالات سحابية مدعومة",
+      "مقفولة مع tenant محتاج تدفق تسجيل الدخول بتاع الإضافة: النشر بيطلب بيانات ماكنتش متوقعها، وجلسة محفوظة في نافذة تانية بتكسب"
+     ],
+     [
+      "disableHttpRequestTimeout",
+      "\"false\"",
+      "محطوطة true عشان «تصلّح» نشر بطيء: العميل بيبطّل يستنى، والسيرفر بيكمّل، والنشر الجاي بيفشل لأن اللي قبله لسه شغال"
      ]
     ]
    },
