@@ -81,7 +81,7 @@
         if (!box || !window.google || !google.accounts || !google.accounts.id || !gClientId) return;
         box.innerHTML = '';
         try {
-            google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill' });
+            google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular', locale: 'en', width: 260 });
         } catch (e) {}
     }
     function googleInit(clientId) {
@@ -100,7 +100,7 @@
         if (window.__gScript) return;
         window.__gScript = true;
         var sc = document.createElement('script');
-        sc.src = 'https://accounts.google.com/gsi/client';
+        sc.src = 'https://accounts.google.com/gsi/client?hl=en';
         sc.async = true;
         sc.onload = function () { googleInit(gClientId); };
         sc.onerror = function () { st.error = 'Google is not available right now.'; if (rerender) rerender(); };
@@ -232,31 +232,46 @@
         auto: autoSync,
         view: function () {
             var nmv = (window.LB && LB.name) ? LB.name() : '';
-            var status = st.busy ? 'Syncing\u2026' : (st.error ? 'Not synced: ' + esc(st.error) : (st.info || 'Ready'));
-            var h = '<div class="syncrow"><label class="small" for="syncname">Your name on the board</label>' +
-                '<input id="syncname" type="text" maxlength="24" placeholder="First name is enough" value="' + esc(nmv) + '">' +
-                '<button type="button" data-syncname="1">Save the name</button>' +
-                '<span class="small">' + status + '</span></div>' +
-                '<p class="small">Your name, your track, the days you finished, the labs you did by hand and your streak. Nothing else.</p>';
+            var h = '<div class="syncsteps">';
+
+            h += '<div class="syncstep"><span class="sn">1</span><div class="sbody">' +
+                '<h3>Your name on the board</h3>' +
+                '<p class="small">Your name, your track, the days you finished, the labs you did by hand and your streak. Nothing else.</p>' +
+                '<div class="syncrow"><input id="syncname" type="text" maxlength="24" placeholder="First name or nickname" value="' + esc(nmv) + '" aria-label="Your name on the board">' +
+                '<button type="button" data-syncname="1">Save the name</button></div></div></div>';
+
             if (st.code) {
-                h += '<div class="syncrow"><span class="small">Your code</span>' +
-                    '<code class="synccode" id="synccodeval">' + st.code + '</code>' +
-                    '<button type="button" data-synccopy="1">Copy the code</button>' +
-                    '<button type="button" class="primary" data-synclink="1">Copy my link</button></div>' +
-                    '<p class="small"><strong>Save this link and open it on any device</strong> and your progress comes with it. The link and the code are the same thing: the link carries the 8 characters inside it, so you open it in one tap instead of typing them.</p>' +
-                    '<p class="small">Your link: <code class="smallcode">' + esc(myLink()) + '</code></p>';
+                h += '<div class="syncstep"><span class="sn">2</span><div class="sbody">' +
+                    '<h3>Carry your progress to another device</h3>' +
+                    '<p class="small">Copy your link and open it on the other device. Your code is inside the link, so one tap is enough.</p>' +
+                    '<div class="syncrow"><button type="button" class="primary" data-synclink="1">Copy my link</button>' +
+                    '<button type="button" class="ghostbtn" data-synccopy="1">Copy the code instead</button></div>' +
+                    '<details class="synccodebox"><summary>Show my code</summary>' +
+                    '<p class="small">If you cannot send the link, type these 8 characters on the other device:</p>' +
+                    '<code class="synccode" id="synccodeval">' + esc(st.code) + '</code></details></div></div>';
             }
-            h += '<div class="syncrow"><label class="small" for="synccode">Got a code from another device?</label>' +
-                '<input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
-                '<button type="button" class="primary" data-syncrestore="1">Bring my progress here</button></div>' +
-                '<p class="small">Type the code that device showed you and everything you did there comes down to this one. It is not a password: it only moves your own progress, so keep it to yourself anyway.</p>' +
-                '<div class="syncgoogle">' +
+
+            h += '<div class="syncstep"><span class="sn">3</span><div class="sbody">' +
+                '<h3>Coming from another device?</h3>' +
+                '<p class="small">Type the 8 characters that device showed you. It is not a password: it only moves your own progress.</p>' +
+                '<div class="syncrow"><input id="synccode" type="text" maxlength="12" placeholder="8 characters, e.g. K7M2QP4X" aria-label="Sync code">' +
+                '<button type="button" class="primary" data-syncrestore="1">Bring my progress here</button></div></div></div>';
+
+            h += '<div class="syncgoogle">' +
                 (st.gEmail && googleUsable()
-                    ? '<p class="small">Signed in with Google as <strong>' + esc(st.gEmail) + '</strong>. Your progress is saved to that account, so any device you sign in on has it.</p>'
-                    : '<p class="small">Or keep it with your Google account: sign in once and every device that signs in with it has your progress, name and board row included.</p><div id="gbtn"></div>') +
+                    ? '<p class="small"><strong>Signed in with Google as ' + esc(st.gEmail) + '.</strong> Your progress is saved to that account, so any device you sign in on has it.</p>'
+                    : '<h3>Or keep it with your Google account</h3><p class="small">Sign in once, and every device that signs in with the same account has your progress, your name and your board row.</p><div id="gbtn"></div>') +
                 '</div>';
+            if (st.error) h += '<p class="small syncerr">' + esc(friendly(st.error)) + '</p>';
+            h += '</div>';
             return h;
         }
     };
+    /* never show a raw exception to a reader */
+    function friendly(msg) {
+        var m = String(msg || '');
+        if (/undefined|Cannot read|TypeError|is not a function|NaN/i.test(m)) return 'Could not reach the sync server just now. Try again in a moment.';
+        return m;
+    }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 })();

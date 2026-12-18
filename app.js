@@ -187,6 +187,27 @@
             }
             panel.innerHTML = h;
             panel.className = 'navpanel' + (navOpen ? ' open' : '');
+            /* the menu hangs under the tab that opened it, not under the whole row */
+            if (navOpen) {
+                /* measure after the row has laid out, so the menu lands exactly under its tab */
+                requestAnimationFrame(function () {
+                    var tabBtn = navEl.querySelector('.navtab.open');
+                    var bar = panel.offsetParent || document.querySelector('.topbar');
+                    if (!tabBtn || !bar) return;
+                    /* the panel is positioned inside the header container, so measure against that */
+                    var br = bar.getBoundingClientRect(), tr = tabBtn.getBoundingClientRect();
+                    var w = Math.min(404, window.innerWidth - 24);
+                    var left = tr.left - br.left;
+                    if (left + w > window.innerWidth - 12) left = window.innerWidth - 12 - w;
+                    if (left < 12) left = 12;
+                    panel.style.width = w + 'px';
+                    panel.style.right = 'auto';
+                    panel.style.left = Math.round(left) + 'px';
+                    panel.style.top = Math.round(tr.bottom - br.top + 4) + 'px';
+                });
+            } else {
+                panel.style.left = ''; panel.style.right = ''; panel.style.top = ''; panel.style.width = '';
+            }
         }
         var fill = el('pbarfill');
         if (fill) {
@@ -766,6 +787,7 @@
         if (d.examDateAt !== undefined) state.examDateAt = d.examDateAt;
         if (d.examAsked !== undefined) state.examAsked = !!d.examAsked;
         if (d.nameAt !== undefined) state.nameAt = d.nameAt;
+        if (d.msSeen) state.msSeen = d.msSeen;
         if (d.lbWatch && window.LB && LB.applyWatch) LB.applyWatch(d.lbWatch);
         save(); flushSave();
         if (window.LB && LB.applyRemote && (d.lbName || d.lbTrack || d.lbId)) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
@@ -793,8 +815,8 @@
                 });
             }
         }, 0);
-        return '<section class="block syncblock"><h2>Sync across devices</h2>' +
-            '<p class="secnote">Your progress lives in this browser. This is how you carry it to another device.</p>' + SYNC.view() + '</section>';
+        return '<section class="block syncblock"><h2>Keep your progress</h2>' +
+            '<p class="secnote">Everything you do stays in this browser. These three steps are how you put a name on it and carry it to another device.</p>' + SYNC.view() + '</section>';
     }
 
     /* ---------- leaderboard points: one function, computed from stored facts only ----------
@@ -914,7 +936,6 @@
         var h = '<h1>Your report</h1><p class="meta">' + new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) +
             ' \u00b7 built from what you marked, not from a guess</p>';
         h += examReportBlock();
-        h += syncBlock();
 
         /* today */
         h += '<section class="block"><h2>Today</h2><p class="secnote">What you did today on this device, from midnight.</p><div class="statgrid">' +
@@ -1032,6 +1053,7 @@
         }
         h += '</div><p class="small">Total so far: ' + fmtMin(T.total) + '. The clock runs only while you are on a page here, and only when it is not paused.</p></section>';
 
+        h += syncBlock();
         return h;
     }
 
@@ -1490,6 +1512,8 @@
     }
     /* One small line when a day lands: the day, and the streak it makes.
        Shown once per streak number, so a reload cannot repeat it. */
+    /* 3, 4, 7, 14 and 30 days in a row are milestones: a different, bigger card, once each. */
+    var STREAK_MS = { 3: 'Three days in a row', 4: 'Four days in a row', 7: 'A full week', 14: 'Two weeks in a row', 30: 'A month, every day' };
     function streakChip(what) {
         var streak = lbStreakDays();
         if (state.streakSeen === streak) return;
@@ -1497,6 +1521,21 @@
         save();
         var old = document.querySelector('.streakchip');
         if (old && old.parentNode) old.parentNode.removeChild(old);
+        var ms = STREAK_MS[streak];
+        state.msSeen = state.msSeen || {};
+        if (ms && !state.msSeen[streak]) {
+            state.msSeen[streak] = Date.now();
+            save();
+            var big = document.createElement('div');
+            big.className = 'streakchip milestone';
+            big.setAttribute('role', 'status');
+            big.innerHTML = '<span class="msring" aria-hidden="true"></span>' +
+                '<span class="sctext"><b>' + esc(ms) + '</b> \u00b7 ' + streak + ' days, no gap. ' + esc(what) + ' done.</span>';
+            document.body.appendChild(big);
+            setTimeout(function () { big.className = 'streakchip milestone out'; }, 4200);
+            setTimeout(function () { if (big.parentNode) big.parentNode.removeChild(big); }, 4800);
+            return;
+        }
         var el2 = document.createElement('div');
         el2.className = 'streakchip';
         el2.setAttribute('role', 'status');
@@ -3027,7 +3066,7 @@
         h += '<div class="row"><label class="small" for="examdate2">Exam date</label><input type="date" id="examdate2" value="' + esc(state.examDate || '') + '">' +
             '<button type="button" data-examsave="2">Save</button>' +
             (state.examDate ? '<button type="button" class="ghostbtn" data-examclear="1">Clear it</button>' : '') + '</div>' +
-            '<p class="small">Everything on this page is stored in this browser only. Clearing the date removes it from this device, nothing else changes.</p></section>';
+            '</section>';
         return h;
     }
 
