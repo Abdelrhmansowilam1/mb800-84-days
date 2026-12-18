@@ -179,7 +179,7 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Fit-to-standard before fit-gap",
-    "en": "Fit-to-standard compares the client's process with the standard process the product already has, so you adopt the product's way where it is good and adapt only where it is not. Fit-gap is the second pass: what is left after you have honestly tried the standard. What it is, in practice: a workshop where you walk the client's real steps and, for each step, write FIT (the standard does it) or GAP (it does not), with the setting that makes the FIT true written next to it. Why it matters: doing gap analysis first is how a project rebuilds the old system in a new product, with all the design, coding, testing, training and documentation that implies, and every one of those gaps is a permanent cost the client pays again at every upgrade. How you run it, in this order: 1) pick one level-2 process from the catalog; 2) walk the steps with the people who do the work, in their words; 3) ask one question per step, does the standard do this; 4) write FIT plus the setting, or GAP plus an owner and a date; 5) only after the workshop, decide what each gap becomes. Example with numbers: order-to-cash on 22 steps came out 17 FIT and 5 GAP, and of those five only one needed an extension. If you had started from the gap list the client wrote, you would have built four of those five as customisations on day one.",
+    "en": "Fit-to-standard compares the client's process with the standard process the product already has, so you adopt the product's way where it is good and adapt only where it is not. Fit-gap is the second pass: what is left after you have honestly tried the standard. What it is, in practice: a workshop where you walk the client's real steps and, for each step, write FIT (the standard does it) or GAP (it does not), with the setting that makes the FIT true written next to it. Why it matters: doing gap analysis first is how a project rebuilds the old system in a new product, with the design, coding, testing, training and documentation that implies. How you run it, in this order: 1) pick one level-2 process from the catalog; 2) walk the steps with the people who do the work, in their words; 3) ask one question per step, does the standard do this; 4) write FIT plus the setting, or GAP plus an owner and a date; 5) only after the workshop, decide what each gap becomes. Example with numbers: order-to-cash on 22 steps came out 17 FIT and 5 GAP, and of those five only one needed an extension. If you had started from the gap list the client wrote, you would have built four of those five as customisations on day one.",
     "ar": "الـfit-to-standard معناه تقارن عملية العميل بالعملية القياسية اللي في المنتج، فتاخد طريقة المنتج لو كويسة وتغيّر بس لو مش كويسة. والـfit-gap بعد كده: اللي فضل بعد ما جرّبت القياسي بجد. إيه هو عمليًا: ورشة بتمشي فيها خطوات العميل الحقيقية، وبتكتب جنب كل خطوة FIT (القياسي بيعملها) أو GAP (مش بيعملها)، ومع الـFIT بتكتب الإعداد اللي بيخليها تشتغل. ليه مهم: لو بدأت بالـgap analysis، المشروع بيعيد بناء النظام القديم في منتج جديد، وده معناه تصميم وبرمجة واختبار وتدريب وتوثيق، وكل gap بتبقى تكلفة دايمة العميل بيدفعها مع كل upgrade. إزاي بتعملها بالترتيب: ١) اختار عملية واحدة من المستوى التاني من الكتالوج. ٢) امشي الخطوات مع الناس اللي بتنفذها بكلامهم. ٣) اسأل سؤال واحد لكل خطوة: القياسي بيعملها؟ ٤) اكتب FIT + الإعداد، أو GAP + مسؤول وتاريخ. ٥) بعد الورشة بس، قرر كل gap هتبقى إيه. مثال بالأرقام: order-to-cash على ٢٢ خطوة طلع ١٧ FIT و٥ GAP، ومن الخمسة واحد بس محتاج extension. لو كنت بدأت بقائمة الـgaps اللي العميل كتبها، كنت هتبني أربعة من الخمسة كتخصيص من أول يوم."
    },
    {
@@ -544,7 +544,7 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What a configuration package is, and what it is not",
-    "en": "A configuration package is a reusable set of setup data and master data that you export from one company and apply to another. It exists so a tested setup is not rebuilt by hand for every customer, and so a partner can ship one package per functional area: one for manufacturing, one for sales, one for service, applied only where the customer bought that area. What it is not is a migration tool for a company that is already live. Microsoft's own guidance is blunt about it: use packages when you set up a company for the first time, and for a company in production use an XMLport instead, because importing large volumes through a package can hurt performance for every user in the tenant while it runs. Why a partner builds them at all: the same forty setup tables get filled in for every customer, and every time they are filled by hand one of them is filled wrong in a way nobody notices until the first month end. A package turns that into one tested file you apply, so the second customer starts from the same numbers the first one proved. How you build one, in order: 1) configure a reference company completely and post at least one of every document type; 2) open the Configuration Worksheet and add the tables, grouped into areas; 3) pull the tables in bulk with Get Tables and set the filters; 4) export to Excel or .rapidstart; 5) validate until the error count is zero; 6) apply to an empty company and check the result on the application pages, not on the package page. The example is at the end of this day: 41 tables, 1,900 customers, 70 minutes against two days of keying.",
+    "en": "A configuration package is a reusable set of setup data and master data that you export from one company and apply to another. It exists so a tested setup is not rebuilt by hand for every customer, and so a partner can ship one package per functional area: one for manufacturing, one for sales, one for service, applied only where the customer bought that area. What it is not is a migration tool for a company that is already live. Use packages when you set up a company for the first time, and for a company in production use an XMLport instead, because importing large volumes through a package can hurt performance for every user in the tenant while it runs. Why a partner builds them at all: the same forty setup tables get filled in for every customer, and every time they are filled by hand one of them is filled wrong in a way nobody notices until the first month end. A package turns that into one tested file you apply, so the second customer starts from the same numbers the first one proved. How you build one, in order: 1) configure a reference company completely and post at least one of every document type; 2) open the Configuration Worksheet and add the tables, grouped into areas; 3) pull the tables in bulk with Get Tables and set the filters; 4) export to Excel or .rapidstart; 5) validate until the error count is zero; 6) apply to an empty company and check the result on the application pages, not on the package page. The example is at the end of this day: 41 tables, 1,900 customers, 70 minutes against two days of keying.",
     "ar": "الـconfiguration package هي مجموعة إعدادات وبيانات رئيسية بتتصدّر من شركة وتتطبّق على شركة تانية. وجودها عشان الإعداد اللي اتجرّب مايتبنيش بالإيد كل مرة، وعشان الشريك يسلّم باكدج لكل منطقة: واحد للتصنيع، وواحد للمبيعات، وواحد للخدمة، ويتطبّق اللي العميل اشتراه بس. اللي هي مش هي: أداة هجرة لشركة شغالة لايف. إرشاد مايكروسوفت واضح: استخدمها أول مرة تظبط شركة، وللشركة في الإنتاج استخدم XMLport، لأن استيراد كميات كبيرة بالباكدج بيأثر على أداء كل مستخدمي الـtenant وهو شغال. وليه الشريك بيعملها أصلاً: نفس الأربعين جدول إعداد بيتعبّوا لكل عميل، وكل مرة تتعبّى بالإيد واحد منهم بيتعبّى غلط ومحدش بياخد باله غير في آخر الشهر. الباكدج بتحوّل ده لملف واحد متجرّب بتطبّقه، فالعميل التاني يبدأ من نفس الأرقام اللي الأول أثبتها. وإزاي تبنيها بالترتيب: ١) ظبّط شركة مرجعية كاملة ورحّل فيها مستند من كل نوع على الأقل. ٢) افتح Configuration Worksheet وضيف الجداول مجمّعة في areas. ٣) اسحب الجداول بالجملة بـGet Tables وظبّط الفلاتر. ٤) صدّر لإكسل أو لملف .rapidstart. ٥) تحقق لحد ما عدد الأخطاء يبقى صفر. ٦) طبّق على شركة فاضية وبص على النتيجة في صفحات التطبيق مش صفحة الباكدج. والمثال في آخر اليوم: ٤١ جدول و١٬٩٠٠ عميل و٧٠ دقيقة مقابل يومين إدخال بالإيد."
    },
    {
@@ -1096,8 +1096,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Numbering is a control, not a convenience",
-    "en": "Every company you set up needs unique codes for accounts, customers, vendors, invoices and documents. A good numbering scheme makes the company easier to analyse and cuts data entry errors, but in finance it is also a legal control: by default Business Central does not allow gaps in a number series, because the exact history of financial transactions has to be available for auditing, as an unbroken sequence with no deleted numbers. That default is why deleting a posted invoice does not free its number, and why you cannot tidy up a series after the fact. Where a series is not a financial transaction, customers, sales quotes, warehouse activities, gaps are allowed: Allow Gaps in Nos. on the No. Series Lines page, and it can be switched on after the series is created.",
-    "ar": "كل شركة بتظبطها محتاجة أكواد فريدة للحسابات والعملاء والموردين والفواتير والمستندات. الترقيم الكويس بيسهّل التحليل ويقلل أخطاء الإدخال، لكن في المالية هو كمان وسيلة رقابة قانونية: بيزنس سنترال افتراضياً مش بيسمح بفجوات في الـnumber series، لأن تاريخ العمليات المالية لازم يكون متاح للمراجعة كسلسلة متصلة من غير أرقام محذوفة. الافتراضي ده هو سبب إن حذف فاتورة مرحّلة مش بيرجّع رقمها، وإنك مش تقدر ترتّب السلسلة بعد كده. ولو السلسلة مش عملية مالية (عملاء، عروض أسعار، أنشطة مخزن) الفجوات مسموحة: Allow Gaps in Nos. في صفحة No. Series Lines، وينفع تشغّلها بعد إنشاء السلسلة."
+    "en": "Every company you set up needs unique codes for accounts, customers, vendors, invoices and documents. A good numbering scheme makes the company easier to analyse and cuts data entry errors, but in finance it is also a legal control: by default Business Central does not allow gaps in a number series, because the exact history of financial transactions has to be available for auditing, as an unbroken sequence with no deleted numbers. That default is why deleting a posted invoice does not free its number, and why you cannot tidy up a series after the fact. Where a series is not a financial transaction, customers, sales quotes, warehouse activities, gaps are allowed: Allow Gaps in Nos. on the No. Series Lines page, and it can be switched on after the series is created. The consequence for a project is simple: agree the numbering before the first posting, because afterwards the only honest options are a new series or a documented gap.",
+    "ar": "كل شركة بتظبطها محتاجة أكواد فريدة للحسابات والعملاء والموردين والفواتير والمستندات. الترقيم الكويس بيسهّل التحليل ويقلل أخطاء الإدخال، لكن في المالية هو كمان وسيلة رقابة قانونية: بيزنس سنترال افتراضياً مش بيسمح بفجوات في الـnumber series، لأن تاريخ العمليات المالية لازم يكون متاح للمراجعة كسلسلة متصلة من غير أرقام محذوفة. الافتراضي ده هو سبب إن حذف فاتورة مرحّلة مش بيرجّع رقمها، وإنك مش تقدر ترتّب السلسلة بعد كده. ولو السلسلة مش عملية مالية (عملاء، عروض أسعار، أنشطة مخزن) الفجوات مسموحة: Allow Gaps in Nos. في صفحة No. Series Lines، وينفع تشغّلها بعد إنشاء السلسلة. والنتيجة على المشروع بسيطة: اتفق على الترقيم قبل أول ترحيل، لأن بعده الاختيارات الأمينة بتبقى سلسلة جديدة أو فجوة موثّقة."
    },
    {
     "kind": "steps",
@@ -1155,12 +1155,35 @@ var DAYCONTENT = {
       "A new document is opened for a type with no series at all",
       "The No. Series Setup page opens so the user can set one up and carry on working."
      ]
+    ],
+    "rowsAr": [
+     [
+      "سلسلة واحدة للنوع ده، Default Nos. متعلم عليها، وManual Nos. مش متعلم عليها",
+      "خانة الـNo. بتتملى أوتوماتيك بالرقم اللي بعده. المستخدم مش بيشوف اختيار أصلاً."
+     ],
+     [
+      "أكتر من سلسلة للنوع ده، وDefault Nos. مش متعلم عليها في السلسلة المعيّنة",
+      "خانة الـNo. بتعرض قائمة لصفحة No. Series. المستخدم يختار السلسلة، والرقم اللي بعدها بيتحط."
+     ],
+     [
+      "مفيش سلسلة للنوع ده، أو Manual Nos. متعلم عليها",
+      "خانة الـNo. فاضية والمستخدم بيكتب رقم، لحد 20 حرف وأرقام."
+     ],
+     [
+      "مستند جديد اتفتح لنوع مفيهوش أي سلسلة",
+      "صفحة No. Series Setup بتفتح عشان المستخدم يظبط سلسلة ويكمّل شغله."
+     ]
     ]
+   },
+   {
+    "h": "One series, wired end to end, with the clicks",
+    "en": "Reading the fields is not the same as having done it once. Take the sales invoice series on a fresh company and follow it through: search for No. Series, New, Code S-INV, Description Sales invoice, leave Manual Nos. off, then Lines and one line with Starting Date 01/01/26, Starting No. S-INV-26-00001, Ending No. S-INV-26-99999. Open Sales and Receivables Setup and put S-INV in the Sales Invoice Nos. field on the Number Series FastTab. Now open a sales invoice, and the No. field is already filled and greyed, which is the point: nobody on the team can invent a number. Post it, and the next invoice starts at 00002. Delete a draft invoice and create another: the number continues, because the series was consumed the moment the document was created, not the moment it was posted. That last behaviour is the one people find surprising, and it is the reason the auditor's question about a missing number has an answer.",
+    "ar": "قراية الحقول مش زي إنك عملتها مرة. خد سلسلة فواتير البيع على شركة جديدة وامشي وراها: ابحث عن No. Series، وNew، والكود S-INV، والوصف Sales invoice، وسيب Manual Nos. مقفول، وبعدها Lines وسط واحد بتاريخ بداية 01/01/26 وStarting No. S-INV-26-00001 وEnding No. S-INV-26-99999. افتح Sales and Receivables Setup وحط S-INV في خانة Sales Invoice Nos. في الـNumber Series FastTab. دلوقتي افتح فاتورة بيع، وخانة الـNo. مليانة ورمادية، وده المقصود: محدش في الفريق يقدر يخترع رقم. رحّلها، والفاتورة اللي بعدها تبدأ من 00002. امسح فاتورة مسودة واعمل غيرها: الرقم بيكمل، لأن السلسلة بتتستهلك لحظة إنشاء المستند مش لحظة ترحيله. والسلوك الأخير ده هو اللي بيستغربوه، وهو نفسه سبب إن سؤال المراجع عن رقم ناقص ليه إجابة."
    },
    {
     "kind": "steps",
     "h": "Relationships, and where a series is actually wired in",
-    "en": "Creating the series is half the job. A series nobody points at does nothing.",
+    "en": "These are the rules that do not show up as validation errors, and each one has a price attached.",
     "items": [
      {
       "en": "For more than one series of the same kind, use Relationships: select the series, choose Relationships, and add a line per related Series Code. Then enter the first series in the field on the setup page and the user chooses among the related ones.",
@@ -1182,7 +1205,8 @@ var DAYCONTENT = {
       "en": "For self-billed purchase invoices, open the Vendor Card, turn on Self-Billing Agreement, and give that vendor its own series.",
       "ar": "لفواتير الشراء اللي المورد بيصدرها بنفسه، افتح كارت المورد، شغّل Self-Billing Agreement، وادي المورد ده سلسلته الخاصة."
      }
-    ]
+    ],
+    "ar": "دي القواعد اللي مش بتبان كأخطاء تحقق، وكل واحدة ليها تمن."
    },
    {
     "kind": "list",
@@ -1234,7 +1258,9 @@ var DAYCONTENT = {
       "en": "Using the vendor's own invoice number as the No. on a purchase invoice without a self-billing setup. Cost: duplicates when the vendor reuses numbers, and no way to trace which document is which.",
       "ar": "تستخدم رقم فاتورة المورد كرقم الـNo. على فاتورة شراء من غير إعداد self-billing. التكلفة: تكرار لما المورد يعيد استخدام أرقام، ومفيش طريقة تعرف منها أنهي مستند."
      }
-    ]
+    ],
+    "en": "undefined The test costs ten minutes and settles the design question for the next fourteen years of invoices.",
+    "ar": "undefined والاختبار بيكلّف عشر دقايق وبيحسم سؤال التصميم لأربعتاشر سنة جاية من الفواتير."
    },
    {
     "kind": "text",
@@ -1278,13 +1304,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "How to use a review day",
-    "en": "This is not a reading day. Ten scenarios, each one a decision a consultant actually makes in the first week of a project. Write your answer in full sentences before you look at the model answer, because recognising an answer is not the same as producing one, and the exam asks you to produce. The model answer is not the only correct wording: it is the reasoning that has to match. A right conclusion with a wrong reason picks the wrong option on a differently worded question.",
-    "ar": "ده مش يوم قراية. عشرة سيناريوهات، كل واحد قرار كونسلتنت بيخده فعلاً في أول أسبوع من المشروع. اكتب إجابتك بجمل كاملة قبل ما تبص على الإجابة النموذجية، لأن إنك تتعرّف على إجابة مش زي إنك تنتجها، والامتحان بيطلب منك تنتج. الإجابة النموذجية مش الصياغة الوحيدة الصح: اللي لازم يتطابق هو السبب. نتيجة صح بسبب غلط بتخليك تختار الاختيار الغلط في سؤال بصياغة تانية."
+    "en": "This is not a reading day. Ten scenarios, each one a decision a consultant actually makes in the first week of a project. Write your answer in full sentences before you look at the model answer, because recognising an answer is not the same as producing one, and the exam asks you to produce. The model answer is not the only correct wording: it is the reasoning that has to match. A right conclusion with a wrong reason picks the wrong option on a differently worded question. One more rule that saves the day: write the answer before you read the model, and never in your head. A sentence you can only recognise is a sentence you cannot write in the exam room, where there is nothing to recognise.",
+    "ar": "ده مش يوم قراية. عشرة سيناريوهات، كل واحد قرار كونسلتنت بيخده فعلاً في أول أسبوع من المشروع. اكتب إجابتك بجمل كاملة قبل ما تبص على الإجابة النموذجية، لأن إنك تتعرّف على إجابة مش زي إنك تنتجها، والامتحان بيطلب منك تنتج. الإجابة النموذجية مش الصياغة الوحيدة الصح: اللي لازم يتطابق هو السبب. نتيجة صح بسبب غلط بتخليك تختار الاختيار الغلط في سؤال بصياغة تانية. وقاعدة كمان بتنقذ اليوم: اكتب الإجابة قبل ما تقرا النموذج، ومش في دماغك. الجملة اللي بتتعرّف عليها بس هي جملة مش هتعرف تكتبها في لجنة الامتحان، لأن مفيش حاجة تتعرّف عليها هناك."
    },
    {
     "kind": "steps",
     "h": "Ten scenarios: answer in writing, then read",
-    "en": "Each item is the scenario, the answer, and the reasoning that scores. Cover the second half of each line and answer out loud first.",
+    "en": "Each item is the scenario, the answer, and the reasoning that scores. Cover the second half of each line and answer out loud first. Read the scenario twice before you write, and never after.",
     "items": [
      {
       "en": "1. The finance manager says 'everything the old system did, in eight weeks'. Answer in processes, not features, and name a decision owner per process. Eight weeks can cover three processes and never a whole system. Put what is out of scope on the same page as what is in, in writing.",
@@ -1326,7 +1352,18 @@ var DAYCONTENT = {
       "en": "10. Two weeks before go-live, the client adds a process nobody mentioned. Neither absorb it silently nor refuse it flatly. Write it as a numbered requirement and force a decision: in scope with a revised date, or out of scope for this phase. Either answer is defensible; the silent yes is the one that breaks the project.",
       "ar": "لا تستوعبها في صمت ولا ترفضها بجفاف. اكتبها متطلب مرقّم واعمل قرار: داخل النطاق بجدول جديد، أو خارج النطاق للمرحلة دي. الإجابتين مدافَع عنهم؛ الـ«أيوه» الصامتة هي اللي بتكسر المشروع."
      }
-    ]
+    ],
+    "ar": "undefined اقرا السيناريو مرتين قبل ما تكتب، وعمرك ما تقراه بعده."
+   },
+   {
+    "h": "Thirty-five minutes, spent properly",
+    "en": "A review day is where a study plan usually collapses, because ten scenarios can eat two hours and teach less than one. The shape that works: ten minutes reading the ten scenarios and writing one sentence of answer for each, without opening the model answers; fifteen minutes reading the model answers and marking yourself, which is where the learning actually happens, because the gap between your sentence and the reasoning is the thing to fix; five minutes redoing, in full sentences, the two you marked worst; five minutes writing down the two facts you had to guess, so tomorrow starts with them. If a scenario takes more than four minutes to answer, you do not know the day behind it, and the honest move is to stop the review and go back to that day rather than push through ten.",
+    "ar": "يوم المراجعة هو اللي خطة المذاكرة بتقع فيه، لأن عشرة سيناريوهات ممكن ياكلوا ساعتين ويعلّموك أقل من واحد. الشكل اللي بيشتغل: عشر دقايق تقرا العشرة سيناريوهات وتكتب جملة إجابة لكل واحد من غير ما تفتح الإجابات النموذجية؛ وخمستاشر دقيقة تقرا الإجابات النموذجية وتصحح لنفسك، وهنا التعلم بيحصل فعلاً، لأن الفرق بين جملتك والسبب هو اللي بيتصلح؛ وخمس دقايق تعيد، بجمل كاملة، الاتنين اللي جبت فيهم أقل درجة؛ وخمس دقايق تكتب الحقيقتين اللي اضطررت تخمّنهم، عشان بكرة يبدأ بيهم. ولو سيناريو خد منك أكتر من أربع دقايق، يبقى إنت مش عارف اليوم اللي وراه، والصح إنك توقف المراجعة وترجع لليوم ده بدل ما تكمّل عشرة."
+   },
+   {
+    "h": "What you should be able to say without looking",
+    "en": "Six things from days 1 to 6, and if any of them needs a lookup the review found something more useful than a wrong answer. One: the difference between fit-to-standard and fit-gap, and why the order is that way round. Two: what an environment is against what a company is, and where a test company must not live. Three: the four decisions a gap can end in. Four: which tables a configuration package cannot import, and the permission type it needs. Five: the three routes data takes into a new company, and the question that picks one. Six: why a posted invoice number is never reused, and what Allow Gaps in Nos. is actually for. Say each one out loud in one sentence. A sentence you cannot finish is tomorrow's first ten minutes. And if the score is high but the reasons were wrong, count it as a miss: the exam marks the reason.",
+    "ar": "ستة حاجات من أيام 1 لـ6، ولو واحدة منهم محتاجة بحث، فالمراجعة لقت حاجة أنفع من إجابة غلط. واحد: الفرق بين fit-to-standard وfit-gap، وليه الترتيب كده. اتنين: إيه الـenvironment مقابل إيه الـcompany، وفين ممنوع تعمل شركة تجريبية. تلاتة: القرارات الأربعة اللي أي gap بتنتهي بواحد منها. أربعة: أنهي جداول الباكدج مش بتستوردها، وانهي نوع صلاحيات محتاجة. خمسة: التلات طرق اللي الداتا بتدخل بيهم شركة جديدة، والسؤال اللي بيختار. ستة: ليه رقم فاتورة مرحّلة عمره ما بيتعاد استخدامه، والـAllow Gaps in Nos. معمول لإيه فعلاً. قول كل واحدة بصوت عالي في جملة واحدة. والجملة اللي مش هتقدر تكمّلها هي أول عشر دقايق بكرة. ولو الدرجة عالية والأسباب كانت غلط، احسبها غلطة: الامتحان بيصحح على السبب."
    },
    {
     "kind": "list",
@@ -1352,7 +1389,9 @@ var DAYCONTENT = {
       "en": "Ignoring the number series behind the question. Anything about invoices, credit memos or journals has a numbering consequence, and gaps are a legal question before they are a setting.",
       "ar": "تتجاهل الـnumber series اللي وراء السؤال. أي سؤال فيه فواتير أو إشعارات دائن أو يوميات وراه نتيجة ترقيم، والفجوات سؤال قانوني قبل ما تكون إعداد."
      }
-    ]
+    ],
+    "en": "Five traps that lose marks, and each one is a habit rather than a fact:",
+    "ar": "خمس فخاخ بتضيّع درجات، وكل واحدة عادة مش معلومة:"
    },
    {
     "kind": "text",
@@ -1406,6 +1445,43 @@ var DAYCONTENT = {
     "h": "A layout is not a report",
     "en": "In Business Central the word report also covers the documents you send outside the company: sales invoices, order confirmations, statements, all rendered as PDF. The report is the dataset and the logic; the layout decides which fields from that dataset appear, how they are arranged, the fonts and colours, the company logo and its position, and page settings such as margins and background images. That separation is why one report can have several layouts and you switch between them without touching code: a different invoice layout per company, a condensed statement, a Word layout for email and an Excel layout for analysis of the same data.",
     "ar": "في بيزنس سنترال كلمة report بتشمل كمان المستندات اللي بتطلع بره الشركة: فواتير البيع، تأكيدات الأوردر، كشوف الحساب، وكلها بتطلع PDF. الـreport هو الداتا والمنطق، والـlayout هو اللي بيحدد أنهي خانات من الداتا دي تظهر، وازاي متظبطة، والخطوط والألوان، ولوجو الشركة ومكانه، وإعدادات الصفحة زي الهوامش والخلفيات. الفصل ده هو سبب إن تقرير واحد يبقى ليه أكتر من layout وتنقّل بينهم من غير كود: layout مختلف للفاتورة لكل شركة، وكشف مختصر، وlayout وورد للإيميل وlayout إكسل لتحليل نفس الداتا."
+   },
+   {
+    "h": "How a layout is actually chosen, in order",
+    "en": "Four questions, asked in this order, and the answer stops at the first one that fits. First: will a business user edit this document themselves, in Word, with the logo and the wording changing per customer? Then it is a Word layout, because that is the only type a non-developer can maintain. Second: does the output need precise grouping, running totals and page breaks the business will not touch again? Then RDLC, designed in Report Builder, accepting that every change comes back to you. Third: is the output for analysis rather than for sending, with formulas and a pivot on live data? Then Excel. Fourth: does a partner already ship a renderer for this country's tax document or this industry's form? Then an external layout, and support is theirs. The mistake is answering question three first because Excel feels familiar, and delivering a statement the client cannot send to their customer.",
+    "ar": "أربع أسئلة، بهذا الترتيب، والإجابة بتقف عند أول واحد ينطبق. الأول: هل مستخدم بيزنس هو اللي هيعدّل المستند بنفسه في وورد، واللوجو والصياغة بيتغيروا لكل عميل؟ يبقى layout وورد، لأنه النوع الوحيد اللي غير المطوّر يقدر يصونه. التاني: هل المخرَج محتاج تجميع دقيق وإجماليات متحركة وقطع صفحات مش هتتلمس تاني؟ يبقى RDLC، بيتصمم في Report Builder، وبتقبل إن كل تعديل بيرجعلك. التالت: هل المخرَج للتحليل مش للإرسال، بمعادلات وpivot على داتا حيّة؟ يبقى إكسل. الرابع: هل فيه شريك بيوفّر renderer لمستند ضريبي في البلد دي أو فورم في الصناعة دي؟ يبقى external layout، ودعمه عليهم. والغلط إنك تجاوب على السؤال التالت الأول لأن إكسل مريح، وتسلم كشف العميل مش قادر يبعته لعميله.",
+    "rowsAr": [
+     [
+      "وورد",
+      ".docx",
+      "مستندات وأي حاجة مستخدم بيزنس هيمسكها: فواتير، تأكيدات، خطابات.",
+      "التعديل محتاج XML Mapping Pane؛ والحقول بتتحط من مابنج الـdataset مش بالكتابة."
+     ],
+     [
+      "RDLC",
+      ".rdl أو .rdlc",
+      "تصميم تقارير كلاسيكي، تحكم دقيق في التجميع والإجماليات.",
+      "بيتصمم في SQL Server Report Builder أو RDLC Report Designer. ومينفعش يبقى layout مخصص للإيميل: ده لازم يكون وورد."
+     ],
+     [
+      "إكسل",
+      ".xlsx",
+      "تحليل وعرض بمعادلات وPivotTables وPivotCharts على داتا حيّة.",
+      "المستخدم لازم يفهم هيكل الشيت بتاع الـlayout؛ ومعادلة مكسورة بتبان كأنها رقم غلط."
+     ],
+     [
+      "خارجي",
+      "بيختلف حسب المزوّد",
+      "تقرير متخصص بيتعمله render بـcustom renderer، وغالبًا من شريك.",
+      "مش بتاع مايكروسوفت: الدعم والترقيات مسؤولية الشريك."
+     ],
+     [
+      "القاعدة اللي بتلخبط الناس",
+      "الـWord layouts بس، بالـsubtype Body، هي اللي تقدر تستخدم Theme وHeader/Footer قابلة لإعادة الاستخدام.",
+      "الأدمن يقدر يطبّق theme وheader/footer على كل التقارير ويستثني جزء لكل شركة أو تقرير أو body layout.",
+      "الأجزاء بتتحل بشكل مستقل، وتغيير واحد مش بيغيّر التاني."
+     ]
+    ]
    },
    {
     "kind": "table",
@@ -1506,6 +1582,48 @@ var DAYCONTENT = {
       "en": "Read the Log Entries action on the entry when something goes wrong, and use the Scheduled Tasks page to see what is actually ready to run, including which company each task runs in. Tasks from a copied environment stop.",
       "ar": "اقرا أمر Log Entries على السطر لما يحصل غلط، واستخدم صفحة Scheduled Tasks تشوف اللي فعلاً جاهز يشتغل، وكمان كل تاسك في أنهي شركة. التاسكات اللي جاية من بيئة منسوخة بتقف."
      }
+    ],
+    "rowsAr": [
+     [
+      "Ready",
+      "جاهز للتشغيل.",
+      "مفيش. لو مش شغال، بص على الـscheduled tasks والحدود التشغيلية."
+     ],
+     [
+      "In Process",
+      "بيشتغل دلوقتي.",
+      "استنى، أو بص على الجلسة لو خد وقت طويل."
+     ],
+     [
+      "On Hold",
+      "الافتراضي عند الإنشاء، أو إنت وقفته قبل ما يبدأ.",
+      "خلي الحالة Ready لما التعريف يبقى صح."
+     ],
+     [
+      "On Hold Due to Inactivity",
+      "غالبًا لسطور المزامنة، زي Dataverse، اللي وقفت بعد timeout للسكون.",
+      "اتأكد من الاتصال، وبعدها رجّعها Ready."
+     ],
+     [
+      "Waiting",
+      "لسطور ليها category code بس: الجوب مجدول، بس المهمة نفسها مش نشطة لحد ما السطر اللي قبله في نفس الفئة يخلص.",
+      "استنى الفئة. متضيفش سطر تاني عشان تصلّح طابور."
+     ],
+     [
+      "Error",
+      "حاجة باظت. Show Error بيدي الرسالة.",
+      "اقرا الخطأ، صلّح السبب، وبعدها رجّعها Ready. متدوسش retry وبس."
+     ],
+     [
+      "Finished",
+      "خلص. السطور المتكررة بتفضل وتحرّك ميعاد البداية اللي بعده.",
+      "مفيش، إلا لو تقرير كان متوقع ومحدش استلمه."
+     ],
+     [
+      "بيئة منسوخة",
+      "كل المهام المجدولة بتقف لما الشركة تبقى في بيئة متنسوخة من غيرها.",
+      "رجّع المهام اللي محتاجها فعلاً لـReady في النسخة."
+     ]
     ]
    },
    {
@@ -1559,6 +1677,11 @@ var DAYCONTENT = {
       "Set the tasks you actually need ready again in the copy."
      ]
     ]
+   },
+   {
+    "h": "The invoice layout, built in the right order",
+    "en": "The order is what saves the afternoon. Export the current invoice layout from the Report Layouts page, open it in Word with the XML Mapping Pane on, and look at the dataset before you design anything: the fields that exist are the only fields you can place. Move the logo and the terms, save, and import it back on the same page with a name that says whose it is. Then go to Report Layout Selection, find the report, and set that layout as the default for the company, because importing it alone changes nothing for anyone. Print one invoice and check three things on paper, not on screen: the logo is not cut off at the edge, the terms appear on page two as well as page one, and a long item description wraps instead of pushing the total off the page. Then have the client sign off on the PDF before it becomes the default for real customers.",
+    "ar": "الترتيب هو اللي بيوفّر نص اليوم. صدّر layout الفاتورة الحالي من صفحة Report Layouts، وافتحه في وورد والـXML Mapping Pane شغال، وبص على الـdataset قبل ما تصمم أي حاجة: الحقول الموجودة هي بس اللي تقدر تحطها. حرّك اللوجو والشروط، واحفظ، واستوردها تاني من نفس الصفحة باسم بيقول بتاعة مين. وبعدها روح لـReport Layout Selection، ولاقي التقرير، وحدد الـlayout ده افتراضي للشركة، لأن الاستيراد لوحده مش بيغيّر حاجة لحد. اطبع فاتورة واحدة واتأكد من تلات حاجات على الورق مش على الشاشة: اللوجو مش مقطوع من الحرف، والشروط ظاهرة في الصفحة التانية زي الأولى، ووصف صنف طويل بيلف على سطر جديد بدل ما يزق الإجمالي برّه الصفحة. وبعدها خد موافقة العميل على الـPDF قبل ما يبقى افتراضي لعملاء حقيقيين."
    },
    {
     "kind": "list",
@@ -1674,7 +1797,39 @@ var DAYCONTENT = {
       "Change a level to Indirect where another set gives Direct access. Use it when a set grants G/L entries but you do not want full access to them.",
       "n/a"
      ]
+    ],
+    "rowsAr": [
+     [
+      "فاضي",
+      "المستخدم مش قادر يعمل الحركة على الكائن ده.",
+      "الأقل"
+     ],
+     [
+      "Indirect",
+      "بيقدر يعملها، بس من خلال كائن تاني هو واخده كامل. موظف عنده Indirect على جدول 37 (Sales Line) يقدر يعدّل سطور بيع لأنه يقدر يشغّل codeunit 80، Sales-Post، اللي بيعملها له.",
+      "تاني أعلى"
+     ],
+     [
+      "Yes",
+      "بيقدر يعمل الحركة مباشرة على الكائن.",
+      "الأعلى"
+     ],
+     [
+      "Exclude",
+      "على سيت مدموجة: شيل مستوى الوصول ده للكائن تحديدًا.",
+      "مش منطبق"
+     ],
+     [
+      "Reduce to indirect",
+      "غيّر المستوى لـIndirect في حالة إن سيت تانية بتدي وصول مباشر. استخدمها لما سيت تدي وصول لقيود الأستاذ العام وإنت مش عايز وصول كامل ليها.",
+      "مش منطبق"
+     ]
     ]
+   },
+   {
+    "h": "How one permission decision is made, in order",
+    "en": "Six steps, and skipping any of them is how a live system ends up with a clerk who can post a journal. One: name the job, not the person, and write down the three things that job must be able to do and the one thing it must never do. Two: find the standard permission set that matches the job closest, and include it whole rather than retyping its rows, so Microsoft's future changes reach you. Three: look at what that set gives too much of, and exclude those specific permissions, remembering that an exclusion beats an inclusion. Four: if the person should see only some records, put a Security Filter on the Table Data row, because record-level security lives there and nowhere else. Five: give the profile that matches the Role Center, so the user lands on a page that looks like their job. Six: sign in with their account and try the thing that must fail, then the thing that must work, and write down both results. Example with numbers: the warehouse clerk's set was five included sets, three exclusions and one filter, and it took four tries before posting a sales invoice failed for the right reason instead of because the location filter hid the item.",
+    "ar": "ست خطوات، وتخطّي أي واحدة منهم هو اللي بيخلّي نظام شغّال فيه أمين مخزن يقدر يرحّل قيد. واحد: سمّي الوظيفة مش الشخص، واكتب التلات حاجات اللي الوظيفة دي لازم تعرف تعملها والحاجة الواحدة اللي ممنوع تعملها. اتنين: لاقي الـpermission set القياسية اللي أقرب للوظيفة، وضعها كلها include بدل ما تعيد كتابة سطورها، عشان تعديلات مايكروسوفت الجاية توصلك. تلاتة: بص على إيه اللي السيت دي بتديه زيادة، واستثني الصلاحيات دي بالتحديد، وفاكر إن الاستثناء بيكسب الإدراج. أربعة: لو الشخص المفروض يشوف سجلات معينة بس، حط Security Filter على سطر الـTable Data، لأن أمن مستوى السجل عايش هناك ومش في أي مكان تاني. خمسة: ادي البروفايل اللي يطابق الـRole Center، عشان المستخدم يوصل لصفحة شكلها شغله. ستة: ادخل بحسابه وجرّب الحاجة اللي لازم تفشل، وبعدها اللي لازم تشتغل، واكتب النتيجتين. مثال بالأرقام: سيت أمين المخزن بقت خمس سيتات مدموجة وتلات استثناءات وفلتر واحد، وخدت أربع محاولات لحد ما ترحيل فاتورة البيع فشل للسبب الصح بدل ما يفشل لأن فلتر الموقع مخبّي الصنف."
    },
    {
     "kind": "steps",
@@ -1806,8 +1961,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Two different jobs: who may do it, and what changed",
-    "en": "Security groups answer who a user is, once, across Dynamics 365 applications: an Entra group gets permissions inside Business Central, and every member inherits them. Security filters answer which records that user may touch, at table level, on the permission row. The change log answers a different question: what changed, who changed it, and when, on the tables and fields you choose to watch. Three tools, three questions, and mixing them up is how a project ends with no audit trail and a database twice the size.",
-    "ar": "الـsecurity groups بتجاوب على «مين المستخدم» مرة واحدة عبر تطبيقات Dynamics 365: مجموعة Entra بتاخد صلاحيات جوه بيزنس سنترال وكل عضو بيورثها. الـsecurity filters بتجاوب على «أنهي سجلات» المستخدم ده يلمسها، على مستوى الجدول وفي سطر الصلاحية. والـchange log بيجاوب على سؤال تالت: إيه اللي اتغيّر، مين غيّره، وامتى، على الجداول والخانات اللي تختار تراقبها. تلات أدوات لتلات أسئلة، وخلطهم هو اللي بيخلي المشروع يخلص من غير أثر مراجعة وبحجم داتابيز مضاعف."
+    "en": "Security groups answer who a user is, once, across Dynamics 365 applications: an Entra group gets permissions inside Business Central, and every member inherits them. Security filters answer which records that user may touch, at table level, on the permission row. The change log answers a different question: what changed, who changed it, and when, on the tables and fields you choose to watch. Three tools, three questions, and mixing them up is how a project ends with no audit trail and a database twice the size. The three tools answer three different questions, and the exam asks about all three in the same paragraph.",
+    "ar": "الـsecurity groups بتجاوب على «مين المستخدم» مرة واحدة عبر تطبيقات Dynamics 365: مجموعة Entra بتاخد صلاحيات جوه بيزنس سنترال وكل عضو بيورثها. الـsecurity filters بتجاوب على «أنهي سجلات» المستخدم ده يلمسها، على مستوى الجدول وفي سطر الصلاحية. والـchange log بيجاوب على سؤال تالت: إيه اللي اتغيّر، مين غيّره، وامتى، على الجداول والخانات اللي تختار تراقبها. تلات أدوات لتلات أسئلة، وخلطهم هو اللي بيخلي المشروع يخلص من غير أثر مراجعة وبحجم داتابيز مضاعف. والتلات أدوات بيجاوبوا على تلات أسئلة مختلفة، والامتحان بيسأل عن التلاتة في نفس الفقرة."
    },
    {
     "kind": "table",
@@ -1839,12 +1994,34 @@ var DAYCONTENT = {
       "Whether a user may open the environment at all is a separate setting from what they may do inside it.",
       "A user in the right group with no environment access sees a door, not a permission error."
      ]
+    ],
+    "rowsAr": [
+     [
+      "بيزنس سنترال أونلاين",
+      "اعمل الجروب في Microsoft Entra admin center (أو Microsoft 365 admin center)، وضيف الصلاحيات على security group بتاعة بيزنس سنترال، وبعدها ضيف المستخدمين للجروب.",
+      "قابلة لإعادة الاستخدام بين تطبيقات دينامكس 365 زي SharePoint Online وCRM Online وبيزنس سنترال، وده أصل فكرة استخدامها."
+     ],
+     [
+      "on-premises بمصادقة Entra ID",
+      "اعمل upgrade لـ25.11 أو 26.5 أو 27.4 أو أحدث، وظبّط EnableEntraGroupsOnPrem على true في CustomSettings.config، وبعدها اعمل جروبات Entra.",
+      "النسخ الأقدم مش بتقدر تستخدم جروبات Entra: الإعداد مش بيعمل حاجة لحد ما النسخة تبقى موجودة."
+     ],
+     [
+      "on-premises بمصادقة Windows",
+      "اعمل جروبات Windows Active Directory، وسيب EnableEntraGroupsOnPrem على false، وهو الافتراضي.",
+      "مستخدم رخصة Windows Group من نسخة قبل 2023 release wave 1 بيتحوّل لـsecurity group وقت الترقية، بنفس اسم جروب الويندوز."
+     ],
+     [
+      "الوصول للبيئة",
+      "هل المستخدم يقدر يفتح البيئة أصلاً إعداد منفصل عن اللي يقدر يعمله جواها.",
+      "مستخدم في الجروب الصح ومن غير وصول للبيئة بيشوف باب، مش خطأ صلاحية."
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Turn on the change log without regretting it",
-    "en": "The change log tracks direct modifications a user makes to the data you choose. On the Change Log Setup page you switch it on, and the activity is logged so you can see who switched it.",
+    "en": "The change log tracks direct modifications a user makes to the data you choose. On the Change Log Setup page you switch it on, and the activity is logged so you can see who switched it. The setting is not the work: the work is deciding which tables and fields are worth the storage, and writing that decision where the next consultant will read it.",
     "items": [
      {
       "en": "Decide the tables first, in writing. Every table you add costs performance and database size, and the cost is paid by every user, every day.",
@@ -1870,7 +2047,13 @@ var DAYCONTENT = {
       "en": "Expect the delay: changes show on Change Log Entries only after the user's session restarts, which happens when the session expires and refreshes, when the user switches company or Role Center, or when they sign out and in.",
       "ar": "اتوقع التأخير: التغييرات بتظهر في Change Log Entries بعد ما جلسة المستخدم تبدأ من جديد، وده بيحصل لما الجلسة تنتهي وتتجدد، أو المستخدم يغيّر الشركة أو الـRole Center، أو يخرج ويدخل."
      }
-    ]
+    ],
+    "ar": "undefined الإعداد مش هو الشغل: الشغل إنك تقرر أنهي جداول وحقول تستاهل التخزين، وتكتب القرار في مكان الكونسلتنت اللي بعدك يقراه."
+   },
+   {
+    "h": "The auditor's question, answered in four minutes",
+    "en": "The question arrives as 'who changed this customer's credit limit, and when'. If the change log was not on for that table, the honest answer is that nobody can say, and that answer costs more than the setting would have. If it was on, the answer takes four minutes: Change Log Entries, filter by table, filter by the field if the list is long, read the user, the date and the old and new value, and screenshot the line. The design decisions that make this work were made months earlier: which tables are logged (the master data and the setup that money depends on, not every table in the database), whether insertions and deletions are logged as well as modifications, and how long entries are kept before someone clears them. Example with numbers: a tenant logging 14 tables produced about 40,000 entries in a quarter, which is a database cost the client can see; the same tenant logging every table produced 1.2 million in the same quarter, and the retention job then deleted the one line the auditor wanted.",
+    "ar": "السؤال بيوصل كده: «مين غيّر حد الائتمان بتاع العميل ده، وإمتى». لو الـchange log مكانش شغال على الجدول ده، الإجابة الأمينة إن محدش يقدر يقول، والإجابة دي بتكلف أكتر من الإعداد نفسه. ولو كان شغال، الإجابة بتاخد أربع دقايق: صفحة Change Log Entries، فلتر بالجدول، وفلتر بالحقل لو الليستة طويلة، واقرا المستخدم والتاريخ والقيمة القديمة والجديدة، وصوّر السطر. وقرارات التصميم اللي خلّت ده ممكن اتاخدت قبلها بشهور: أنهي جداول بتتسجل (البيانات الرئيسية والإعدادات اللي الفلوس بتعتمد عليها، مش كل جدول في الداتابيز)، وهل الإدخال والحذف بيتسجلوا كمان ولا التعديل بس، وقد إيه السطور بتتحفظ قبل ما حد ينضّفها. مثال بالأرقام: tenant بيسجل 14 جدول طلّع حوالي 40,000 سطر في ربع سنة، وده تمن في الداتابيز العميل شايفه؛ ونفس الـtenant لما سجّل كل الجداول طلّع 1.2 مليون في نفس الربع، وبعدها مهمة التنضيف مسحت السطر الوحيد اللي المراجع عايزه."
    },
    {
     "kind": "steps",
@@ -2009,7 +2192,38 @@ var DAYCONTENT = {
       "Sits on the Dimensions page only.",
       "Fine for analysis that a report pulls by filter, not for entry."
      ]
+    ],
+    "rowsAr": [
+     [
+      "Global dimension",
+      "اتنين بس",
+      "بيتستخدم كفلتر في التقارير والـbatch jobs والـXMLports.",
+      "البُعدين اللي البيزنس بيحلل بيهم كل يوم. اختار اللي بتفلتر بيهم فعلاً، مش اللي شكلهم مهم."
+     ],
+     [
+      "Shortcut dimension",
+      "لحد تمانية",
+      "حقول في اليوميات وسطور المستندات وقيود الأستاذ، عشان المستخدم يكتبهم من غير ما يفتح صفحة Dimensions.",
+      "تسهيل إدخال: الأبعاد اللي لازم تتسجل على كل سطر."
+     ],
+     [
+      "الاتنين",
+      "بيتظبطوا في General Ledger Setup",
+      "متاحين على كل سطر يومية ومستند من غير تنقّل زيادة.",
+      "الغلط فيهم مش بيبان في الاختبار وبيبان في تقرير أول قفل شهر."
+     ],
+     [
+      "بُعد مش مستخدم",
+      "مفيش حد",
+      "قاعد في صفحة Dimensions بس.",
+      "عادي لتحليل تقرير بيسحبه بفلتر، مش للإدخال."
+     ]
     ]
+   },
+   {
+    "h": "Choosing the two, and the test that settles it",
+    "en": "Two is a small number, and most projects pick it by opinion. A test that settles it in ten minutes: open the reports the finance team actually runs at month end, and count how many of them have a filter on a dimension. The two dimensions that appear in those filters are the global ones, because a global dimension is what makes a report filterable without opening anything else. Everything a user must type on a line, every time, is a shortcut dimension, and you have eight of those, so they can be a longer list. Then do the arithmetic that decides whether the whole design is worth it: if the client has six departments and 30 projects, a chart of accounts with an account per combination is 180 accounts before you add a single natural account; with dimensions it is the natural accounts plus 36 values, and the month-end close stays readable. Example: Northwind made Department and Project global, and Cost Centre a shortcut, because the P&L is printed by department and by project every month and the cost centre is typed on purchase lines by the warehouse.",
+    "ar": "اتنين رقم صغير، وأغلب المشاريع بتختارهم بالرأي. والاختبار اللي بيحسمها في عشر دقايق: افتح التقارير اللي فريق المالية بيشغّلها فعلاً آخر الشهر، وعُدّ كام واحد فيهم عليه فلتر بُعد. البُعدين اللي بيظهروا في الفلاتر دي هما الـglobal، لأن البُعد الـglobal هو اللي بيخلّي التقرير قابل للفلترة من غير ما تفتح حاجة تانية. وأي حاجة المستخدم لازم يكتبها على السطر كل مرة تبقى shortcut dimension، ومن دول عندك تمانية، فيقدر يكونوا ليستة أطول. وبعدها اعمل الحساب اللي بيقرر إذا كان التصميم كله يستاهل: لو العميل عنده ست إدارات و30 مشروع، فشجرة حسابات بحساب لكل تركيبة تبقى 180 حساب قبل ما تضيف حساب طبيعي واحد؛ وبالأبعاد تبقى الحسابات الطبيعية زائد 36 قيمة، وقفل الشهر يفضل مقروء. مثال: نورث ويند خلّت الإدارة والمشروع global، ومركز التكلفة shortcut، لأن قائمة الأرباح والخسائر بتتطبع بالإدارة وبالمشروع كل شهر، ومركز التكلفة بيكتبه المخزن على سطور الشراء."
    },
    {
     "kind": "steps",
@@ -2116,8 +2330,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A default is a proposal, and sometimes a demand",
-    "en": "You can assign a default dimension to a specific account, a customer, a vendor, an item, a location. The value is copied to the journal or document line when the account number is entered, and the user can still change or delete it on the line. The interesting part is the Value Posting field on the Default Dimension page, because it turns a proposal into a rule: the product will refuse to post a line that does not satisfy it. Four behaviours cover almost every real request: leave the value code blank with Code Mandatory to demand a dimension without proposing a value, Same Code to force the exact default value, No Code to forbid a value, and no Value Posting setting at all when you only want to suggest.",
-    "ar": "ينفع تحدد default dimension لحساب معين، أو عميل، أو مورد، أو صنف، أو موقع. القيمة بتتنسخ على سطر اليومية أو المستند أول ما تدخل رقم الحساب، والمستخدم لسه يقدر يغيّرها أو يشيلها من السطر. الجزء المهم هو خانة Value Posting في صفحة Default Dimension، لأنها بتحوّل الاقتراح لقاعدة: المنتج بيرفض يرحّل سطر مش محقق لها. أربع سلوكيات بتغطي أغلب الطلبات الحقيقية: تسيب كود القيمة فاضي مع Code Mandatory تطالب بـdimension من غير ما تقترح قيمة، وSame Code تجبر نفس القيمة الافتراضية، وNo Code تمنع أي قيمة، ومن غير Value Posting خالص لما تكون عايز تقترح بس."
+    "en": "You can assign a default dimension to a specific account, a customer, a vendor, an item, a location. The value is copied to the journal or document line when the account number is entered, and the user can still change or delete it on the line. The interesting part is the Value Posting field on the Default Dimension page, because it turns a proposal into a rule: the product will refuse to post a line that does not satisfy it. Four behaviours cover almost every real request: leave the value code blank with Code Mandatory to demand a dimension without proposing a value, Same Code to force the exact default value, No Code to forbid a value, and no Value Posting setting at all when you only want to suggest. What the page will not do is guess for you: every behaviour below is a decision someone has to make and write down, and the default is always the permissive one.",
+    "ar": "ينفع تحدد default dimension لحساب معين، أو عميل، أو مورد، أو صنف، أو موقع. القيمة بتتنسخ على سطر اليومية أو المستند أول ما تدخل رقم الحساب، والمستخدم لسه يقدر يغيّرها أو يشيلها من السطر. الجزء المهم هو خانة Value Posting في صفحة Default Dimension، لأنها بتحوّل الاقتراح لقاعدة: المنتج بيرفض يرحّل سطر مش محقق لها. أربع سلوكيات بتغطي أغلب الطلبات الحقيقية: تسيب كود القيمة فاضي مع Code Mandatory تطالب بـdimension من غير ما تقترح قيمة، وSame Code تجبر نفس القيمة الافتراضية، وNo Code تمنع أي قيمة، ومن غير Value Posting خالص لما تكون عايز تقترح بس. واللي الصفحة مش هتعمله إنها تخمّن بدالك: كل سلوك تحت قرار حد لازم ياخده ويكتبه، والافتراضي دايمًا هو الأسهل."
    },
    {
     "kind": "table",
@@ -2159,12 +2373,49 @@ var DAYCONTENT = {
       "Two dimensions may not appear together on one entry, whatever the values.",
       "'Dimensions %1 and %2 can't be used concurrently.'"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Code Mandatory",
+      "لازم تتكتب قيمة بُعد؛ ومفيش اقتراح.",
+      "'Select a %1 for the %2 %3.'"
+     ],
+     [
+      "Same Code",
+      "القيمة على السطر لازم تساوي القيمة الافتراضية.",
+      "'Select %1 %2 for the %3 %4.' أو، لو السطر شايل قيمة تانية مش فاضية، '%1 %2 must be blank.'"
+     ],
+     [
+      "No Code",
+      "ممنوع ذكر أي قيمة للبُعد ده.",
+      "'%1 %2 must not be mentioned.'"
+     ],
+     [
+      "أي حاجة تانية أو فاضي",
+      "اقتراح بس: المستخدم يقدر يغيّره أو يمسحه.",
+      "مفيش خطأ: ده الإعداد اللي بينتج تحليل ناقص بهدوء."
+     ],
+     [
+      "بُعد متوقف (blocked)",
+      "الترحيل بيقف في أي مكان يظهر فيه سيت الأبعاد ده.",
+      "'%1 %2 is blocked.' الحل: تفك الحظر، أو تشيل سطر السيت، أو تصلّح المستندات غير المرحّلة اللي شايلاه."
+     ],
+     [
+      "تركيبة متوقفة",
+      "بُعدين ممنوع يظهروا مع بعض على قيد واحد، أياً كانت القيم.",
+      "'Dimensions %1 and %2 can't be used concurrently.'"
+     ]
     ]
+   },
+   {
+    "h": "The four requests clients make, and the setting each one needs",
+    "en": "Almost every request about default dimensions is one of four sentences, and each has a different setting. 'The project should be filled in automatically' is a default with no Value Posting, which is a suggestion the user can delete. 'The project must be filled in' is Code Mandatory, which refuses a blank line and proposes nothing. 'Every line for this customer must be project A' is Same Code, which refuses anything else, and that is the one that surprises a salesperson at the end of the quarter. 'This account must never carry a project' is No Code, which refuses a value rather than requiring one. Say the sentence back to the client with the behaviour attached, because 'fill it in' means two different settings depending on who is speaking. Example with numbers: 12 accounts needed Code Mandatory, 3 customers needed Same Code, and the other 40 lines in the default dimension table stayed as suggestions, which is the majority answer and the one that keeps the users calm.",
+    "ar": "تقريبًا كل طلب عن الأبعاد الافتراضية هو واحد من أربع جمل، وكل جملة ليها إعداد مختلف. «المشروع يتملى أوتوماتيك» دي default من غير Value Posting، يعني اقتراح المستخدم يقدر يمسحه. «المشروع لازم يتملى» دي Code Mandatory، بترفض السطر الفاضي ومش بتقترح حاجة. «كل سطر للعميل ده لازم يكون مشروع أ» دي Same Code، بترفض أي حاجة تانية، ودي اللي بتفاجئ مندوب بيع آخر ربع سنة. «الحساب ده ممنوع يشيل مشروع» دي No Code، بترفض وجود قيمة مش بتطلبها. رجّع الجملة للعميل ومعاها السلوك، لأن «ملاّها» معناها إعدادين مختلفين حسب مين اللي بيتكلم. مثال بالأرقام: 12 حساب محتاجين Code Mandatory، و3 عملاء محتاجين Same Code، والباقي 40 سطر في جدول الأبعاد الافتراضية فضلوا اقتراحات، وده الجواب الأكتر والناس بتبقى مرتاحة معاه."
    },
    {
     "kind": "steps",
     "h": "Set a default dimension on an account, and on an account type",
-    "en": "There are two levels, and the account wins over the account type when both exist.",
+    "en": "There are two levels, and the account wins over the account type when both exist. Priorities are the tie-breaker, and they are read in order: the source closest to the line wins, which is why a default on the customer beats a default on the account type.",
     "items": [
      {
       "en": "Search for Dimensions, select the dimension, then choose Account Type Default Dim to set a default per account type: customers, vendors, items, locations and so on.",
@@ -2186,7 +2437,8 @@ var DAYCONTENT = {
       "en": "For a customer or item specific rule, use the Default Dimensions page from the card, so the value travels with the record rather than with the account.",
       "ar": "لقاعدة خاصة بعميل أو صنف، استخدم صفحة Default Dimensions من الكارت، عشان القيمة تسافر مع السجل مش مع الحساب."
      }
-    ]
+    ],
+    "ar": "undefined الـpriorities هي اللي بتحسم التعادل، وبتتقرا بالترتيب: المصدر الأقرب للسطر بيكسب، وعشان كده افتراضي العميل بيغلب افتراضي نوع الحساب."
    },
    {
     "kind": "steps",
@@ -2287,8 +2539,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Two kinds of 'these cannot go together'",
-    "en": "A blocked dimension combination means you cannot post both dimensions on the same entry at all, whatever the values are. A limited dimension combination means you can post both, but only for the value combinations you allow. Both live on the Dimension Combinations page, and the difference is exactly one field: No limitation, Limited or Blocked. The practical test is whether the rule is about the dimensions or about specific values: a rule that says 'cost centre and project never travel together' is Blocked; a rule that says 'PROJECT-01 only belongs to DEP-20' is Limited.",
-    "ar": "الـblocked dimension combination معناها إنك ماينفعش ترحّل الـdimensions الاتنين على نفس القيد خالص، أياً كانت القيم. والـlimited معناها إنك تقدر ترحّل الاتنين بس لتركيبات القيم اللي تسمح بيها. الاتنين في صفحة Dimension Combinations، والفرق خانة واحدة: No limitation أو Limited أو Blocked. الاختبار العملي: القاعدة عن الـdimensions نفسها ولا عن قيم معينة؟ قاعدة «مركز التكلفة والمشروع مابيسافروش مع بعض» دي Blocked؛ وقاعدة «PROJECT-01 بتاعة DEP-20 بس» دي Limited."
+    "en": "A blocked dimension combination means you cannot post both dimensions on the same entry at all, whatever the values are. A limited dimension combination means you can post both, but only for the value combinations you allow. Both live on the Dimension Combinations page, and the difference is exactly one field: No limitation, Limited or Blocked. The practical test is whether the rule is about the dimensions or about specific values: a rule that says 'cost centre and project never travel together' is Blocked; a rule that says 'PROJECT-01 only belongs to DEP-20' is Limited. The practical test is whether the rule is about the dimensions or about specific values: a rule that says cost centre and project never travel together is Blocked, and a rule that says cost centre 10 may only travel with project A is Limited. Write the client sentence in that shape before you open the page, and the setting picks itself.",
+    "ar": "الـblocked dimension combination معناها إنك ماينفعش ترحّل الـdimensions الاتنين على نفس القيد خالص، أياً كانت القيم. والـlimited معناها إنك تقدر ترحّل الاتنين بس لتركيبات القيم اللي تسمح بيها. الاتنين في صفحة Dimension Combinations، والفرق خانة واحدة: No limitation أو Limited أو Blocked. الاختبار العملي: القاعدة عن الـdimensions نفسها ولا عن قيم معينة؟ قاعدة «مركز التكلفة والمشروع مابيسافروش مع بعض» دي Blocked؛ وقاعدة «PROJECT-01 بتاعة DEP-20 بس» دي Limited. والاختبار العملي هو إذا كانت القاعدة عن الأبعاد ولا عن قيم معينة: قاعدة بتقول مركز التكلفة والمشروع عمرهم ما يمشوا مع بعض هي Blocked، وقاعدة بتقول مركز التكلفة 10 يمشي بس مع مشروع أ هي Limited. اكتب جملة العميل بالشكل ده قبل ما تفتح الصفحة، والإعداد هيختار نفسه."
    },
    {
     "kind": "table",
@@ -2325,12 +2577,44 @@ var DAYCONTENT = {
       "The combination is symmetric: blocking A with B blocks B with A.",
       "The page stores the pair once; do not go looking for the reverse line."
      ]
+    ],
+    "rowsAr": [
+     [
+      "No limitation",
+      "كل قيم البُعدين ممكن تظهر مع بعض.",
+      "مفيش: ده الافتراضي."
+     ],
+     [
+      "Limited",
+      "البُعدين ممكن يظهروا، بس للتركيبات اللي إنت بتحددها.",
+      "صفحة Dimension Combinations: سطر لكل زوج قيم مسموح."
+     ],
+     [
+      "Blocked",
+      "ولا بُعد منهم يظهر مع التاني على نفس القيد، أياً كانت القيم.",
+      "مفيش: الحظر على مستوى البُعد."
+     ],
+     [
+      "تركيبة قيم متوقفة",
+      "أزواج قيم معينة ممنوع تظهر مع بعض، مع إن الأبعاد نفسها مسموحة.",
+      "في Dimension Combinations، والخطأ بيسمّي الزوجين: 'Dimension combinations %1 - %2 and %3 - %4 can't be used concurrently.'"
+     ],
+     [
+      "ترتيب الزوج",
+      "التركيبة متساوية: حظر A مع B بيحظر B مع A.",
+      "الصفحة بتخزّن الزوج مرة واحدة؛ متدوّرش على السطر المعاكس."
+     ]
     ]
+   },
+   {
+    "h": "Test the rule before you trust it",
+    "en": "A combination rule that is set but never tested is a rumour. The test takes three minutes and two entries. First, make one entry with both dimensions and both allowed values: it must post. Second, make an entry with one allowed dimension value and a value the rule does not allow: it must stop, and the message must name both pairs, not one. Third, if the rule is Blocked rather than Limited, make an entry with both dimensions and two values that are individually fine: it must stop, because a block is about the dimensions, not the values. Write down the three results next to the rule in the project notes, because in six months the only thing anyone will remember is that 'somebody set a rule'. Example with numbers: 4 limited pairs covered the client's two projects and two departments; the other 6 combinations stopped with the documented message, and the tester's note saved the next consultant from adding a fifth pair that the auditor had already refused.",
+    "ar": "قاعدة تركيبة متظبطة ومش متجرّبة بتبقى كلام. الاختبار بياخد تلات دقايق وقيدين. الأول: اعمل قيد بالبُعدين وبالقيمتين المسموحين: لازم يرحّل. التاني: اعمل قيد بقيمة بُعد مسموحة وقيمة القاعدة مش سامحاها: لازم يقف، والرسالة لازم تسمّي التركيبتين، مش واحدة. التالت: لو القاعدة Blocked مش Limited، اعمل قيد بالبُعدين وبقيمتين كل واحدة فيهم عادية: لازم يقف، لأن الحظر عن الأبعاد مش عن القيم. واكتب التلات نتايج جنب القاعدة في ملاحظات المشروع، لأن بعد ست شهور الحاجة الوحيدة اللي حد هيفتكرها إن «حد ظبّط قاعدة». مثال بالأرقام: 4 تركيبات محدودة غطّت مشروعين وإدارتين عند العميل؛ والست تركيبات التانية وقفت بالرسالة الموثّقة، وملاحظة اللي جرّب نجّت الكونسلتنت اللي بعده من إنه يضيف تركيبة خامسة كان المراجع رافضها خلاص."
    },
    {
     "kind": "steps",
     "h": "Require a dimension on a class of accounts",
-    "en": "The Northwind request 'a department on every expense account' is a setup, not a rule engine.",
+    "en": "The Northwind request 'a department on every expense account' is a setup, not a rule engine. Correcting a posted dimension is a journal, not an edit: the entry is already in the ledger, and the audit trail has to show the correction as its own line rather than a changed one.",
     "items": [
      {
       "en": "Open Dimensions, select the DEPARTMENT dimension, choose Account Type Default Dim, and add a line for the G/L Account account type with a blank value code and Value Posting = Code Mandatory.",
@@ -2348,7 +2632,8 @@ var DAYCONTENT = {
       "en": "Remember the exception that breaks month end: accounts used by Adjust Exchange Rates or Post Inventory Cost to G/L must not carry Code Mandatory or Same Code.",
       "ar": "افتكر الاستثناء اللي بيكسر آخر الشهر: الحسابات اللي بتستخدمها Adjust Exchange Rates أو Post Inventory Cost to G/L ماينفعش تشيل Code Mandatory أو Same Code."
      }
-    ]
+    ],
+    "ar": "undefined تصحيح بُعد مرحّل بيبقى قيد يومية مش تعديل: القيد خلاص في الأستاذ، وأثر المراجعة لازم يبيّن التصحيح كسطر لوحده مش كسطر اتغيّر."
    },
    {
     "kind": "steps",
@@ -2449,8 +2734,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Week 2 review: who may see and post what, and which dimension lands where",
-    "en": "Ten scenarios from days 8 to 13: layouts and job queues, users and permission sets, security groups, filters and the change log, and three days of dimensions. Write your answer in full sentences first. Recognising an answer is not producing one, and every scenario below has a plausible wrong answer that a busy person would choose.",
-    "ar": "عشرة سيناريوهات من أيام 8 لـ13: الـlayouts والـjob queues، والمستخدمين والـpermission sets، والـsecurity groups والفلاتر والـchange log، وتلات أيام dimensions. اكتب إجابتك بجمل كاملة الأول. إنك تتعرّف على إجابة مش زي إنك تنتجها، وكل سيناريو تحت له إجابة غلط معقولة شخص مشغول هيختارها."
+    "en": "Ten scenarios from days 8 to 13: layouts and job queues, users and permission sets, security groups, filters and the change log, and three days of dimensions. Write your answer in full sentences first. Recognising an answer is not producing one, and every scenario below has a plausible wrong answer that a busy person would choose. One more thing about the scoring: a scenario you answered with the right conclusion and the wrong reason counts as a miss here, because the exam will ask the same fact in a wording that punishes the reason, not the conclusion. Cover the answers with a sheet of paper, not with discipline.",
+    "ar": "عشرة سيناريوهات من أيام 8 لـ13: الـlayouts والـjob queues، والمستخدمين والـpermission sets، والـsecurity groups والفلاتر والـchange log، وتلات أيام dimensions. اكتب إجابتك بجمل كاملة الأول. إنك تتعرّف على إجابة مش زي إنك تنتجها، وكل سيناريو تحت له إجابة غلط معقولة شخص مشغول هيختارها. وحاجة كمان في التصحيح: سيناريو جاوبت فيه بالنتيجة الصح والسبب الغلط بيتحسب غلط هنا، لأن الامتحان هيسأل نفس الحقيقة بصياغة تعاقب السبب مش النتيجة. غطّي الإجابات بورقة، مش بانضباط."
+   },
+   {
+    "h": "How to run this one in thirty-five minutes",
+    "en": "Same shape as the week 1 review, and the same trap: ten scenarios read like a quiz and get answered in the head. Ten minutes writing one sentence per scenario with the answers covered; fifteen minutes marking yourself against the model answers and, for each miss, naming which day it came from; five minutes redoing the two worst in full sentences; five minutes writing the two facts you had to guess. The week 2 scenarios are harder than week 1 because the right answer is usually a setting inside a page, and the wrong answer is a sentence that sounds like good consulting: 'we will give them a permission set that fits'. The exam wants the name of the page, the field, and the behaviour.",
+    "ar": "نفس شكل مراجعة الأسبوع الأول، ونفس الفخ: عشرة سيناريوهات بتتقري كأنها كويز وبتتجاوب في الدماغ. عشر دقايق تكتب جملة لكل سيناريو والإجابات مغطّاة؛ وخمستاشر دقيقة تصحح لنفسك على الإجابات النموذجية، ولكل غلطة تسمّي اليوم اللي جت منه؛ وخمس دقايق تعيد أسوأ اتنين بجمل كاملة؛ وخمس دقايق تكتب الحقيقتين اللي اضطررت تخمّنهم. سيناريوهات الأسبوع التاني أصعب من الأول لأن الإجابة الصح غالبًا إعداد جوه صفحة، والغلط جملة بتسمع زي استشارة كويسة: «هنديهم permission set مناسبة». الامتحان عايز اسم الصفحة والحقل والسلوك."
    },
    {
     "kind": "steps",
@@ -2500,6 +2790,11 @@ var DAYCONTENT = {
     ]
    },
    {
+    "h": "The seven things week 2 must leave you with",
+    "en": "One: a layout is chosen by who edits it, not by which tool you like, and only a Word layout with the subtype Body can carry a theme and header/footer. Two: the Report Layout Selection page sets a default per company; the request page changes one run and nothing else. Three: a job queue entry starts On Hold, needs permission on the object it runs, and a copied environment stops every scheduled task. Four: permissions come after the user exists, and a permission set is built by including whole sets and excluding what is too wide, because an exclusion beats an inclusion. Five: a security filter is record-level security and it lives on the Table Data row. Six: two global dimensions, up to eight shortcut ones, and the two are chosen by what the month-end reports filter on. Seven: Value Posting turns a default into a rule, and Code Mandatory, Same Code and No Code are three different sentences a client can say. Say each one out loud. If one needs a lookup, that day gets ten minutes tomorrow before anything new.",
+    "ar": "واحد: الـlayout بيتختار حسب مين هيعدّله، مش حسب الأداة اللي بتحبها، والـWord layout بالـsubtype Body بس هو اللي بيشيل theme وheader/footer. اتنين: صفحة Report Layout Selection بتحدد افتراضي لكل شركة؛ وصفحة الطلب بتغيّر تشغيلة واحدة ومش أكتر. تلاتة: سطر الـjob queue بيبدأ On Hold، ومحتاج صلاحية على الكائن اللي بيشغّله، والبيئة المنسوخة بتوقف كل مهمة مجدولة. أربعة: الصلاحيات بتيجي بعد ما المستخدم يوجد، والـpermission set بتتبني بضم سيتات كاملة واستثناء اللي واسع زيادة، لأن الاستثناء بيكسب الإدراج. خمسة: الـsecurity filter هو أمن مستوى السجل وعايش على سطر الـTable Data. ستة: بُعدين global، وتحد تمانية shortcut، والاتنين بيتختاروا حسب اللي تقارير آخر الشهر بتفلتر بيه. سبعة: الـValue Posting بيحوّل الافتراضي لقاعدة، وCode Mandatory وSame Code وNo Code تلات جمل مختلفة ممكن العميل يقولها. قول كل واحدة بصوت عالي. ولو واحدة محتاجة بحث، اليوم بتاعها ياخد عشر دقايق بكرة قبل أي حاجة جديدة."
+   },
+   {
     "kind": "list",
     "h": "Five traps that lose marks",
     "items": [
@@ -2528,8 +2823,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Score yourself honestly",
-    "en": "Eight out of ten with the right reasons is ready. Six or seven means the words are there and the decisions are not: redo the two labs behind your misses with a real user account, not the admin. Four or fewer: repeat the labs of days 9 to 13 before you move into the ledger week, because everything in week 3 assumes a company whose security and dimensions already work.",
-    "ar": "تمانية من عشرة بأسباب صح يعني جاهز. ستة أو سبعة معناها الكلام موجود والقرارات لأ: أعد اللابين اللي ورا أخطائك بحساب مستخدم حقيقي مش أدمن. أربعة أو أقل: أعد لابات أيام 9 لـ13 قبل ما تدخل أسبوع الـledger، لأن كل أسبوع 3 مبني على شركة صلاحياتها وdimensions شغالة."
+    "en": "Eight out of ten with the right reasons is ready. Six or seven means the words are there and the decisions are not: redo the two labs behind your misses with a real user account, not the admin. Four or fewer: repeat the labs of days 9 to 13 before you move into the ledger week, because everything in week 3 assumes a company whose security and dimensions already work. Write the two days you have to revisit at the top of tomorrow's page, not in your head: a review that ends without a written follow-up is a review you will repeat next week with the same gaps. A week where every scenario scores eight or better in writing is a week that can be left behind.",
+    "ar": "تمانية من عشرة بأسباب صح يعني جاهز. ستة أو سبعة معناها الكلام موجود والقرارات لأ: أعد اللابين اللي ورا أخطائك بحساب مستخدم حقيقي مش أدمن. أربعة أو أقل: أعد لابات أيام 9 لـ13 قبل ما تدخل أسبوع الـledger، لأن كل أسبوع 3 مبني على شركة صلاحياتها وdimensions شغالة. واكتب اليومين اللي لازم ترجعهم فوق صفحة بكرة، مش في دماغك: مراجعة بتخلص من غير متابعة مكتوبة هي مراجعة هتعيدها الأسبوع الجاي بنفس الفجوات. الأسبوع اللي كل سيناريو فيه بياخد تمانية أو أكتر كتابةً هو أسبوع ينفع تسيبه وراك."
    }
   ],
   "exercises": [
@@ -2575,8 +2870,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Two pages run every posting in the system",
-    "en": "The general ledger stores the financial data and the chart of accounts shows the accounts you post to. Two pages decide how that posting happens: General Ledger Setup and General Posting Setup. Everything else in finance, invoices, journals, payments, cost postings, ends in the ledger through a combination you configured on those two pages. Get them wrong and every later report is wrong in a way that looks like a reporting bug.",
-    "ar": "الـgeneral ledger بيخزن البيانات المالية، ودليل الحسابات بيوضّح الحسابات اللي بترحّل عليها. صفحتين بيقرروا الترحيل ده إزاي: General Ledger Setup وGeneral Posting Setup. أي حاجة تانية في المالية، فواتير ويوميات ومدفوعات وترحيل تكلفة، بتخلص في الـledger من خلال تركيبة ظبطتها في الصفحتين دول. تغلط فيهم، وكل تقرير بعد كده يطلع غلط بشكل يبان كأنه مشكلة تقارير."
+    "en": "The general ledger stores the financial data and the chart of accounts shows the accounts you post to. Two pages decide how that posting happens: General Ledger Setup and General Posting Setup. Everything else in finance, invoices, journals, payments, cost postings, ends in the ledger through a combination you configured on those two pages. Get them wrong and every later report is wrong in a way that looks like a reporting bug. Why these two pages and not the chart of accounts: the chart of accounts is a list, and a list cannot decide anything. The decision happens in the mapping, and the mapping is one row per pair of groups, which is why a finance consultant can hand over a working ledger in an afternoon and still find a missing row in month two.",
+    "ar": "الـgeneral ledger بيخزن البيانات المالية، ودليل الحسابات بيوضّح الحسابات اللي بترحّل عليها. صفحتين بيقرروا الترحيل ده إزاي: General Ledger Setup وGeneral Posting Setup. أي حاجة تانية في المالية، فواتير ويوميات ومدفوعات وترحيل تكلفة، بتخلص في الـledger من خلال تركيبة ظبطتها في الصفحتين دول. تغلط فيهم، وكل تقرير بعد كده يطلع غلط بشكل يبان كأنه مشكلة تقارير. وليه الصفحتين دول مش شجرة الحسابات: شجرة الحسابات ليستة، والليستة مش بتقرر حاجة. القرار بيحصل في المابنج، والمابنج سطر واحد لكل زوج مجموعات، وعشان كده كونسلتنت مالية يقدر يسلّم أستاذ شغال في نص يوم ولسه يلاقي سطر ناقص في الشهر التاني."
    },
    {
     "kind": "table",
@@ -2618,12 +2913,49 @@ var DAYCONTENT = {
       "Which dimensions appear as fields on lines, up to eight.",
       "Users cannot capture the dimension the reports need, so they leave it blank."
      ]
+    ],
+    "rowsAr": [
+     [
+      "تفاصيل تقريب الفواتير",
+      "هل الفواتير بتقرّب، وإزاي بيتعالج فرق التقريب.",
+      "كل إجمالي فاتورة بيبقى غلط بسنتات، وفريق الحسابات عند العميل بيرفض أول دفعة."
+     ],
+     [
+      "تنسيقات العناوين",
+      "إزاي العناوين بتتطبع على المستندات وإزاي بيانات الدولة بتتخزن.",
+      "المستندات بتبان غريبة للعميل، ومنطق الضريبة الخاص بالبلد بيقرا الحقول الغلط."
+     ],
+     [
+      "التقارير المالية",
+      "الإعدادات الأساسية اللي التقارير المالية وفئات الحسابات بتتبني عليها.",
+      "تقارير بتوازن في الـsandbox ومش بتوازن في شركة العميل."
+     ],
+     [
+      "Allow Posting From / To",
+      "النافذة اللي المستخدمين يقدروا يرحّلوا فيها أصلاً.",
+      "حد بيرحّل في السنة الجاية أو في شهر مقفول، وقفل الفترة لازم يتعمل تاني."
+     ],
+     [
+      "Allow Deferral Posting From / To",
+      "نفس النافذة لقيد المؤجلات.",
+      "المؤجلات بتقع برّه الفترة اللي قفلتها والجدول مش بيتطابق."
+     ],
+     [
+      "Shortcut dimensions",
+      "أنهي أبعاد تظهر كحقول على السطور، لحد تمانية.",
+      "المستخدمين مش قادرين يسجلوا البُعد اللي التقارير محتاجاه، فبيسيبوه فاضي."
+     ]
     ]
+   },
+   {
+    "h": "Trace one posting to its account, end to end",
+    "en": "A sales invoice line for 10 units to a customer in Cairo, and the ledger has to know which account to hit. The chain: the item carries an inventory posting group, the customer carries a general business posting group, and General Posting Setup holds the row where those two meet, with the sales account in it. That is the whole mechanism, and it explains every 'wrong account' complaint: the mapping is right, and one of the two groups on the document is not the one you tested with. Trace it in this order and it takes five minutes: open the item card and read Inventory Posting Group; open the customer card and read Gen. Bus. Posting Group; open General Posting Setup and find that pair; then open the posted invoice and check the two groups actually carried on the line. Example with numbers: a client with 6 business groups and 4 product groups needs 24 rows before a single account is assigned, and the missing row is the one nobody tested, which is why a new customer group goes live with a test invoice, not a test plan. Write the pair on the test invoice itself, in the comment: six months later that comment is the only reason anyone knows what was tested. The mapping is a grid, and a grid has holes nobody sees until a document lands in one.",
+    "ar": "سطر فاتورة بيع لـ10 وحدات لعميل في القاهرة، والأستاذ لازم يعرف أنهي حساب يضرب. السلسلة: الصنف شايل مجموعة ترحيل مخزن، والعميل شايل مجموعة ترحيل أعمال عامة، وGeneral Posting Setup فيه السطر اللي الاتنين بيتقابلوا فيه، وجواه حساب المبيعات. ده الميكانيزم كله، وهو نفسه اللي بيفسّر كل شكوى «الحساب غلط»: المابنج صح، وواحدة من المجموعتين على المستند مش اللي جرّبت بيها. تتبّعها بالترتيب ده وبتاخد خمس دقايق: افتح كارت الصنف واقرا Inventory Posting Group؛ وافتح كارت العميل واقرا Gen. Bus. Posting Group؛ وافتح General Posting Setup ولاقي الزوج ده؛ وبعدها افتح الفاتورة المرحّلة واتأكد من المجموعتين اللي اتحطوا فعلاً على السطر. مثال بالأرقام: عميل عنده 6 مجموعات أعمال و4 مجموعات منتجات محتاج 24 سطر قبل ما تحدد حساب واحد، والسطر الناقص هو اللي محدش جرّبه، وعشان كده مجموعة عميل جديدة بتتنزل بفاتورة اختبار مش بخطة اختبار. واكتب الزوج على فاتورة الاختبار نفسها في التعليق: بعد ست شهور التعليق ده هو السبب الوحيد إن حد يعرف إيه اللي اتجرّب. المابنج شبكة، والشبكة فيها خرم محدش بيشوفه لحد ما مستند يقع فيه."
    },
    {
     "kind": "steps",
     "h": "General Posting Setup: the mapping that decides the account",
-    "en": "Posting groups map entities such as customers, vendors, items, resources and documents to general ledger accounts. You fill in one line per combination of business posting group and product posting group.",
+    "en": "Five mistakes, and what each one costs:",
     "items": [
      {
       "en": "Open General Posting Setup and read the lines as a grid: business posting group across, product posting group down. Each cell is a combination that needs its own accounts.",
@@ -2649,7 +2981,8 @@ var DAYCONTENT = {
       "en": "Do not add accounts to solve a dimension problem. The documented pattern is the opposite: use dimensions instead of separate accounts per department and project, so the chart of accounts stays closable.",
       "ar": "ماتضيفش حسابات عشان تحل مشكلة dimensions. النمط الموثّق هو العكس: استخدم الـdimensions بدل حساب مستقل لكل إدارة ومشروع، عشان دليل الحسابات يفضل قابل للإقفال."
      }
-    ]
+    ],
+    "ar": "خمس أخطاء، وكل واحدة بتكلف إيه:"
    },
    {
     "kind": "list",
@@ -2675,7 +3008,9 @@ var DAYCONTENT = {
       "en": "Testing with the admin account on an empty company. Cost: the first real posting by a real user finds the permission, the dimension default and the posting date all at once.",
       "ar": "تختبر بحساب الأدمن على شركة فاضية. التكلفة: أول ترحيل حقيقي من مستخدم حقيقي يلاقي الصلاحية وافتراضي الـdimension وتاريخ الترحيل كله مرة واحدة."
      }
-    ]
+    ],
+    "en": "undefined The client signs the trial balance, not the configuration.",
+    "ar": "undefined العميل بيمضي على ميزان المراجعة، مش على الإعداد."
    },
    {
     "kind": "text",
@@ -2723,8 +3058,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A period is a reporting shape, not a lock",
-    "en": "Accounting periods, also called reporting periods, are the periods a company reports financial performance for. Business Central only requires them if you want to close an income statement or run data compression tasks, and they feed reporting such as the Balance/Budget page and financial reports that compare periods. The sentence to remember, because it is the one people get wrong under pressure: accounting periods do not control posting dates. What controls posting dates is Allow Posting From and Allow Posting To on General Ledger Setup and User Setup, plus the two deferral fields.",
-    "ar": "الـaccounting periods، وتتسمى reporting periods كمان، هي الفترات اللي الشركة بتقرير أداءها المالي عنها. بيزنس سنترال محتاجها بس لو عايز تقفل قائمة الدخل أو تشغّل مهام ضغط البيانات، وهي بتغذي التقارير زي صفحة Balance/Budget والتقارير اللي بتقارن فترات. الجملة اللي لازم تفتكرها، لأنها اللي الناس بتغلطها تحت الضغط: الـaccounting periods مش هي اللي بتتحكم في تواريخ الترحيل. اللي بيتحكم فيها Allow Posting From وAllow Posting To في General Ledger Setup وUser Setup، ومعاهم خانتين الـdeferral."
+    "en": "Accounting periods, also called reporting periods, are the periods a company reports financial performance for. Business Central only requires them if you want to close an income statement or run data compression tasks, and they feed reporting such as the Balance/Budget page and financial reports that compare periods. The sentence to remember, because it is the one people get wrong under pressure: accounting periods do not control posting dates. What controls posting dates is Allow Posting From and Allow Posting To on General Ledger Setup and User Setup, plus the two deferral fields. Why the distinction is worth the paragraph: the two controls fail differently. If periods are wrong, reports compare the wrong months. If the posting window is wrong, someone posts into next year and the close has to be redone, and that is the mistake that costs a weekend rather than a report.",
+    "ar": "الـaccounting periods، وتتسمى reporting periods كمان، هي الفترات اللي الشركة بتقرير أداءها المالي عنها. بيزنس سنترال محتاجها بس لو عايز تقفل قائمة الدخل أو تشغّل مهام ضغط البيانات، وهي بتغذي التقارير زي صفحة Balance/Budget والتقارير اللي بتقارن فترات. الجملة اللي لازم تفتكرها، لأنها اللي الناس بتغلطها تحت الضغط: الـaccounting periods مش هي اللي بتتحكم في تواريخ الترحيل. اللي بيتحكم فيها Allow Posting From وAllow Posting To في General Ledger Setup وUser Setup، ومعاهم خانتين الـdeferral. وليه الفرق يستاهل الفقرة: الأداتين بيفشلوا بشكل مختلف. لو الفترات غلط، التقارير بتقارن شهور غلط. ولو نافذة الترحيل غلط، حد بيرحّل في السنة الجاية والقفل لازم يتعمل تاني، وده الغلط اللي بيكلّف ويك إند مش تقرير."
    },
    {
     "kind": "table",
@@ -2756,12 +3091,39 @@ var DAYCONTENT = {
       "Marks the first period of the year, which is how year-end knows which periods to close.",
       "It should only be selected on the first month. Selecting it elsewhere breaks the close."
      ]
+    ],
+    "rowsAr": [
+     [
+      "Closed",
+      "بيعلّم السنة المالية مقفولة؛ وبيتحدد أوتوماتيك بأمر Close Year.",
+      "مش بيمنع الترحيل. لسه تقدر ترحّل قيود أستاذ عام في سنة مقفولة."
+     ],
+     [
+      "Date Locked",
+      "بيمنع تغيير تاريخ بداية فترة، زي تحريك 01/01/2026 لـ01/05/2026.",
+      "مش بيأثر على الترحيل كمان. هو بيحمي الهيكل."
+     ],
+     [
+      "Inventory Period Closed",
+      "لفترات المخزون، واللي المفروض تتقفل شهريًا عشان تقارير المخزون تفضل دقيقة.",
+      "مش بديل عن قفل السنة المالية؛ هو بيغذي قائمة Accounting Periods."
+     ],
+     [
+      "New Fiscal Year",
+      "بيعلّم أول فترة في السنة، وده اللي بيخلّي قفل السنة يعرف أنهي فترات يقفل.",
+      "المفروض يتعلم على الشهر الأول بس. تعليمه في مكان تاني بيكسر القفل."
+     ]
     ]
+   },
+   {
+    "h": "What closing a year does, and what it does not",
+    "en": "Closing a year is a small action with a large effect, and knowing the difference is what stops a panicked phone call in January. Close Year on the Accounting Periods page does three things: it moves the year's income statement balances into the retained earnings account, it marks the fiscal year Closed, and it creates the next fiscal year if it does not exist. What it does not do is stop anyone posting into the closed year: that is Allow Posting From and Allow Posting To on General Ledger Setup, and they are two different controls that people confuse because both sound final. The order that avoids rework: finish the year's postings, run the trial balance and agree it with the accountant, close the inventory periods month by month through the year so inventory reporting is right before the close, close the year, and only then move Allow Posting From forward. Example with numbers: a company with 12 periods and 4 inventory periods spends about an hour on the close itself, and two days on the reconciliation that has to happen before it, which is the honest ratio. And print the trial balance before the close, not after: a number you cannot explain on paper is a number you will explain to an auditor later.",
+    "ar": "قفل السنة حركة صغيرة بتأثير كبير، ومعرفة الفرق هي اللي بتمنع تليفون مرعوب في يناير. Close Year في صفحة Accounting Periods بيعمل تلات حاجات: بينقل أرصدة قائمة الدخل للسنة لحساب الأرباح المحتجزة، وبيعلّم السنة المالية Closed، وبيعمل السنة المالية اللي بعدها لو مش موجودة. واللي مش بيعمله إنه يمنع حد يرحّل في السنة المقفولة: ده Allow Posting From وAllow Posting To في General Ledger Setup، وهما أداتين مختلفتين والناس بتخلطهم لأن الاتنين بيسمعوا نهائيين. والترتيب اللي بيمنع إعادة الشغل: خلّص ترحيلات السنة، وطلّع ميزان المراجعة واتفق عليه مع المحاسب، واقفل فترات المخزون شهر بشهر على مدار السنة عشان تقارير المخزون تبقى صح قبل القفل، واقفل السنة، وبعد كده بس حرّك Allow Posting From لقدّام. مثال بالأرقام: شركة عندها 12 فترة و4 فترات مخزون بتاخد حوالي ساعة في القفل نفسه، ويومين في المطابقة اللي لازم تحصل قبله، وده النسبة الأمينة. واطبع ميزان المراجعة قبل القفل مش بعده: رقم مش قادر تفسّره على ورق هو رقم هتفسّره لمراجع بعدين."
    },
    {
     "kind": "steps",
     "h": "Create the fiscal year, in bulk or by hand",
-    "en": "Two documented routes, and the choice depends on whether your periods are equal length.",
+    "en": "Two documented routes, and the choice depends on whether your periods are equal length. And the one that cannot be undone: Close Year is not a toggle. Read the checklist before it, not after.",
     "items": [
      {
       "en": "Equal-length periods: Accounting Periods, then Create Year. Enter the Starting Date, the No. of Periods (up to 365 in a year) and the Period Length, using 1M for a month, 1Q for a quarter or 1Y for a year.",
@@ -2783,7 +3145,8 @@ var DAYCONTENT = {
       "en": "Before closing a year, create the next one. You must always have at least one open fiscal year, and after closing you cannot change the starting date of the following year.",
       "ar": "قبل ما تقفل سنة، اعمل اللي بعدها. لازم دايماً يكون فيه سنة مفتوحة واحدة على الأقل، وبعد الإقفال ماينفعش تغيّر تاريخ بداية السنة اللي بعدها."
      }
-    ]
+    ],
+    "ar": "undefined والحاجة اللي مش بتترجع: Close Year مش زرار بيتقلب. اقرا الـchecklist قبله مش بعده."
    },
    {
     "kind": "steps",
