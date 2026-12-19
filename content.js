@@ -42821,12 +42821,69 @@ var DAYCONTENT = {
       "A date, a time, and a named person at the customer who runs it",
       "A release installed during the customer's close, and a slowdown blamed on your package"
      ]
+    ],
+    "rowsAr": [
+     [
+      "العنصر",
+      "«خلص» شكله إيه",
+      "تكلفة تخطيه"
+     ],
+     [
+      "الإصدار اتزوّد",
+      "إصدار أعلى في app.json من اللي البيئة بتوريه",
+      "مفيش حاجة بتتسطّب، وإنت بتعمل debug لبناء مش موجود"
+     ],
+     [
+      "نطاقات الكائنات نهائية",
+      "كل كائن جوه الـidRanges المعرّفة في app.json",
+      "خطأ ترجمة في أسوأ لحظة، أو كائنات في نطاق مش بتملكه"
+     ],
+     [
+      "الـdependencies مثبّتة",
+      "كل dependency باسمها وبأقل إصدار اختبرته عليه",
+      "تسطيب بيفشل على tenant ناقصه امتداد تاني"
+     ],
+     [
+      "قائمة الاختبارات اشتغلت",
+      "نفس التلات أو الأربع حالات اللي بتشغّلها دايمًا، ونتايجها مكتوبة",
+      "إصدار دليله ذاكرتك"
+     ],
+     [
+      "Extension Management اتفحصت",
+      "الاسم والناشر والإصدار على الـtenant اللي بتنشر له",
+      "إصدار موجود على السيرفر ومش موجود للمستخدمين"
+     ],
+     [
+      "ملف الـ.app محفوظ",
+      "ملف الحزمة متخزن بالإصدار في اسمه",
+      "مفيش طريقة تسطّب نفس البناء تاني، على أي بيئة"
+     ],
+     [
+      "مستندات العقد محفوظة",
+      "metadata الـAPI أو layout التقرير، بتاريخها، جنب الإصدار",
+      "تغيير محدش يقدر يقارن بيه المرة الجاية"
+     ],
+     [
+      "معرّفات أحداث الـtelemetry مكتوبة",
+      "الـIDs، ومعناها، والاستعلام اللي بيقراها",
+      "دعم مش قادر يبص على أي حاجة"
+     ],
+     [
+      "مذكرة التسليم متحدثة",
+      "مين بيسطّب، ويتحقق من إيه، ويكلم مين",
+      "تشغيل معتمد على إنك صاحي"
+     ],
+     [
+      "نافذة التسطيب متفق عليها",
+      "تاريخ ووقت وشخص بالاسم عند العميل هو اللي بيشغّله",
+      "إصدار بيتسطّب في وسط إقفال العميل، وبطء بيتحسب على حزمتك"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Build the final build and prove it landed",
-    "en": "The order matters: version first, then publish, then verify on the tenant, then save the evidence.",
+    "en": "The order matters: version first, then publish, then verify on the tenant, then save the evidence. Build the final build from the commit you tested, not from the working copy you have open, and write the version number in the file name of the package. Then install that exact file on a clean tenant of the same application version, run the three tests, and keep the file. If you cannot install your own package on a clean environment, the customer cannot either, and you have found it before they did.",
     "items": [
      {
       "en": "Raise the version in app.json as the last change you make, after the code is final. A version bumped before the last fix is a version that does not describe what is inside it.",
@@ -42868,7 +42925,8 @@ var DAYCONTENT = {
       "en": "Do one install as a user with the customer's real permission set, not yours. The last check before go-live is always somebody else's account.",
       "ar": "اعمل تثبيت واحد بيوزر بصلاحيات العميل الحقيقية، مش صلاحياتك. آخر فحص قبل الـgo-live دايماً بحساب حد تاني."
      }
-    ]
+    ],
+    "ar": "undefinedابني البناء النهائي من الـcommit اللي اختبرته، مش من نسخة الشغل المفتوحة عندك، واكتب رقم الإصدار في اسم ملف الحزمة. وبعدها سطّب نفس الملف ده على tenant نضيف بنفس إصدار التطبيق، شغّل التلات اختبارات، واحفظ الملف. لو مش قادر تسطّب حزمتك على بيئة نضيفة، العميل مش قادر كمان، وإنت اللي لقيها قبله."
    },
    {
     "kind": "table",
@@ -42904,6 +42962,38 @@ var DAYCONTENT = {
       "The handover note",
       "Who installs, what to check, who to call",
       "Updated every release, not written once"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "المستند",
+      "ليه",
+      "لحد إمتى"
+     ],
+     [
+      "ملف الـ.app للإصدار ده",
+      "عشان نفس البناء يتسطّب تاني في أي مكان، بالظبط",
+      "لحد ما العميل يشيل الامتداد"
+     ],
+     [
+      "ملف الـ.app للإصدار اللي قبله",
+      "عشان يبقى عندك خيار لو الجديد اتصرف غلط",
+      "على الأقل لحد ما الإصدار الجاي يستقر"
+     ],
+     [
+      "مذكرة الإصدار",
+      "الإصدار والتاريخ والـtenant والتغييرات ونتايج الاختبارات",
+      "طوال عمر الامتداد"
+     ],
+     [
+      "مستندات العقد",
+      "metadata الـAPI، وlayouts التقارير، ومعرّفات أحداث الـtelemetry",
+      "طوال عمر الامتداد، لأن المستهلكين معتمدين عليها"
+     ],
+     [
+      "مذكرة التسليم",
+      "مين بيسطّب، ويتحقق من إيه، ويكلم مين",
+      "بتتحدث كل إصدار، مش بتتكتب مرة"
      ]
     ]
    },
@@ -42956,6 +43046,53 @@ var DAYCONTENT = {
       "The install works and the number is wrong",
       "Whether the upgrade code ran, and which version it ran from",
       "An upgrade that assumed a starting version the tenant did not have"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "العرض",
+      "أول حاجة تفحصها",
+      "غالبًا إيه"
+     ],
+     [
+      "مفيش حاجة بتتسطّب ومفيش خطأ",
+      "الإصدار في app.json مقابل Extension Management",
+      "نفس الإصدار أو أقل، فمفيش ترقية تتطبق"
+     ],
+     [
+      "النشر بيقف على dependency",
+      "اسم الـdependency وناشرها وأقل إصدار في app.json",
+      "dependency ناقصة، أو إصدار أقل من اللي بنيت عليه"
+     ],
+     [
+      "التسطيب بيفشل على إصدار التطبيق",
+      "قيم application وplatform مقابل البيئة الهدف",
+      "حزمة مبنية على تطبيق أحدث من الـtenant"
+     ],
+     [
+      "الامتداد بيتسطّب ومستخدم بيشوف خطأ",
+      "الـpermission set اللي بتغطي الكائنات",
+      "نقص صلاحيات، وده سؤال تصميم مش مشكلة إصدار"
+     ],
+     [
+      "الامتداد بيتسطّب على السيرفر ومش على الـtenant",
+      "خطوات الـsynchronize والـinstall للـtenant ده",
+      "نشر من غير sync، أو install اشتغل على tenant غلط"
+     ],
+     [
+      "النشر بيرفض الحزمة من الأول",
+      "هل الامتداد code signed، وأنهي إصدار بتنشره",
+      "حالة v16.0 الموثقة اللي الرسالة فيها بتقول إن الامتداد مش code signed"
+     ],
+     [
+      "كله أخضر والميزة غلط",
+      "الإصدار اللي سطّبته فعلاً، والبناء اللي اختبرته فعلاً",
+      "بناءين مختلفين، وده أغلى نوع غلط في الإصدارات"
+     ],
+     [
+      "التسطيب شغال والرقم غلط",
+      "هل كود الترقية اشتغل، ومن أنهي إصدار",
+      "ترقية افترضت إصدار بداية الـtenant مش عنده"
      ]
     ]
    },
@@ -43020,7 +43157,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "The route an IT team will use, in PowerShell",
-    "en": "If the customer does not use Visual Studio Code, these are the commands their administrator runs, and your README should contain them exactly.",
+    "en": "If the customer does not use Visual Studio Code, these are the commands their administrator runs, and your README should contain them exactly. The PowerShell route is the one an IT team will use, so test it yourself: publish the package, then install it, then check the extension is listed with the version you expected. A release that only works through the client is a release the customer administrator cannot reproduce on a Sunday.",
     "items": [
      {
       "en": "Publish the package: Publish-NAVApp -ServerInstance YourDynamicsNAVServer -Path \".\\YourExtension.app\". Two parameters, and the path has to point at the file you kept.",
@@ -43042,7 +43179,8 @@ var DAYCONTENT = {
       "en": "Give them the verification step in one line: open Extension Management and read the version. If they cannot do that, the release is not verified, whatever the command output said.",
       "ar": "ادّيهم خطوة التحقق في سطر: افتح Extension Management واقرا الإصدار. لو مش قادرين يعملوا ده، الإصدار مش متحقق، مهما كان مخرج الأمر."
      }
-    ]
+    ],
+    "ar": "undefinedمسار PowerShell هو اللي فريق IT هيستخدمه، فاختبره بنفسك: انشر الحزمة، وبعدها سطّبها، وبعدها اتأكد إن الامتداد ظاهر بالإصدار اللي توقعته. إصدار بيشتغل من الكلاينت بس هو إصدار مسؤول العميل مش قادر يعيده يوم حد."
    },
    {
     "kind": "text",
@@ -43053,7 +43191,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's release day",
-    "en": "A worked example with illustrative values. The extension has been through twenty-two days of work and one real requirement.",
+    "en": "A worked example with illustrative values. The extension has been through twenty-two days of work and one real requirement. Release day at Northwind started with a version that had not been bumped, and ended with the customer asking which build was live, which is the one question a release note exists to answer.",
     "items": [
      {
       "en": "The version goes from 1.0.0.4 to 1.0.0.5, because the change is a fix to the subscriber guard and nothing else. The last digit moves, and the release note says which document type was fixed.",
@@ -43079,7 +43217,8 @@ var DAYCONTENT = {
       "en": "The last thing you do is send the release note and the package to the customer's administrator, not the other way round. The release exists when they have it, not when you finished it.",
       "ar": "آخر حاجة تعملها تبعت ملاحظة الإصدار والباكدج لأدمن العميل، مش العكس. الإصدار موجود لما يكون عندهم، مش لما إنت تخلصه."
      }
-    ]
+    ],
+    "ar": "undefinedيوم الإصدار عند Northwind بدأ بإصدار ماتغيّرش، وخلص والعميل بيسأل أنهي بناء شغال، وهو السؤال الوحيد اللي مذكرة الإصدار موجودة عشان تجاوبه."
    }
   ],
   "exercises": [
@@ -43203,12 +43342,84 @@ var DAYCONTENT = {
       "Version, date and what changed, one line each",
       "The release notes you wrote on the release day"
      ]
+    ],
+    "rowsAr": [
+     [
+      "القسم",
+      "بيتحط فيه إيه",
+      "بيجي من فين"
+     ],
+     [
+      "بيعمل إيه",
+      "تلات جمل مستخدم بيزنس يفهمها، والمشكلة الواحدة اللي بيحلها",
+      "المتطلب، مكتوب بكلام العميل"
+     ],
+     [
+      "الجمهور",
+      "قسم مكتوب للمسؤول وقسم للراعي في البيزنس",
+      "المتطلب، مكتوب مرتين: مرة بمصطلحات AL ومرة بكلام العميل"
+     ],
+     [
+      "الإصدار والهوية",
+      "الاسم والناشر والإصدار ونطاق معرّفات الكائنات",
+      "app.json، وExtension Management كإثبات"
+     ],
+     [
+      "الكائنات المضافة",
+      "كل كائن بمعرّفه ونوعه، ومعرّفات الحقول جوه table extensions",
+      "مشروعك، وقائمة الكائنات اللي حافظت عليها وإنت بتبني"
+     ],
+     [
+      "خطوات التسطيب والترقية",
+      "الخطوات بالظبط لمسار العميل، كلاينت أو PowerShell، بالـcmdlets والبارامترات",
+      "صفحة النشر والتسطيب، والمسار اللي اختبرته فعلاً"
+     ],
+     [
+      "الصلاحيات",
+      "الـpermission set أو indirect permissions اللي الامتداد محتاجها، وأنهي حساب بيشغّله",
+      "الـpermission set في الحزمة، مختبرة بحساب حقيقي"
+     ],
+     [
+      "الـtelemetry",
+      "كل event ID، ومعناه، وverbosity، والاستعلام اللي بيقراه",
+      "الـevent IDs من يوم الـtelemetry، والاستعلامات المحفوظة"
+     ],
+     [
+      "العقود",
+      "نقطة نهاية الـAPI وإصدارها، أو layout التقرير اللي بقى افتراضي، بالتاريخ",
+      "الـmetadata المحفوظة ومذكرة الإصدار"
+     ],
+     [
+      "حدود معروفة",
+      "اللي الامتداد مش بيعمله بقصد، وليه",
+      "قرارات التصميم اللي اضطررت تدافع عنها في اجتماعات"
+     ],
+     [
+      "تكلم مين",
+      "أدوار، مش أسماء بس: مين بيملك الامتداد، ومين بيملك البيئة، ومين بيملك البيانات",
+      "قائمة اتصالات المشروع"
+     ],
+     [
+      "البيئة والمتطلبات",
+      "أنهي إصدار Business Central، وأنهي runtime، وهل محتاج امتداد تاني يتسطّب الأول",
+      "قيم application وplatform في app.json، والـdependencies"
+     ],
+     [
+      "قائمة الاختبارات",
+      "التلات أو الأربع حالات اللي تتشغّل بعد كل تسطيب، بالنتيجة المتوقعة",
+      "الاختبارات اللي شغلتها فعلاً على آخر إصدار"
+     ],
+     [
+      "تاريخ الإصدارات",
+      "الإصدار والتاريخ واللي اتغير، سطر لكل واحد",
+      "مذكرات الإصدار اللي كتبتها يوم الإصدار"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Write it from the artefacts, in this order",
-    "en": "Do not write from memory. Every section below has a file or a page behind it, which is why the README takes an hour instead of a week.",
+    "en": "Do not write from memory. Every section below has a file or a page behind it, which is why the README takes an hour instead of a week. Write it from the artefacts in this order: app.json first, then the object list, then the install steps you actually ran, then the telemetry IDs, then the tests, and the prose last. The prose is the easiest part and the least useful part, so writing it last keeps you honest about how much of the document is evidence.",
     "items": [
      {
       "en": "Start with the version and identity, copied from app.json, and confirm the version against Extension Management on the tenant. Two sources that agree are the foundation of the document.",
@@ -43250,7 +43461,8 @@ var DAYCONTENT = {
       "en": "Put the document where the customer keeps their other documents, not in a chat. A README in a thread is a README nobody finds in month three.",
       "ar": "حط المستند في المكان اللي العميل بيحفظ فيه مستنداته التانية، مش في شات. README في ثريد هو README محدش بيلاقيه في الشهر التالت."
      }
-    ]
+    ],
+    "ar": "undefinedاكتبها من المستندات بالترتيب ده: app.json الأول، وبعدها قائمة الكائنات، وبعدها خطوات التسطيب اللي شغلتها فعلاً، وبعدها معرّفات الـtelemetry، وبعدها الاختبارات، والنص في الآخر. النص أسهل جزء وأقل جزء مفيد، فكتابته في الآخر بتخلّيك صادق في قد إيه من المستند دليل."
    },
    {
     "kind": "table",
@@ -43301,6 +43513,53 @@ var DAYCONTENT = {
       "No environment prerequisites",
       "Installs it on a tenant one version behind",
       "A failure that looks like a bug and is a compatibility fact"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "العادة",
+      "القارئ بيعمل إيه بدلها",
+      "بتكلف إيه"
+     ],
+     [
+      "مفيش رقم إصدار",
+      "بيسألك أنهي بناء شغال",
+      "اعتماد مش بيخلص، وإجابة غلط يوم تكون في أجازة"
+     ],
+     [
+      "«كلم المطوّر» كمسار دعم",
+      "بيصعّد كل تذكرة لك",
+      "دعم مش قادر يفرز، وزمن استجابة بيبقى سمعة المشروع"
+     ],
+     [
+      "خطوات من غير البيئة اللي بتنطبق عليها",
+      "بيشغّلها على الإنتاج",
+      "تغيير محدش اعتمده، في وسط يوم شغل"
+     ],
+     [
+      "screenshots بدل خطوات",
+      "بينسخ اللي الصورة بتوريه",
+      "خطوة اتغيرت في آخر إصدار وصورة لسه بتبان صح"
+     ],
+     [
+      "مفيش مسار إزالة أو تعطيل",
+      "بيسيب امتداد مكسور متسطّب",
+      "حادثة بتعيش قد ما الامتداد عايش"
+     ],
+     [
+      "صفحة نصوص ومفيش قائمة كائنات",
+      "مش قادر يربط طلب تغيير بكود",
+      "كل تحسين بيبدأ بمرحلة اكتشاف عملتها خلاص مرة"
+     ],
+     [
+      "تاريخ إصدارات ليستة أرقام",
+      "مش قادر يقول إيه اللي اتغير بين إصدارين",
+      "تحقيق في regression بيبدأ من الصفر كل مرة"
+     ],
+     [
+      "مفيش متطلبات بيئة",
+      "بيسطّبها على tenant متأخر بإصدار",
+      "فشل بيبان كأنه باج وهو حقيقة توافق"
      ]
     ]
    },
@@ -43365,7 +43624,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Rehearse the handover with somebody who was not on the project",
-    "en": "The rehearsal is the day's real test. You are not checking the document, you are checking what it fails to say.",
+    "en": "The rehearsal is the day's real test. You are not checking the document, you are checking what it fails to say. Give the README to somebody who was not on the project, ask them to install it on a test tenant, and say nothing while they try. Every question they ask is a line you are missing, and every silence where they guessed right is a line you can delete.",
     "items": [
      {
       "en": "Give the README and the .app file to a colleague who has never seen the extension, and give them one instruction: install it in an empty sandbox and tell me when it works.",
@@ -43395,13 +43654,14 @@ var DAYCONTENT = {
       "en": "Ask the person doing the rehearsal to write the first line of the next version of the document, as a test of whether they understood it. If they cannot, the document is still yours and not theirs.",
       "ar": "اطلب من اللي بيعمل البروفة يكتب أول سطر في النسخة الجاية من المستند، كاختبار إنه فهمه. لو مش قادر، يبقى المستند لسه بتاعك مش بتاعه."
      }
-    ]
+    ],
+    "ar": "undefinedادي الـREADME لحد ماكانش في المشروع، خلّيه يسطّبها على tenant تجربة، وماتقولش حاجة وهو بيحاول. كل سؤال بيسأله سطر ناقص عندك، وكل سكوت خمّن فيه صح سطر تقدر تشيله."
    },
    {
     "kind": "text",
     "h": "Install code and upgrade code belong in the README too",
-    "en": "Microsoft's own sample extension includes install code that initializes the database during installation, and upgrade code that runs when the extension is upgraded to a newer version while preserving data. Both are invisible to an administrator until something goes wrong, and both belong in the document: what the install creates, which records it populates, and what the upgrade changes. If your extension has neither, say so in one line, because 'this extension writes nothing on install' is a fact support can rely on.",
-    "ar": "مثال الإكستنشن بتاع مايكروسوفت نفسه فيه install code بيهيّئ الداتابيز وقت التثبيت، وupgrade code بيشتغل لما الإكستنشن يتحدّث لإصدار أحدث مع الحفاظ على البيانات. الاتنين مش ظاهرين لأدمن لحد ما حاجة تغلط، والاتنين مكانهم في المستند: التثبيت بيعمل إيه، وبيعبّي أنهي سجلات، والتحديث بيغيّر إيه. ولو إكستنشنك مفيش فيه ولا واحد، قولها في سطر، لأن «الإكستنشن ده مش بيكتب حاجة وقت التثبيت» حقيقة الدعم يقدر يعتمد عليها."
+    "en": "Microsoft's own sample extension includes install code that initializes the database during installation, and upgrade code that runs when the extension is upgraded to a newer version while preserving data. Both are invisible to an administrator until something goes wrong, and both belong in the document: what the install creates, which records it populates, and what the upgrade changes. If your extension has neither, say so in one line, because 'this extension writes nothing on install' is a fact support can rely on. Install code and upgrade code are the two places where a README saves the most money, because they run once, in front of the customer, and they are the hardest thing to debug from a distance. Write the version they assume, and what happens if the tenant is older than that.",
+    "ar": "مثال الإكستنشن بتاع مايكروسوفت نفسه فيه install code بيهيّئ الداتابيز وقت التثبيت، وupgrade code بيشتغل لما الإكستنشن يتحدّث لإصدار أحدث مع الحفاظ على البيانات. الاتنين مش ظاهرين لأدمن لحد ما حاجة تغلط، والاتنين مكانهم في المستند: التثبيت بيعمل إيه، وبيعبّي أنهي سجلات، والتحديث بيغيّر إيه. ولو إكستنشنك مفيش فيه ولا واحد، قولها في سطر، لأن «الإكستنشن ده مش بيكتب حاجة وقت التثبيت» حقيقة الدعم يقدر يعتمد عليها.كود التسطيب وكود الترقية أكتر مكانين الـREADME بتوفّر فيهم فلوس، لأنهم بيشتغلوا مرة، قدام العميل، وأصعب حاجة تعمل لها debug من بعيد. اكتب الإصدار اللي بيفترضوه، وبيحصل إيه لو الـtenant أقدم من كده."
    },
    {
     "kind": "steps",
