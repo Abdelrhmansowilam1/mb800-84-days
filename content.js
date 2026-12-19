@@ -33885,12 +33885,34 @@ var DAYCONTENT = {
       "The name the user sees when choosing a role centre in My Settings",
       "A user picks a profile by a technical name and picks the wrong one"
      ]
+    ],
+    "rowsAr": [
+     [
+      "RoleCenter",
+      "بيسمّي صفحة الـrole centre اللي الـprofile بيهبط عليها، مثلاً \"Business Manager Role Center\"",
+      "profile من غير صفحة رئيسية، أو صفحة رئيسية محدش اختارها"
+     ],
+     [
+      "Customizations",
+      "بيشاور على كائن page customization اللي شايل التغييرات",
+      "role centre من غير customisations، ومستخدم بيشوف الصفحة الأساسية"
+     ],
+     [
+      "Description",
+      "النص اللي بيشرح الـprofile معمول لإيه",
+      "profileين بأسماء متشابهة ومحدش عارف يعيّن أنهي واحد"
+     ],
+     [
+      "Caption",
+      "الاسم اللي المستخدم بيشوفه لما يختار role centre في My Settings",
+      "المستخدم بيختار profile باسم تقني ويختار الغلط"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Write the profile and one customization",
-    "en": "The shape is Microsoft's own example: a profile, and a page customization that moves one action and hides another on the Customer List.",
+    "en": "The shape is Microsoft's own example: a profile, and a page customization that moves one action and hides another on the Customer List. Write the customization first and look at the page before you write the profile, because a profile pointing at a customization that does not compile is a role centre nobody can open. Then assign the profile to one test user, in a company that looks like the customer's, and open the role centre from that user's own My Settings. If the profile only works for you, it is not the profile, it is your own Designer changes that are doing the work.",
     "items": [
      {
       "en": "Declare the profile in your range, with a RoleCenter that already exists in the product or in your app: profile 50130 TheBoss { Description = 'The Boss'; RoleCenter = \"Business Manager Role Center\"; Customizations = MyCustomization; Caption = 'Boss'; }",
@@ -33936,7 +33958,8 @@ var DAYCONTENT = {
       "en": "Write the profile's purpose in the Description as a sentence a new administrator can act on, for example 'Collections: cue home page, no blanket orders'. A description of two words gets copied into the wrong place.",
       "ar": "اكتب غرض الـprofile في الـDescription كجملة أدمن جديد يقدر يتصرف عليها، مثلاً «Collections: cue home page, no blanket orders». وصف من كلمتين بيتنسخ في المكان الغلط."
      }
-    ]
+    ],
+    "ar": "undefinedاكتب الـcustomization الأول وبص على الصفحة قبل ما تكتب الـprofile، لأن profile بيشاور على customization مش بتترجم role centre محدش يقدر يفتحه. وبعدها عيّن الـprofile لمستخدم تجربة واحد، في شركة شبه شركة العميل، وافتح الـrole centre من My Settings بتاعه. لو الـprofile شغال عندك إنت بس، فمش الـprofile، ده تغييرات Designer بتاعتك هي اللي بتعمل الشغل."
    },
    {
     "kind": "table",
@@ -33988,6 +34011,53 @@ var DAYCONTENT = {
       "Scope a change to a single named user",
       "Per-user changes are a Designer action in the client, not an extension object"
      ]
+    ],
+    "rowsAr": [
+     [
+      "يقدر",
+      "مش يقدر",
+      "ده معناه إيه ليك"
+     ],
+     [
+      "يضيف إجراءات وحقول ومجموعات لصفحة",
+      "يضيف متغيرات أو procedures أو triggers",
+      "كل المنطق بيفضل في الـcodeunits بتاعتك؛ الـcustomization بتحرك أثاث بس"
+     ],
+     [
+      "ينقل ويعدّل إجراءات وكونترولز موجودة بنفس كلمات page extension",
+      "يضيف إجراءات لـcue groups موجودة، أو يعدّل أو ينقل إجراءات cue group موجودة",
+      "سلوك الـcue قرار على مستوى الصفحة، مش customization"
+     ],
+     [
+      "يتشار إليه من كذا profile في نفس الامتداد",
+      "يتطبق على صفحات role centre الـprofile مش واصلة لها",
+      "customization مربوطة بـrole centre مش بتتشاف من واحد تاني"
+     ],
+     [
+      "يضيف حقل مبني على حقل جدول، من إصدار 23",
+      "يستخدم حقل جدول خاصية AllowInCustomizations بتستبعده",
+      "حقل كنت فاكره متاح مش متاح، والخطأ مش بيشرح السبب"
+     ],
+     [
+      "يخلّي حقل صفحة قابل للتعديل، من runtime 16",
+      "يعتمد على سياسة allowDebugging لحماية الحقل",
+      "الـcustomization لسه ممكن تتنقل بـDesigner، فماتعاملهاش كسر"
+     ],
+     [
+      "يعرّف views على صفحات القوائم",
+      "يغيّر تعريف الصفحة نفسه للكل",
+      "ده page extension، ومحتاج محادثة تانية"
+     ],
+     [
+      "يتكتب من مستشار من غير build pipeline",
+      "يحتوي أي كود خالص",
+      "تغيير مش محتاج نشر منطق، نشر layout بس، وعشان كده هو الكائن الأأمن لمستشار غير مطوّر"
+     ],
+     [
+      "يحصر التغيير على role centre",
+      "يحصر التغيير على مستخدم واحد بالاسم",
+      "تغييرات المستخدم الواحد إجراء Designer في الكلاينت، مش كائن امتداد"
+     ]
     ]
    },
    {
@@ -34034,6 +34104,48 @@ var DAYCONTENT = {
       "The role needs a different starting list, not a different home page",
       "A profile whose role centre is the existing one, plus a customization that reorders the list",
       "A new role centre page for one list is a page you then maintain forever"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "المتطلب",
+      "الكائن",
+      "وليه الاتنين التانيين غلط"
+     ],
+     [
+      "الكل لازم يشوف الحقل الجديد على كارت العميل",
+      "page extension",
+      "customization مربوطة بـprofile هتخفيها عن كل دور تاني"
+     ],
+     [
+      "فريق التحصيل بس هو اللي يشوف إجراء الـhold",
+      "page customization متشار إليها من profile",
+      "page extension هتوريها لكل مستخدم بيفتح الليستة"
+     ],
+     [
+      "الفريق محتاج صفحة رئيسية مختلفة",
+      "profile فيه RoleCenter",
+      "page extension بتغيّر صفحة؛ مش بتقرر الصفحة اللي الدور بيهبط عليها"
+     ],
+     [
+      "نفس التغيير مطلوب لدورين",
+      "customization واحدة، وprofileين",
+      "customizationين معناهم نسختين بيبعدوا عن بعض عند أول تغيير"
+     ],
+     [
+      "إجراء لازم يتخفي لدور",
+      "modify مع Visible = false في customization",
+      "شيله من الصفحة الأساسية مش ممكن، وإخفاؤه في page extension بيخفيه للكل"
+     ],
+     [
+      "حقل لازم يتضاف وفيه منطق وراه",
+      "page extension مع codeunit",
+      "الـcustomization مش بتشيل متغيرات ولا procedures ولا triggers"
+     ],
+     [
+      "الدور محتاج ليستة بداية مختلفة، مش صفحة رئيسية مختلفة",
+      "profile بيهبط على الـrole centre الموجود، مع customization بتعيد ترتيب الليستة",
+      "role centre جديد لليستة واحدة صفحة هتصونها للأبد"
      ]
     ]
    },
@@ -34112,7 +34224,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's collections profile",
-    "en": "A worked example with illustrative values, built on yesterday's role centre.",
+    "en": "A worked example with illustrative values, built on yesterday's role centre. Test it with the person who will live in it: assign the profile, ask them to do their morning routine, and write down the two things they had to click twice.",
     "items": [
      {
       "en": "The collections team needs yesterday's cue role centre, plus two changes on the Customer List: the blanket order action is irrelevant to them, and the credit hold action must be first.",
@@ -34134,13 +34246,14 @@ var DAYCONTENT = {
       "en": "You write three lines in the handover note: the profile names, the customization they share, and what it hides. An administrator who assigns profiles from that note cannot get it wrong.",
       "ar": "بتكتب تلات سطور في ملاحظة التسليم: أسماء الـprofiles، والـcustomization اللي بيشاركوه، وبيخفي إيه. أي أدمن بيخصّص بروفايلات من الملاحظة دي مش هيغلط."
      }
-    ]
+    ],
+    "ar": "undefinedاختبره مع الشخص اللي هيعيش فيه: عيّن الـprofile، خلّيه يعمل روتينه الصباحي، واكتب الحاجتين اللي اضطر يدوس عليهم مرتين."
    },
    {
     "kind": "text",
     "h": "What a profile handover looks like",
-    "en": "A profile is the one artefact in this track that an administrator touches without you. That is why the handover is three sentences and not a document: who gets which profile, what each customization changes, and how to switch back if a user disagrees. Add the page you customized and the actions you hid, and the customer's admin can support it without opening AL. And name the person who owns the profile at the customer side, because somebody has to decide when a new role joins.",
-    "ar": "الـprofile هو الأثر الوحيد في المسار ده اللي الأدمن بيلمسه من غيرك. وعشان كده التسليم تلات جمل مش مستند: مين بياخد أنهي profile، وكل customization بيغيّر إيه، وإزاي ترجع لو يوزر اعترض. ضيف الصفحة اللي خصّصتها والأكشنز اللي خبيتها، وأدمن العميل يقدر يدعمها من غير ما يفتح AL. وسمّي الشخص المسؤول عن الـprofile عند العميل، لأن لازم حد يقرر لما دور جديد ينضم."
+    "en": "A profile is the one artefact in this track that an administrator touches without you. That is why the handover is three sentences and not a document: who gets which profile, what each customization changes, and how to switch back if a user disagrees. Add the page you customized and the actions you hid, and the customer's admin can support it without opening AL. And name the person who owns the profile at the customer side, because somebody has to decide when a new role joins. Hand over four things: the profile name, the role centre it points at, the customization it references, and the list of users assigned. Anything less and the next consultant rebuilds it, which is how a customer ends up with two profiles that disagree.",
+    "ar": "الـprofile هو الأثر الوحيد في المسار ده اللي الأدمن بيلمسه من غيرك. وعشان كده التسليم تلات جمل مش مستند: مين بياخد أنهي profile، وكل customization بيغيّر إيه، وإزاي ترجع لو يوزر اعترض. ضيف الصفحة اللي خصّصتها والأكشنز اللي خبيتها، وأدمن العميل يقدر يدعمها من غير ما يفتح AL. وسمّي الشخص المسؤول عن الـprofile عند العميل، لأن لازم حد يقرر لما دور جديد ينضم.سلّم أربع حاجات: اسم الـprofile، والـrole centre اللي بيشاور عليه، والـcustomization اللي بيشاور عليها، وقائمة المستخدمين المعيّنين. أقل من كده والمستشار اللي بعدك هيبنيه من الأول، وكده العميل بيخلص بـprofileين بيختلفوا."
    }
   ],
   "exercises": [
@@ -35871,12 +35984,54 @@ var DAYCONTENT = {
       "Replace your own logging inside a failed transaction",
       "Carry a message you never emitted"
      ]
+    ],
+    "rowsAr": [
+     [
+      "",
+      "Telemetry على مستوى البيئة",
+      "Telemetry على مستوى التطبيق/الامتداد"
+     ],
+     [
+      "مين بيفعّلها",
+      "مسؤول العميل، على البيئة",
+      "إنت، في connection string بتاع app.json للامتداد"
+     ],
+     [
+      "بتغطي إيه",
+      "العمليات اللي بتحصل على البيئة",
+      "أحداث خاصة بـapp بتاعك، وأخطاؤه ومشاكل أدائه"
+     ],
+     [
+      "مين بيشوفها",
+      "أي حد عنده وصول لـApplication Insights بتاعة البيئة",
+      "أي حد عنده وصول للـresource المذكورة في app.json، وغالبًا إنت"
+     ],
+     [
+      "متاحة من إمتى",
+      "Business Central 2019 release wave 2 وما بعده",
+      "Business Central 2020 release wave 2 وما بعده"
+     ],
+     [
+      "معمولة لإيه",
+      "تشخيص البيئة: تسجيل الدخول، والأخطاء، والعمليات الطويلة",
+      "تلاقي باجاتك قبل ما العميل يبلّغ عنها"
+     ],
+     [
+      "الأحداث المخصصة بتروح فين",
+      "بس لو نطاق الحدث شامل البيئة",
+      "في جدول traces بتاع الـresource اللي في app.json"
+     ],
+     [
+      "مش بتقدر تعمل إيه",
+      "تستبدل الـlogging بتاعك جوه transaction فاشلة",
+      "تشيل رسالة عمرك ما طلعتها"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Turn on extension telemetry and find one event",
-    "en": "One connection string, one emitted event, one query. Half an hour, and after it you can answer questions nobody could answer before.",
+    "en": "One connection string, one emitted event, one query. Half an hour, and after it you can answer questions nobody could answer before. Turn it on, then emit one event from a codeunit you can run on demand, and find that exact event in the resource before you write a second one. If you cannot find the first, the connection string is wrong or the event went to the environment resource, and every event after it is a guess.",
     "items": [
      {
       "en": "Create or get an Application Insights resource and copy its connection string. You need the full string, not only the instrumentation key, because that is what app.json takes.",
@@ -35918,7 +36073,8 @@ var DAYCONTENT = {
       "en": "Check how long the resource keeps data before you promise a year of history. Retention is a setting, and 'we can look back at last January' is a promise about a setting you may not control.",
       "ar": "راجع الـresource بيحفظ البيانات قد إيه قبل ما توعد بتاريخ سنة. الـretention إعداد، و«نقدر نبص على يناير اللي فات» وعد عن إعداد ممكن مش تحت إيدك."
      }
-    ]
+    ],
+    "ar": "undefinedشغّلها، وبعدها اطلع حدث واحد من codeunit تقدر تشغله عند الطلب، ولاقي الحدث ده بالظبط في الـresource قبل ما تكتب تاني واحد. لو مش لاقي الأول، يبقى الـconnection string غلط أو الحدث راح لـresource البيئة، وكل حدث بعده تخمين."
    },
    {
     "kind": "table",
@@ -35959,6 +36115,43 @@ var DAYCONTENT = {
       "CustomDimensions",
       "A dictionary of text pairs, or the overloads with Dimension1 and Value1 and so on",
       "customDimensions, alongside eventId and the classification"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Parameter",
+      "بيعمل إيه",
+      "بيبقى إيه في Application Insights"
+     ],
+     [
+      "EventId",
+      "معرّف نصي، الأحسن يبقى فريد بثمانية حروف على الأقل أو prefix زي Cronus-0001",
+      "eventId في customDimensions، وAL مضاف قبل القيمة"
+     ],
+     [
+      "Message",
+      "النص الوصفي للحدث",
+      "message، كـdimension عام"
+     ],
+     [
+      "Verbosity",
+      "Critical أو Error أو Warning أو Normal أو Verbose",
+      "severityLevel، متحوّل لـ4 للـCritical ونازل لـ0 للـVerbose"
+     ],
+     [
+      "DataClassification",
+      "تصنيف البيانات اللي الحدث شايلها",
+      "alDataClassification في customDimensions"
+     ],
+     [
+      "TelemetryScope",
+      "ExtensionPublisher بيبعت للـresource اللي في app.json بس؛ وAll بيبعت لـresource البيئة كمان",
+      "مش بيتطلع كـdimension، لأنه بيتحكم في التوجيه"
+     ],
+     [
+      "CustomDimensions",
+      "dictionary من أزواج نصية، أو الـoverloads بـDimension1 وValue1 وهكذا",
+      "customDimensions، جنب eventId والتصنيف"
      ]
     ]
    },
@@ -36006,6 +36199,48 @@ var DAYCONTENT = {
       "Is this only one company",
       "| where customDimensions.companyName == the company name",
       "The difference between a bug in your code and a bug in one customer's setup"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "السؤال",
+      "شكل الاستعلام",
+      "بتاخد إيه"
+     ],
+     [
+      "إيه اللي حصل الأسبوع اللي فات",
+      "traces | where timestamp > ago(7d) | top 100 by timestamp desc | project timestamp, message, customDimensions",
+      "أحدث مية حدث، ومن هنا بيبدأ كل تحقيق"
+     ],
+     [
+      "هل حدثي اشتغل",
+      "نفس الاستعلام مع | where customDimensions.eventId == 'ALNX-1001'",
+      "أحداثك إنت بس، وعشان كده الـprefix مهم"
+     ],
+     [
+      "كانت الساعة كام عند المستخدم",
+      "| extend timestamp_in_local_timezone = datetime_utc_to_local(timestamp, 'Africa/Cairo')",
+      "السيرفر بيطلع UTC، فعمود بالتوقيت المحلي بيمنعك تقرا حادثة بفارق ساعتين"
+     ],
+     [
+      "العملية البطيئة بدأت إمتى",
+      "| extend executionTime = totimespan(customDimensions.executionTime) وبعدها project start_time = timestamp - executionTime",
+      "بداية العملية، لأن الـtimestamp للأحداث الطويلة هو النهاية"
+     ],
+     [
+      "جلسة واحدة عملت إيه",
+      "join بين pageViews وtraces على session_Id وunion مرتب بالـtimestamp",
+      "فتحات الصفحات والعمليات في زيارة واحدة، بالترتيب"
+     ],
+     [
+      "أنهي مستخدم خد الخطأ",
+      "نفس الاستعلام مع | where user_Id == GUID المستخدم، والـtelemetry ID المخصص له",
+      "أثر شخص واحد عبر الجلسات، من إصدار 24 وما بعده"
+     ],
+     [
+      "ده في شركة واحدة بس؟",
+      "| where customDimensions.companyName == اسم الشركة",
+      "الفرق بين باج في كودك وباج في إعداد عميل واحد"
      ]
     ]
    },
@@ -36084,7 +36319,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind wants to know when the credit hold rule fires",
-    "en": "A worked example with illustrative values, continuing the subscriber from day seven.",
+    "en": "A worked example with illustrative values, continuing the subscriber from day seven. Start from the question the support team will ask, then emit the event that answers it, then write the query that proves it, and save that query with a name. An event nobody queries is a log line nobody reads, and a rule that fires silently is a rule the customer learns about from a wrong posting.",
     "items": [
      {
       "en": "The collections manager asks a simple question: how often does the hold rule refuse a posting, and for which customers. Today nobody can answer it, because the refusal only exists as an error dialog somebody saw once.",
@@ -36114,13 +36349,14 @@ var DAYCONTENT = {
       "en": "You save both queries with the event ID and the date in the handover note, and the next conversation about the rule starts from evidence.",
       "ar": "بتحفظ الـqueryين مع الـevent ID والتاريخ في ملاحظة التسليم، والكلام الجاي عن القاعدة بيبدأ من دليل."
      }
-    ]
+    ],
+    "ar": "undefinedابدأ من السؤال اللي فريق الدعم هيسأله، وبعدها اطلع الحدث اللي بيجاوبه، وبعدها اكتب الاستعلام اللي بيثبته، واحفظ الاستعلام باسم. حدث محدش بيسأل عنه سطر log محدش بيقراه، وقاعدة بتشتغل في السكوت قاعدة العميل بيعرف عنها من ترحيل غلط."
    },
    {
     "kind": "text",
     "h": "Event IDs are a contract with whoever supports this next",
-    "en": "Write the event IDs down the same way you write the API version down: an ID, what it means, which verbosity, and the query that reads it. Six months after you leave, the person supporting the customer will not open your AL code; they will search a table for a string. Give them the string. That is the whole difference between telemetry that helps and telemetry that is a bill.",
-    "ar": "اكتب الـevent IDs زي ما بتكتب إصدار الـAPI: ID، ومعناه، وأنهي verbosity، والـquery اللي بتقراه. بعد ست شهور من مشيك، اللي بيدعم العميل مش هيفتح كود AL بتاعك؛ هيدوّر في جدول على نص. ادّيله النص. ده الفرق كله بين تليمتري بتنفع وتليمتري بتبقى فاتورة."
+    "en": "Write the event IDs down the same way you write the API version down: an ID, what it means, which verbosity, and the query that reads it. Six months after you leave, the person supporting the customer will not open your AL code; they will search a table for a string. Give them the string. That is the whole difference between telemetry that helps and telemetry that is a bill. Event IDs are read by people who will never read your code, at the worst moment of their week, so make them unique, make them stable, and keep a list of them in the repo with one line each.",
+    "ar": "اكتب الـevent IDs زي ما بتكتب إصدار الـAPI: ID، ومعناه، وأنهي verbosity، والـquery اللي بتقراه. بعد ست شهور من مشيك، اللي بيدعم العميل مش هيفتح كود AL بتاعك؛ هيدوّر في جدول على نص. ادّيله النص. ده الفرق كله بين تليمتري بتنفع وتليمتري بتبقى فاتورة.الـEvent IDs بيقراها ناس عمرهم ما هيقروا كودك، في أسوأ لحظة في أسبوعهم، فخلّيها فريدة، وخلّيها ثابتة، واحفظ ليستة بيها في الريبو بسطر لكل واحد."
    }
   ],
   "exercises": [
@@ -36219,12 +36455,59 @@ var DAYCONTENT = {
       "| summarize avg(duration) by bin(timestamp, 1d) over thirty days",
       "A line instead of a feeling, and the answer to 'will it happen again'"
      ]
+    ],
+    "rowsAr": [
+     [
+      "السؤال",
+      "الشكل",
+      "الفخ اللي بيتجنبه"
+     ],
+     [
+      "فيه إيه هنا أصلاً",
+      "traces | where timestamp > ago(7d) | top 100 by timestamp desc | project timestamp, message, customDimensions",
+      "الاستعلام من غير حد زمني والانتظار، أو قراءة جدول مش اللي كنت عايزه"
+     ],
+     [
+      "بدأ إمتى",
+      "| extend executionTime = totimespan(customDimensions.executionTime) | project start_time = timestamp - executionTime",
+      "قراءة وقت النهاية كوقت بداية، وده غلط في العمليات الطويلة"
+     ],
+     [
+      "كانت الساعة كام محليًا",
+      "| extend local = datetime_utc_to_local(timestamp, 'Africa/Cairo')",
+      "تحقيق بعيد عن الحادثة بساعتين، لأن السيرفر بيطلع UTC"
+     ],
+     [
+      "جلسة واحدة عملت إيه",
+      "union بين pageViews وtraces مفلترين على session_Id، مرتب بالـtimestamp",
+      "تفسير شكوى مستخدم من عملية واحدة والحكاية كلها في الزيارة"
+     ],
+     [
+      "مستخدم واحد عمل إيه",
+      "نفس الشكل مفلتر على user_Id",
+      "مطاردة عرض بيظهر بس بعد تسلسل معين من الصفحات"
+     ],
+     [
+      "أنهي شركة متأثرة",
+      "| where customDimensions.companyName == اسم الشركة",
+      "تسميته باج كود وهو إعداد عميل واحد"
+     ],
+     [
+      "أنهي عمليات بتتجمع مع بعض",
+      "| summarize count() by bin(timestamp, 15m)",
+      "قمة ليها بداية، وده الفرق بين اتجاه وإحساس"
+     ],
+     [
+      "بيزيد سوء؟",
+      "| summarize avg(duration) by bin(timestamp, 1d) على تلاتين يوم",
+      "خط بدل إحساس، وإجابة سؤال «هيحصل تاني؟»"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Investigate a slow morning in six moves",
-    "en": "The order matters: bound the window first, then find the operations, then find the common factor. Starting with the code is how a day disappears.",
+    "en": "The order matters: bound the window first, then find the operations, then find the common factor. Starting with the code is how a day disappears. Six moves, in this order: fix the window and the timezone, find the operation, compute its start time, put it on the same timeline as the deployment, narrow it to a company or a user, and only then open the code. Every one of those moves costs a query, and skipping the first three is how an investigation becomes an opinion.",
     "items": [
      {
       "en": "Write the complaint as a window with a start and an end, in the user's local time, and convert it to UTC before you type it into the query. A window you cannot write down is a window you cannot investigate.",
@@ -36258,7 +36541,8 @@ var DAYCONTENT = {
       "en": "Write down the two or three queries that actually answered it, with names, in the project. An investigation you cannot repeat is a story, and stories do not survive a handover.",
       "ar": "اكتب الـqueryين أو التلاتة اللي جاوبوا فعلاً، بأسماء، في المشروع. تحقيق مش قادر تعيده هو حكاية، والحكايات مش بتعيش التسليم."
      }
-    ]
+    ],
+    "ar": "undefinedست حركات، بالترتيب ده: ثبّت النافذة والتوقيت، لاقي العملية، احسب وقت بدايتها، حطها على نفس خط زمن النشر، ضيّقها على شركة أو مستخدم، وبعد كده بس افتح الكود. كل حركة منهم بتكلف استعلام، وتخطي التلاتة الأولانيين هو اللي بيحوّل التحقيق لرأي."
    },
    {
     "kind": "table",
@@ -36304,6 +36588,48 @@ var DAYCONTENT = {
       "Everything is slow for everybody",
       "The environment itself: a long-running SQL query or a lock, not your extension",
       "Long-running operation events across all users, which is the one case where you look outside your own events first"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "المستخدم بيقول",
+      "ممكن يكون",
+      "تدوّر فين"
+     ],
+     [
+      "الصفحة بتاخد دهر عشان تفتح",
+      "FlowField بيتحسب لكل صف، أو ليستة مفيش لها key مفيد",
+      "تعريف الصفحة الأول، وبعدها قياسات الـkey والـFlowField من اليوم التلتاشر والرابع عشر"
+     ],
+     [
+      "الترحيل بطيء من إمبارح",
+      "عملية طويلة أو انتظار قفل، غالبًا بعد تحميل بيانات",
+      "أحداث العمليات الطويلة، مع حساب وقت البداية مش افتراضه"
+     ],
+     [
+      "التقرير مش بيخلص",
+      "حدث تنفيذ تقرير بمدة، أو dataset بيقرا أكتر مما بيوري",
+      "telemetry تنفيذ التقارير، وdata items التقرير"
+     ],
+     [
+      "بطيء لمستخدم واحد بس",
+      "جلسة فيها عدد عمليات كبير، أو profile وlayout مختلف",
+      "أثر جلسات المستخدم ده، من إصدار 24 لما المعرفات بقت متوافقة"
+     ],
+     [
+      "بطيء لشركة واحدة بس",
+      "حجم بيانات الشركة، أو إعداد بيولّد شغل زيادة",
+      "بُعد الشركة على نفس الأحداث، وعشان كده لازم يكون في أحداثك المخصصة كمان"
+     ],
+     [
+      "الليستة بتفتح، وبعدها السكرول بطيء",
+      "part أو factbox بيتحمّل عند الطلب، أو FlowField بيعيد الحساب عند الترتيب",
+      "page views للصفحة، وبعدها الأجزاء اللي بتحمّلها، وبعدها قياسات الحقل"
+     ],
+     [
+      "كل حاجة بطيئة للكل",
+      "البيئة نفسها: استعلام SQL طويل أو قفل، مش امتدادك",
+      "أحداث العمليات الطويلة لكل المستخدمين، ودي الحالة الوحيدة اللي تبص فيها برّه أحداثك الأول"
      ]
     ]
    },
@@ -36378,7 +36704,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's Monday that took four seconds a page",
-    "en": "A worked example with illustrative values. The complaint is vague and the window is narrow, which is the normal shape of this job.",
+    "en": "A worked example with illustrative values. The complaint is vague and the window is narrow, which is the normal shape of this job. The Monday answer was four lines because the evidence was four queries, not because the investigator was clever. That is the shape to aim for: the number of queries behind the answer is the work, and the length of the answer is what the customer can carry.",
     "items": [
      {
       "en": "The complaint: 'since Monday morning the customer list takes about four seconds to open'. The window is Monday 07:00 to 12:00 local time, which you convert to UTC before typing it.",
@@ -36400,7 +36726,8 @@ var DAYCONTENT = {
       "en": "You move the field off the list, add a filtered view for the customers who have a reason, and re-measure: back under a second. Then you write the four lines and keep the two queries.",
       "ar": "بتشيل الفيلد من الليستة، وتضيف view مفلتر للعملاء اللي عندهم سبب، وبتقيس تاني: رجع أقل من ثانية. وبعدها بتكتب الأربع سطور وبتحفظ الـqueryين."
      }
-    ]
+    ],
+    "ar": "undefinedإجابة الاتنين كانت أربع سطور لأن الدليل كان أربع استعلامات، مش لأن اللي حقق كان شاطر. ده الشكل اللي تستهدفه: عدد الاستعلامات ورا الإجابة هو الشغل، وطول الإجابة هو اللي العميل يقدر يشيله."
    },
    {
     "kind": "table",
@@ -36452,6 +36779,53 @@ var DAYCONTENT = {
       "pageViews duration against the operations inside the same session",
       "A four-second page that was three seconds of waiting for a server operation, or three seconds of a slow browser"
      ]
+    ],
+    "rowsAr": [
+     [
+      "سؤالك",
+      "الجدول",
+      "بتلاقي فيه إيه"
+     ],
+     [
+      "المستخدم فتح إيه، وخد قد إيه",
+      "pageViews",
+      "فتحات صفحات باسم ومدة، ومن إصدار 24 معرفات متوافقة مع traces"
+     ],
+     [
+      "السيرفر عمل إيه",
+      "traces",
+      "عمليات وأخطاء وأحداث مخصصة، ومنها أحداث LogMessage بتاعتك"
+     ],
+     [
+      "زيارة واحدة شكلها إيه من الأول للآخر",
+      "الاتنين، متعمل لهم union على session_Id",
+      "فتحات الصفحات وشغل السيرفر في خط زمني واحد مرتب"
+     ],
+     [
+      "شخص واحد عمل إيه عبر الجلسات",
+      "الاتنين، مفلترين على user_Id",
+      "الأثر ورا شكوى مستخدم واحد بس يقدر يعيدها"
+     ],
+     [
+      "امتدادي طلع إيه",
+      "traces، مفلترة على customDimensions.eventId",
+      "أحداثك، وعشان كده event ID فريد يستاهل الدقيقتين"
+     ],
+     [
+      "كان بيحصل إيه في Log Analytics",
+      "AppPageViews وAppTraces",
+      "نفس البيانات بأسماء جداول workspace-based، لأن نوع الـresource هو اللي بيحدد الاسم"
+     ],
+     [
+      "المشكلة كانت قبل النشر ولا بعده",
+      "traces، مع وقت النشر على نفس الخط الزمني",
+      "المقارنة الوحيدة اللي بتقرر إذا تغييرك سبّب المشكلة ولا كشفها"
+     ],
+     [
+      "المستخدم استنى قد كده فعلاً؟",
+      "مدة pageViews مقابل العمليات جوه نفس الجلسة",
+      "صفحة أربع ثواني كانت تلاتة انتظار لعملية على السيرفر، ولا تلاتة متصفح بطيء"
+     ]
     ]
    },
    {
@@ -36478,6 +36852,28 @@ var DAYCONTENT = {
      [
       "The check that would have caught it",
       "So the next occurrence is an alert instead of a complaint"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "العنصر",
+      "بيهم ليه"
+     ],
+     [
+      "النافذة والتوقيت",
+      "عشان النتيجة تتعاد من حد تاني الشهر الجاي من غير محادثة"
+     ],
+     [
+      "الاستعلامات، محفوظة باسم",
+      "عشان الدليل يفضل موجود بعد ما ذاكرتك عنه تروح"
+     ],
+     [
+      "إجابة الأربع سطور",
+      "عشان العميل يقدر يكررها لمديره وإنت مش في الأوضة"
+     ],
+     [
+      "الفحص اللي كان هيمسكها",
+      "عشان المرة الجاية تبقى alert مش شكوى"
      ]
     ]
    }
