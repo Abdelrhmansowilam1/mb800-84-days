@@ -30819,7 +30819,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind wants the entry count on the card",
-    "en": "A worked example with illustrative values. The credit controller wants to see how many ledger entries a customer has before approving a credit limit increase.",
+    "en": "A worked example with illustrative values. The credit controller wants to see how many ledger entries a customer has before approving a credit limit increase. Then say which of the two you built, because a card figure and a list figure are different products with different costs.",
     "items": [
      {
       "en": "You add the Count FlowField over customer ledger entries to the table extension, publish, and check the value on a customer the controller knows: it matches the count she does by filtering the ledger entries page.",
@@ -30841,7 +30841,8 @@ var DAYCONTENT = {
       "en": "You write the decision in the handover note: the FlowField lives on the card, the list uses a filtered view, and here is the measurement that decided it.",
       "ar": "بتكتب القرار في ملاحظة التسليم: الـFlowField على الكارت، والليستة بتستخدم view مفلتر، والقياس اللي قرر ده موجود."
      }
-    ]
+    ],
+    "ar": "undefinedوبعدها قول بنيت أنهي واحد فيهم، لأن رقم الكارت ورقم الليستة منتجين مختلفين بتكلفة مختلفة."
    },
    {
     "kind": "text",
@@ -30951,12 +30952,59 @@ var DAYCONTENT = {
       "Whether other extensions can extend this API page",
       "Microsoft's example sets it to false, because an API is a contract and not a customisation point"
      ]
+    ],
+    "rowsAr": [
+     [
+      "APIPublisher",
+      "الجزء الأول بعد /api، في المثال contoso",
+      "camelCase، حروف وأرقام بس، وقصير: ده URL حد تاني للأبد"
+     ],
+     [
+      "APIGroup",
+      "الجزء التاني، في المثال app1",
+      "بيجمّع الـAPIs بتاعتك؛ تغييره بينقل كل نقطة نهاية نشرتها"
+     ],
+     [
+      "APIVersion",
+      "جزء الإصدار، في المثال v2.0",
+      "بيتبع vX.Y أو beta، وممكن يكون ليستة إصدارات لو الـAPI بتدعم أكتر من واحد"
+     ],
+     [
+      "EntityName",
+      "اسم الكيان في الـmetadata، في المثال customer",
+      "camelCase؛ بيظهر في الـschema اللي أنظمة تانية بتولّد clients منها"
+     ],
+     [
+      "EntitySetName",
+      "المجموعة في الـURL، في المثال customers",
+      "camelCase؛ تغيير اسمه بيكسر كل مستهلك بيقراه خلاص"
+     ],
+     [
+      "ODataKeyFields",
+      "أنهي حقل بيعرّف السجل على السلك",
+      "ظبّطه على SystemId، الـGUID الثابت اللي المنصة بتديه لكل سجل"
+     ],
+     [
+      "SourceTable",
+      "الجدول اللي ورا نقطة النهاية",
+      "أي حاجة table extension بتاعك ضافها بتتعرض هنا كمان، فاقرا قائمة الحقول قبل ما تنشر"
+     ],
+     [
+      "DelayedInsert",
+      "هل السجلات بتتدخل بس لما الـpayload كله يبقى صح",
+      "جزء من العقد للمستهلكين اللي بيبعتوا مستند كامل مرة واحدة"
+     ],
+     [
+      "Extensible",
+      "هل امتدادات تانية تقدر تمدّ صفحة الـAPI دي",
+      "مثال مايكروسوفت بيظبطها false، لأن الـAPI عقد مش نقطة تخصيص"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Publish your table as an API",
-    "en": "The shape follows Microsoft's own API page example: the properties first, then a layout with one area, one repeater and one field per column you want to expose.",
+    "en": "The shape follows Microsoft's own API page example: the properties first, then a layout with one area, one repeater and one field per column you want to expose. Then call the metadata endpoint and read it as the consumer will: if the field you added is not in that document, the consumer will never see it, no matter what your page shows.",
     "items": [
      {
       "en": "Type tpage and choose the API template, which fills in the properties this page type needs. Starting from an ordinary page and adding properties by hand is how a missing property becomes an afternoon.",
@@ -30998,7 +31046,8 @@ var DAYCONTENT = {
       "en": "Set a Caption and, if the API may be used by agent tools, an AboutText: the MCP server uses AboutText first, then EntitySetCaption, then a camel-cased EntityName, so an empty AboutText gives tools a name and no explanation.",
       "ar": "حدد Caption، ولو الـAPI ممكن تستخدمها أدوات agent، حدد AboutText: سيرفر الـMCP بيستخدم AboutText الأول، وبعدها EntitySetCaption، وبعدها EntityName بصيغة camel، فـAboutText فاضي بيدي الأدوات اسم من غير تفسير."
      }
-    ]
+    ],
+    "ar": "undefinedوبعدها نادي نقطة الـmetadata واقراها زي ما المستهلك هيقراها: لو الحقل اللي ضفته مش في المستند ده، المستهلك عمره ما هيشوفه، مهما كانت صفحتك بتوري."
    },
    {
     "kind": "table",
@@ -31032,6 +31081,32 @@ var DAYCONTENT = {
      [
       "Description for tools",
       "When an API page is exposed through the Business Central MCP server, AboutText is used first, then EntitySetCaption, then a camel-cased EntityName, so fill them in"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "camelCase",
+      "بتنطبق على attributes وtables وAPIPublisher وAPIGroup وEntityName وEntitySetName"
+     ],
+     [
+      "حروف وأرقام بس",
+      "من A لـZ ومن a لـz ومن 0 لـ9 في العناصر دي، يعني مفيش مسافات ولا شرطات ولا underscore"
+     ],
+     [
+      "نمط APIVersion",
+      "vX.Y أو beta، وممكن تبقى ليستة لما API واحدة تدعم كذا إصدار"
+     ],
+     [
+      "تغذية راجعة وقت التصميم",
+      "المترجم بيطلع تحذيرات على مخالفات حالة الحروف وأخطاء على مخالفات التسمية، وعشان كده تحذير بتسيبه بيبقى URL مكسور بعدين"
+     ],
+     [
+      "الـschema المنشورة",
+      "بعد ما الصفحة تتنشر، الـ$metadata المقابلة بتتعرض على نقطة نهاية الصفحة"
+     ],
+     [
+      "وصف للأدوات",
+      "لما صفحة API تتعرض من خلال Business Central MCP server، AboutText بيتستخدم الأول، وبعدها EntitySetCaption، وبعدها EntityName بحالة camel، فاملأهم"
      ]
     ]
    },
@@ -31069,6 +31144,38 @@ var DAYCONTENT = {
       "A field from your table extension",
       "A property in the same schema as the base fields",
       "Nothing special, which is why exposing it is a decision and not a default"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "بتستخدم",
+      "الـmetadata بتقول",
+      "المستهلك بياخد إيه"
+     ],
+     [
+      "حقل Option",
+      "خاصية string",
+      "القيم المسموحة مش في الـschema، فالمستهلك بيخمّن أو بيثبّتها من مستند"
+     ],
+     [
+      "حقل Enum",
+      "نوع خاص بيه، وكل عضو فيه بيتولّد في الـmetadata",
+      "قائمة قيم بنوع، فالـclient بيتولّد والاختيارات جواه"
+     ],
+     [
+      "Enum بتوسّعه بعدين",
+      "نفس النوع بالأعضاء الجديدة",
+      "مستهلك يقدر يقبل قيم جديدة من غير تغيير schema"
+     ],
+     [
+      "حقل Text بمجموعة قيم ثابتة",
+      "خاصية string",
+      "نفس مشكلة الـOption، ومن غير أي تحقق"
+     ],
+     [
+      "حقل من table extension بتاعك",
+      "خاصية في نفس schema الحقول الأساسية",
+      "مفيش حاجة خاصة، وعشان كده تعريضه قرار مش افتراضي"
      ]
     ]
    },
@@ -31158,7 +31265,9 @@ var DAYCONTENT = {
       "en": "You know what happens to a consumer when your table is empty, because the first call an integration makes in a new environment is always against no data.",
       "ar": "عارف بيحصل إيه للمستهلك لما جدولك يبقى فاضي، لأن أول نداء بيعمله أي تكامل في بيئة جديدة بيبقى على مفيش بيانات."
      }
-    ]
+    ],
+    "en": "undefined Before you hand an endpoint over, do four things: call it with the exact URL you are giving them, read the metadata, test a read and a write with a record you created for the test, and delete that record. Then write the URL, the key field, the field list and the CRUD switches into one page and send it, because the other team will not read your code.",
+    "ar": "undefinedقبل ما تسلّم نقطة نهاية، اعمل أربع حاجات: ناديها بالـURL اللي هتديه بالظبط، اقرا الـmetadata، اختبر قراءة وكتابة بسجل عملته للتجربة، وبعدها امسح السجل ده. وبعدها اكتب الـURL وحقل المفتاح وقائمة الحقول ومفاتيح CRUD في صفحة واحدة وابعتها، لأن الفريق التاني مش هيقرا كودك."
    },
    {
     "kind": "text",
@@ -32977,12 +33086,54 @@ var DAYCONTENT = {
       "No error at all, and numbers that are quietly wrong",
       "Document the definition, and treat a definition change as a version change"
      ]
+    ],
+    "rowsAr": [
+     [
+      "إيه اللي بتغيّره",
+      "المستهلك بيشوف إيه",
+      "كان لازم تعمل إيه"
+     ],
+     [
+      "APIPublisher أو APIGroup",
+      "كل طلب بيرجع ولا حاجة على العنوان القديم، لكل مستهلك مرة واحدة",
+      "اتعامل معاهم كدائمين؛ ناشر جديد مشروع تكامل جديد"
+     ],
+     [
+      "EntitySetName",
+      "URL المجموعة بيبطّل يتحل",
+      "انشر إصدار جديد وسيب القديم عايش لحد ما المستهلك ينتقل"
+     ],
+     [
+      "اسم حقل في الـlayout",
+      "الخاصية بتختفي من الـmetadata والـmapping بتاعهم بيفشل",
+      "ضيف حقل جديد باسم جديد، سيب القديم، واتفقوا على تاريخ إزالة"
+     ],
+     [
+      "نوع بيانات حقل",
+      "الـclient بيفكّ الترميز لنوع غلط وبيفشل في سجلات معينة بس",
+      "ضيف حقل جديد بالنوع الجديد وسيب المستهلك ينتقل"
+     ],
+     [
+      "ODataKeyFields",
+      "التحديثات بتضرب سجل غلط، أو 404 لسجلات موجودة",
+      "عمرك ما تغيّر مفتاح API منشورة"
+     ],
+     [
+      "مفاتيح CRUD",
+      "كتابة كانت شغالة بترجع خطأ، أو API للقراءة بس بتبدأ تقبل كتابة",
+      "أعلن التغيير، واعمله إصدار لو المستهلكين معتمدين على السلوك القديم"
+     ],
+     [
+      "معنى حقل",
+      "مفيش خطأ خالص، وأرقام غلط بهدوء",
+      "وثّق التعريف، واتعامل مع تغيير التعريف كتغيير إصدار"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Capture the contract and freeze it",
-    "en": "The contract is a document you generate, not a document you write. These six steps take half an hour and save a quarter.",
+    "en": "The contract is a document you generate, not a document you write. These six steps take half an hour and save a quarter. Capture the metadata the day you publish, save it in the repository next to the code, and diff it against the metadata after every change. The diff is the contract: a property that disappeared is a broken consumer, a property that changed type is a broken mapping, and a property that was added is a conversation you should start before they find it. Keep the file in the repo so the argument about what changed has an answer that is not somebody's memory.",
     "items": [
      {
       "en": "Open the $metadata endpoint of the published API page and save the response as a file. That document is the schema a consumer generates their client from, and it is the closest thing to a contract you will get for free.",
@@ -33012,7 +33163,8 @@ var DAYCONTENT = {
       "en": "Ask for one sample payload from their side before you agree the contract, and compare it with yours field by field. The mismatches are the meeting, and the meeting is shorter when the payload is on the table.",
       "ar": "اطلب منهم sample payload واحد قبل ما تتفق على العقد، وقارنه بتاعك فيلد بفيلد. الاختلافات هي الاجتماع، والاجتماع بيبقى أقصر والـpayload على الطرابيزة."
      }
-    ]
+    ],
+    "ar": "undefinedالتقط الـmetadata يوم ما تنشر، احفظها في الريبو جنب الكود، وقارنها بالـmetadata بعد كل تغيير. الفرق هو العقد: خاصية اختفت مستهلك مكسور، وخاصية نوعها اتغير mapping مكسور، وخاصية اتضافت محادثة لازم تبدأها قبل ما هما يلاقوها. سيب الملف في الريبو عشان الخلاف على «إيه اللي اتغير» يبقى له إجابة مش ذاكرة حد."
    },
    {
     "kind": "table",
@@ -33048,6 +33200,38 @@ var DAYCONTENT = {
       "You need to add a field",
       "Usually the same version, because consumers ignore properties they do not read",
       "Still announce it: a consumer with a strict schema will fail on an unexpected property"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الموقف",
+      "APIVersion بتعمل إيه",
+      "إنت بتعمل إيه"
+     ],
+     [
+      "أول إصدار",
+      "قيمة واحدة زي v1.0، وبتتحول لجزء الإصدار في الـURL",
+      "انشره، احفظ الـmetadata، وقول للمستهلك الـURL بالظبط"
+     ],
+     [
+      "الـAPI لازم تخدم مستهلكين قدام وجداد",
+      "الخاصية بتقبل ليستة إصدارات، مثلاً v2.0 وv1.0",
+      "سيب الاتنين في الليستة طول ما المستهلكين القدام موجودين، واكتب تاريخ الإزالة"
+     ],
+     [
+      "الـAPI مش مستقرة لسه",
+      "beta قيمة إصدار مقبولة",
+      "استخدمها بس طول ما المستهلك موافق إن مفيش حاجة نهائية، وانتقل لـvX.Y قبل التشغيل"
+     ],
+     [
+      "محتاج تشيل حقل",
+      "إصدار جديد بـschema جديدة، لأن الـURL القديم لازم يفضل شغال",
+      "انشر الإصدار الجديد، انقل المستهلك، وبعدها اشيل القديم بقصد"
+     ],
+     [
+      "محتاج تضيف حقل",
+      "غالبًا نفس الإصدار، لأن المستهلكين بيتجاهلوا خصائص مش بيقروها",
+      "برضه أعلنه: مستهلك عنده schema صارمة بيفشل على خاصية مش متوقعة"
      ]
     ]
    },
@@ -33122,7 +33306,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's second consumer arrives",
-    "en": "A worked example with illustrative values. The collections tool shipped on creditHold v1.0 and a new logistics tool now wants the same endpoint plus one field.",
+    "en": "A worked example with illustrative values. The collections tool shipped on creditHold v1.0 and a new logistics tool now wants the same endpoint plus one field. A second consumer is the moment your API stops being yours. Everything you were going to fix quietly becomes a change somebody else has to schedule, and the field you were going to rename becomes a support ticket in another company. Write the change policy down before the second consumer arrives, not after the first argument about it.",
     "items": [
      {
       "en": "The logistics team asks for the customer number, the blocked flag and one more thing: the date the hold started. You open the contract pack and see that the hold date is not in the table at all.",
@@ -33144,7 +33328,8 @@ var DAYCONTENT = {
       "en": "You agree a change window with both consumers, and write the agreement into the contract pack with a date. The next field you add will be announced before it ships, not after it breaks something.",
       "ar": "بتتفق نافذة تغيير مع المستهلكين، وبتكتب الاتفاق في باكدج العقد بتاريخ. الفيلد الجاي هيتعلن عنه قبل ما ينشر، مش بعد ما يكسر حاجة."
      }
-    ]
+    ],
+    "ar": "undefinedالمستهلك التاني هو اللحظة اللي الـAPI بتاعتك بتبطّل بتاعتك. كل حاجة كنت هتصلحها بهدوء بتبقى تغيير حد تاني لازم يجدوله، والحقل اللي كنت هتغيّر اسمه بيبقى تذكرة دعم في شركة تانية. اكتب سياسة التغيير قبل ما المستهلك التاني يوصل، مش بعد أول خلاف عليها."
    },
    {
     "kind": "table",
@@ -33196,7 +33381,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "How to announce a change a consumer will feel",
-    "en": "Five steps, and the only one people skip is the last: writing down what you agreed, so the next change starts from a record instead of a rumour.",
+    "en": "Five steps, and the only one people skip is the last: writing down what you agreed, so the next change starts from a record instead of a rumour. The announcement has three parts: what changes, when, and what the consumer must do if they do nothing. That last part is the one people leave out, and it is the only part the consumer can act on.",
     "cols": [
      "Step",
      "What you actually send",
@@ -33228,7 +33413,8 @@ var DAYCONTENT = {
       "One line in the contract pack with the date and who agreed",
       "The next change starting from memory"
      ]
-    ]
+    ],
+    "ar": "undefinedالإعلان فيه تلات أجزاء: إيه اللي بيتغير، وإمتى، والمستهلك يعمل إيه لو ماعملش حاجة. الجزء الأخير هو اللي الناس بتسيبه، وهو الجزء الوحيد اللي المستهلك يقدر يتصرف على أساسه."
    }
   ],
   "exercises": [
@@ -33312,12 +33498,39 @@ var DAYCONTENT = {
       "A part that shows changing headlines, and if it is the first part in the content area the client positions the actions area differently",
       "An announcement or a rotating message the business wants everyone to see"
      ]
+    ],
+    "rowsAr": [
+     [
+      "قوائم التنقل",
+      "عناصر منيو من المستوى الأول بتتفرّع للينكات، متعرّفة بـarea(Sections)",
+      "وصول لقوائم الكيانات اللي الدور بيشتغل بيها، بترتيب الأهمية من الشمال"
+     ],
+     [
+      "شريط التنقل",
+      "ليستة مسطحة من المستوى التاني بلينكات صفحات، متعرّفة بـarea(embedding)",
+      "الليستات القليلة اللي المستخدم بيفتحها أكتر، بترتيب عملية البيزنس"
+     ],
+     [
+      "شريط الإجراءات",
+      "لينكات لصفحات وتقارير وcodeunits، مقسّمة لـarea(creation) وarea(processing) وarea(reporting)",
+      "أهم المهام: إجراءات الإنشاء الأول، وبعدها المعالجة، وبعدها التقارير"
+     ],
+     [
+      "المحتوى",
+      "الأجزاء اللي بتملأ مساحة العمل، ومنها cue groups وheadlines",
+      "cues بتجاوب سؤال النهاردة، وheadline لو الدور محتاج واحد"
+     ],
+     [
+      "جزء الـheadline",
+      "جزء بيوري عناوين متغيرة، ولو كان أول جزء في منطقة المحتوى الكلاينت بيحط منطقة الإجراءات بشكل مختلف",
+      "إعلان أو رسالة متغيرة البيزنس عايز الكل يشوفها"
+     ]
     ]
    },
    {
     "kind": "table",
     "h": "The rules that decide whether a cue works",
-    "en": "Five rules, and the first two are the ones that make a cue fail in front of a user rather than at compile time.",
+    "en": "Five rules, and the first two are the ones that make a cue fail in front of a user rather than at compile time. Build the cue table before the page, and put one record in it, because a cue group with no table behind it is a design that compiles and shows nothing. Then set the drill-down on every number, since a cue the user cannot open is a number they will ask you about.",
     "cols": [
      "Rule",
      "Detail",
@@ -33349,12 +33562,40 @@ var DAYCONTENT = {
       "Normal shows tiles and fills the width; Wide emphasises large values and is set with CuegroupLayout = Wide, and is supported in the desktop web client",
       "A layout that looks right on a desktop and changes on a phone, discovered in a demo"
      ]
+    ],
+    "ar": "undefinedابني جدول الـcue قبل الصفحة، وحط فيه سجل واحد، لأن cue group مفيش وراها جدول تصميم بيترجم ومبيوري حاجة. وبعدها ظبّط drill-down على كل رقم، لأن cue المستخدم مش قادر يفتحها رقم هيسألك عليه.",
+    "rowsAr": [
+     [
+      "أنواع البيانات المدعومة",
+      "الـcues بتدعم قيم Integer وDecimal؛ الأنواع التانية مش مدعومة",
+      "cue مش بتتعرض، وتكتشفها بعد ما تبني الجدول"
+     ],
+     [
+      "FlowField أو Normal field",
+      "FlowField بيتحسب من CalcFormula بتاعته؛ وNormal field بيتحسب في trigger أو method في AL، وممكن يستخدم queries أو codeunits",
+      "cue عمرها ما بتتغير لأن مفيش حاجة بتحسب الـNormal field"
+     ],
+     [
+      "مفتاح مخزّن حقيقي",
+      "جدول الـcue محتاج حقل مفتاح مخزّن فعلاً، لأن الـFlowFields مش بتتخزن كبيانات",
+      "جدول فيه حقول cue ومفيش طريقة يمسك سجل"
+     ],
+     [
+      "Drill-down",
+      "حقل cue ممكن يظبط DrillDownPageId فالضغط على الرقم بيفتح السجلات اللي وراه",
+      "رقم المستخدم لازم يروح يدوّر عليه، ودي المشكلة اللي الـcue كانت موجودة عشانها"
+     ],
+     [
+      "Wide أو normal layout",
+      "Normal بيوري tiles وبيملأ العرض؛ وWide بيأكد على القيم الكبيرة وبيتظبط بـCuegroupLayout = Wide، ومدعوم في desktop web client",
+      "layout بيبان صح على ديسكتوب وبيتغير على موبايل، وتكتشفه في عرض توضيحي"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Build the cue table first, then the page that shows it",
-    "en": "The shape follows Microsoft's own cue example: a table with a stored key and one FlowField per cue, then a CardPart page with a cuegroup.",
+    "en": "The shape follows Microsoft's own cue example: a table with a stored key and one FlowField per cue, then a CardPart page with a cuegroup. The order you write the parts is the order the user reads them, so write it the way the role works: what is late first, then what is due, then what is merely interesting. Then open the role centre as a user in that role, not as yourself, because the profile decides what they actually see.",
     "items": [
      {
       "en": "Create a table for the cue values in your own range, for example table 50120 \"NX Cue Table\", with a stored primary key: field(1; PrimaryKey; Code[250]). The key is not decoration; it is the only stored column in a table that otherwise holds calculations.",
@@ -33396,7 +33637,8 @@ var DAYCONTENT = {
       "en": "Test with a user who has a different company or a different currency, because a cue that adds amounts across currencies is a number that is wrong and looks right.",
       "ar": "اختبر بيوزر في شركة مختلفة أو عملة مختلفة، لأن cue بيجمع مبالغ بعملات مختلفة هو رقم غلط وشكله صح."
      }
-    ]
+    ],
+    "ar": "undefinedالترتيب اللي بتكتب بيه الأجزاء هو الترتيب اللي المستخدم بيقراه، فاكتبه زي ما الشغل ماشي: اللي متأخر الأول، وبعدها اللي مستحق، وبعدها اللي مجرد مثير للاهتمام. وبعدها افتح role centre من مكان مستخدم في الدور ده، مش من مكانك، لأن الـprofile هو اللي بيحدد هو شايف إيه فعلاً."
    },
    {
     "kind": "table",
@@ -33437,6 +33679,38 @@ var DAYCONTENT = {
       "Change a base page for everyone",
       "A page extension",
       "Different object, different audience: a page extension is not scoped to a profile"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "عايز توري رقم المستخدم بيتصرف عليه",
+      "حقل cue في cuegroup على CardPart",
+      "Integer أو Decimal بس، مع drill-down ومفتاح مخزّن حقيقي في جدول الـcue"
+     ],
+     [
+      "عايز توري مبلغ مش عدد",
+      "cue group من نوع wide",
+      "Wide للقيم الكبيرة، مدعوم في desktop web client، وcaption المجموعة بيتجاهله الـlayout ده"
+     ],
+     [
+      "عايز تدي المستخدم طريقة يبدأ بيها الشغل",
+      "إجراء في area(creation) أو area(processing)",
+      "ترتيب الإجراءات في الكود هو الترتيب على الشاشة، وترتيب بلوكات area() مش مهم"
+     ],
+     [
+      "عايز تبعت رسالة للكل",
+      "جزء headline كأول جزء في منطقة المحتوى",
+      "لو الـheadline الأول، الكلاينت بيحط منطقة الإجراءات بشكل مختلف حسب حجم النافذة"
+     ],
+     [
+      "عايز تغيّر صفحة أساسية للدور ده بس",
+      "page customization متشار إليها من profile",
+      "مفيش متغيرات ولا procedures ولا triggers، وبتنطبق بس على role centres اللي اتحددت لها"
+     ],
+     [
+      "عايز تغيّر صفحة أساسية للكل",
+      "page extension",
+      "كائن مختلف وجمهور مختلف: page extension مش مربوطة بـprofile"
      ]
     ]
    },
@@ -33503,7 +33777,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's collections role centre",
-    "en": "A worked example with illustrative values. The collections team needs three numbers and nothing else on the home page.",
+    "en": "A worked example with illustrative values. The collections team needs three numbers and nothing else on the home page. Count the actions before you count the cues: a collections role centre that opens a customer list, an overdue invoice list and a payment journal is worth more than six numbers nobody clicks.",
     "items": [
      {
       "en": "The three questions from the team meeting: how many customers are on credit hold, how many blocked invoices are waiting for a reason, and how many customers have more than five open entries. Three cues, three FlowFields, one table.",
@@ -33525,13 +33799,14 @@ var DAYCONTENT = {
       "en": "You fix the third CalcFormula, re-check, and write the three sentences in the handover note: what each cue counts, which page it drills into, and who asked for it. Six months later that is the only reason anyone knows why the tile exists.",
       "ar": "بتصلّح التالت CalcFormula، بتراجع تاني، وبتكتب تلات جمل في ملاحظة التسليم: كل cue بيعدّ إيه، ويفتح أنهي صفحة، ومين طلبه. بعد ست شهور ده السبب الوحيد اللي أي حد يعرف بيه التايل ليه موجود."
      }
-    ]
+    ],
+    "ar": "undefinedعدّ الإجراءات قبل ما تعدّ الـcues: role centre للتحصيل بيفتح ليستة عملاء وليستة فواتير متأخرة ودفتر مدفوعات أغلى من ستة أرقام محدش بيدوس عليها."
    },
    {
     "kind": "text",
     "h": "What makes a role centre survive the first month",
-    "en": "Three things: the numbers reconcile with a page the user already trusts, every tile leads somewhere, and the group captions are the team's own words. A role centre that passes those three is used in week four. One that fails the first is abandoned in week two, and the customer asks for their old home page back, which is a conversation you do not want to have after a go-live.",
-    "ar": "تلات حاجات: الأرقام بتتفق مع صفحة اليوزر واثق فيها، وكل تايل بيوصّل لمكان، وعناوين المجموعات بكلام الفريق نفسه. الـrole centre اللي بيعدّي التلاتة دول بيتستخدم في الأسبوع الرابع. واللي بيفشل في الأول بيتساب في الأسبوع التاني، والعميل يطلب صفحته الرئيسية القديمة، وده كلام مش عايزه بعد go-live."
+    "en": "Three things: the numbers reconcile with a page the user already trusts, every tile leads somewhere, and the group captions are the team's own words. A role centre that passes those three is used in week four. One that fails the first is abandoned in week two, and the customer asks for their old home page back, which is a conversation you do not want to have after a go-live. The first month tells you which cues were decoration: the ones nobody clicked. Ask, then remove them, because a role centre that stays honest is one the user keeps opening.",
+    "ar": "تلات حاجات: الأرقام بتتفق مع صفحة اليوزر واثق فيها، وكل تايل بيوصّل لمكان، وعناوين المجموعات بكلام الفريق نفسه. الـrole centre اللي بيعدّي التلاتة دول بيتستخدم في الأسبوع الرابع. واللي بيفشل في الأول بيتساب في الأسبوع التاني، والعميل يطلب صفحته الرئيسية القديمة، وده كلام مش عايزه بعد go-live.الشهر الأول بيقولك أنهي cues كانت ديكور: اللي محدش داس عليها. اسأل، وبعدها شيلها، لأن role centre اللي بيفضل صادق هو اللي المستخدم بيفضل يفتحه."
    }
   ],
   "exercises": [
