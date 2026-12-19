@@ -60,11 +60,21 @@
               st.at = Date.now(); st.error = null;
               st.info = 'Saved to your Google account';
               if (applyState && j.snapshot && j.snapshot.data && (!getState || (getState().rev || 0) === rev0)) applyState(j.snapshot.data);
+              /* The board row belongs to the account, not to this browser: take the
+                 account's identity even when the state itself is newer here. */
+              adoptIdentity(j.snapshot && j.snapshot.data);
               save();
               return true;
           })
           .catch(function (e) { st.error = String((e && e.message) || e).slice(0, 60); return false; })
           .then(function (ok) { st.busy = false; if (rerender) rerender(); return ok; });
+    }
+    /* name, track and board id come from the account, so the same row follows the
+       person to any browser that signs in */
+    function adoptIdentity(d) {
+        if (!d || !window.LB || !LB.applyRemote) return;
+        if (d.lbLeft === true) return;
+        if (d.lbId || d.lbName || d.lbTrack) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
     }
     function googleCredential(resp) {
         st.g = resp && resp.credential ? resp.credential : '';
@@ -179,6 +189,7 @@
             st.at = Date.now(); st.error = null;
             st.info = 'Saved ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
             if (applyState && j.snapshot && j.snapshot.data && (!getState || (getState().rev || 0) === rev0)) applyState(j.snapshot.data);
+            adoptIdentity(j.snapshot && j.snapshot.data);
             save();
         }).catch(function (e) {
             st.error = String((e && e.message) || e).slice(0, 60);
