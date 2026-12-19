@@ -44796,9 +44796,9 @@ var DAYCONTENT = {
       "A half-parsed tree that looks fine and then fails three lines later, far from the payload that caused it."
      ],
      [
-      "GetText(Key [, ErrorIfNotFound])",
+      "GetText(Key [, DefaultIfNotFound])",
       "Reads a property as Text. The second parameter decides whether a missing key raises an error or returns an empty value.",
-      "The silent empty string. If the key matters, pass true and let it fail loudly at the right line."
+      "The silent empty string. DefaultIfNotFound is inverted from what people assume: true returns an empty string when the key is missing, so pass false, or omit it, and let it fail loudly at the right line."
      ],
      [
       "GetDecimal, GetInteger, GetDate, GetDateTime",
@@ -44832,7 +44832,7 @@ var DAYCONTENT = {
      ],
      [
       "SelectToken(JPath, var JsonToken)",
-      "Picks a node with a path expression such as /items/0/price, instead of walking each level.",
+      "Picks a node with a path expression such as $.items[0].price, instead of walking each level.",
       "Deep nested walks that break when one intermediate object is missing."
      ],
      [
@@ -44853,7 +44853,7 @@ var DAYCONTENT = {
       "شجرة نص-مقروءة شكلها تمام وبعدها تفشل بعد تلات سطور، بعيد عن الـpayload اللي سببها"
      ],
      [
-      "GetText(Key [, ErrorIfNotFound])",
+      "GetText(Key [, DefaultIfNotFound])",
       "بيقرا خاصية كنص. البارامتر التاني بيقرر إذا كان مفتاح ناقص يرمي خطأ ولا يرجّع قيمة فاضية",
       "النص الفاضي الصامت. لو المفتاح مهم، ابعت true وسيبه يفشل بصوت عالي في السطر الصح"
      ],
@@ -44889,7 +44889,7 @@ var DAYCONTENT = {
      ],
      [
       "SelectToken(JPath, var JsonToken)",
-      "بيختار عقدة بتعبير مسار زي /items/0/price بدل ما تمشي كل مستوى",
+      "بيختار عقدة بتعبير مسار زي $.items[0].price بدل ما تمشي كل مستوى",
       "مشي متداخل عميق بيتكسر لما كائن وسيط يكون ناقص"
      ],
      [
