@@ -46286,7 +46286,7 @@ var DAYCONTENT = {
       "ar": "انداء SetLoadFields قبل الـFind، مش بعده. النداء بيقرر الـFind بيحمّل إيه، فلو ناديته بعد ما معاك سجل مش بيعمل حاجة للسجل ده."
      },
      {
-      "en": "List only the fields you read in the loop body: for an item loop that sums standard cost by tier, that is No., Item Category Code, Unit Price and your extension field LoyaltyTier. Not Description, not the base unit of measure.",
+      "en": "List only the fields you read in the loop body: for an item loop that sums standard cost by tier, that is No., Item Category Code, Unit Cost and your extension field LoyaltyTier. Not Description, not the base unit of measure.",
       "ar": "اذكر بس الحقول اللي بتقراها في جسم الـloop: في loop بيجمع التكلفة القياسية لكل tier، دي No. وItem Category Code وUnit Price وحقل الـextension بتاعك LoyaltyTier. مش Description، ومش وحدة القياس الأساسية."
      },
      {
