@@ -30951,7 +30951,7 @@ var DAYCONTENT = {
      [
       "Add included fields to a non-clustered key",
       "Reads that need only the indexed columns, because the query never touches the table",
-      "Nothing measurable, and you bypass the maximum number of fields in a key"
+      "No extra read cost on the table, and you bypass the maximum number of fields in a key, but the included fields still take space and are maintained on every write"
      ],
      [
       "Replace several SIFT keys with one columnstore index",
@@ -30984,7 +30984,7 @@ var DAYCONTENT = {
      [
       "ضفت included fields على non-clustered key",
       "قراءات محتاجة الأعمدة المفهرسة بس، لأن الاستعلام مش بيلمس الجدول",
-      "مفيش حاجة محسوسة، وبتلف حول الحد الأقصى لعدد الحقول في الـkey"
+      "مفيش تكلفة قراية زيادة على الجدول، وبتلف حول الحد الأقصى لعدد الحقول في الـkey، بس الحقول الـincluded لسه بتاخد مساحة وبتتحفظ مع كل كتابة"
      ],
      [
       "استبدلت كذا SIFT key بـcolumnstore index واحد",
@@ -30996,7 +30996,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Add the secondary key in the table extension",
-    "en": "The key goes where the fields are: in the table extension that owns the field you are filtering by. In a table extension, keys are secondary by definition, so you never have to argue about the primary key with the customer. Add the fields in the order the filter and the sort use them, because the index is built in that order and a key whose fields are in the wrong order is a key the database will not use for your query. Then run the query with a filter that matches the key, and read the plan or the duration, not the intention.",
+    "en": "The key goes where the fields are: in the table extension that owns the field you are filtering by. In a table extension, keys are secondary by definition, so you never have to argue about the primary key with the customer. Add the fields in the order the filter and the sort use them, because the index is built in that order and a key whose fields are in the wrong order is a key the optimizer will rarely choose for your query. Then run the query with a filter that matches the key, and read the plan or the duration, not the intention.",
     "items": [
      {
       "en": "Write the keys section inside your table extension, after fields: keys { key(Key1; \"Credit Hold Reason\", \"No.\") { } }. The first name is the key's name, and the fields after it are the sequence that makes the index.",
@@ -31023,7 +31023,7 @@ var DAYCONTENT = {
       "ar": "اكتب السبب في سطر جنب الأوبجكت: أنهي قراية الـkey ده اتضاف عشانها. الـkey من غير سبب مسجل هو اللي المطوّر الجاي بيعطّله عشوائي."
      }
     ],
-    "ar": "في table extension، الـkeys secondary بحكم التعريف، فمش هتضطر تتناقش مع العميل على الـprimary key. ضيف الحقول بالترتيب اللي الفلتر والترتيب بيستخدموه، لأن الـindex بيتبني بالترتيب ده، وkey حقولها بترتيب غلط هي key قاعدة البيانات مش هتستخدمها لاستعلامك. وبعدها شغّل الاستعلام بفلتر يطابق الـkey، واقرا الخطة أو المدة، مش النية."
+    "ar": "في table extension، الـkeys secondary بحكم التعريف، فمش هتضطر تتناقش مع العميل على الـprimary key. ضيف الحقول بالترتيب اللي الفلتر والترتيب بيستخدموه، لأن الـindex بيتبني بالترتيب ده، وkey حقولها بترتيب غلط هي key الـoptimizer نادرًا ما هيختارها لاستعلامك. وبعدها شغّل الاستعلام بفلتر يطابق الـkey، واقرا الخطة أو المدة، مش النية."
    },
    {
     "kind": "steps",
@@ -31206,7 +31206,7 @@ var DAYCONTENT = {
    },
    {
     "kind": "table",
-    "h": "The seven FlowField types, and what each one can hold",
+    "h": "The seven FlowField types, and two scenarios that break the obvious choice",
     "en": "Microsoft's own table. The field type column matters because choosing the wrong one is a compile error you will not forget twice.",
     "cols": [
      "FlowField type",
@@ -31329,7 +31329,7 @@ var DAYCONTENT = {
       "One calculation at the moment you ask for it, which is predictable and cheap"
      ],
      [
-      "A FlowFilter is applied on the FlowField",
+      "A value is set on the FlowFilter that belongs to the FlowField",
       "The calculation is redone against the filtered data",
       "A recalculation per filter change, which is fine on a card and expensive on a list"
      ],
@@ -31362,7 +31362,7 @@ var DAYCONTENT = {
       "حساب واحد في اللحظة اللي تطلبه فيها، وده متوقع ورخيص"
      ],
      [
-      "اتطبق FlowFilter على الـFlowField",
+      "اتظبطت قيمة على الـFlowFilter بتاع الـFlowField",
       "الحساب بيتعمل تاني على البيانات المفلترة",
       "إعادة حساب مع كل تغيير فلتر، وده تمام على كارت ومكلّف على ليستة"
      ],
@@ -31553,7 +31553,7 @@ var DAYCONTENT = {
       "ar": "بتكتب القرار في ملاحظة التسليم: الـFlowField على الكارت، والليستة بتستخدم view مفلتر، والقياس اللي قرر ده موجود."
      }
     ],
-    "ar": "وبعدها قول بنيت أنهي واحد فيهم، لأن رقم الكارت ورقم الليستة منتجين مختلفين بتكلفة مختلفة."
+    "ar": "مثال محلول بأرقام توضيحية. مسؤول الائتمان عايز يشوف عند العميل كام قيد في الدفتر قبل ما يوافق على زيادة حد الائتمان. وبعدها قول بنيت أنهي واحد فيهم، لأن رقم الكارت ورقم الليستة منتجين مختلفين بتكلفة مختلفة."
    },
    {
     "kind": "text",
@@ -31651,7 +31651,7 @@ var DAYCONTENT = {
      [
       "SourceTable",
       "The table behind the endpoint",
-      "Whatever your table extension added is exposed here too, so read the field list before you publish"
+      "Nothing from your table extension is exposed automatically: a field you added has to be in this page's layout before the API returns it"
      ],
      [
       "DelayedInsert",
@@ -31698,7 +31698,7 @@ var DAYCONTENT = {
      [
       "SourceTable",
       "الجدول اللي ورا نقطة النهاية",
-      "أي حاجة table extension بتاعك ضافها بتتعرض هنا كمان، فاقرا قائمة الحقول قبل ما تنشر"
+      "مفيش حاجة من table extension بتاعك بتتعرض تلقائيًا: الحقل اللي ضفته لازم يكون في layout الصفحة دي قبل ما الـAPI يرجّعه"
      ],
      [
       "DelayedInsert",
@@ -31978,7 +31978,7 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "CRUD is a decision, and the default is generous",
-    "en": "API pages support create, read, update and delete, and Microsoft documents InsertAllowed, ModifyAllowed and DeleteAllowed as the way to take those away. A read-only API is usually the right first version: the integration reads your table, you keep the writing to a process you designed, and nobody has to decide what a half-valid payload does to a customer record. If you do allow writes, DelayedInsert decides whether a record exists before the whole payload is valid, and an OnOpenPage trigger setting ReadIsolation to ReadCommitted is the documented way to expose only committed data. Those three sentences are the design note for this day. What you have delivered is not a screen and not a report: it is a versioned description of your table that another system can generate a client from, with a key that never changes. Not a screen, and not a report: a versioned description of your table that another system can generate a client from, with a key that never changes and a name somebody else will hard-code. That is why the properties on this page matter more than the layout, and why the two things you never change casually are the publisher and the group. Everything else can be versioned; those two are the address. And when the consumer's first bug report arrives, read their payload before reading your code: nine times out of ten the contract was right and the client was not.",
+    "en": "API pages support create, read, update and delete, and Microsoft documents InsertAllowed, ModifyAllowed and DeleteAllowed as the way to take those away. A read-only API is usually the right first version: the integration reads your table, you keep the writing to a process you designed, and nobody has to decide what a half-valid payload does to a customer record. If you do allow writes, DelayedInsert decides when the record is inserted: with it on, the insert waits until the page leaves the record or the primary key control, instead of happening as soon as the first field arrives, and an OnOpenPage trigger setting ReadIsolation to ReadCommitted is the documented way to expose only committed data. Those three sentences are the design note for this day. What you have delivered is not a screen and not a report: it is a versioned description of your table that another system can generate a client from, with a key that never changes. Not a screen, and not a report: a versioned description of your table that another system can generate a client from, with a key that never changes and a name somebody else will hard-code. That is why the properties on this page matter more than the layout, and why the two things you never change casually are the publisher and the group. Everything else can be versioned; those two are the address. And when the consumer's first bug report arrives, read their payload before reading your code: nine times out of ten the contract was right and the client was not.",
     "ar": "صفحات الـAPI بتدعم الإنشاء والقراية والتعديل والحذف، ومايكروسوفت موثّقة InsertAllowed وModifyAllowed وDeleteAllowed كطريقة تشيلهم. الـAPI للقراية بس عادة هي الإصدار الأول الصح: التكامل بيقرا جدولك، وإنت بتحتفظ بالكتابة لعملية إنت مصممها، ومحدش مضطر يقرر الـpayload الناقص بيعمل إيه في سجل عميل. ولو سمحت بالكتابة، DelayedInsert بيقرر إذا كان السجل موجود قبل ما الـpayload كله يبقى صحيح، وtrigger OnOpenPage بيحدد ReadIsolation على ReadCommitted هي الطريقة الموثّقة تعرض بيانات مرحّلة بس. التلات جمل دول هي ملاحظة تصميم اليوم ده. اللي سلّمته مش شاشة ولا تقرير: وصف بإصدار لجدولك نظام تاني يقدر يولّد منه client، بمفتاح عمره ما بيتغيّر. مش شاشة، ومش تقرير: وصف بإصدار لجدولك نظام تاني يقدر يولّد منه client، بمفتاح عمره ما بيتغيّر واسم حد تاني هيكتبه في الكود. وعشان كده الخصائص على الصفحة دي أهم من الـlayout، وعشان كده الحاجتين اللي عمرك ما تغيّرهم بسهولة هما الناشر والجروب. أي حاجة تانية ممكن تاخد إصدار؛ الاتنين دول هما العنوان. ولما أول بلاغ بَج من المستهلك يوصل، اقرا الـpayload بتاعه قبل ما تقرا كودك: تسع مرات من عشرة العقد كان صح والـclient مش كذلك."
    },
    {
@@ -33865,7 +33865,7 @@ var DAYCONTENT = {
       "ar": "اطلب منهم sample payload واحد قبل ما تتفق على العقد، وقارنه بتاعك فيلد بفيلد. الاختلافات هي الاجتماع، والاجتماع بيبقى أقصر والـpayload على الطرابيزة."
      }
     ],
-    "ar": "التقط الـmetadata يوم ما تنشر، احفظها في الريبو جنب الكود، وقارنها بالـmetadata بعد كل تغيير. الفرق هو العقد: خاصية اختفت مستهلك مكسور، وخاصية نوعها اتغير mapping مكسور، وخاصية اتضافت محادثة لازم تبدأها قبل ما هما يلاقوها. سيب الملف في الريبو عشان الخلاف على «إيه اللي اتغير» يبقى له إجابة مش ذاكرة حد."
+    "ar": "العقد مستند بتولّده إنت مش مستند بتكتبه. الست خطوات دي بتاخد نص ساعة وبتوفر ربع سنة. التقط الـmetadata يوم ما تنشر، احفظها في الريبو جنب الكود، وقارنها بالـmetadata بعد كل تغيير. الفرق هو العقد: خاصية اختفت مستهلك مكسور، وخاصية نوعها اتغير mapping مكسور، وخاصية اتضافت محادثة لازم تبدأها قبل ما هما يلاقوها. سيب الملف في الريبو عشان الخلاف على «إيه اللي اتغير» يبقى له إجابة مش ذاكرة حد."
    },
    {
     "kind": "table",
@@ -34398,7 +34398,7 @@ var DAYCONTENT = {
       "ar": "اختبر بيوزر في شركة مختلفة أو عملة مختلفة، لأن cue بيجمع مبالغ بعملات مختلفة هو رقم غلط وشكله صح."
      }
     ],
-    "ar": "الترتيب اللي بتكتب بيه الأجزاء هو الترتيب اللي المستخدم بيقراه، فاكتبه زي ما الشغل ماشي: اللي متأخر الأول، وبعدها اللي مستحق، وبعدها اللي مجرد مثير للاهتمام. وبعدها افتح role centre من مكان مستخدم في الدور ده، مش من مكانك، لأن الـprofile هو اللي بيحدد هو شايف إيه فعلاً."
+    "ar": "الشكل بيتبع مثال الـcues بتاع مايكروسوفت: جدول فيه key مخزّن وFlowField واحد لكل cue، وبعدها صفحة CardPart فيها cuegroup. الترتيب اللي بتكتب بيه الأجزاء هو الترتيب اللي المستخدم بيقراه، فاكتبه زي ما الشغل ماشي: اللي متأخر الأول، وبعدها اللي مستحق، وبعدها اللي مجرد مثير للاهتمام. وبعدها افتح role centre من مكان مستخدم في الدور ده، مش من مكانك، لأن الـprofile هو اللي بيحدد هو شايف إيه فعلاً."
    },
    {
     "kind": "table",
