@@ -10927,8 +10927,8 @@ var DAYCONTENT = {
    },
    {
     "h": "Read one value entry and the whole module opens",
-    "en": "A value entry has a cost amount, a cost amount actual, an item ledger entry number, a quantity, and a cost component breakdown. The cost amount is what the system used at the time; the actual is what it turned out to be after adjustments. Reading those two columns next to each other is how you find out whether a cost problem is a setup problem or an adjustment that has not run. The habit: open the item ledger entry, then the value entries for it, then the G/L entries filtered by the document number, and check that the three agree in amount and in date. Example with numbers: a receipt of 10 units at 80 gives a value entry of 80.00 direct cost and 10.00 indirect, and the G/L shows inventory debited twice; a later invoice that changes the direct cost to 7.50 creates an adjustment of 5.00 that lands on the same value entries, not on a new document.",
-    "ar": "قيد القيمة فيه مبلغ تكلفة، ومبلغ تكلفة فعلي، ورقم قيد صنف، وكمية، وتفصيل مكونات التكلفة. مبلغ التكلفة هو اللي النظام استخدمه ساعتها؛ والفعلي هو اللي طلع بعد التعديلات. وقراية العمودين جنب بعض هي الطريقة اللي تعرف بيها إذا كانت مشكلة التكلفة مشكلة إعداد ولا تعديل مشتغلش. والعادة: افتح قيد الصنف، وبعدها قيود القيمة بتاعته، وبعدها قيود الأستاذ مفلترة برقم المستند، واتأكد إن التلاتة متفقين في المبلغ والتاريخ. مثال بالأرقام: استلام 10 وحدات بـ80 بيدّي قيد قيمة بتكلفة مباشرة 80.00 وغير مباشرة 10.00، والأستاذ بيوري مخزون مدين مرتين؛ وفاتورة بعدها بتغيّر التكلفة المباشرة لـ7.50 بتعمل تعديل 5.00 بيقع على نفس قيود القيمة، مش على مستند جديد."
+    "en": "A value entry has a cost amount, a cost amount actual, an item ledger entry number, a quantity, and a cost component breakdown. Cost Amount (Expected) is what the system booked when the receipt was posted and the invoice had not arrived; Cost Amount (Actual) is what the cost became once it was invoiced or adjusted. Reading those two columns next to each other is how you find out whether a cost problem is a setup problem or an adjustment that has not run. The habit: open the item ledger entry, then the value entries for it, then the G/L entries filtered by the document number, and check that the three agree in amount and in date. Example with numbers: a receipt of 10 units at 80 gives a value entry of 80.00 direct cost and 10.00 indirect, and the G/L shows inventory debited twice; a later invoice that changes the direct cost to 7.50 creates an adjustment of 5.00 that lands on the same value entries, not on a new document.",
+    "ar": "قيد القيمة فيه مبلغ تكلفة، ومبلغ تكلفة فعلي، ورقم قيد صنف، وكمية، وتفصيل مكونات التكلفة. مبلغ التكلفة المتوقع هو اللي النظام حجزه وقت الاستلام والفاتورة لسه ماجتش؛ والفعلي هو اللي التكلفة بقت عليه بعد الفاتورة أو التعديل. وقراية العمودين جنب بعض هي الطريقة اللي تعرف بيها إذا كانت مشكلة التكلفة مشكلة إعداد ولا تعديل مشتغلش. والعادة: افتح قيد الصنف، وبعدها قيود القيمة بتاعته، وبعدها قيود الأستاذ مفلترة برقم المستند، واتأكد إن التلاتة متفقين في المبلغ والتاريخ. مثال بالأرقام: استلام 10 وحدات بـ80 بيدّي قيد قيمة بتكلفة مباشرة 80.00 وغير مباشرة 10.00، والأستاذ بيوري مخزون مدين مرتين؛ وفاتورة بعدها بتغيّر التكلفة المباشرة لـ7.50 بتعمل تعديل 5.00 بيقع على نفس قيود القيمة، مش على مستند جديد."
    },
    {
     "kind": "table",
@@ -11113,7 +11113,7 @@ var DAYCONTENT = {
       "ar": "Cost Amount (Actual) هي القيمة اللي الـentry دي بتضيفها. تكلفة الـitem ledger entry هي مجموع الـvalue entries بتاعتها، وعشان كده الاتنين مش بيبانوا زي بعض في استلام فيه overhead."
      },
      {
-      "en": "Cost Posted to G/L tells you whether this value has reached the ledger. Empty means the inventory account is behind, not wrong.",
+      "en": "Cost Posted to G/L tells you whether this value has reached the ledger. A Cost Posted to G/L smaller than Cost Amount (Actual) means part of the cost has not reached the ledger yet: a timing fact, not a wrong number.",
       "ar": "Cost Posted to G/L بيقولك الـvalue دي وصلت الـledger ولا لأ. فاضي معناه حساب المخزون متأخر، مش غلط."
      },
      {
@@ -12347,7 +12347,7 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Two discounts, two different bases",
-    "en": "A line discount is attached to a line and calculated on that line's amount, using a combination of customer, item, minimum quantity, unit of measure and dates. An invoice discount is a percentage taken off the document total once the total passes a minimum. They are set up on different pages, calculated at different moments, and the client usually agrees to both without realising it. Your job is to make the two behave the way the signed agreement reads. Both discounts are money out of the same pocket, and the order they apply is the difference between 850 and 855. Both are set up per customer, and both are calculated by the system on the line or the document, never typed into a total.",
+    "en": "A line discount is attached to a line and calculated on that line's amount, using a combination of customer, item, minimum quantity, unit of measure and dates. An invoice discount is a percentage taken off the document total once the total passes a minimum. They are set up on different pages, calculated at different moments, and the client usually agrees to both without realising it. Your job is to make the two behave the way the signed agreement reads. Both discounts are money out of the same pocket, and the order they apply is the difference between 850 and 855. Line discounts can be set on the customer, on a customer price group, or on a campaign, and invoice discount terms can be shared through an invoice discount code, and both are calculated by the system on the line or the document, never typed into a total.",
     "ar": "خصم السطر متعلق بالسطر وبيتحسب على مبلغ السطر، بتركيبة من العميل والصنف والحد الأدنى للكمية والوحدة والتواريخ. وخصم الفاتورة نسبة بتتخصم من إجمالي المستند لما الإجمالي يعدي حد أدنى. الاتنين بيتظبطوا في صفحات مختلفة، وبيتحسبوا في لحظات مختلفة، والعميل عادةً بيوافق على الاتنين من غير ما ياخد باله. شغلك إنك تخلي الاتنين يتصرفوا زي ما الاتفاقية الموقعة بتقرا.الخصمين فلوس من نفس الجيب، والترتيب اللي بيتطبقوا بيه هو الفرق بين 850 و855.الاتنين بيتظبطوا لكل عميل، والاتنين النظام بيحسبهم على السطر أو المستند، وعمرهم ما بيتكتبوا في إجمالي."
    },
    {
@@ -12448,8 +12448,8 @@ var DAYCONTENT = {
       "ar": "اسأل الخصم بيغطي أنهي مجموعة أصناف، وبعدين راجع محتويات المجموعة. مجموعة خصم فيها صنف غلط بتخصم المنتج اللي العميل عمره ما بخصمه."
      },
      {
-      "en": "Ask whether the discount applies to item charges, freight or services. In Business Central it does not apply to invoice discounts on charge lines unless someone enters the line discount amount by hand.",
-      "ar": "اسأل الخصم بيتطبق على الـitem charges والشحن والخدمات ولا لأ. في Business Central مش بيتطبق على خصم الفاتورة على سطور الـcharges إلا لو حد كتب مبلغ خصم السطر بالإيد."
+      "en": "Ask whether the discount applies to item charges, freight or services. It does not apply to a charge line unless that line has Allow Invoice Disc. switched on, and typing a line discount by hand is a different mechanism that does not change it.",
+      "ar": "اسأل الخصم بيتطبق على الـitem charges والشحن والخدمات ولا لأ. مش بيتطبق على سطر charge إلا لو Allow Invoice Disc. مفعّل على السطر ده، وكتابة خصم سطر بالإيد آلية تانية مش بتغيّرها."
      },
      {
       "en": "Write the answer in one table and get the sales manager to sign it. That table becomes the acceptance test, and it is the only document that settles the argument four months later.",
