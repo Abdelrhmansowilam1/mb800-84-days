@@ -2454,6 +2454,16 @@
         'mb820': (typeof MB820MOCK !== 'undefined' && MB820MOCK.cases) ? MB820MOCK.cases : {}
     };
     var MOCKBANK = { 'mb800': (D.mockExam || []).concat(MOCK800X), 'mb820': MOCK820Q };
+    /* Every MB-800 question carries the Microsoft Learn page that documents its
+       answer, so the review after a paper can point at the source. */
+    (function attachSources() {
+        var S = window.MOCK800SRC;
+        if (!S || !MOCKBANK.mb800) return;
+        var base = S.base || '';
+        var plain = D.mockExam || [];
+        for (var i = 0; i < plain.length; i++) { if (S.mb800 && S.mb800[i]) plain[i].src = base + S.mb800[i]; }
+        for (var j = 0; j < MOCK800X.length; j++) { if (S.ext && S.ext[j]) MOCK800X[j].src = base + S.ext[j]; }
+    })();
     var MOCKS = {
         'mb800': {
             key: 'mb800', label: 'MB-800', title: 'MB-800 mock exam', minutes: 100,
@@ -2508,7 +2518,7 @@
 
     function startMock(key) {
         var paper = buildPaper(key), i, j;
-        mockRun = { key: key, phase: 'run', paper: paper, index: 0, answers: {}, order: {},
+        mockRun = { key: key, phase: 'run', paper: paper, index: 0, answers: {}, marks: {}, order: {},
             deadline: Date.now() + MOCKS[key].minutes * 60000, confirm: false };
         for (i = 0; i < paper.length; i++) {
             if (paper[i].type === 'order') {
@@ -2576,13 +2586,19 @@
                 (state.mock && state.mock[key] ? '<div class="chiprow"><span class="mk ok">\u2713 Practice exam passed \u00b7 ' + daysDoneText() + '</span><span class="mk">' + state.mock[key].scaled + '/1000</span><span class="badge-note">Practice paper on this site, not the Microsoft exam.</span></div>' : '') +
                 '<p class="meta accent">' + total + ' questions \u00b7 ' + cfg.minutes + ' minutes \u00b7 pass 700 out of 1000</p>' +
                 '<p>' + esc(cfg.blurb) + ' This paper is written to the skill areas Microsoft publishes for the exam, in the question shapes the exam uses. It is not a real paper and nothing in it is copied from one.</p>' +
+                '<div class="factbox"><p class="kicker">What Microsoft actually publishes about this exam</p><ul class="small">' +
+                '<li><strong>' + cfg.minutes + ' minutes</strong> of exam time: Microsoft\u2019s own exam page says \u201cyou will have 100 minutes to complete this assessment\u201d, and the exam-duration page puts associate role-based exams without labs at 100 minutes (120 minutes of seat time).</li>' +
+                '<li><strong>40\u201360 questions</strong> is the usual range for a Microsoft role-based exam. Microsoft does not publish the count for MB-800, and it changes as the exam is updated. This paper is 50.</li>' +
+                '<li><strong>700 out of 1000 passes.</strong> Microsoft scales the score rather than publishing a raw percentage, so the number at the end of this paper is your percentage carried onto the same 1000 scale, not a prediction.</li>' +
+                '<li><strong>Case studies:</strong> Microsoft does not publish which exams contain them. Case studies are a documented format for role-based exams, they are not timed separately, and the exam\u2019s own introduction screen states what your paper contains. This paper includes one scenario set to practise that shape \u2014 it is practice, not a claim about MB-800.</li>' +
+                '</ul><p class="small">Sources: <a href="https://learn.microsoft.com/en-us/credentials/certifications/exams/mb-800/" target="_blank" rel="noopener">exam page</a> \u00b7 <a href="https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience" target="_blank" rel="noopener">exam duration and experience</a> \u00b7 <a href="https://learn.microsoft.com/en-us/credentials/certifications/frequently-asked-questions" target="_blank" rel="noopener">certification FAQ</a></p></div>' +
                 '<p>Give yourself the full ' + cfg.minutes + ' minutes, no notes, and mark every guess on paper as you go. A correct guess is still a gap.</p>' +
                 '<table class="wtable"><tbody><tr><td><strong>Skill area</strong></td><td class="num"><strong>Weight</strong></td><td class="num"><strong>Here</strong></td></tr>';
             for (var a = 0; a < cfg.weights.length; a++) {
                 h += '<tr><td>' + esc(cfg.weights[a][0]) + '</td><td class="num">' + esc(cfg.weights[a][1]) + '</td><td class="num">' + cfg.weights[a][2] + '</td></tr>';
             }
             h += '</tbody></table>' +
-                '<p class="small">Question shapes in the paper: one best answer, choose two or three, build a list in the right order, and one case study set (a scenario, then questions on it, the way the real exam delivers them).</p>' +
+                '<p class="small">Question shapes in the paper: one best answer, choose two or three, build a list in the right order, and one scenario set (a case, then questions on it, the shape Microsoft documents for case studies).</p>' +
                 '<p class="small">Official things worth opening before or after: the <a href="' + cfg.practice + '" target="_blank" rel="noopener">Microsoft Practice Assessment</a> (free, needs a Microsoft sign-in), the <a href="' + cfg.sandbox + '" target="_blank" rel="noopener">exam sandbox</a> (the real exam interface, no sign-in), and the <a href="' + cfg.guide + '" target="_blank" rel="noopener">study guide</a>.</p>';
             var last = state.mock && state.mock[key];
             if (last) h += '<p class="note"><strong>Last practice exam:</strong> ' + esc(last.takenAt) + '. Starting again replaces that result.</p>';
@@ -2599,6 +2615,15 @@
             var hh = '<p class="meta">Question ' + (mockRun.index + 1) + ' of ' + mockRun.paper.length + ' \u00b7 ' + esc(q.area) + (q.case ? ' \u00b7 case study' : '') + '</p>' +
                 '<div class="mockbar"><span class="timer' + (mins < 10 ? ' low' : '') + '" id="mock-timer">' + mins + ':' + (secs < 10 ? '0' : '') + secs + ' left</span>' +
                 '<span class="status">' + answered + ' answered \u00b7 ' + (mockRun.paper.length - answered) + ' to go</span></div>';
+            var grid = '';
+            for (var gi = 0; gi < mockRun.paper.length; gi++) {
+                var gq = mockRun.paper[gi], ga = mockRun.answers[gq._id];
+                var isAns = ga !== undefined && ga !== null && !(gq.type === 'multi' && !ga.length);
+                grid += '<button type="button" class="mg' + (isAns ? ' a' : '') + (mockRun.marks[gq._id] ? ' m' : '') + (gi === mockRun.index ? ' cur' : '') + '" data-mock-goto="' + gi + '" aria-label="Question ' + (gi + 1) + '">' + (gi + 1) + '</button>';
+            }
+            hh += '<div class="mockgridrow"><button type="button" class="markbtn' + (mockRun.marks[q._id] ? ' on' : '') + '" data-mock-mark="1">' + (mockRun.marks[q._id] ? '\u2691 Marked for review' : '\u2691 Mark for review') + '</button>' +
+                '<span class="small">Jump to any question \u00b7 green answered, flagged marked</span></div>' +
+                '<div class="mockgrid">' + grid + '</div>';
             if (q.case && MOCKCASE[mockRun.key][q.case]) {
                 var cs = MOCKCASE[mockRun.key][q.case];
                 hh += '<div class="casebox"><p class="kicker">Case study</p><p class="casetitle">' + esc(cs.title) + '</p><p class="small">' + esc(cs.scenario) + '</p></div>';
@@ -2653,6 +2678,16 @@
             out += '<div class="arealine"><span>' + esc(cfg.weights[k][0]) + ' <span class="small">(' + esc(cfg.weights[k][1]) + ' of the exam)</span></span><span class="v ' + (ap >= 60 ? 'ok' : 'bad') + '">' +
                 entry.right + ' of ' + entry.total + ' \u00b7 ' + ap + '%</span></div>';
         }
+        var hist = (state.mockLog || []).filter(function (x) { return x.key === key; }).slice(-8).reverse();
+        if (hist.length) {
+            out += '<h2>Your mock history</h2><table class="wtable"><tbody><tr><td><strong>Attempt</strong></td><td class="num"><strong>Score</strong></td><td class="num"><strong>Right</strong></td><td class="num"><strong>700 line</strong></td></tr>';
+            for (var hi = 0; hi < hist.length; hi++) {
+                var he = hist[hi], hd = new Date(he.at);
+                out += '<tr><td>' + esc(hd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + ' \u00b7 ' + esc(hd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '</td>' +
+                    '<td class="num">' + he.scaled + '</td><td class="num">' + he.score + '/' + he.total + '</td><td class="num">' + (he.scaled >= 700 ? 'passed' : 'below') + '</td></tr>';
+            }
+            out += '</tbody></table><p class="small">Every attempt stays on this device. Sitting the paper again adds a row; nothing is deleted.</p>';
+        }
         out += '<p class="note">Microsoft scores the real exam with a scaled score out of 1000 and 700 passes. This number is your percentage carried onto the same 1000 scale, so treat it as an estimate, not a prediction. ' +
             'Above 70% overall with no area below 60% is a reasonable place to be before you book.</p>' +
             '<div class="row"><button type="button" id="mock-review">Review every answer</button>' +
@@ -2673,7 +2708,8 @@
                 (q.case && MOCKCASE[mockRun.key][q.case] ? '<p class="small accent">Case study: ' + esc(MOCKCASE[mockRun.key][q.case].title) + '</p>' : '') +
                 '<p class="small ' + (right ? 'ok' : 'bad') + '">' + esc(answerText(q, a)) + '</p>' +
                 (!right ? '<p class="small">Correct: ' + esc(correctText(q)) + '</p>' : '') +
-                '<p class="small">' + esc(q.why) + '</p></div>';
+                '<p class="small">' + esc(q.why) + '</p>' +
+                (q.src ? '<p class="small"><a href="' + esc(q.src) + '" target="_blank" rel="noopener">Source on Microsoft Learn</a></p>' : '') + '</div>';
         }
         return h;
     }
@@ -2770,7 +2806,7 @@
     });
 
     document.addEventListener('click', function (ev) {
-        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-namesave],[data-nameskip],[data-lbsave],[data-lbleave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-navgroup],.vposter';
+        var SEL = '[data-toggle],[data-next],[data-scroll],[data-mday],[data-continue],[data-must],[data-reveal],[data-giveup],[data-mark],[data-tday],[data-day],[data-copy],[data-mock-start],[data-extoff],[data-extexam],[data-examsave],[data-examskip],[data-examclear],[data-namesave],[data-nameskip],[data-lbsave],[data-lbleave],[data-lbdismiss],[data-syncrestore],[data-synccopy],[data-syncname],[data-synclink],[data-syncopen],[data-synckeep],[data-pick],[data-pickmulti],[data-move],[data-qa],[data-labdone],[data-mock-nav],[data-mock-goto],[data-mock-mark],[data-navgroup],.vposter';
         var raw = ev.target;
         var t = (raw && raw.closest) ? raw.closest(SEL) : null;
         if (!t && raw && raw.closest) t = raw.closest('#pausebtn,#mock-review');
@@ -3218,6 +3254,18 @@
                 mockRun.order[oq._id] = ord;
                 mockRun.answers[oq._id] = ord.slice();
             }
+            render();
+            return;
+        }
+        var gotoI = t.getAttribute('data-mock-goto');
+        if (gotoI !== null && mockRun && mockRun.phase === 'run') {
+            mockRun.index = Math.max(0, Math.min(mockRun.paper.length - 1, parseInt(gotoI, 10)));
+            render();
+            return;
+        }
+        if (t.getAttribute('data-mock-mark') && mockRun && mockRun.phase === 'run') {
+            var mkId = mockRun.paper[mockRun.index]._id;
+            if (mockRun.marks[mkId]) delete mockRun.marks[mkId]; else mockRun.marks[mkId] = 1;
             render();
             return;
         }

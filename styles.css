@@ -1746,3 +1746,21 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   .ctable tr.ctar { border-top: 0; background: var(--page); }
   .ctable tr.ctar td { background: transparent; }
 }
+
+/* ---------- mock exam: navigator, mark for review, facts, history ---------- */
+.mockgridrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; }
+.markbtn { font-size: var(--fs-13); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.markbtn.on { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.mockgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; margin: 0 0 18px; }
+.mg { font-size: var(--fs-13); font-variant-numeric: tabular-nums; padding: 7px 0; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-align: center; }
+.mg.a { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.mg.m { box-shadow: inset 0 -3px 0 var(--accent); font-weight: 650; }
+.mg.cur { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+.factbox { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--card); border-radius: 10px; padding: 12px 14px; margin: 0 0 16px; }
+.factbox ul { margin: 6px 0 8px; padding-left: 18px; }
+.factbox li { margin: 0 0 6px; line-height: 1.55; }
+.factbox p { margin: 0 0 6px; }
+@media (max-width: 420px) {
+  .mockgrid { grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 5px; }
+  .mg { padding: 6px 0; }
+}
