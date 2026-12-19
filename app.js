@@ -2483,6 +2483,32 @@
         }
     };
     var mockRun = null;
+    var MOCKRUN_KEY = 'mb800.mockrun';
+    /* The paper lives in the browser, not only in memory: a refresh during a
+       100-minute exam must not throw the attempt away. The deadline is stored as
+       an absolute timestamp, so the clock keeps running across a reload. */
+    function persistMockRun() {
+        try {
+            if (!mockRun || mockRun.phase !== 'run') { localStorage.removeItem(MOCKRUN_KEY); return; }
+            localStorage.setItem(MOCKRUN_KEY, JSON.stringify({
+                key: mockRun.key, paper: mockRun.paper, index: mockRun.index,
+                answers: mockRun.answers, marks: mockRun.marks, order: mockRun.order,
+                deadline: mockRun.deadline
+            }));
+        } catch (e) {}
+    }
+    function restoreMockRun() {
+        try {
+            var raw = localStorage.getItem(MOCKRUN_KEY);
+            if (!raw) return false;
+            var r = JSON.parse(raw);
+            if (!r || !r.paper || !r.paper.length || !r.deadline) { localStorage.removeItem(MOCKRUN_KEY); return false; }
+            mockRun = { key: r.key || 'mb800', phase: 'run', paper: r.paper, index: r.index || 0,
+                answers: r.answers || {}, marks: r.marks || {}, order: r.order || {},
+                deadline: r.deadline, confirm: false };
+            return true;
+        } catch (e) { return false; }
+    }
 
     function shuffle(a) {
         a = a.slice();
@@ -2527,6 +2553,7 @@
                 mockRun.order[paper[i]._id] = shuffle(idx);
             }
         }
+        persistMockRun();
         render();
         startTimer();
     }
@@ -2733,6 +2760,7 @@
         state.mockLog.push({ key: mockRun.key, at: mockRun.result.at, score: mockRun.result.score, total: mockRun.result.total, scaled: mockRun.result.scaled });
         if (state.mockLog.length > 40) state.mockLog = state.mockLog.slice(-40);
         state.lastStudyAt = Date.now();
+        try { localStorage.removeItem(MOCKRUN_KEY); } catch (e) {}
         save();
         render();
     }
@@ -3229,6 +3257,7 @@
         if (pick !== null && mockRun && mockRun.phase === 'run') {
             var cq = mockRun.paper[mockRun.index];
             mockRun.answers[cq._id] = parseInt(pick, 10);
+            persistMockRun();
             render();
             return;
         }
@@ -3240,6 +3269,7 @@
             var pos = cur.indexOf(at);
             if (pos === -1) { if (cur.length < (mq.pick || 2)) cur.push(at); } else { cur.splice(pos, 1); }
             mockRun.answers[mq._id] = cur;
+            persistMockRun();
             render();
             return;
         }
@@ -3254,18 +3284,21 @@
                 mockRun.order[oq._id] = ord;
                 mockRun.answers[oq._id] = ord.slice();
             }
+            persistMockRun();
             render();
             return;
         }
         var gotoI = t.getAttribute('data-mock-goto');
         if (gotoI !== null && mockRun && mockRun.phase === 'run') {
             mockRun.index = Math.max(0, Math.min(mockRun.paper.length - 1, parseInt(gotoI, 10)));
+            persistMockRun();
             render();
             return;
         }
         if (t.getAttribute('data-mock-mark') && mockRun && mockRun.phase === 'run') {
             var mkId = mockRun.paper[mockRun.index]._id;
             if (mockRun.marks[mkId]) delete mockRun.marks[mkId]; else mockRun.marks[mkId] = 1;
+            persistMockRun();
             render();
             return;
         }
@@ -3276,6 +3309,7 @@
             if (nav === 'submit') { mockRun.confirm = true; }
             if (nav === 'finish') { finishMock(); return; }
             if (nav === 'confirm') { finishMock(); return; }
+            persistMockRun();
             render();
             return;
         }
@@ -3732,6 +3766,7 @@
         state.lastSeen = now;
         save(); flushSave();
     })();
+    if (restoreMockRun()) startTimer();
     render();
     (function afterReload() {
         try {
