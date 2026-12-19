@@ -26485,8 +26485,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Running a codeunit and calling a procedure are not the same thing",
-    "en": "Microsoft's own example shows both entry points into the same logic: a direct call with codeunit.run(customer), and a call to the procedure inside it, createcustomer.CheckSize(customer). The difference matters when something fails. A codeunit you run has its own execution, and its OnRun is where that execution starts; a procedure you call runs inside whatever the caller was already doing, so its error stops the caller's transaction, not a separate one. Choose the procedure when the caller needs the answer, and the runnable codeunit when the job is a job. There is a second difference that shows up in review: a runnable codeunit is a thing with a name you can point at in a meeting, and a procedure is a thing a caller uses and forgets. If a business person would say the name out loud, make it runnable.",
-    "ar": "مثال مايكروسوفت نفسه بيوري المدخلين لنفس المنطق: نداء مباشر بـcodeunit.run(customer)، ونداء للإجراء اللي جوّاه createcustomer.CheckSize(customer). الفرق بيبان لما حاجة تفشل. الـcodeunit اللي بتشغّلها لها تنفيذ خاص بيها، وOnRun بتاعها هو بداية التنفيذ ده؛ والإجراء اللي بتناديه بيشتغل جوّه اللي المستدعي كان بيعمله، فخطؤه بيوقف معاملة المستدعي مش معاملة منفصلة. اختار الإجراء لما المستدعي محتاج النتيجة، والـcodeunit القابلة للتشغيل لما الشغلانة تبقى شغلانة. وفيه فرق تاني بيبان في المراجعة: الـcodeunit القابلة للتشغيل حاجة لها اسم تقدر تشاور عليه في اجتماع، والإجراء حاجة المستدعي بيستخدمها وينساها. لو راجل بيزنس هينطق الاسم، خليها قابلة للتشغيل."
+    "en": "Microsoft's own example shows both entry points into the same logic: a direct call with codeunit.run(customer), and a call to the procedure inside it, createcustomer.CheckSize(customer). The difference matters when something fails. A codeunit you run has its own execution, and its OnRun is where that execution starts, and the transaction it runs in is committed when it succeeds, which is why a failure inside it rolls back what it wrote; a procedure you call runs inside whatever the caller was already doing, so its error stops the caller's transaction, not a separate one. Choose the procedure when the caller needs the answer, and the runnable codeunit when the job is a job. There is a second difference that shows up in review: a runnable codeunit is a thing with a name you can point at in a meeting, and a procedure is a thing a caller uses and forgets. If a business person would say the name out loud, make it runnable.",
+    "ar": "مثال مايكروسوفت نفسه بيوري المدخلين لنفس المنطق: نداء مباشر بـcodeunit.run(customer)، ونداء للإجراء اللي جوّاه createcustomer.CheckSize(customer). الفرق بيبان لما حاجة تفشل. الـcodeunit اللي بتشغّلها لها تنفيذ خاص بيها، وOnRun بتاعها هو بداية التنفيذ ده، والـtransaction اللي بتشتغل فيه بيتعمل commit لما تنجح، وعشان كده أي فشل جوّاها بيرجّع اللي كتبته؛ والإجراء اللي بتناديه بيشتغل جوّه اللي المستدعي كان بيعمله، فخطؤه بيوقف معاملة المستدعي مش معاملة منفصلة. اختار الإجراء لما المستدعي محتاج النتيجة، والـcodeunit القابلة للتشغيل لما الشغلانة تبقى شغلانة. وفيه فرق تاني بيبان في المراجعة: الـcodeunit القابلة للتشغيل حاجة لها اسم تقدر تشاور عليه في اجتماع، والإجراء حاجة المستدعي بيستخدمها وينساها. لو راجل بيزنس هينطق الاسم، خليها قابلة للتشغيل."
    },
    {
     "kind": "list",
@@ -26770,7 +26770,7 @@ var DAYCONTENT = {
       "ar": "اذكر العدد في رسالة الخطأ كمان وفي التأكيد. «You selected 0 customers» و«Put 11 customers on credit hold?» نفس الرقم في وظيفتين مختلفتين، والاتنين بيوقفوا الجدل."
      }
     ],
-    "ar": "والترتيب هو الانضباط: اتحقق من الاختيار، واعمل الشغل، وبعدها بلّغ بصيغة الماضي، لأن رسالة بتوصل قبل الشغل رسالة بتكذب لما الشغل يفشل."
+    "ar": "كل خطوة هنا موجودة بسبب فشل حقيقي: مفيش تحديد، أو تحديد كتير، أو تغيير جزئي محدش اتبلّغ عنه. والترتيب هو الانضباط: اتحقق من الاختيار، واعمل الشغل، وبعدها بلّغ بصيغة الماضي، لأن رسالة بتوصل قبل الشغل رسالة بتكذب لما الشغل يفشل."
    },
    {
     "kind": "table",
@@ -28891,7 +28891,7 @@ var DAYCONTENT = {
       "ar": "وبعدها ضيف سطر بعد الإدخال بيرمي خطأ بقصد: Error برسالة بتقول إن التجربة اشتغلت. انشر الإكستنشن."
      },
      {
-      "en": "Post a sales invoice. The posting itself has already committed before your subscriber ran, so watch two things at once: the invoice exists, and the user got an error on top of it.",
+      "en": "Post a sales invoice. The posting survives only if it committed before your subscriber ran, and that depends on the event's own transaction boundary, not on your assumption, so watch two things at once: the invoice exists, and the user got an error on top of it.",
       "ar": "رحّل فاتورة بيع. الترحيل نفسه عمل commit قبل ما المستمع بتاعك يشتغل، فراقب حاجتين في نفس الوقت: الفاتورة موجودة، واليوزر خد خطأ فوقها."
      },
      {
@@ -28907,7 +28907,7 @@ var DAYCONTENT = {
       "ar": "اكتب النتيجة في ملاحظاتك بالتاريخ وIDs الأوبجكتس والإصدار. ده نوع الدليل اللي فريق IT عند العميل بيقبله، ومقالة على بلوج مش كذلك."
      }
     ],
-    "ar": "الإثبات ترحيلين، واحد منهم مكسور بقصد: الأول بيوري الملاحظة بتظهر، والتاني بيوريها اختفت بعد الخطأ، والتاني بس هو اللي بيقولك كودك بيعمل إيه فعلاً."
+    "ar": "التجربة دي هي اليوم. القراية عن الـrollback مش زي إنك تشوف سجلك إنت بيختفي. الإثبات ترحيلين، واحد منهم مكسور بقصد: الأول بيوري الملاحظة بتظهر، والتاني بيوريها اختفت بعد الخطأ، والتاني بس هو اللي بيقولك كودك بيعمل إيه فعلاً."
    },
    {
     "kind": "steps",
@@ -29727,7 +29727,7 @@ var DAYCONTENT = {
       "ar": "سجّل الصفحة اللي مدّدتها والمجموعة اللي علّقت عليها. لما مايكروسوفت تضيف action في المجموعة دي في إصدار، إنت عايز تعرف مكان اللي بتاعك قبل ما يوزر يقولك إنه اتنقل."
      }
     ],
-    "ar": "اختار الصفحة اللي المستخدم بيفتحها كل صباح، وضيف إجراء واحد بـRunObject، والـquery بتبطّل تبقى ملفك وتبقى جزء من يومه. سمّي الإجراء بكلامه هو، مش باسم الـquery، لأن الاسم مش معناه حاجة عنده. وبعدها اختبرها من مكانه: افتح الصفحة، شغّل الإجراء، واتأكد إن الفلاتر اللي الصفحة بتنزّلها هي الفلاتر اللي الرقم محتاجها. لو الصفحة بتنزّل فلتر عميل والـquery بتتجاهله، يبقى بنيت تقرير بيجاوب سؤال تاني غير اللي على الشاشة."
+    "ar": "مثال مايكروسوفت نفسه بيعمل كده على Item List: page extension، وإجراء مضاف قبل مجموعة إجراءات موجودة، وRunObject بيشاور على الـquery. اختار الصفحة اللي المستخدم بيفتحها كل صباح، وضيف إجراء واحد بـRunObject، والـquery بتبطّل تبقى ملفك وتبقى جزء من يومه. سمّي الإجراء بكلامه هو، مش باسم الـquery، لأن الاسم مش معناه حاجة عنده. وبعدها اختبرها من مكانه: افتح الصفحة، شغّل الإجراء، واتأكد إن الفلاتر اللي الصفحة بتنزّلها هي الفلاتر اللي الرقم محتاجها. لو الصفحة بتنزّل فلتر عميل والـquery بتتجاهله، يبقى بنيت تقرير بيجاوب سؤال تاني غير اللي على الشاشة."
    },
    {
     "kind": "steps",
@@ -30116,7 +30116,7 @@ var DAYCONTENT = {
       "ar": "بعد كده بس بص على التقرير المطبوع. عمودك ناقص هناك، وده مش فشل: ده نص الشغل التاني، وهو درس بكره."
      }
     ],
-    "ar": "ضيف العمود في الـdataset الأول وشغّل التقرير قبل ما تلمس أي layout، لأن عمود dataset مش بيتعبى مشكلة بيانات، وعمود layout مش بيظهر مشكلة تصميم، وإنت عايز تعرف أنهي واحدة قبل ما تبدأ تحرك صناديق. اتأكد من القيمة على سجل تقدر تتحقق منه بإيدك، وبعدها على سجل الحقل فيه فاضي، لأن الحالة الفاضية هي اللي بتكسر التصدير."
+    "ar": "البنية بتتبع مثال report extension بتاع مايكروسوفت: قسم dataset فيه add وmodify، وأعمدة بتسمّي الجدول اللي جاية منه. ضيف العمود في الـdataset الأول وشغّل التقرير قبل ما تلمس أي layout، لأن عمود dataset مش بيتعبى مشكلة بيانات، وعمود layout مش بيظهر مشكلة تصميم، وإنت عايز تعرف أنهي واحدة قبل ما تبدأ تحرك صناديق. اتأكد من القيمة على سجل تقدر تتحقق منه بإيدك، وبعدها على سجل الحقل فيه فاضي، لأن الحالة الفاضية هي اللي بتكسر التصدير."
    },
    {
     "kind": "table",
@@ -30746,7 +30746,7 @@ var DAYCONTENT = {
       "ar": "خلّي اللي هيطبع المستند فعلاً هو اللي يبص عليه، مش المدير اللي طلب التغيير. المدير بيوافق على الفكرة، والطابع بيوافق على المستند."
      }
     ],
-    "ar": "شغّله على عميل عنده بيانات في كل حقل، وعلى واحد فيه قيمة فاضية، وعلى واحد بعملة أجنبية لو التقرير فيه فلوس. اطبعه، لأن الـlayout ممكن يبان صح على الشاشة ويتكسر عند حد الصفحة. وبعدها امسح سجلات التجربة، واتأكد من المستند تاني، لأن layout بيشتغل بس طول ما بيانات تجربتك موجودة مش خلص."
+    "ar": "الإثبات في اليوم ده مستند مطبوع عليه اسم عميل حقيقي، وتاني الحقل فيه فاضي. شغّله على عميل عنده بيانات في كل حقل، وعلى واحد فيه قيمة فاضية، وعلى واحد بعملة أجنبية لو التقرير فيه فلوس. اطبعه، لأن الـlayout ممكن يبان صح على الشاشة ويتكسر عند حد الصفحة. وبعدها امسح سجلات التجربة، واتأكد من المستند تاني، لأن layout بيشتغل بس طول ما بيانات تجربتك موجودة مش خلص."
    },
    {
     "kind": "steps",
@@ -46408,8 +46408,8 @@ var DAYCONTENT = {
       "ar": "قرر لكل object، مش لكل app: تقرير بيغذّي عملية ترحيل مش مرشح، وتقرير بيطبع قائمة أسعار مرشح."
      },
      {
-      "en": "Set DataAccessIntent to ReadOnly on the reports, API pages and queries that only read, and leave the rest alone. The default is not a thing to set blindly.",
-      "ar": "اظبط DataAccessIntent على ReadOnly في التقارير والـAPI pages والـqueries اللي بتقرا بس، وسيب الباقي. الافتراضي مش حاجة تتظبط بشكل أعمى."
+      "en": "Set DataAccessIntent to ReadOnly on the reports, API pages and queries that only read, and leave the rest alone. For an API page that also means Editable = false, because the property only applies to API pages that cannot be edited. The default is not a thing to set blindly.",
+      "ar": "اظبط DataAccessIntent على ReadOnly في التقارير والـAPI pages والـqueries اللي بتقرا بس، وسيب الباقي. وفي الـAPI page ده معناه كمان Editable = false، لأن الخاصية بتتطبق على API pages مش قابلة للتعديل بس. الافتراضي مش حاجة تتظبط بشكل أعمى."
      },
      {
       "en": "For the objects that cannot tolerate a replication delay, overwrite the intent at runtime rather than changing the object for everyone. The Learn page points at Managing Database Access Intent for this.",
