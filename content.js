@@ -25996,12 +25996,50 @@ var DAYCONTENT = {
       "Returns the option the user chose, so your code branches on it",
       "A quick choice where designing a page would be slower than writing the menu"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Message",
+      "نافذة بنصك وزرار OK",
+      "التنفيذ بيكمّل؛ والرسالة بتتعرض لما الإجراء اللي نادى ينتهي أو لما حاجة تطلب إدخال مستخدم",
+      "الإبلاغ إن حاجة خلصت، بصيغة الماضي"
+     ],
+     [
+      "Error",
+      "نافذة بنصك وزرار OK، وبعدها الـtransaction بيقف",
+      "تنفيذ AL بينتهي، والشغل في الـtransaction مش بيتعمل commit",
+      "الرفض إنك تكمّل لأن البيانات أو الاختيار غلط"
+     ],
+     [
+      "Confirm",
+      "ديالوج أيوه/لأ بزرار افتراضي",
+      "التنفيذ بيكمّل وبيرجّع Boolean، فكودك بيقرر يحصل إيه عند أيوه ولأ",
+      "تسأل قبل تغيير جماعي أو مدمّر"
+     ],
+     [
+      "FieldError",
+      "خطأ مربوط بحقل معيّن",
+      "تنفيذ AL بينتهي، زي Error",
+      "لما المستخدم لازم يعرف أنهي حقل غلط، مش بس إن فيه غلط"
+     ],
+     [
+      "نافذة تقدم Dialog",
+      "نافذة بتوري التقدم وزرار Cancel",
+      "التنفيذ بيكمّل والنافذة مفتوحة وبتتحدث",
+      "شغل بياخد وقت يخلّي المستخدم يفتكر الصفحة هنجت"
+     ],
+     [
+      "StrMenu",
+      "منيو خيارات مرقّمة",
+      "بيرجّع الخيار اللي المستخدم اختاره، فكودك بيتفرع عليه",
+      "اختيار سريع تصميم صفحة له أبطأ من كتابة المنيو"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Make the action fail properly, in this order",
-    "en": "Every step here exists because of a real failure mode: nothing selected, too many selected, or a partial change nobody was told about.",
+    "en": "Every step here exists because of a real failure mode: nothing selected, too many selected, or a partial change nobody was told about. And the order is the discipline: validate the selection, do the work, then report it in the past tense, because a message that arrives before the work is a message that lies when the work fails.",
     "items": [
      {
       "en": "Guard the empty selection first: if nothing is selected, Error with a sentence that says what to do, not what went wrong. The user cannot fix 'no records' but can fix 'select at least one customer'.",
@@ -26031,7 +26069,8 @@ var DAYCONTENT = {
       "en": "Name the count in the error as well as in the confirmation. 'You selected 0 customers' and 'Put 11 customers on credit hold?' are the same number doing two different jobs, and both of them stop arguments.",
       "ar": "اذكر العدد في رسالة الخطأ كمان وفي التأكيد. «You selected 0 customers» و«Put 11 customers on credit hold?» نفس الرقم في وظيفتين مختلفتين، والاتنين بيوقفوا الجدل."
      }
-    ]
+    ],
+    "ar": "undefinedوالترتيب هو الانضباط: اتحقق من الاختيار، واعمل الشغل، وبعدها بلّغ بصيغة الماضي، لأن رسالة بتوصل قبل الشغل رسالة بتكذب لما الشغل يفشل."
    },
    {
     "kind": "table",
@@ -26073,6 +26112,40 @@ var DAYCONTENT = {
      [
       "Write the message for the person who has to explain it to their manager",
       "A technically correct message that the user cannot repeat out loud is a message that comes back as a ticket"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "اكتب الرسالة صح للغة، وخلّيها قصيرة",
+      "رسالة بتتقرا كأنها كود تكت دعم، والطويلة مش بتتقرا خالص"
+     ],
+     [
+      "ماتستخدمش backslashes تكسر بيها السطور في Message أو Error أو Confirm",
+      "تنسيق السطور بيتعمل لك، فالـbackslash بيظهر كحرف في النص"
+     ],
+     [
+      "استخدم FieldCaption وTableCaption تسمّي الحقول والجداول",
+      "المستخدم بيشوف اسم برمجي عمره ما شافه على شاشة، ومش لاقي الحقل"
+     ],
+     [
+      "خلّي الرسائل سطر واحد، ولو لازم تكسر، اكسر بعد نقطة",
+      "جملة متقطعة في نص العبارة بتتقرا كأن مكنة كتبتها، لأن مكنة كتبتها"
+     ],
+     [
+      "اكتب النص كـLabel بدل ما تكتبه في النداء",
+      "الرسالة مش هتترجم، ومستخدمو اللغة التانية عند العميل بياخدوا إنجليزي بس"
+     ],
+     [
+      "بلّغ عن شغل خلص بصيغة الماضي، بنقطة في الآخر",
+      "المستخدمين مش عارفين الرسالة بتوصف حاجة حصلت ولا حاجة هتحصل"
+     ],
+     [
+      "قرر إذا كانت الرسالة محتاجة عنوان أو تفاصيل مخفية، واستخدم overload الـErrorInfo لو محتاجة",
+      "Error عادي بيدي الدعم جملة من غير سياق، وأول سؤال بيرجع دايمًا «أنهي سجل»"
+     ],
+     [
+      "اكتب الرسالة للشخص اللي هيشرحها لمديره",
+      "رسالة صح تقنيًا والمستخدم مش قادر يكررها بصوته رسالة بترجع تكت"
      ]
     ]
    },
@@ -27587,8 +27660,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A subscriber listens, and the publisher does not know it exists",
-    "en": "An event is a declaration that something happened, published by a method that contains a signature and no code. Your subscriber is a method that listens for that publisher and runs your logic when it is raised. Microsoft is explicit about the asymmetry: a publisher has no knowledge of subscribers, if any, and subscribers can live in different parts of the application than publishers. That is why events replaced modifications: you hook into the posting flow without touching codeunit 80, so the next Microsoft release still installs and your logic still runs. The price is that you no longer control the order, and today is about learning exactly where you are standing in someone else's process. The practical version: your code is a guest in a process that must finish in front of a user who is watching a spinner.",
-    "ar": "الـevent إعلان إن حاجة حصلت، بينشره إجراء فيه توقيع بس ومفيش كود. والـsubscriber بتاعك إجراء بيستمع للناشر ده وبيشغّل منطقك لما يتنشر. مايكروسوفت واضحة في عدم التماثل ده: الناشر مش عارف حاجة عن المستمعين، والمستمعين ممكن يكونوا في أجزاء تانية من التطبيق. وعشان كده الإيفنتس حلّت محل التعديل: إنت بتتعلّق في مسار الترحيل من غير ما تلمس codeunit 80، فإصدار مايكروسوفت الجاي بيثبت ومنطقك بيفضل شغال. والتكلفة إنك بقيت مش متحكم في الترتيب، واليوم ده عن إنك تعرف بالظبط إنت واقف فين جوّه عملية حد تاني. والنسخة العملية: كودك ضيف في عملية لازم تخلص قدام يوزر بيبص على سبينر."
+    "en": "An event is a declaration that something happened, published by a method that contains a signature and no code. Your subscriber is a method that listens for that publisher and runs your logic when it is raised. Microsoft is explicit about the asymmetry: a publisher has no knowledge of subscribers, if any, and subscribers can live in different parts of the application than publishers. That is why events replaced modifications: you hook into the posting flow without touching codeunit 80, so the next Microsoft release still installs and your logic still runs. The price is that you no longer control the order, and today is about learning exactly where you are standing in someone else's process. The practical version: your code is a guest in a process that must finish in front of a user who is watching a spinner. And the whole value of a subscriber is that the publisher can be updated without knowing you exist.",
+    "ar": "الـevent إعلان إن حاجة حصلت، بينشره إجراء فيه توقيع بس ومفيش كود. والـsubscriber بتاعك إجراء بيستمع للناشر ده وبيشغّل منطقك لما يتنشر. مايكروسوفت واضحة في عدم التماثل ده: الناشر مش عارف حاجة عن المستمعين، والمستمعين ممكن يكونوا في أجزاء تانية من التطبيق. وعشان كده الإيفنتس حلّت محل التعديل: إنت بتتعلّق في مسار الترحيل من غير ما تلمس codeunit 80، فإصدار مايكروسوفت الجاي بيثبت ومنطقك بيفضل شغال. والتكلفة إنك بقيت مش متحكم في الترتيب، واليوم ده عن إنك تعرف بالظبط إنت واقف فين جوّه عملية حد تاني. والنسخة العملية: كودك ضيف في عملية لازم تخلص قدام يوزر بيبص على سبينر.وكل قيمة المشترك إن الناشر يقدر يتحدث من غير ما يعرف إنك موجود."
    },
    {
     "kind": "table",
@@ -27634,6 +27707,28 @@ var DAYCONTENT = {
       "An event with IsHandled",
       "A developer, where the base code checks the flag",
       "Powerful and dangerous: only one subscriber should handle it, and nothing enforces that"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "BusinessEvent",
+      "مطوّر، في إجراء ناشر حدث",
+      "خطاف مقصود في منطق البيزنس، وبارامتراته هي العقد اللي بتكتب عليه"
+     ],
+     [
+      "IntegrationEvent",
+      "مطوّر، في إجراء ناشر حدث",
+      "نفس الميكانيزم، مقصود للتكاملات؛ وOnAfterPostSalesDoc واحد منهم"
+     ],
+     [
+      "InternalEvent",
+      "مطوّر، للاستخدام جوه نفس الموديول أو للامتدادات اللي بيسمح بيها",
+      "نادر في شغل العملاء، ومش مسموح للكل"
+     ],
+     [
+      "Global",
+      "المنصة، كأحداث نظام معرّفة مسبقًا",
+      "إنت بتشترك، وبتاخد البارامترات زي ما هي"
      ]
     ]
    },
@@ -27720,6 +27815,38 @@ var DAYCONTENT = {
       "True skips when the user lacks permission to the subscriber codeunit; false throws",
       "The same, and it reads to the user like a bug in the product"
      ]
+    ],
+    "rowsAr": [
+     [
+      "ObjectType",
+      "هل الناشر Codeunit أو Page أو Report أو Table أو XMLPort",
+      "مشترك عمره ما بيشتغل، ومن غير خطأ يفسّر ليه"
+     ],
+     [
+      "كائن الناشر",
+      "أنهي كائن بينشر الحدث؛ مايكروسوفت بتوصي بالاسم، زي Codeunit::\"Sales-Post\"",
+      "اشتراك بالـID بيعيش بعد تغيير الاسم في مراجعة الكود وبيتكسر في الإصدار الجاي"
+     ],
+     [
+      "اسم الحدث",
+      "إجراء الناشر اللي بتسمعه",
+      "تشترك في اسم مشابه بيترمي في مكان تاني في التدفق"
+     ],
+     [
+      "اسم العنصر",
+      "الحقل، لأحداث validate trigger بس",
+      "اشتراك trigger بيترجم وعمره ما بيشتغل"
+     ],
+     [
+      "SkipOnMissingLicense",
+      "True بيتخطى مشتركك لما ترخيص المستخدم مش شايل الـcodeunit؛ وfalse بيرمي خطأ ويوقف",
+      "ترحيل بيفشل لمستخدم كان محتاج يرحّل فاتورة بس"
+     ],
+     [
+      "SkipOnMissingPermission",
+      "True بيتخطى لما المستخدم مالوش صلاحية على codeunit المشترك؛ وfalse بيرمي",
+      "نفس الحكاية، وبتتقرا للمستخدم كأنها باج في المنتج"
+     ]
     ]
    },
    {
@@ -27761,6 +27888,38 @@ var DAYCONTENT = {
       "Nothing published fits and you are tempted to modify codeunit 80",
       "A request to the publisher's owner, or a design change on your side",
       "A modification, which is lost or blocks the next upgrade"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "محتاج تتفاعل قبل عملية كبيرة تبدأ أو بعد ما تخلص",
+      "إجراء ناشر موضوع قبل أو بعد العملية، ومايكروسوفت بتقيّمه عالي القيمة، زي OnAfterPostSalesDoc",
+      "trigger جدول عام ممكن يشتغل كذا مرة جوه العملية، مرة لكل سطر، ومش بيديك سياق المستند"
+     ],
+     [
+      "محتاج تتفاعل مع تغيير في حقل واحد",
+      "validate trigger event على الحقل ده، واسم الحقل في بارامتر العنصر",
+      "integration event مش موجود للحقل ده، وtrigger جدول بيشتغل على كل حقل"
+     ],
+     [
+      "محتاج تستبدل السلوك القياسي بالكامل",
+      "حدث ببارامتر IsHandled، مستخدم بحرص",
+      "أي حدث تاني بيسيب الكود الأساسي شغال كمان، فماغيّرتش حاجة وضفت شغل"
+     ],
+     [
+      "محتاج منطقك يعيش لو مشترك تاني فشل",
+      "حدث معزول، لو الناشر بيوفر واحد",
+      "حدث عادي، ومشترك فاشل بيوقف العملية على الكل"
+     ],
+     [
+      "محتاج تعرف إنه اشتغل حتى لو الـtransaction رجعت",
+      "telemetry من جوه المشترك، مش كتابة جدول",
+      "سجل بتعمله، بيرجع مع كل حاجة تانية في الـtransaction"
+     ],
+     [
+      "مفيش حدث منشور يناسبك وإنت بتفكر تعدّل codeunit 80",
+      "طلب لمالك الناشر، أو تغيير تصميم من ناحيتك",
+      "تعديل، وده بيضيع أو بيمنع الترقية الجاية"
      ]
     ]
    },
