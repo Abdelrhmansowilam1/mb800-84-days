@@ -12697,7 +12697,7 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The purchase side mirrors sales, with three real differences",
-    "en": "Purchase prices and line discounts work on the same idea as sales: a combination of vendor, item, quantity, unit, currency and dates, and the system picks the best combination on the line. But three things are genuinely different, and each one has caught out a consultant who assumed symmetry: which vendor is used to find the agreement, the fact that purchases have no vendor price groups, and the discount posting principle that decides where a purchase discount lands in the ledger. A practical way to hold it: on the sales side the customer is the key, and on the purchase side the vendor is the key, but which vendor field the system reads is a setting you can only confirm by testing one line. The vendor is the key on every agreement, which is why a purchase price error is found by the invoice and not by the order. And the discount posting choice is the one that changes the inventory value, which is why the accountant has to make it.",
+    "en": "Purchase prices and line discounts work on the same idea as sales: a combination of vendor, item, quantity, unit, currency and dates, and the system picks the best combination on the line. But three things are genuinely different, and each one has caught out a consultant who assumed symmetry: which vendor is used to find the agreement, the fact that purchases have no vendor price groups, and the discount posting principle that decides where a purchase discount lands in the ledger. A practical way to hold it: on the sales side the customer is the key, and on the purchase side the vendor is the key, but which vendor field the system reads is a setting you can only confirm by testing one line. The vendor is the key on every agreement, which is why a purchase price error can appear on the invoice even when the order looked right: orders calculate on the order date, invoices and credit memos on the posting date. And the discount posting choice is the one that changes the inventory value, which is why the accountant has to make it.",
     "ar": "أسعار الشراء وخصومات السطر شغالة بنفس فكرة المبيعات: تركيبة من المورد والصنف والكمية والوحدة والعملة والتواريخ، والنظام بيختار أفضل تركيبة على السطر. بس تلات حاجات مختلفة فعلًا، وكل واحدة فيهم وقع فيها استشاري افترض التماثل: مين المورد اللي بيتستخدم لإيجاد الاتفاق، وإن المشتريات مفيهاش vendor price groups، وقاعدة ترحيل الخصم اللي بتحدد الخصم ينزل فين في الـledger. طريقة عملية لتثبيتها: في المبيعات العميل هو المفتاح، وفي المشتريات المورد هو المفتاح، بس أنهي حقل مورد النظام بيقراه ده إعداد مش هتتأكد منه غير بتجربة سطر واحد.المورد هو المفتاح في كل اتفاقية، وعشان كده غلطة سعر الشراء بتتكشف بالفاتورة مش بالأوردر.واختيار ترحيل الخصم هو اللي بيغيّر قيمة المخزون، وعشان كده المحاسب هو اللي لازم ياخده."
    },
    {
@@ -12793,7 +12793,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Set up the quantity discount the supplier gives you",
-    "en": "The vendor gives 3 percent on orders over 20,000. This is a purchase line discount, not an invoice discount.",
+    "en": "The vendor gives 3 percent off any line of 100 units or more. That is a purchase line discount, keyed on minimum quantity, not an invoice discount, which is a percentage off the document total.",
     "items": [
      {
       "en": "Open the vendor card and choose Line Discounts. The Vendor No. is prefilled, so the agreement cannot drift to another vendor.",
