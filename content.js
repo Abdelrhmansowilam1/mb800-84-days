@@ -47567,7 +47567,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Catch a page your code opens: the handler route",
-    "en": "The most useful page test in a real app is not the one you open yourself. It is the one your codeunit opens, because that is the page a user sees when they click the action. And the handler you register is the only place a test can see a page it did not open itself.",
+    "en": "The most useful page test in a real app is not the one you open yourself. It is the one your codeunit opens, because that is the page a user sees when they click the action. And the handler you register is one of two places a test can see a page it did not open itself; the other is Trap, called before your code opens a nonmodal page whose identity you cannot predict in advance.",
     "items": [
      {
       "en": "Write a handler method with a test-page parameter, for example a PageHandler for the setup card, and declare it in the test method's HandlerFunctions attribute. When the code under test opens that page, your handler runs instead.",
@@ -47590,7 +47590,7 @@ var DAYCONTENT = {
       "ar": "خلي handler method واحدة لكل صفحة لكل اختبار. handler بتخدم تلات اختبارات لازم تخمّن أنهي واحد شغال، وهتخمّن غلط اليوم اللي ترتيب الاختبارات يتغير."
      }
     ],
-    "ar": "والـhandler اللي بتسجله هو المكان الوحيد اللي اختبار يقدر يشوف فيه صفحة هو مافتحهاش بنفسه."
+    "ar": "أهم اختبار صفحة في app حقيقي مش اللي إنت بتفتحه بنفسك، لكن اللي الـcodeunit بتاعك بيفتحه، لأن دي الصفحة اللي المستخدم بيشوفها لما يدوس الإجراء. والـhandler اللي بتسجله واحد من مكانين اختبار يقدر يشوف فيهم صفحة هو مافتحهاش بنفسه؛ والتاني هو Trap، بيتنادى قبل ما كودك يفتح صفحة غير modal مش قادر تتوقع هويتها مقدّمًا."
    },
    {
     "kind": "table",
@@ -48024,7 +48024,7 @@ var DAYCONTENT = {
       "ar": "اعرف الـevent ID للفشل اللي بتدور عليه أكتر من غيره واكتبه على ورقة. حدث الـlong running SQL query مثلًا هو RT0005، وdimension اسمه executionTime هو اللي بيخليك تحسب بداية الاستعلام مش نهايته."
      }
     ],
-    "ar": "شغّله قبل ما الشكوى توصل، لأن إشارة بتفعّلها بعد الحادثة بتقولك بس إن الحادثة خلصت."
+    "ar": "ده المسار الموثّق، والتفصيلة اللي بتوقّع الناس هي إعادة التشغيل وطول الـconnection string. شغّله قبل ما الشكوى توصل، لأن إشارة بتفعّلها بعد الحادثة بتقولك بس إن الحادثة خلصت."
    },
    {
     "kind": "table",
@@ -48364,17 +48364,17 @@ var DAYCONTENT = {
       "Useful when a customer has several apps from different publishers"
      ],
      [
-      "alCallerVersion",
+      "alCallerAppVersion",
       "The version of the emitting extension",
       "The dimension that tells you whether errors started with your last release"
      ],
      [
-      "alEnvironmentName and alEnvironmentType",
+      "environmentName and environmentType",
       "The environment the signal came from",
       "The reason one resource can serve a sandbox and production without confusion"
      ],
      [
-      "alCallerVersion with alCallerPublisher",
+      "alCallerAppVersion with alCallerPublisher",
       "Which version of which publisher's app emitted the signal",
       "The pair that answers whether errors started with your release or with a dependency's"
      ]
@@ -48397,17 +48397,17 @@ var DAYCONTENT = {
       "مفيد لما العميل عنده كذا تطبيق من ناشرين مختلفين"
      ],
      [
-      "alCallerVersion",
+      "alCallerAppVersion",
       "إصدار الامتداد اللي بعت",
       "البُعد اللي يقولك إذا كانت الأخطاء بدأت مع آخر release بتاعك"
      ],
      [
-      "alEnvironmentName وalEnvironmentType",
+      "environmentName وenvironmentType",
       "البيئة اللي الإشارة جاية منها",
       "السبب إن مورد واحد يخدم sandbox وإنتاج من غير لبس"
      ],
      [
-      "alCallerVersion مع alCallerPublisher",
+      "alCallerAppVersion مع alCallerPublisher",
       "أنهي إصدار من تطبيق أنهي ناشر بعت الإشارة",
       "الزوج اللي بيجاوب إذا كانت الأخطاء بدأت مع release بتاعك ولا مع dependency"
      ]
@@ -48462,8 +48462,8 @@ var DAYCONTENT = {
       "ar": "سجّل في البداية بالـparameters اللي بتوصف التشغيل: عدد الأصناف المختارة وفلتر الـtier. إشارة بداية من غير إشارة نهاية هي إزاي تثبت إن التشغيل عمره ما خلص."
      },
      {
-      "en": "Log at the end with the outcome and the counts, using Verbosity Normal for a successful run and Warning when items were skipped. Put the counts in custom dimensions, not only in the message, because a dimension can be averaged and a message cannot.",
-      "ar": "سجّل في النهاية بالنتيجة والأعداد، بـVerbosity Normal للتشغيل الناجح وWarning لما سجلات تتخطى. حط الأعداد في custom dimensions، مش في الرسالة بس، لأن الـdimension ينفع تعمل عليه متوسط والرسالة لأ."
+      "en": "Log at the end with the outcome and the counts, using Verbosity Normal for a successful run and Warning when items were skipped. Put the counts in custom dimensions, not only in the message, because a dimension is a separate column you can pull out and convert with todouble() in KQL before you sum or average it, while a number buried in a message has to be parsed out of the text first.",
+      "ar": "سجّل في النهاية بالنتيجة والأعداد، بـVerbosity Normal للتشغيل الناجح وWarning لما سجلات تتخطى. حط الأعداد في custom dimensions، مش في الرسالة بس، لأن الـdimension عمود منفصل تقدر تسحبه وتحوّله بـtodouble() في KQL قبل ما تجمعه أو تعمل عليه متوسط، أما رقم مدفون في رسالة لازم تستخرجه من النص الأول."
      },
      {
       "en": "Log a failure with Verbosity Error and the reason in a dimension named ErrorCode or ErrorText, plus the item code that failed. One trace that names the record is worth a hundred that say 'an error occurred'.",
@@ -48474,8 +48474,8 @@ var DAYCONTENT = {
       "ar": "اظبط DataClassification بأمانة لكل إشارة. dimension فيه اسم عميل هو CustomerContent، وإشارة بتحمله من غير ما تقول ده هي ملاحظة خصوصية في مراجعة العميل."
      },
      {
-      "en": "Decide the scope deliberately. ExtensionPublisher keeps the signal in your own resource; All sends it to the customer's as well, which is the right choice when their admin is the one who has to act on it.",
-      "ar": "قرر الـscope بوعي. ExtensionPublisher بيخلي الإشارة في الـresource بتاعتك؛ وAll بيبعتها للعميل كمان، وده الاختيار الصح لما أدمن العميل هو اللي لازم يتصرف."
+      "en": "Decide the scope deliberately. ExtensionPublisher keeps the signal in your own resource; All sends it to the environment's resource as well, which is the right choice when their admin is the one who has to act on it.",
+      "ar": "قرر الـscope بوعي. ExtensionPublisher بيخلي الإشارة في الـresource بتاعتك؛ وAll بيبعتها لـresource البيئة كمان، وده الاختيار الصح لما أدمن العميل هو اللي لازم يتصرف."
      },
      {
       "en": "Verify in the traces table that the dimensions arrived with the al prefix and the values you expect. A dimension that never arrives is not a telemetry problem, it is a parameter you passed in the wrong position.",
@@ -48786,7 +48786,7 @@ var DAYCONTENT = {
       "ar": "خلي عدد المشاكل رقم بتتابعه مش إحساس. \"نزل من 214 لـ180 في الـsprint ده\" جملة مدير يقدر يتصرف عليها؛ \"الكود بقى أنضف\" لأ."
      }
     ],
-    "ar": "شغّله، وبعدها صلّح أول تحذير بجد بدل ما تكتمه، لأن أول كتم بيعلم الفريق إن التحذيرات دوشة، والتاني بيخفي باج حقيقي."
+    "ar": "الـwalkthrough في Learn بيستخدم مخالفة متعمدة عبيطة عشان يثبت إن الأداة شغالة. اعمل نفس الحاجة، وبعدها صلّح الحقيقي في مشروعك. شغّله، وبعدها صلّح أول تحذير بجد بدل ما تكتمه، لأن أول كتم بيعلم الفريق إن التحذيرات دوشة، والتاني بيخفي باج حقيقي."
    },
    {
     "kind": "table",
@@ -49198,12 +49198,12 @@ var DAYCONTENT = {
       "An AI feature in your design is an Azure subscription the customer has to buy"
      ],
      [
-      "In-product search and Late Payment Prediction",
-      "Not supported on-premises",
+      "In-product search of Microsoft Learn content, and Late Payment Prediction",
+      "Tell Me cannot search Microsoft Learn content on-premises, and Late Payment Prediction is not supported at all",
       "Demo scripts that use Tell Me across Microsoft content, or prediction features, need a different path"
      ]
     ],
-    "ar": "وكل سطر من دول جملة في العرض، مش مجرد ملاحظة تقنية.",
+    "ar": "المنصة بتوثّق أنهي ميزات مش متاحة أو مشروطة on-premises. قراءة الليستة دي قبل التصميم بتوفر عليك إعادة كتابة، وكل سطر هنا قرار تصميم مش تفصيلة نشر. وكل سطر من دول جملة في العرض، مش مجرد ملاحظة تقنية.",
     "rowsAr": [
      [
       "Standard REST API",
@@ -49241,8 +49241,8 @@ var DAYCONTENT = {
       "ميزة AI في تصميمك معناها اشتراك Azure العميل لازم يشتريه"
      ],
      [
-      "البحث داخل المنتج والتنبؤ بالتأخر في السداد",
-      "مش مدعومة on-premises",
+      "البحث داخل المنتج على محتوى Microsoft Learn، والتنبؤ بالتأخر في السداد",
+      "Tell Me مش بيبحث في محتوى Microsoft Learn على on-premises، والتنبؤ بالتأخر في السداد مش مدعوم خالص",
       "سكريبتات الديمو اللي بتستخدم Tell Me على محتوى مايكروسوفت، أو ميزات التنبؤ، محتاجة مسار تاني"
      ]
     ]
@@ -49275,10 +49275,10 @@ var DAYCONTENT = {
      [
       "You are trying something in a sandbox before anyone signs",
       "DEV extension",
-      "It is meant for development, it is yours to publish and unpublish, and it never becomes the customer's problem"
+      "It is meant for development, it is yours to publish and unpublish, and it can only live in a sandbox, so it never reaches production; an environment upgrade or relocation uninstalls it, though its data stays"
      ]
     ],
-    "ar": "وحالة العميل هي اللي بتحدد النوع، مش العكس، لأن global app مش ينفع يتصلّح لعميل واحد نص الليل.",
+    "ar": "أربع حالات بتتكرر في كل مشروع تقريبًا. الإجابة الصح هي اللي تعيش الـupgrade اللي جاي للعميل، مش الأسرع في النشر النهاردة. وحالة العميل هي اللي بتحدد النوع، مش العكس، لأن global app مش ينفع يتصلّح لعميل واحد نص الليل.",
     "rowsAr": [
      [
       "عميل واحد محتاج حقل وصفحة لعملية عنده",
@@ -49298,7 +49298,7 @@ var DAYCONTENT = {
      [
       "بتجرب حاجة في sandbox قبل ما حد يوقّع",
       "DEV extension",
-      "مقصود للتطوير، وهو بتاعك تنشره وتسحبه، وعمره ما يبقى مشكلة العميل"
+      "مقصود للتطوير، وهو بتاعك تنشره وتسحبه، وبيعيش في sandbox بس، فعمره ما بيوصل الإنتاج؛ والـupgrade أو نقل البيئة بيشيله، لكن بياناته بتفضل"
      ]
     ]
    },
