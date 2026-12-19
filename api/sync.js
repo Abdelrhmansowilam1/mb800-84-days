@@ -107,6 +107,11 @@ function mergeDevTime(a, b) {
       ['byDate', 'byDay', 'byTechDay', 'byM820'].forEach(f => { dst[f] = maxMap(dst[f], src[f]); });
     });
   });
+  /* A snapshot saved before per-device rows existed is folded in as "legacy".
+     Once any real device row exists, that legacy row is the same history this
+     browser has already migrated into its own row, so keeping both would count
+     the same minutes twice. */
+  if (Object.keys(out).some(function (id) { return id !== 'legacy'; })) delete out.legacy;
   return out;
 }
 function sumMap(dev, field) {
