@@ -1770,8 +1770,8 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
    layout changes: same row, same height. */
 @media (max-width: 560px) {
   #nav {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), rgba(0,0,0,0));
-    mask-image: linear-gradient(to right, #000 calc(100% - 30px), rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 46px), rgba(0,0,0,0) calc(100% - 2px));
+    mask-image: linear-gradient(to right, #000 calc(100% - 46px), rgba(0,0,0,0) calc(100% - 2px));
   }
   #nav.nav-end {
     -webkit-mask-image: none;
