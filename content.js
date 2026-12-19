@@ -41792,6 +41792,53 @@ var DAYCONTENT = {
       "Adds a client certificate for mutual TLS",
       "A service that requires a certificate and an app that never sends one"
      ]
+    ],
+    "rowsAr": [
+     [
+      "SetBaseAddress",
+      "بيظبط الـbase URI فكل نداء ياخد مسار بس",
+      "إن الـbase address بينتهي حيث تتوقع، مش بشرطة مائلة بتضاعفها"
+     ],
+     [
+      "DefaultRequestHeaders",
+      "بيضيف headers بتتبعت مع كل طلب",
+      "إنك ماحطيتش سر في كود هيتعمل commit"
+     ],
+     [
+      "Get",
+      "بيجيب مورد في HttpResponseMessage",
+      "كود الحالة والجسم، وهل الجسم الفاضي إجابة صحيحة"
+     ],
+     [
+      "Post وPut وPatch",
+      "بيبعت محتوى لمورد، بـHttpContent إنت بنيته",
+      "إن نوع المحتوى مطابق لللي الخدمة متوقعاه، وكود الحالة"
+     ],
+     [
+      "Delete",
+      "بيشيل مورد",
+      "إن 404 فشل أو إجابة مقبولة، حسب التصميم"
+     ],
+     [
+      "Send",
+      "بيبعت HttpRequestMessage مبني بالكامل",
+      "كل اللي فوق، لأنك بنيته بإيدك"
+     ],
+     [
+      "Timeout",
+      "بيحدد إنت هتستنى قد إيه",
+      "إن الـtimeout أقصر من صبر المستخدم وأطول من الإجابة الطبيعية للخدمة"
+     ],
+     [
+      "GetBaseAddress",
+      "بيقرا الـbase URI",
+      "base address اتظبط مرتين، والتاني بيكسب بصمت"
+     ],
+     [
+      "AddCertificate",
+      "بيضيف شهادة عميل لـmutual TLS",
+      "خدمة بتطلب شهادة وتطبيق عمره ما بيبعت واحدة"
+     ]
     ]
    },
    {
@@ -41903,6 +41950,63 @@ var DAYCONTENT = {
       "A body that parses but is the wrong shape",
       "Two similar endpoints, or a version header you forgot",
       "Check a field you know must exist before you use the rest"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Timeout",
+      "الخدمة بطيئة أو مش قابلة للوصول",
+      "افشل برسالة بتقول «ماردتش»، وسجّل المدة"
+     ],
+     [
+      "401 أو 403",
+      "الاعتماد غلط أو منتهي أو ناقص scope",
+      "ماتعيدش المحاولة: ارمي خطأ يسمّي الاعتماد، وافحص Isolated Storage"
+     ],
+     [
+      "404",
+      "المسار أو المعرّف غلط",
+      "اعتبره باج في نداءك، مش انقطاع خدمة"
+     ],
+     [
+      "429",
+      "إنت بتتقيد بمعدل",
+      "خُد خطوة للخلف وأعد المحاولة بعدين، وعمرك ما تعيدها في لوب محكم"
+     ],
+     [
+      "500 أو 502",
+      "الناحية التانية مكسورة",
+      "أعد المحاولة بحد، وبعدها جدول أو ارفض، وسجّل كود الحالة"
+     ],
+     [
+      "200 بجسم مش متوقع",
+      "العقد اتغير تحتك",
+      "اتحقق من الجسم قبل ما تستخدمه، وافشل برسالة تسمّي الحقل"
+     ],
+     [
+      "200 بمخطط مختلف",
+      "العقد اتغير من غير إصدار",
+      "اتحقق من الحقول اللي بتقراها، وافشل باسم الحقل"
+     ],
+     [
+      "نداء شغال في الـsandbox ومش في الإنتاج",
+      "جدار نار خارجي أو allow-list بيتحكم فيها IT العميل",
+      "اطلب السماح بالـendpoint قبل الإطلاق، مش بعده"
+     ],
+     [
+      "نداء بيفشل لمستخدم واحد",
+      "صلاحيات المستخدم ده على الجدول اللي ورا النداء",
+      "اختبر الميزة بصفة المستخدم ده، مش بصفة نفسك"
+     ],
+     [
+      "شهادة انتهت",
+      "مهمة تشغيل محدش مالكها لحد ما تفشل",
+      "راقب معدل نجاح النداء، واعتبرها جزء من التكامل"
+     ],
+     [
+      "جسم بيتحلل بس شكله غلط",
+      "اتنين endpoints متشابهين، أو version header نسيته",
+      "افحص حقل متأكد إنه لازم يكون موجود قبل ما تستخدم الباقي"
      ]
     ]
    },
@@ -43108,6 +43212,33 @@ var DAYCONTENT = {
       "SetEncrypted(Key, Value [, DataScope])",
       "Encrypts and stores the value. The input cannot exceed 215 plain characters, and special characters take more space"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Set",
+      "Set(Key, Value [, DataScope])",
+      "بيكتب القيمة. DataScope افتراضيًا Module. وبيبدأ write transaction، فمش ينفع بعده كود بيفتح صفحة modal"
+     ],
+     [
+      "Get",
+      "Get(Key [, DataScope], var Value)",
+      "بيقرا القيمة. لو المفتاح مش موجود بيتقرر خطأ، فإما تستخدم Contains الأول أو تاخد قيمة الرجوع الاختيارية Ok"
+     ],
+     [
+      "Contains",
+      "Contains(Key [, DataScope])",
+      "بيقولك المفتاح موجود ولا لأ. ده النداء اللي بيمنع Get من إنه يرمي في أول تشغيل"
+     ],
+     [
+      "Delete",
+      "Delete(Key [, DataScope])",
+      "بيشيل المفتاح. مش بيرمي لو المفتاح ناقص، وعشان كده روتين التنظيف ينفع يناديه بعمى"
+     ],
+     [
+      "SetEncrypted",
+      "SetEncrypted(Key, Value [, DataScope])",
+      "بيشفّر ويخزن القيمة. الإدخال ممنوع يعدي 215 حرف عادي، والحروف الخاصة بتاخد مساحة أكتر"
+     ]
     ]
    },
    {
@@ -43139,6 +43270,28 @@ var DAYCONTENT = {
       "CompanyAndUser",
       "Separately per user and per company",
       "The narrowest scope, for state that is only meaningful to one person in one company"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "Module",
+      "كل شركة وكل مستخدم للامتداد بتاعك",
+      "token مخزّن، أو feature flag تطبيقك بيملكه، أو آخر وقت تشغيل لما تشغيل واحد بيغطي الـtenant"
+     ],
+     [
+      "Company",
+      "شركات امتدادك، منفصلة لكل شركة",
+      "watermark مزامنة لكل شركة، لأن شركة أ ممنوع تورّث تقدم شركة ب"
+     ],
+     [
+      "User",
+      "كل الشركات، بس منفصل لكل مستخدم",
+      "تفضيل المستخدم نفسه تطبيقك بيفتكره، زي لوحة مقفولة أو فلتر افتراضي مختار"
+     ],
+     [
+      "CompanyAndUser",
+      "منفصل لكل مستخدم ولكل شركة",
+      "أضيق scope، لحالة ليها معنى لشخص واحد في شركة واحدة"
      ]
     ]
    },
@@ -43294,6 +43447,38 @@ var DAYCONTENT = {
       "A counter of how many items a run changed",
       "Application Insights telemetry, or a log table if the customer must read it",
       "A number nobody can trend is a number nobody will act on"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "عنوان API المورد الأساسي",
+      "حقل على جدول 50100 NorthwindSetup",
+      "ده إعداد: أدمن لازم يشوفه ويغيّره وينسخه لبيئة تانية، وIsolated Storage مابيدي حاجة من ده"
+     ],
+     [
+      "مفتاح API أو token",
+      "الخزنة للسر نفسه، أو حقل إعداد بـDataClassification صح لو العميل أصر؛ وSetEncrypted للقيم الصغيرة اللي الامتداد بيملكها بس",
+      "سر الأدمن مش قادر يبدّله سر عمره ما بيتبدل"
+     ],
+     [
+      "آخر وقت مزامنة ناجح",
+      "Isolated Storage بـModule أو Company scope",
+      "محدش بيعمل عليه تقارير، كودك بس بيقراه، وحطه في جدول بيدعو المستخدم يعدّله"
+     ],
+     [
+      "تفضيل واجهة لمستخدم",
+      "Isolated Storage بـUser أو CompanyAndUser scope",
+      "التفضيل مش بيانات بيزنس، وجدول ليه معناه سطر لكل مستخدم لكل شركة تصونه وتنضّفه"
+     ],
+     [
+      "الـpayload المجهز لتشغيل تكامل",
+      "جدول مؤقت، أو جدول بتنضّفه بجدول زمني",
+      "ينفع يكون ميجابايت، ولازم يتراجع لما تشغيل يفشل، وSetEncrypted بيقف عند 215 حرف عادي"
+     ],
+     [
+      "عداد كام صنف اتغير في تشغيل",
+      "Application Insights telemetry، أو جدول log لو العميل لازم يقراه",
+      "رقم محدش يقدر يشوف اتجاهه رقم محدش هيتصرف عليه"
      ]
     ]
    },
@@ -44197,6 +44382,23 @@ var DAYCONTENT = {
       "Structures the test code with the same design rules as any other codeunit",
       "Copy-pasted setup in every test method, and a suite that is expensive to change"
      ]
+    ],
+    "rowsAr": [
+     [
+      "إجراء اختبار",
+      "بيشيل كود AL اللي بيمتحن منطق البيزنس؛ معلن بـTest attribute؛ وكل واحد بيغطي transaction",
+      "مجموعة إجراءات عادية محدش يقدر يشغّلها انتقائي، فالفشل بيشاور على codeunit مش على حالة"
+     ],
+     [
+      "إجراء handler",
+      "بيشتغل بدل واجهة المستخدم المطلوبة لما الكود اللي بيتختبر يطلب تفاعل: رسائل تحقق، واختيارات، وإدخال قيم",
+      "اختبار بيهنج أو بيفشل في اللحظة اللي الكود بيوري فيها تأكيد"
+     ],
+     [
+      "إجراء عادي",
+      "بينظّم كود الاختبار بنفس قواعد التصميم زي أي codeunit",
+      "إعداد منسوخ في كل إجراء اختبار، ومجموعة غالية تتغير"
+     ]
     ]
    },
    {
@@ -44254,6 +44456,53 @@ var DAYCONTENT = {
       "The test codeunit",
       "Registers codeunits implementing ITestHandler for callbacks such as OnBeforeTestProcedureRun. Preview: prerelease runtime 18 and server version 29, Business Central 2026 release wave 2 and later, so do not put it in a customer's plan without saying it is preview"
      ]
+    ],
+    "rowsAr": [
+     [
+      "SubType = Test",
+      "الـcodeunit",
+      "بيخلّيه codeunit اختبار: التشغيل بيكمّل بعد الفشل، وإجراءات الاختبار بتتكتشف"
+     ],
+     [
+      "[Test]",
+      "الإجراء",
+      "بيعلم الإجراء كحالة اختبار؛ وده اللي الـrunner بيكتشفه وينفذه"
+     ],
+     [
+      "[Handler]",
+      "الإجراء",
+      "بيعلمه كـhandler بيحل محل تفاعل المستخدم"
+     ],
+     [
+      "[Normal]",
+      "الإجراء",
+      "بيعلمه ككود عادي جوه codeunit الاختبار"
+     ],
+     [
+      "TransactionModel",
+      "إجراء الاختبار",
+      "AutoRollback بترجع transaction الاختبار، وAutoCommit بتعمل commit، وNone بيدي كل نداء test page transaction لوحده"
+     ],
+     [
+      "TestIsolation",
+      "codeunit الـtest runner",
+      "قد إيه من اللي الاختبارات غيّرته بيترجع بعد ما الـrunner يخلص"
+     ],
+     [
+      "RequiredTestIsolation",
+      "codeunit الاختبار",
+      "بيعلن الـisolation اللي الـcodeunit محتاجها؛ متاح مع runtime 16، وBusiness Central 2025 release wave 2 وطالع"
+     ],
+     [
+      "TestType",
+      "codeunit الاختبار",
+      "بيصنّف الاختبارات؛ نفس ملاحظة إصدار RequiredTestIsolation"
+     ],
+     [
+      "TestHandlers",
+      "codeunit الاختبار",
+      "بيسجل codeunits بتنفذ ITestHandler لنداءات زي OnBeforeTestProcedureRun. Preview: runtime 18 prerelease وserver 29، وBusiness Central 2026 release wave 2 وطالع، فمتحطهاش في خطة عميل من غير ما تقول إنها preview"
+     ]
     ]
    },
    {
@@ -44290,6 +44539,33 @@ var DAYCONTENT = {
       "Platform behaviour",
       "Microsoft already tests it, and your test will break on their next change",
       "Do not write it; read the docs instead"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "حسابك أو قاعدتك",
+      "كود محدش تاني جرّبه على حالة حدّية",
+      "إجراء اختبار بيعمل السجل، وينادي الـcodeunit، ويتحقق من القيمة برسالة بتسمّي الرقمين"
+     ],
+     [
+      "التحقق بتاعك",
+      "الخط الفاصل بين سجل نضيف وتكت دعم",
+      "إجراء اختبار بيتحقق إن الخطأ بيترمي، بينادي الكود ويتوقع الفشل"
+     ],
+     [
+      "خريطة التكامل بتاعتك",
+      "حقل متطبق في المكان الغلط مش باين لحد ما عميل يطابق",
+      "اختبار بيغذي JSON ثابت على المحلل ويتحقق من حقول السجل الناتجة"
+     ],
+     [
+      "permission set بتاعك",
+      "نسيان جدول من permission set هو أشهر عيب إطلاق",
+      "اختبار بيشغّل الميزة بمستخدم عنده permission set بتاعك بس ويتوقع مفيش خطأ صلاحيات"
+     ],
+     [
+      "سلوك المنصة",
+      "مايكروسوفت بتختبره خلاص، واختبارك هيتكسر مع تغييرهم الجاي",
+      "ماتكتبهوش؛ اقرا التوثيق بدله"
      ]
     ]
    },
