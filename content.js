@@ -29744,12 +29744,50 @@ var DAYCONTENT = {
       "Not supported",
       "A first draft for a document whose shape is still being argued about"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Excel",
+      "مستخدم نهائي، من غير كود: سلايدرز، وشارتس، وpivot tables، وPowerQuery",
+      "مش مدعوم",
+      "الـlayout الأساسي للتقارير التحليلية"
+     ],
+     [
+      "RDL",
+      "مطوّر، في Visual Studio Report Designer أو Report Builder",
+      "مدعوم",
+      "تقارير مستندات محتاجة مخرجات دقيقة بالبكسل"
+     ],
+     [
+      "Word",
+      "مستخدم low-code يقدر يشتغل بـXML وtags",
+      "مدعوم",
+      "تقارير مستندات مستخدم بيزنس عايز يحافظ عليها بنفسه"
+     ],
+     [
+      "مفيش layout جديد",
+      "محدش، لأنك ضفت عمود ووقفت",
+      "اللي الـlayout القديم بيعمله",
+      "تغيير dataset من غير نتيجة ظاهرة، وده أصل الحكاية من الأول"
+     ],
+     [
+      "Excel layout المستخدم بيحافظ عليه",
+      "مستخدم نهائي، من غير كود",
+      "مش مدعوم",
+      "تحليل شهري البيزنس عايز يغيّره بنفسه"
+     ],
+     [
+      "layout بتولّده من الـdataset",
+      "إنت، بتشغيل التقرير وتصدير البيانات بس، وبعدها بتبني الملف",
+      "مش مدعوم",
+      "مسودة أولى لمستند شكله لسه بيتناقش"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Add the layout, then make it the one that gets used",
-    "en": "Two steps, and the second one is the one people skip: shipping a layout does not make it the layout.",
+    "en": "Two steps, and the second one is the one people skip: shipping a layout does not make it the layout. The dataset change and the layout change are two deliveries, and the customer only sees one. Add the column, export the data-only file, build the layout against it, upload the layout, set it as the default, then run the report as the user who will print it. Four of those five steps are the ones people skip, and every one of them is a support call you avoid.",
     "items": [
      {
       "en": "In the client, open the report's existing layout and download it, so you start from the document the customer already accepts rather than from an empty file.",
@@ -29779,7 +29817,8 @@ var DAYCONTENT = {
       "en": "Run the report for one real customer and print it or preview it, then check three things: your column is there, the value is right, and nothing else on the document moved.",
       "ar": "شغّل التقرير لعميل حقيقي واطبعه أو اعمل preview، وبعدها راجع تلات حاجات: عمودك موجود، والقيمة صح، ومفيش حاجة تانية على المستند اتنقلت."
      }
-    ]
+    ],
+    "ar": "undefinedتغيير الـdataset وتغيير الـlayout تسليمين، والعميل بيشوف واحد بس. ضيف العمود، صدّر ملف البيانات فقط، ابني الـlayout عليه، ارفع الـlayout، ظبّطه كافتراضي، وبعدها شغّل التقرير من مكان المستخدم اللي هيطبع. أربعة من الخمسة خطوات دول هما اللي الناس بتسيبهم، وكل واحد فيهم مكالمة دعم بتتجنبها."
    },
    {
     "kind": "table",
@@ -29835,6 +29874,53 @@ var DAYCONTENT = {
       "The same document looks different on two users' screens",
       "One user has a different default layout set for themselves",
       "Agree one default with the business, then check what each user has chosen"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الـlayout ظاهر في القائمة بس التقرير لسه بيطبع القديم",
+      "الـlayout اتشحن بس ماتظبطش كافتراضي في صفحة Report Layouts",
+      "اختاره Default Layout، وقول للعميل إنه اتغير"
+     ],
+     [
+      "العمود على الـlayout وفاضي في كل صف",
+      "اسم العمود على الـlayout مش مطابق لاسمه في الـdataset",
+      "طابق الأسماء بالظبط، وبعدها صدّر ملف البيانات فقط وقارن"
+     ],
+     [
+      "العمود فاضي لعميل واحد بس",
+      "العميل ده مفيش عنده قيمة، ودي إجابة بيانات مش إجابة layout",
+      "افحص السجل، وبعدها قرر مع البيزنس القيمة الفاضية تطبع إيه"
+     ],
+     [
+      "الإجماليات مش مطابقة للتفاصيل",
+      "عمود محسوب اتحسب لكل سجل واتجمع كأنه حقل مخزّن",
+      "قرر إذا الرقم لكل سجل ولا للتقرير، واحسبه في المكان الصح"
+     ],
+     [
+      "الطباعة من request page مش متاحة",
+      "اتختار Excel layout لمستند لازم يطبع",
+      "استخدم RDL أو Word layout لأي حاجة بتطبع"
+     ],
+     [
+      "المستند بيفتح في محرر مش عندك",
+      "نوع الملف محتاج Report Builder أو مجموعة خصائص Excel معينة",
+      "نزّل الـlayout وافتحه بالأداة اللي نوع الملف بيطلبها، قبل ما توعد بتعديل"
+     ],
+     [
+      "الـlayout بيفتح بس فواصل الصفحات اتحركت",
+      "عمود اتضاف لجدول كان مليان العرض خلاص",
+      "قلّل عمود تاني، أو انقل الجديد لسطر تاني، وراجع print preview"
+     ],
+     [
+      "المستند بيطبع بلغة غلط",
+      "Labels في الـlayout اتكتبت كنص مش مأخوذة من labels التقرير",
+      "استخدم labels التقرير لأي نص ثابت بيظهر على الـlayout"
+     ],
+     [
+      "نفس المستند بيبان مختلف على شاشة مستخدمين",
+      "مستخدم عنده default layout مختلف لنفسه",
+      "اتفق على افتراضي واحد مع البيزنس، وبعدها اتأكد كل مستخدم اختار إيه"
      ]
     ]
    },
@@ -29901,7 +29987,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Prove it on a real document, not on a test record",
-    "en": "The proof on this day is a printed document with a real customer's name on it, and a second one where the field is empty.",
+    "en": "The proof on this day is a printed document with a real customer's name on it, and a second one where the field is empty. Run it on a customer with data in every field, on one with an empty value, and on one in a foreign currency if the report has money on it. Print it, because a layout can look right on screen and break at the page boundary. Then delete the test records, and check the document again, because a layout that only works while your test data exists is not finished.",
     "items": [
      {
       "en": "Pick the customer the business cares about most this week, open their record, and note the value in your new field by hand before you run anything.",
@@ -29935,7 +30021,8 @@ var DAYCONTENT = {
       "en": "Ask the person who will actually print it to look at it, not the manager who asked for the change. The manager approves the idea, the printer approves the document.",
       "ar": "خلّي اللي هيطبع المستند فعلاً هو اللي يبص عليه، مش المدير اللي طلب التغيير. المدير بيوافق على الفكرة، والطابع بيوافق على المستند."
      }
-    ]
+    ],
+    "ar": "undefinedشغّله على عميل عنده بيانات في كل حقل، وعلى واحد فيه قيمة فاضية، وعلى واحد بعملة أجنبية لو التقرير فيه فلوس. اطبعه، لأن الـlayout ممكن يبان صح على الشاشة ويتكسر عند حد الصفحة. وبعدها امسح سجلات التجربة، واتأكد من المستند تاني، لأن layout بيشتغل بس طول ما بيانات تجربتك موجودة مش خلص."
    },
    {
     "kind": "steps",
@@ -30063,12 +30150,59 @@ var DAYCONTENT = {
       "Never: the primary key is always active",
       "Possible: a disabled key takes no space and no update time, and re-enabling it rebuilds the whole index"
      ]
+    ],
+    "rowsAr": [
+     [
+      "",
+      "Primary key",
+      "Secondary key"
+     ],
+     [
+      "بيعمل إيه",
+      "بيعيّز كل سجل بشكل فريد، وبيحدد الترتيب المنطقي اللي السجلات بتتخزن بيه",
+      "بيعمل index في SQL Server فالاسترجاع بترتيب معين بيبقى سريع"
+     ],
+     [
+      "بيتعرف فين",
+      "كائنات Table بس",
+      "كائنات Table وكائنات table extension"
+     ],
+     [
+      "كام واحد",
+      "واحد لكل جدول",
+      "قد ما تقدر تبرر، وكذا واحد ممكن يكون active في نفس الوقت"
+     ],
+     [
+      "الفرادة",
+      "فريد دايمًا؛ SQL Server بيرفض أي تركيبة مكررة",
+      "مش فريد افتراضيًا؛ التكرار بيتحل بالـprimary key"
+     ],
+     [
+      "في table extension",
+      "مش ممكن يتعرّف: الامتداد بيورث primary key الجدول الأساسي",
+      "أي key بتعرّفه في table extension هو secondary key"
+     ],
+     [
+      "الحقول المسموحة",
+      "بيتستخدم لحد 16 حقل، رغم إن بيئة التطوير بتسمح بـ20",
+      "حقول من الجدول الأساسي أو من table extension، في حدود الموثّق"
+     ],
+     [
+      "ترتيب الفرز",
+      "السجلات بتتخزن مرتبة بالـprimary key، فهو اللي بيحدد الترتيب المنطقي",
+      "السجلات بتترتب تحت بالـprimary key لما الـsecondary key فيه تكرار"
+     ],
+     [
+      "التعطيل",
+      "مستحيل: الـprimary key دايمًا active",
+      "ممكن: الـkey المعطّل مش بياخد مساحة ولا وقت تحديث، وإعادة تشغيله بتبني الـindex كله من جديد"
+     ]
     ]
    },
    {
     "kind": "table",
     "h": "What improves and what slows when you add keys",
-    "en": "Microsoft's own trade-off table, and the answer for a consultant is usually the second row: fewer keys, measured, with a reason written down.",
+    "en": "Microsoft's own trade-off table, and the answer for a consultant is usually the second row: fewer keys, measured, with a reason written down. Adding a key is a decision with two sides, and the side you do not measure is the one that comes back. Before you add one, write down the read you are trying to make faster and the number of seconds it takes today. After you add it, run the same read and the same posting, and write down both numbers. If the posting got slower and the read did not get faster, you moved the cost and gained nothing, which happens more often than people admit.",
     "cols": [
      "If you",
      "Performance improves when you",
@@ -30105,12 +30239,50 @@ var DAYCONTENT = {
       "Analytics over large tables, and it removes the locking issues SIFT sometimes imposes",
       "Nothing on the write side that a SIFT key was not already costing you"
      ]
+    ],
+    "ar": "undefinedإضافة key قرار ليه وشين، والوش اللي مش بتحسبه هو اللي بيرجع. قبل ما تضيفه، اكتب القراءة اللي بتحاول تسرّعها وعدد الثواني النهاردة. بعد ما تضيفه، شغّل نفس القراءة ونفس الترحيل، واكتب الرقمين. لو الترحيل بقى أبطأ والقراءة ما سرعتش، يبقى نقلت التكلفة وكسبت ولا حاجة، وده بيحصل أكتر مما الناس بتعترف.",
+    "rowsAr": [
+     [
+      "لو إنت",
+      "الأداء بيتحسن لما",
+      "الأداء بيبطأ لما"
+     ],
+     [
+      "زوّدت عدد الـsecondary keys النشطة",
+      "بتستخرج بيانات بترتيبات فرز كتير، لأن البيانات مرتبة خلاص",
+      "بتدخل بيانات، لأن index كل secondary key لازم يتحدث"
+     ],
+     [
+      "خلّيت الـkeys قليلة",
+      "بتدخل بيانات، لأن indexes أقل بتتحدث",
+      "بتستخرج بيانات، وممكن تحتاج تبني key بعدين، وده بيمسح الجدول كله"
+     ],
+     [
+      "ضفت key على حقل قيمه المتشابهة كتير",
+      "تقريبًا ولا حاجة: الـindex مش بيضيّق البحث كتير",
+      "كل كتابة، وده أسوأ الاتنين"
+     ],
+     [
+      "ضفت key بيطابق فلتر البيزنس بيستخدمه فعلاً",
+      "القراءة اللي كانت بطيئة، برقم تقدر تقيسه",
+      "شوية في الكتابة، وده المقايضة اللي اخترتها بقصد"
+     ],
+     [
+      "ضفت included fields على non-clustered key",
+      "قراءات محتاجة الأعمدة المفهرسة بس، لأن الاستعلام مش بيلمس الجدول",
+      "مفيش حاجة محسوسة، وبتلف حول الحد الأقصى لعدد الحقول في الـkey"
+     ],
+     [
+      "استبدلت كذا SIFT key بـcolumnstore index واحد",
+      "تحليلات على جداول كبيرة، وبيشيل مشاكل القفل اللي SIFT بيفرضها أحيانًا",
+      "مفيش في الكتابة أكتر من اللي SIFT key كان بيكلفه أصلاً"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Add the secondary key in the table extension",
-    "en": "The key goes where the fields are: in the table extension that owns the field you are filtering by.",
+    "en": "The key goes where the fields are: in the table extension that owns the field you are filtering by. In a table extension, keys are secondary by definition, so you never have to argue about the primary key with the customer. Add the fields in the order the filter and the sort use them, because the index is built in that order and a key whose fields are in the wrong order is a key the database will not use for your query. Then run the query with a filter that matches the key, and read the plan or the duration, not the intention.",
     "items": [
      {
       "en": "Write the keys section inside your table extension, after fields: keys { key(Key1; \"Credit Hold Reason\", \"No.\") { } }. The first name is the key's name, and the fields after it are the sequence that makes the index.",
@@ -30136,7 +30308,8 @@ var DAYCONTENT = {
       "en": "Write the reason in one line next to the object: which read this key was added for. A key without a recorded reason is the one the next developer disables at random.",
       "ar": "اكتب السبب في سطر جنب الأوبجكت: أنهي قراية الـkey ده اتضاف عشانها. الـkey من غير سبب مسجل هو اللي المطوّر الجاي بيعطّله عشوائي."
      }
-    ]
+    ],
+    "ar": "undefinedفي table extension، الـkeys secondary بحكم التعريف، فمش هتضطر تتناقش مع العميل على الـprimary key. ضيف الحقول بالترتيب اللي الفلتر والترتيب بيستخدموه، لأن الـindex بيتبني بالترتيب ده، وkey حقولها بترتيب غلط هي key قاعدة البيانات مش هتستخدمها لاستعلامك. وبعدها شغّل الاستعلام بفلتر يطابق الـkey، واقرا الخطة أو المدة، مش النية."
    },
    {
     "kind": "steps",
@@ -30372,12 +30545,59 @@ var DAYCONTENT = {
       "Decimal",
       "A correct number that can take a second per row, which is why the card and the list are different decisions"
      ]
+    ],
+    "rowsAr": [
+     [
+      "Sum",
+      "Decimal أو Integer أو BigInteger أو Duration",
+      "جمع مجموعة معيّنة في عمود في جدول"
+     ],
+     [
+      "Average",
+      "Decimal أو Integer أو BigInteger أو Duration",
+      "متوسط قيمة مجموعة معيّنة في عمود"
+     ],
+     [
+      "Exist",
+      "Boolean",
+      "هل فيه أي سجلات في مجموعة معيّنة"
+     ],
+     [
+      "Count",
+      "Integer أو BigInteger",
+      "عدد السجلات في مجموعة معيّنة"
+     ],
+     [
+      "Min",
+      "أي نوع",
+      "أقل قيمة في عمود في مجموعة معيّنة"
+     ],
+     [
+      "Max",
+      "أي نوع",
+      "أكبر قيمة في عمود في مجموعة معيّنة"
+     ],
+     [
+      "Lookup",
+      "أي نوع",
+      "قيمة متجابّة من عمود في جدول تاني"
+     ],
+     [
+      "Lookup على حقل مفيش له علاقة",
+      "أي نوع",
+      "قيمة من جدول تاني مفيش له TableRelation، وعشان كده Lookup هو اللي الناس بتغلط فيه"
+     ],
+     [
+      "Sum على جدول فيه ملايين القيود",
+      "Decimal",
+      "رقم صح ممكن ياخد ثانية لكل صف، وعشان كده الكارت والليستة قرارين مختلفين"
+     ]
     ]
    },
    {
     "kind": "table",
     "h": "When a FlowField is calculated, and what that costs",
-    "en": "Three situations trigger the calculation, and one of them happens without anyone looking at the field, which is the trap this day exists for.",
+    "en": "Three situations trigger the calculation, and one of them happens without anyone looking at the field, which is the trap this day exists for. A FlowField on a card is one calculation in front of a person; the same field on a list is one calculation per row, and the list is what turns a two-second page into a twenty-second page. Count the rows the list actually shows, because the user scrolls and the runtime keeps calculating. If the number is only read on a card, put it only on the card, and let the list be fast.",
     "cols": [
      "Situation",
      "What happens",
@@ -30413,6 +30633,44 @@ var DAYCONTENT = {
       "The field is on a list page that a user sorts by",
       "A calculation per row, and a re-sort that may recalculate again",
       "Seconds on a large list, on a screen the user opens twenty times a day"
+     ]
+    ],
+    "ar": "undefinedFlowField على كارت حساب واحد قدام شخص؛ نفس الحقل على ليستة حساب لكل صف، والليستة هي اللي بتحوّل صفحة ثانيتين لعشرين. عدّ الصفوف اللي الليستة بتوريها فعلاً، لأن المستخدم بيسكرول والـruntime بيفضل يحسب. لو الرقم بيتقرا على كارت بس، حطه على الكارت بس، وسيب الليستة سريعة.",
+    "rowsAr": [
+     [
+      "الموقف",
+      "بيحصل إيه",
+      "بيكلف إيه"
+     ],
+     [
+      "الـFlowField في تعريف الصفحة أو الامتداد والصفحة بتتعرض",
+      "بيتحسب أوتوماتيك لما الصفحة تفتح، وافتراضيًا حتى لو Visible=false",
+      "حساب لكل صف في صفحة ليستة، وده اللي بيحوّل صفحة سريعة لبطيئة"
+     ],
+     [
+      "بتنادي CalcFields في كود AL",
+      "الحقل بيتحدث بالقيمة الحالية حسب معادلة حسابه",
+      "حساب واحد في اللحظة اللي تطلبه فيها، وده متوقع ورخيص"
+     ],
+     [
+      "اتطبق FlowFilter على الـFlowField",
+      "الحساب بيتعمل تاني على البيانات المفلترة",
+      "إعادة حساب مع كل تغيير فلتر، وده تمام على كارت ومكلّف على ليستة"
+     ],
+     [
+      "من إصدار 26.0 وميزة Calculate only visible FlowFields مفعّلة",
+      "الـruntime بيحسب القيم للـFlowFields الظاهرة على الصفحات بس",
+      "توفير كبير في صفحات فيها FlowFields مخفية، وتغيير سلوك لازم تختبره قبل التفعيل"
+     ],
+     [
+      "الحقل على كارت المستخدم بيفتحه سجل واحد في المرة",
+      "حساب واحد، مرة، قدام شخص بيقرا الرقم",
+      "تقريبًا ولا حاجة، وعشان كده الكارت هو البيت الصح ليه"
+     ],
+     [
+      "الحقل على صفحة ليستة المستخدم بيرتب بيها",
+      "حساب لكل صف، وإعادة ترتيب ممكن تحسب تاني",
+      "ثواني على ليستة كبيرة، على شاشة المستخدم بيفتحها عشرين مرة في اليوم"
      ]
     ]
    },
