@@ -22906,7 +22906,7 @@ var DAYCONTENT = {
    },
    {
     "h": "The sandbox is part of the reading test",
-    "en": "The exam environment has a product inside it, and the product has a search box. Practising with that search box for ten minutes changes how you read a question about where a setting lives, because you stop trying to recall the path and start trying to recognise the name. That is the whole reason the sandbox exists, and candidates who skip it lose marks on questions they actually know.",
+    "en": "The exam sandbox walks you through the interface of the exam itself: the timer, the flag, the navigation between questions and the different question types. It does not contain a working Business Central, so the Tell Me search you should practise is in your own sandbox, not in the demo. Practising with that search box for ten minutes changes how you read a question about where a setting lives, because you stop trying to recall the path and start trying to recognise the name. That is the whole reason the sandbox exists, and candidates who skip it lose marks on questions they actually know.",
     "ar": "بيئة الامتحان جواها منتج، والمنتج فيه خانة بحث. التمرين على خانة البحث دي عشر دقايق بيغيّر طريقة قرايتك لسؤال عن مكان إعداد، لأنك تبطّل تحاول تفتكر المسار وتبدأ تعرف الاسم. وده كل سبب وجود الـsandbox، والمرشحين اللي بيتخطوه بيخسروا درجات في أسئلة هما عارفينها فعلاً."
    },
    {
@@ -23151,8 +23151,8 @@ var DAYCONTENT = {
    },
    {
     "h": "What to put on the one page you are allowed",
-    "en": "Many centres allow a page of notes for the first minutes, and the page is worth more than an hour of reading if it holds the things you cannot reconstruct: the six posting group combinations, the four deferral calc methods, the five warehouse configurations, the three ways a payment enters the ledger, and the four questions you use to diagnose a complaint. Write it as triggers, not as prose: a trigger is a word that pulls the whole answer when you see it in a question. Why triggers beat sentences: under time you do not read a page, you scan it, and a scanned page only works if every line starts with the word that will appear in the question.",
-    "ar": "مراكز كتير بتسمح بصفحة ملاحظات في أول دقايق، والصفحة دي بتساوي أكتر من ساعة قراية لو شايلة الحاجات اللي مش قادر تعيد بناءها: تركيبات مجموعات الترحيل الستة، وطرق حساب التأجيل الأربعة، وإعدادات المخزن الخمسة، والتلات طرق اللي الدفعة بتدخل بيها الدفاتر، والأربع أسئلة اللي بتشخّص بيها شكوى. اكتبها triggers مش نثر: الـtrigger كلمة بتسحب الإجابة كلها لما تشوفها في سؤال. وليه الـtriggers أحسن من الجمل: تحت الوقت إنت مش بتقرا صفحة، إنت بتمسحها بعينك، والصفحة الممسوحة بتشتغل بس لو كل سطر بيبدأ بالكلمة اللي هتظهر في السؤال."
+    "en": "You cannot bring a page of notes into the exam: online-proctored candidates get a whiteboard in the exam client and nothing else, so the page you would have written is worth preparing and memorising, because it holds the things you cannot reconstruct: the six posting group combinations, the four deferral calc methods, the five warehouse configurations, the three ways a payment enters the ledger, and the four questions you use to diagnose a complaint. Write it as triggers, not as prose: a trigger is a word that pulls the whole answer when you see it in a question. Why triggers beat sentences: under time you do not read a page, you scan it, and a scanned page only works if every line starts with the word that will appear in the question.",
+    "ar": "مراكز كتير بتسمح بمفيش صفحة ملاحظات بتدخل بيها الامتحان: في الامتحان المراقَب أونلاين عندك whiteboard في برنامج الامتحان وبس، فالصفحة اللي كنت هتكتبها تستاهل تحضّرها وتحفظها، والصفحة دي بتساوي أكتر من ساعة قراية لو شايلة الحاجات اللي مش قادر تعيد بناءها: تركيبات مجموعات الترحيل الستة، وطرق حساب التأجيل الأربعة، وإعدادات المخزن الخمسة، والتلات طرق اللي الدفعة بتدخل بيها الدفاتر، والأربع أسئلة اللي بتشخّص بيها شكوى. اكتبها triggers مش نثر: الـtrigger كلمة بتسحب الإجابة كلها لما تشوفها في سؤال. وليه الـtriggers أحسن من الجمل: تحت الوقت إنت مش بتقرا صفحة، إنت بتمسحها بعينك، والصفحة الممسوحة بتشتغل بس لو كل سطر بيبدأ بالكلمة اللي هتظهر في السؤال."
    },
    {
     "kind": "list",
@@ -23238,7 +23238,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "The first five minutes",
-    "en": "Five steps, in this order, before you answer anything. Each rule exists because a candidate who broke it lost marks they had already earned, and none of the three needs any new knowledge.",
+    "en": "Five steps, in this order, before you answer anything. Each rule exists because a candidate who broke it lost marks they had already earned, and none of the five needs any new knowledge.",
     "items": [
      {
       "en": "Read the instructions and the number of questions, and write the count on your scratch paper.",
@@ -23315,7 +23315,7 @@ var DAYCONTENT = {
    {
     "kind": "list",
     "h": "Day-of mistakes",
-    "en": "All of them are avoidable, and all of them happen. And the only preparation that still helps in the last hour is the one page of triggers and the three sentences.",
+    "en": "All of them are avoidable, and all of them happen. And the only preparation that still helps in the last hour is re-reading your trigger sheet and the three sentences before the session starts, because nothing goes into the room with you.",
     "items": [
      {
       "en": "Studying in the last hour: it raises anxiety and changes nothing.",
@@ -27102,8 +27102,8 @@ var DAYCONTENT = {
       "ar": "اعمل NorthwindSetupCard.Page.al فيه page 50101 NorthwindSetupCard، وPageType = Card وSourceTable = \"Northwind Setup\"."
      },
      {
-      "en": "Set UsageCategory = Administration and SearchTerms = 'northwind, loyalty, tier' so the page is reachable from the search box. Without UsageCategory the page exists but no user can find it.",
-      "ar": "حط UsageCategory = Administration وSearchTerms = 'northwind, loyalty, tier' عشان الصفحة تتلاقى من صندوق البحث. من غير UsageCategory الصفحة موجودة بس مفيش مستخدم يقدر يوصلها."
+      "en": "Set UsageCategory = Administration and AdditionalSearchTerms = 'northwind, loyalty, tier' so the page is reachable from the search box. Without UsageCategory the page exists but no user can find it.",
+      "ar": "حط UsageCategory = Administration وAdditionalSearchTerms = 'northwind, loyalty, tier' عشان الصفحة تتلاقى من صندوق البحث. من غير UsageCategory الصفحة موجودة بس مفيش مستخدم يقدر يوصلها."
      },
      {
       "en": "In the layout, add area(Content) and a group(General) with Caption = 'General', then field(\"Loyalty Active\"; Rec.\"Loyalty Active\") and field(\"Tier Threshold\"; Rec.\"Tier Threshold\"). The Rec. prefix is how a page field points at the source table's field.",
@@ -27268,8 +27268,8 @@ var DAYCONTENT = {
       "ar": "توسيع API page بـpage extension. التكلفة: error في الكومبايل أو النشر، وإعادة تصميم، لأن الصح إنك تعمل API page جديد مش توسّع اللي لمايكروسوفت."
      },
      {
-      "en": "A page with no UsageCategory and no SearchTerms. Cost: a working page that nobody opens, and a demo where you search for your own feature in front of the client and it does not appear.",
-      "ar": "صفحة من غير UsageCategory ومن غير SearchTerms. التكلفة: صفحة شغالة ومحدش بيفتحها، وديمو بتدوّر فيه على ميزتك قدام العميل ومش بتظهر."
+      "en": "A page with no UsageCategory and no AdditionalSearchTerms. Cost: a working page that nobody opens, and a demo where you search for your own feature in front of the client and it does not appear.",
+      "ar": "صفحة من غير UsageCategory ومن غير AdditionalSearchTerms. التكلفة: صفحة شغالة ومحدش بيفتحها، وديمو بتدوّر فيه على ميزتك قدام العميل ومش بتظهر."
      },
      {
       "en": "Modifying a cue group on a page extension. Cost: unsupported, so the change is either refused or lost, and the Role Center you promised stays as Microsoft built it.",
@@ -36375,8 +36375,8 @@ var DAYCONTENT = {
       "ar": "ضيف area(Content) وجواه repeater(Group)، وبعدين أربع field controls: \"Loyalty Active\" و\"Tier Threshold\" و\"Default Tier\" وحقل محسوب لو عندك. اسم الـrepeater هو اللي هتعلّق عليه بعدين."
      },
      {
-      "en": "Set SearchTerms on the page, publish, and search for 'loyalty' in the client. If the page does not appear, UsageCategory or SearchTerms is missing, and no amount of code will make it discoverable.",
-      "ar": "حط SearchTerms على الصفحة، انشر، وابحث عن 'loyalty' في الكلاينت. لو الصفحة مش ظاهرة، يبقى UsageCategory أو SearchTerms ناقص، ومفيش كود هيعملها قابلة للاكتشاف."
+      "en": "Set AdditionalSearchTerms on the page, publish, and search for 'loyalty' in the client. If the page does not appear, UsageCategory or AdditionalSearchTerms is missing, and no amount of code will make it discoverable.",
+      "ar": "حط AdditionalSearchTerms على الصفحة، انشر، وابحث عن 'loyalty' في الكلاينت. لو الصفحة مش ظاهرة، يبقى UsageCategory أو AdditionalSearchTerms ناقص، ومفيش كود هيعملها قابلة للاكتشاف."
      },
      {
       "en": "Open the page, double-click the row, and confirm it opens the Card page. That round trip is the minimum a user expects from a list, and it is one property.",
