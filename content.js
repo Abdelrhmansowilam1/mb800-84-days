@@ -24356,6 +24356,53 @@ var DAYCONTENT = {
       "Manually configured",
       "Not available"
      ]
+    ],
+    "rowsAr": [
+     [
+      "مين بيشغّلها",
+      "خدمة Dynamics 365 السحابية، مايكروسوفت بتديرها",
+      "Azure VM أو on-premises، إنت أو الشريك بتديرها"
+     ],
+     [
+      "التكلفة",
+      "جزء من اشتراك Business Central",
+      "مجانية لما تبقى مستضافة محليًا؛ استضافة Azure بتكلف فلوس"
+     ],
+     [
+      "الأدوات اللي بتاخدها",
+      "Visual Studio Code وDesigner",
+      "Visual Studio Code وDesigner وSQL Server Management Studio وC/SIDE"
+     ],
+     [
+      "الوصول لقاعدة البيانات",
+      "لأ",
+      "أيوه"
+     ],
+     [
+      "الـdebugging",
+      "مفعّل",
+      "مفعّل"
+     ],
+     [
+      "امتدادات من Marketplace",
+      "متاحة",
+      "مش متاحة"
+     ],
+     [
+      "امتدادات من ملف أو من Visual Studio Code",
+      "متاحة",
+      "متاحة"
+     ],
+     [
+      "بيانات الإنتاج",
+      "بتترفع يدوي بحزم Rapid Start، أو بتتوفر من خلال Admin Center",
+      "بتترفع يدوي بحزم Rapid Start"
+     ],
+     [
+      "خدمات الإنتاج",
+      "بتتظبط يدوي",
+      "مش متاحة"
+     ]
     ]
    },
    {
@@ -24428,6 +24475,38 @@ var DAYCONTENT = {
       "Editor and AL extension settings for the workspace, such as assembly probing paths",
       "When your build cannot find an assembly, or you want to change extension behaviour"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الملف أو المجلد",
+      "بيشيل إيه",
+      "بتلمسه إمتى"
+     ],
+     [
+      "app.json",
+      "الـmanifest: الـid والاسم والناشر والإصدار وإصدارات runtime وapplication والـidRanges والـdependencies على امتدادات تانية",
+      "لما تسمّي الامتداد، أو تحدد نطاق كائناتك، أو تضيف dependency"
+     ],
+     [
+      "launch.json",
+      "أنهي بيئة وأنهي server instance تنشر عليه، مع إعدادات المصادقة بتاعتها",
+      "كل مرة تتنقل بين sandbox وشركة تجربة وبيئة عميل"
+     ],
+     [
+      "rad.json",
+      "سجل Rapid Application Development لللي غيّرت اسمه أو نقلته",
+      "مش بإيدك أبدًا: مايكروسوفت بتقول مايتمش تعديله"
+     ],
+     [
+      ".alpackages",
+      "الـsymbols اللي نزّلتها من البيئة، وهي اللي IntelliSense بيعرف بيها الجداول والصفحات الأساسية",
+      "بعد كل تغيير بيئة، أو بعد ترقية العميل"
+     ],
+     [
+      "settings.json",
+      "إعدادات المحرر وامتداد AL للـworkspace، زي مسارات assembly probing",
+      "لما بناءك مش لاقي assembly، أو عايز تغيّر سلوك الامتداد"
+     ]
     ]
    },
    {
@@ -24479,6 +24558,53 @@ var DAYCONTENT = {
       "features",
       "No",
       "TranslationFile and GenerateCaptions generate the Translations folder and fill captions into the .xlf file, which is the difference between a demo and an app a customer can translate."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الإعداد",
+      "إلزامي",
+      "بيعمل إيه"
+     ],
+     [
+      "id",
+      "أيوه",
+      "المعرّف الفريد للامتداد، GUID بيتعمل لك. بيربط أسماء الجداول وقت التشغيل، فتغييره بعدين معناه إن بيانات الجداول القديمة مش هتتستخدم"
+     ],
+     [
+      "name, publisher, version",
+      "أيوه",
+      "هوية الامتداد. امتدادات تانية بتعتمد على التركيبة دي بالظبط، فتغيير الاسم بيجبر كل امتداد بيعتمد عليك ينزّل symbols ويعيد الترجمة"
+     ],
+     [
+      "idRanges",
+      "أيوه",
+      "معرّفات الكائنات المسموح تستخدمها، مثلاً من 50100 لـ50149. أي كائن برّه النطاق بيطلّع خطأ ترجمة، والنطاقات المتداخلة كمان بتفشل. استخدم idRange أو idRanges، مش الاتنين"
+     ],
+     [
+      "runtime",
+      "لأ",
+      "إصدار الـruntime اللي المشروع بيستهدفه. مايكروسوفت بتذكر 18.0 كـBusiness Central 2026 release wave 2 و16.0 كـ2025 release wave 2. سيبه فاضي والمترجم يستخدم أعلى إصدار رئيسي متاح"
+     ],
+     [
+      "target",
+      "لأ",
+      "Cloud افتراضيًا. ظبّطه OnPrem فتاخد APIs كانت ممنوعة و.NET Interop، وإعداد Business Central Server لازم يبقى OnPrem كمان"
+     ],
+     [
+      "platform وapplication",
+      "أيوه، لما تشاور على كائنات system أو base",
+      "أقل إصدارات حزم Microsoft_System وMicrosoft_Application. عمليًا القيم دي هي اللي بتقرر IntelliSense شايف أنهي جداول وصفحات"
+     ],
+     [
+      "dependencies",
+      "لأ",
+      "امتدادات تانية بتبني عليها، كل واحد بـid وname وpublisher وأقل إصدار. وقت التشغيل وعند تنزيل الـsymbols بيتستخدم أحدث إصدار يحقق الحد الأدنى"
+     ],
+     [
+      "features",
+      "لأ",
+      "TranslationFile وGenerateCaptions بيولّدوا مجلد Translations ويعمّروا الـcaptions في ملف .xlf، وده الفرق بين demo وapp العميل يقدر يترجمه"
      ]
     ]
    },
@@ -24697,6 +24823,32 @@ var DAYCONTENT = {
       "Extension Management lists the extension for that tenant, with its publisher and version.",
       "The server has the extension and no user can see it, which reads like a broken deploy and is only a missing install."
      ]
+    ],
+    "rowsAr": [
+     [
+      "المهمة",
+      "بتغيّر إيه",
+      "إيه اللي بيثبت إنها اشتغلت",
+      "لو سبتها"
+     ],
+     [
+      "Publish",
+      "قاعدة بيانات التطبيق على الـserver instance: الجداول الداخلية، والمكونات المترجمة، وكائنات الـmetadata المستخدمة وقت التشغيل. الحزمة بتبقى متاحة للتسطيب على tenants السيرفر ده",
+      "النشر بيخلص في نافذة الـoutput، والامتداد موجود على السيرفر قبل ما حد يسطّبه على tenant",
+      "مفيش حاجة تتزامن ومفيش حاجة تتسطّب، وكل خطوة بعدها بتفشل لسبب بيبان غير مرتبط"
+     ],
+     [
+      "Synchronize",
+      "schema قاعدة بيانات الـtenant، متظبطة على كائنات الامتداد. الجدول بيبقى جدول كامل والـtable extension بتبقى جدول مرافق في الـtenant ده",
+      "جداول أو جداول مرافقة موجودة في قاعدة بيانات الـtenant للكائنات اللي شحنتها",
+      "الـtenant مش عنده جدول ولا جدول مرافق لكائناتك، فأول سجل بيلمسهم بيفشل وقت التشغيل، مش وقت النشر"
+     ],
+     [
+      "Install",
+      "الـtenant نفسه: كود التسطيب بيشتغل، والامتداد بيبقى متاح للمستخدمين في الكلاينت",
+      "Extension Management بتوري الامتداد للـtenant ده، بناشره وإصداره",
+      "السيرفر عنده الامتداد ومفيش مستخدم شايفه، وده بيتقرا كأنه نشر مكسور وهو مجرد تسطيب ناقص"
+     ]
     ]
    },
    {
@@ -24782,6 +24934,40 @@ var DAYCONTENT = {
      [
       "The dependencies",
       "Adding a dependency means your extension will not install on a tenant that does not have the other extension, and the minimum version you name is what the platform looks for."
+     ]
+    ],
+    "rowsAr": [
+     [
+      "إيه اللي بتغيّره",
+      "المنصة بتعمل إيه"
+     ],
+     [
+      "الـid (GUID)",
+      "معرّف التطبيق بيتستخدم وقت التشغيل لربط أسماء الجداول، فتغييره معناه إن بيانات الجداول القديمة مش هتتستخدم. اتعامل معاه كدائم بمجرد ما يبقى عند العميل بيانات"
+     ],
+     [
+      "الاسم",
+      "امتدادات تانية بتعبّر عن dependencies وقت الترجمة على الاسم، فتغيير الاسم بيجبر كل امتداد بيعتمد عليك ينزّل symbols ويعيد الترجمة"
+     ],
+     [
+      "الناشر",
+      "نفس نتيجة الاسم: أي حاجة بتعتمد على الناشر لازم تنزّل symbols وتعبد الترجمة"
+     ],
+     [
+      "الإصدار، أعلى",
+      "دي الطريقة الوحيدة لتطبيق تغيير: الترقية هي نشر إصدار أعلى. نشر نفس الإصدار تاني مش ترقية"
+     ],
+     [
+      "ولا حاجة، بس اتنشر مرتين",
+      "مفيش حاجة جديدة بتتسطّب. البيئة عندها الإصدار ده خلاص، والصفحة بتفضل توري اللي كان"
+     ],
+     [
+      "الـidRanges",
+      "كائنات برّه النطاق المعلن بتطلّع خطأ ترجمة، فتوسيع النطاق تغيير كود بتنشره، مش إعداد بتقلبه على السيرفر"
+     ],
+     [
+      "الـdependencies",
+      "إضافة dependency معناها إن امتدادك مش هيتسطّب على tenant ماعندهوش الامتداد التاني، والحد الأدنى اللي بتسميه هو اللي المنصة بتدوّر عليه"
      ]
     ]
    },
@@ -25022,6 +25208,44 @@ var DAYCONTENT = {
       "Be extended further by another partner's extension, if you leave your fields extensible",
       "Guarantee that your field is the only one with that purpose: two partners can both add a 'reason' field to Customer"
      ]
+    ],
+    "rowsAr": [
+     [
+      "يقدر",
+      "مش يقدر"
+     ],
+     [
+      "يضيف حقول لجدول أساسي، بمعرّفات حقول وأنواع بيانات بتاعته",
+      "يمدّد جدول خاصية Extensible بتاعته مش true؛ الكائن مش بيترجم عليه"
+     ],
+     [
+      "يظبط أو يكتب فوق بعض خصائص حقول الجدول الأساسي عنده",
+      "يشيل أو يغيّر اسم حقول الجدول الأساسي، لأن ده بيكسر كل امتداد تاني وكل تقرير"
+     ],
+     [
+      "يضيف keys، ومنها keys على حقول موجودة على الجدول الأساسي بس",
+      "يمدّد جداول system أو virtual: جداول النظام بتتعمل في نطاق 2,000,000,000 وما فوق"
+     ],
+     [
+      "يكتب كود trigger لحقوله: OnValidate وOnBeforeInsert والباقي",
+      "يمدّد جداول Dynamics 365 for Sales، وده مش مدعوم"
+     ],
+     [
+      "يشيل TableRelation فالحقل بيدوّر على سجل حقيقي في جدول تاني",
+      "يخترع نوع بيانات المنصة مش عندها؛ أنواع الحقول بتاعة المنصة"
+     ],
+     [
+      "يعرّف tooltips على حقول الجدول، وأي صفحة بتستخدم الحقل بترثها",
+      "يدي كائن امتداد اسم أطول من 30 حرف"
+     ],
+     [
+      "يتنشر كجزء من حزمة app بإصدارها",
+      "يغيّر صفوف موجودة: بتفضل على اللي كان عليها، وحقلك بييجي فاضي"
+     ],
+     [
+      "يتمدّد أكتر بامتداد شريك تاني، لو سبت حقولك extensible",
+      "يضمن إن حقله هو الوحيد بالغرض ده: اتنين شركاء ممكن يضيفوا حقل «سبب» على Customer"
+     ]
     ]
    },
    {
@@ -25098,6 +25322,43 @@ var DAYCONTENT = {
       "OptimizeForTextSearch",
       "Marks the field for text search, available from Business Central 2024 release wave 2",
       "The search experience, not the field's value"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الخاصية",
+      "بتعمل إيه",
+      "بتظهر فين"
+     ],
+     [
+      "Caption",
+      "النص اللي المستخدم بيقراه في الواجهة وفي التقارير",
+      "كل كونترول صفحة مبني على الحقل، إلا لو الصفحة كتبت فوقه"
+     ],
+     [
+      "InitValue",
+      "القيمة اللي السجل الجديد بيبدأ بيها، بتتطبق لما السجل يتعمل initialize",
+      "السجلات الجديدة بس، مش الصفوف الموجودة"
+     ],
+     [
+      "OnValidate",
+      "كود trigger بيشتغل لما قيمة الحقل تتغير",
+      "لحظة تغيير المستخدم أو دفتر اليومية للقيمة، قبل ما السجل يتحفظ"
+     ],
+     [
+      "TableRelation",
+      "الطريقة الموثقة لربط جدول بجدول، فالحقل بيدوّر على سجل حقيقي",
+      "التحقق والـlookup على الحقل، في أي مكان بيستخدم فيه"
+     ],
+     [
+      "ToolTip",
+      "نص بيشرح الحقل، بيتعرّف على حقل الجدول من Business Central 2024 release wave 1",
+      "كل صفحة بتستخدم الحقل بترثه، فبتكتبه مرة"
+     ],
+     [
+      "OptimizeForTextSearch",
+      "بيعلّم الحقل للبحث النصي، متاح من Business Central 2024 release wave 2",
+      "تجربة البحث، مش قيمة الحقل"
      ]
     ]
    },
@@ -25358,6 +25619,58 @@ var DAYCONTENT = {
       "addlast(Creation) { group(MyNewActionGroup) { ... } }",
       "The anchor is the area, and the group is what you add to it"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الكلمة",
+      "الصيغة",
+      "الـanchor لازم يكون إيه"
+     ],
+     [
+      "addfirst",
+      "addfirst(Anchor)",
+      "area أو group"
+     ],
+     [
+      "addlast",
+      "addlast(Anchor)",
+      "area أو group"
+     ],
+     [
+      "addafter",
+      "addafter(Anchor)",
+      "كونترول أو إجراء أو group"
+     ],
+     [
+      "addbefore",
+      "addbefore(Anchor)",
+      "كونترول أو إجراء أو group"
+     ],
+     [
+      "movefirst",
+      "movefirst(Anchor; Target1, Target2)",
+      "الـanchor area أو group؛ والأهداف هي الإجراءات أو الكونترولز اللي بتنقلها"
+     ],
+     [
+      "movelast",
+      "movelast(Anchor; Target1, Target2)",
+      "الـanchor area أو group؛ والأهداف هي الإجراءات أو الكونترولز اللي بتنقلها"
+     ],
+     [
+      "moveafter",
+      "moveafter(Anchor; Target1, Target2)",
+      "الـanchor كونترول أو إجراء أو group؛ والأهداف بتتنقل بعده"
+     ],
+     [
+      "movebefore",
+      "movebefore(Anchor; Target1, Target2)",
+      "الـanchor كونترول أو إجراء أو group؛ والأهداف بتتنقل قبله"
+     ],
+     [
+      "group جوه area",
+      "addlast(Creation) { group(MyNewActionGroup) { ... } }",
+      "الـanchor هو الـarea، والـgroup هي اللي بتضيفها عليه"
+     ]
     ]
    },
    {
@@ -25450,6 +25763,52 @@ var DAYCONTENT = {
       "Keep a caption consistent with the page's other captions, because the caption lives on your control",
       "Change the caption of a control whose property is not extensible"
      ]
+    ],
+    "rowsAr": [
+     [
+      "يقدر",
+      "مش يقدر"
+     ],
+     [
+      "يضيف كونترولز لصفحة خاصية Extensible بتاعتها true",
+      "يمدّد صفحة مش extensible"
+     ],
+     [
+      "يغيّر خصائص كونترولز موجودة بـmodify، ومنها الـcaptions",
+      "يمدّد صفحة API: تعليمات مايكروسوفت إنك تعمل كائن API page جديد بدلها"
+     ],
+     [
+      "ينقل كونترولز وإجراءات موجودة بين مجموعات بكلمات move",
+      "يعدّل إجراءات في Cue groups على page extension، وده مش مدعوم"
+     ],
+     [
+      "يضيف إجراءات للشريط، ومنها في group جديد",
+      "يدي كائن الامتداد اسم أطول من 30 حرف"
+     ],
+     [
+      "يعرّف views على صفحات القوائم، من خلال page extension",
+      "يوري حقل جدول مفيش كونترول بيشاور عليه: الجدول لوحده مش بيرسم حاجة"
+     ],
+     [
+      "يرث tooltips متعرّفة على حقل الجدول من Business Central 2024 release wave 1",
+      "يغيّر قواعد layout الصفحة نفسها: لسه بتترسم زي ما مايكروسوفت صممتها"
+     ],
+     [
+      "يضيف part لصفحة، لأن الـFactBox صفحة لوحدها بيتشار إليها من الصفحة اللي بتمدها",
+      "يغيّر SourceTable الصفحة: الصفحة بتوري اللي مايكروسوفت وجّهتها عليه"
+     ],
+     [
+      "يوري FlowField امتداد جدولك بيعرّفه",
+      "يوري FlowField الجدول الأساسي مش عنده، لأن الحقل لازم يكون موجود قبل ما كونترول يشاور عليه"
+     ],
+     [
+      "يضيف نفس الحقل على صفحة قائمة وعلى كارت، بكونترول تاني",
+      "يقرر إن الحقل على كل صفحة بتستخدم الجدول: كل صفحة محتاجة كونترول بتاعها"
+     ],
+     [
+      "يخلّي caption متوافق مع captions الصفحة التانية، لأن الـcaption على كونترولك",
+      "يغيّر caption كونترول خاصيته مش extensible"
+     ]
     ]
    },
    {
@@ -25532,8 +25891,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What the user actually gets, and what stays Microsoft's",
-    "en": "The team that asked for the credit hold reason gets one field, in the place it belongs, on the page they already open every morning. Everything else on that page is still Microsoft's definition: the groups, the actions, the ordering they know. That is the answer to the upgrade question, and it is a better answer than a screenshot: we added a control and moved nothing, so the next release renders the page the way it was designed to render, with our field on it. Write the change down in the language a customer's IT lead uses, not in AL: one field, one page, no modification, version 1.0.0.2. That sentence is what turns a developer's afternoon into a documented change they can approve.",
-    "ar": "الفريق اللي طلب سبب إيقاف الائتمان بياخد فيلد واحد، في مكانه، على الصفحة اللي بيفتحوها كل صباح. وأي حاجة تانية على الصفحة لسه تعريف مايكروسوفت: الجروبات والأكشنز والترتيب اللي يعرفوه. ودي الإجابة على سؤال الترقية، وهي إجابة أحسن من سكرين شوت: إحنا ضيفنا control وماحركناش حاجة، فالإصدار الجاي هيرسم الصفحة زي ما اتصممت، وفيلدنا عليها. واكتب التغيير بلغة مسؤول IT عند العميل مش بلغة AL: فيلد واحد، صفحة واحدة، مفيش تعديل، الإصدار 1.0.0.2. الجملة دي هي اللي بتحوّل بعد ضهر مطوّر لتغيير موثّق يقدروا يوافقوا عليه."
+    "en": "The team that asked for the credit hold reason gets one field, in the place it belongs, on the page they already open every morning. Everything else on that page is still Microsoft's definition: the groups, the actions, the ordering they know. That answers the upgrade question better than a screenshot: we added a control and moved nothing, so the next release renders the page the way it was designed to render, with our field on it. Write the change down in the language a customer's IT lead uses, not in AL: one field, one page, no modification, version 1.0.0.2. That sentence is what turns a developer's afternoon into a documented change they can approve.",
+    "ar": "الفريق اللي طلب سبب إيقاف الائتمان بياخد فيلد واحد، في مكانه، على الصفحة اللي بيفتحوها كل صباح. وأي حاجة تانية على الصفحة لسه تعريف مايكروسوفت: الجروبات والأكشنز والترتيب اللي يعرفوه. ودي تجاوب سؤال الترقية أحسن من سكرين شوت: إحنا ضيفنا control وماحركناش حاجة، فالإصدار الجاي هيرسم الصفحة زي ما اتصممت، وفيلدنا عليها. واكتب التغيير بلغة مسؤول IT عند العميل مش بلغة AL: فيلد واحد، صفحة واحدة، مفيش تعديل، الإصدار 1.0.0.2. الجملة دي هي اللي بتحوّل بعد ضهر مطوّر لتغيير موثّق يقدروا يوافقوا عليه."
    },
    {
     "kind": "steps",
@@ -25653,6 +26012,43 @@ var DAYCONTENT = {
       "Once, when the extension installs or upgrades",
       "Nothing, unless you also need it at runtime, and then it is a copy again"
      ]
+    ],
+    "rowsAr": [
+     [
+      "مكان القاعدة",
+      "مين يقدر يشغّلها",
+      "بتكلفك إيه عند نقطة الدخول التانية"
+     ],
+     [
+      "جوه OnValidate على حقل table extension بتاعك",
+      "أي حاجة بتغيّر الحقل ده، على أي صفحة أو دفتر",
+      "ولا حاجة لحد الآن، وبعدها نسخة تانية أول مرة تحتاج القاعدة في مكان تاني"
+     ],
+     [
+      "في إجراء صفحة، في كود",
+      "مستخدم بيدوس على الإجراء ده بس",
+      "نسخة مكررة في اللحظة اللي دفتر يومية أو استيراد يحتاج نفس القاعدة"
+     ],
+     [
+      "في procedure في codeunit",
+      "أي كائن يقدر ينادي الـcodeunit: trigger أو إجراء أو اختبار",
+      "ولا حاجة: المستدعي التاني نداء، مش نسخة"
+     ],
+     [
+      "في مشترك integration event",
+      "كل مرة حدث الناشر يترفع، من أي مكان في المنتج",
+      "ولا حاجة، بس إنت مربوط خلاص بحدث مايكروسوفت بتملكه وممكن تغيّره"
+     ],
+     [
+      "في codeunit اختبار بينادي نفس الـprocedure",
+      "مشغّل الاختبارات بس",
+      "ولا حاجة، وهو أرخص طريقة تثبت القاعدة من غير مستخدم قدام الشاشة"
+     ],
+     [
+      "في codeunit تسطيب أو ترقية",
+      "مرة، لما الامتداد يتسطّب أو يترقّى",
+      "ولا حاجة، إلا لو محتاجها وقت التشغيل كمان، وساعتها نسخة تاني"
+     ]
     ]
    },
    {
@@ -25743,6 +26139,48 @@ var DAYCONTENT = {
       "One codeunit 'Credit Hold Mgt' holding the check, the set and the clear",
       "When the same small area of the business needs three related rules and one name"
      ]
+    ],
+    "rowsAr": [
+     [
+      "الشكل",
+      "شكله إيه",
+      "إمتى يبقى الشكل الصح"
+     ],
+     [
+      "codeunit قابلة للتشغيل",
+      "TableNo = Customer، وtrigger OnRun، وprocedures بتناديها",
+      "لما حاجة المفروض تقدر تشغّل الـcodeunit مباشرة على سجل"
+     ],
+     [
+      "مكتبة procedures",
+      "مفيش TableNo، وprocedures بتاخد اللي محتاجاه كبارامترات",
+      "لما المنطق مشترك بين كذا كائن ومالوش جدول واحد بيخصه"
+     ],
+     [
+      "procedure ببارامتر var Record",
+      "procedure CheckReason(var Cust: Record Customer)",
+      "لما الـprocedure لازم تقرا وتغيّر سجل المستدعي"
+     ],
+     [
+      "codeunit مشتركة",
+      "methods مزينة بـEventSubscriber، بتشترك في حاجة مايكروسوفت بتنشرها",
+      "لما القاعدة لازم تشتغل على حدث إنت مش متحكم فيه، وده اليومين الجايين"
+     ],
+     [
+      "codeunit بتستخدم this",
+      "تمرير this كبارامتر جوه methods بتاعتها",
+      "لما codeunit كبيرة تحتاج تسلّم نفسها لـhelper وتفضل مقروءة"
+     ],
+     [
+      "codeunit بترجّع قيمة",
+      "procedure ReasonIsMissing(Cust: Record Customer): Boolean",
+      "لما المستدعي محتاج يقرر يعمل إيه بالإجابة، مش بس يتقاله غلط"
+     ],
+     [
+      "codeunit لكل مهمة، بكذا procedure",
+      "codeunit واحدة «Credit Hold Mgt» فيها الفحص والتحديد والإلغاء",
+      "لما نفس المساحة الصغيرة من البيزنس محتاجة تلات قواعد مرتبطة واسم واحد"
+     ]
     ]
    },
    {
@@ -25779,6 +26217,38 @@ var DAYCONTENT = {
       "How you prove it works",
       "A test codeunit that calls the procedure directly",
       "A rule you can call without a page is a rule you can test without a user"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "جزء القاعدة",
+      "مكانه",
+      "ليه هناك"
+     ],
+     [
+      "إمتى بتشتغل",
+      "الـtrigger على الحقل أو إجراء الصفحة اللي المستخدم بيدوسه",
+      "الـtrigger هو الحاجة الوحيدة اللي عارفة إن قيمة اتغيرت، والإجراء هو الوحيد اللي عارف إن مستخدم طلب"
+     ],
+     [
+      "بتعمل إيه",
+      "procedure في الـcodeunit",
+      "ده الجزء اللي كل نقطة دخول لازم تشاركه، فلازم يكون موجود مرة"
+     ],
+     [
+      "المستخدم بيشوف إيه",
+      "message أو error أو caption في الواجهة",
+      "الصياغة قرار منتج، وبتتغير أكتر بكتير من القاعدة"
+     ],
+     [
+      "بيحصل إيه لما تفشل",
+      "الخطأ نفسه، مترفع في المكان اللي فيه الـtransaction",
+      "الخطأ بيوقف الـtransaction اللي اترفع فيها، فمكان رفعه هو اللي بيقرر إيه اللي بيرجع"
+     ],
+     [
+      "بتثبت إزاي إنها شغالة",
+      "codeunit اختبار بتنادي الـprocedure مباشرة",
+      "قاعدة تقدر تناديها من غير صفحة قاعدة تقدر تختبرها من غير مستخدم"
      ]
     ]
    },
@@ -26208,7 +26678,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's 'Set Credit Hold' action",
-    "en": "A worked example with illustrative values, on the Customers list, for the collections team.",
+    "en": "A worked example with illustrative values, on the Customers list, for the collections team. Write the message for the person who will read it at four in the afternoon with three other windows open.",
     "items": [
      {
       "en": "The requirement is eleven customers, one reason, one click, and a record of what happened. You put the action on the Customers list rather than the card, because the team reads from the list.",
@@ -26238,7 +26708,8 @@ var DAYCONTENT = {
       "en": "After the demo you write the action's contract in three lines: what it needs selected, what it changes, and what it says when it is done. Support reads those three lines instead of the code.",
       "ar": "بعد الديمو تكتب عقد الـaction في تلات سطور: محتاج إيه متحدد، وبيغيّر إيه، وبيقول إيه لما يخلص. الدعم بيقرا التلات سطور دي بدل الكود."
      }
-    ]
+    ],
+    "ar": "undefinedاكتب الرسالة للشخص اللي هيقراها الساعة أربعة العصر وعنده تلات نوافذ تانية مفتوحة."
    },
    {
     "kind": "text",
@@ -27711,13 +28182,18 @@ var DAYCONTENT = {
     ],
     "rowsAr": [
      [
+      "نوع الحدث",
+      "مين بينشره",
+      "ده معناه إيه ليك"
+     ],
+     [
       "BusinessEvent",
-      "مطوّر، في إجراء ناشر حدث",
+      "مطوّر، في method ناشر حدث",
       "خطاف مقصود في منطق البيزنس، وبارامتراته هي العقد اللي بتكتب عليه"
      ],
      [
       "IntegrationEvent",
-      "مطوّر، في إجراء ناشر حدث",
+      "مطوّر، في method ناشر حدث",
       "نفس الميكانيزم، مقصود للتكاملات؛ وOnAfterPostSalesDoc واحد منهم"
      ],
      [
@@ -27729,6 +28205,21 @@ var DAYCONTENT = {
       "Global",
       "المنصة، كأحداث نظام معرّفة مسبقًا",
       "إنت بتشترك، وبتاخد البارامترات زي ما هي"
+     ],
+     [
+      "Trigger",
+      "الـruntime، أوتوماتيك على عمليات الجداول والصفحات",
+      "مفيش كود ناشر مطلوب، وعشان كده trigger events في كل حاجة وسهل الإكثار منها"
+     ],
+     [
+      "حدث trigger على حقل جدول",
+      "الـruntime، لما الحقل يتعمل له validate",
+      "أرخص خطاف في المنتج، وأكتر واحد بيشتغل، فاحميه بشرط"
+     ],
+     [
+      "حدث فيه IsHandled",
+      "مطوّر، حيث الكود الأساسي بيفحص العلم",
+      "قوي وخطر: مشترك واحد بس المفروض يعالجه، ومفيش حاجة بتفرض ده"
      ]
     ]
    },
@@ -30808,7 +31299,9 @@ var DAYCONTENT = {
       "en": "Showing the FlowField on a list in a demo because it looked good there, and shipping the cost with the demo. Cost: a decision made by a screenshot instead of a measurement.",
       "ar": "توري الـFlowField على ليستة في ديمو لأنه شكله حلو هناك، وبتنشر التكلفة مع الديمو. التكلفة: قرار اتاخد بسكرين شوت مش بقياس."
      }
-    ]
+    ],
+    "en": "undefined A FlowField is a promise about a calculation, so say which calculation.",
+    "ar": "undefinedالـFlowField وعد بحساب، فقول أنهي حساب."
    },
    {
     "kind": "text",
@@ -33375,6 +33868,48 @@ var DAYCONTENT = {
       "The error behaviour",
       "What a 401, a 404 and an empty collection each mean for them",
       "Three different causes look identical from their side, and they escalate the wrong one"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "العنصر",
+      "تكتب إيه",
+      "ليه هما مش قادرين يستنتجوه"
+     ],
+     [
+      "نقطة النهاية",
+      "الـURL الكامل بالناشر والمجموعة والإصدار ومكان الشركة",
+      "الإصدار مثبّت في إعداداتهم، وجزء غلط بيفشل بخطأ بيتقرا كمشكلة صلاحيات"
+     ],
+     [
+      "المفتاح",
+      "SystemId، وإنه عمره ما بيتغير لسجل",
+      "محتاجين معرّف ثابت للـupserts بتاعتهم، ومفتاح متغير بيحوّل التحديث لتكرار"
+     ],
+     [
+      "قائمة الحقول",
+      "اسم الخاصية، والحقل المصدر، والنوع، وهل إلزامي",
+      "الـmetadata بتدي أنواع، مش معنى بيزنس، ولا أنهي حقول ممكن تبقى فاضية"
+     ],
+     [
+      "المصادقة",
+      "الحساب، والـpermission set اللي محتاجها، ومين بيعمله",
+      "حساب مش قادر يقرا جدولك بيرجّع مجموعة فاضية، وده بيبان كأنه شركة فاضية"
+     ],
+     [
+      "حداثة البيانات",
+      "الأرقام محدثة قد إيه، وهل السجلات المُرحّلة بس هي اللي بتظهر",
+      "رقم بيبان قديم غالبًا قرار عزل قراءة عمرهم ما سمعوا عنه"
+     ],
+     [
+      "قواعد التغيير",
+      "إيه اللي يعتبر تغيير كاسر، وإشعار قد إيه بياخدوا، ومين يتبلّغ",
+      "من غيرها كل تغيير مفاجأة، والمفاجآت بتتصعّد"
+     ],
+     [
+      "سلوك الأخطاء",
+      "401 و404 ومجموعة فاضية معناهم إيه عندهم",
+      "تلات أسباب مختلفة بتبان متطابقة من ناحيتهم، وبيصعّدوا الغلط"
      ]
     ]
    },
@@ -43152,7 +43687,9 @@ var DAYCONTENT = {
       "en": "Sending the package without the release note. Cost: an administrator who installs something they cannot describe to their manager, and a change nobody can date.",
       "ar": "تبعت الباكدج من غير ملاحظة الإصدار. التكلفة: أدمن بيثبّت حاجة مش قادر يوصفها لمديره، وتغيير محدش يقدر يأرّخه."
      }
-    ]
+    ],
+    "en": "undefined Write the checklist once, run it every release, and keep the filled copy with the version.",
+    "ar": "undefinedاكتب التشيك ليست مرة، شغّلها كل إصدار، واحفظ النسخة المعمّرة مع الإصدار."
    },
    {
     "kind": "steps",
@@ -43185,8 +43722,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A version scheme is a practice, not a rule",
-    "en": "Microsoft does not dictate what your third digit means, so agree one with the customer's IT team and write it down. A working scheme is boring: the last digit for a fix that changes no data, the second for a change that adds something a user can see, the first for a change that alters the data model or a published contract. What matters is not the scheme, it is that the number tells somebody what kind of change they are installing before they install it. Write the scheme in the README, one line, so the next release does not invent its own.",
-    "ar": "مايكروسوفت مش بتفرض يعني إيه الرقم التالت عندك، فاتفق على واحد مع فريق IT عند العميل واكتبه. أي سكيم شغال ممل: الرقم الأخير لتصليح مش بيغيّر بيانات، والتاني لتغيير اليوزر يشوفه، والأول لتغيير بيغيّر موديل البيانات أو عقد منشور. المهم مش السكيم، المهم إن الرقم يقول لحد نوع التغيير اللي بيثبته قبل ما يثبته. اكتب السكيم في الـREADME في سطر، عشان الإصدار الجاي مايخترعش سكيم بتاعه."
+    "en": "Microsoft does not dictate what your third digit means, so agree one with the customer's IT team and write it down. A working scheme is boring: the last digit for a fix that changes no data, the second for a change that adds something a user can see, the first for a change that alters the data model or a published contract. What matters is not the scheme, it is that the number tells somebody what kind of change they are installing before they install it. Write the scheme in the README, one line, so the next release does not invent its own. A version scheme the customer can read is worth more than a perfect one nobody follows, so pick one and write it down where they will see it.",
+    "ar": "مايكروسوفت مش بتفرض يعني إيه الرقم التالت عندك، فاتفق على واحد مع فريق IT عند العميل واكتبه. أي سكيم شغال ممل: الرقم الأخير لتصليح مش بيغيّر بيانات، والتاني لتغيير اليوزر يشوفه، والأول لتغيير بيغيّر موديل البيانات أو عقد منشور. المهم مش السكيم، المهم إن الرقم يقول لحد نوع التغيير اللي بيثبته قبل ما يثبته. اكتب السكيم في الـREADME في سطر، عشان الإصدار الجاي مايخترعش سكيم بتاعه.نظام إصدارات العميل يقدر يقراه أغلى من نظام مثالي محدش بيمشي عليه، فاختار واحد واكتبه في مكان هيشوفوه."
    },
    {
     "kind": "steps",
