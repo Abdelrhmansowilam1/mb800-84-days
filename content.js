@@ -28064,8 +28064,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What happens when your subscriber throws",
-    "en": "Yesterday you learned that the subscriber runs inside somebody else's process. Today's question is what your code takes down with it when it fails. The answer is not one answer: it depends on what your code changed, whether the publisher committed before calling you, and whether the event is isolated. A record you inserted is rolled back with the transaction. An HTTP call you made to the customer's warehouse system is not: the packet left the building. A var parameter you incremented keeps its value. That asymmetry is the whole subject, and it is the difference between a failure a user retries and a failure that leaves two systems disagreeing. Write the answer down for your own extension before a customer asks it, because the answer is different for every subscriber you write.",
-    "ar": "إمبارح اتعلمت إن المستمع بيشتغل جوّه عملية حد تاني. سؤال النهاردة: كودك لما يفشل بيسقّط معاه إيه. الإجابة مش إجابة واحدة: بتعتمد على اللي كودك غيّره، وهل الناشر عمل commit قبل ما يناديك، وهل الإيفنت isolated. السجل اللي إنت أدخلته بيترجع مع المعاملة. والـHTTP call اللي عملته لنظام مخازن العميل مش بيرجع: الباكت خرج من المبنى. ومتغير var زوّدته بيفضل بقيمته. عدم التماثل ده هو الموضوع كله، وهو الفرق بين فشل اليوزر يعيده وفشل بيسيب نظامين مختلفين. اكتب الإجابة على إكستنشنك قبل ما عميل يسألها، لأن الإجابة مختلفة مع كل مستمع بتكتبه."
+    "en": "Yesterday you learned that the subscriber runs inside somebody else's process. Today's question is what your code takes down with it when it fails. The answer is not one answer: it depends on what your code changed, whether the publisher committed before calling you, and whether the event is isolated. A record you inserted is rolled back with the transaction. An HTTP call you made to the customer's warehouse system is not: the packet left the building. A var parameter you incremented keeps its value. That asymmetry is the whole subject, and it is the difference between a failure a user retries and a failure that leaves two systems disagreeing. Write the answer down for your own extension before a customer asks it, because the answer is different for every subscriber you write. The publisher is inside a transaction, and your code runs in it, so the question is never whether the subscriber failed but what the publisher keeps when it does.",
+    "ar": "إمبارح اتعلمت إن المستمع بيشتغل جوّه عملية حد تاني. سؤال النهاردة: كودك لما يفشل بيسقّط معاه إيه. الإجابة مش إجابة واحدة: بتعتمد على اللي كودك غيّره، وهل الناشر عمل commit قبل ما يناديك، وهل الإيفنت isolated. السجل اللي إنت أدخلته بيترجع مع المعاملة. والـHTTP call اللي عملته لنظام مخازن العميل مش بيرجع: الباكت خرج من المبنى. ومتغير var زوّدته بيفضل بقيمته. عدم التماثل ده هو الموضوع كله، وهو الفرق بين فشل اليوزر يعيده وفشل بيسيب نظامين مختلفين. اكتب الإجابة على إكستنشنك قبل ما عميل يسألها، لأن الإجابة مختلفة مع كل مستمع بتكتبه.الناشر جوه transaction، وكودك بيشتغل فيها، فالسؤال مش إذا كان المشترك فشل، السؤال الناشر بيحتفظ بإيه لما يفشل."
    },
    {
     "kind": "table",
@@ -28117,12 +28117,54 @@ var DAYCONTENT = {
       "Only that subscriber's transaction is rolled back",
       "The publisher continues to the next subscriber, so the posting survives a failure that would have stopped a normal event"
      ]
+    ],
+    "rowsAr": [
+     [
+      "إدخال أو تعديل أو مسح سجل في جدول عادي",
+      "بيترجع",
+      "التغييرات اللي اتعملت بـModify وDelete وInsert على جداول نوعها Normal بس هي اللي بترجع أوتوماتيك"
+     ],
+     [
+      "نداء خدمة خارجية عبر HTTP",
+      "مش بيترجع",
+      "النداء حصل خلاص برّه قاعدة البيانات، فالنظام التاني لازم يتبلّغ، أو يتعمل idempotent"
+     ],
+     [
+      "تغيير قيمة متغيرة بالـvar للمشترك",
+      "بيفضل بالقيمة الجديدة",
+      "حالة المتغيرات مش جزء من transaction قاعدة البيانات"
+     ],
+     [
+      "تغيير عضو في codeunit single-instance",
+      "بيفضل بالقيمة الجديدة",
+      "نفس السبب: عايش في الذاكرة، مش في الـtransaction"
+     ],
+     [
+      "تسجيل في telemetry بـLogError",
+      "لسه متسجل",
+      "مايكروسوفت بتقول إن LogError لسه بيسجل حدث في telemetry حتى لو الـtransaction رجعت"
+     ],
+     [
+      "إدخال سجل في جدول log بتاعك",
+      "بيرجع مع كل حاجة تانية",
+      "وعشان كده جدول log مكان غلط لفشل محتاج تحققه"
+     ],
+     [
+      "كتبت سجل وبعدها نجحت",
+      "اتعمل commit",
+      "الـtransaction بتنتهي طبيعي، وعشان كده كتابات مشترك ناجح بتبان كأنها كانت موجودة دايمًا"
+     ],
+     [
+      "رميت خطأ جوه مشترك معزول",
+      "transaction المشترك ده بس بترجع",
+      "الناشر بيكمّل للمشترك اللي بعده، فالترحيل بيعيش مع فشل كان هيوقف حدث عادي"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Prove the rollback yourself, in ten minutes",
-    "en": "This experiment is the day. Reading about rollback is not the same as watching your own record disappear.",
+    "en": "This experiment is the day. Reading about rollback is not the same as watching your own record disappear. The proof is two postings, one of them deliberately broken: the first shows the note appearing, the second shows it gone after the error, and only the second one tells you what your code actually does.",
     "items": [
      {
       "en": "In the subscriber, insert one record into your note table with a fixed value you will recognise, for example the invoice number prefixed with TEST.",
@@ -28148,7 +28190,8 @@ var DAYCONTENT = {
       "en": "Write the result in your notes with the date, the object IDs and the version. This is the kind of evidence a customer's IT team accepts, and a blog post is not.",
       "ar": "اكتب النتيجة في ملاحظاتك بالتاريخ وIDs الأوبجكتس والإصدار. ده نوع الدليل اللي فريق IT عند العميل بيقبله، ومقالة على بلوج مش كذلك."
      }
-    ]
+    ],
+    "ar": "undefinedالإثبات ترحيلين، واحد منهم مكسور بقصد: الأول بيوري الملاحظة بتظهر، والتاني بيوريها اختفت بعد الخطأ، والتاني بس هو اللي بيقولك كودك بيعمل إيه فعلاً."
    },
    {
     "kind": "steps",
@@ -28233,6 +28276,48 @@ var DAYCONTENT = {
      [
       "Tell the user something only when the failure matters to them",
       "An error dialog for a note that did not save turns a routine posting into a support call, and the customer stops trusting the flow"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "اطلع الأول لما الحدث مش حالتك: preview mode، أو نوع مستند غلط، أو شركة غلط",
+      "منطقك بيشتغل على مستندات عمره ما اتعمل لها، وأول واحد بيتكسر عنده إقفال شهر عميل"
+     ],
+     [
+      "خلّي المشترك قصير وفوّض لـcodeunit مسمّى",
+      "قاعدة البيزنس بتعيش في معالج حدث، حيث محدش بيدوّر عليها ومفيش اختبار يقدر يناديها"
+     ],
+     [
+      "مفيش نداءات واجهة مستخدم في مشترك ممكن يشتغل من API أو job queue",
+      "ترحيل في الخلفية بيفشل بالليل لأن Message مالقاش حد يأكده"
+     ],
+     [
+      "مفيش نداءات HTTP خارجية متزامنة في تدفق ترحيل",
+      "ترحيل كل مستخدم بيستنى سيرفر حد تاني، والـtimeout بيبقى فشل ترحيل"
+     ],
+     [
+      "مفيش Commit جوه مشترك إلا لو عقد الناشر بيسمح",
+      "بتكسر ذرّية الترحيل، وفشل بعدين مش قادر يرجّع اللي عملته commit"
+     ],
+     [
+      "خلّي الآثار الجانبية idempotent، بمفتاح SystemId للسجل",
+      "ترحيل معاد أو تكامل معاد بيكتب نفس الملاحظة مرتين، وأثر المراجعة بيخالف نفسه"
+     ],
+     [
+      "افحص البارامترات اللي ادّوها لك بدل ما تقرا السجل تاني",
+      "بتقرا نسخة مختلفة من البيانات عن اللي الناشر كتبها للتو، والباج بيظهر مرة في الشهر"
+     ],
+     [
+      "احمي الشغل بفحص صلاحيات، مش بخطأ بترميه",
+      "مستخدم مش قادر يقرا جدولك بيحوّل ترحيل لتكت دعم، والرسالة بتتقرا كأنها عيب في المنتج"
+     ],
+     [
+      "خلّي المشترك سريع لدرجة محدش يحس بيه",
+      "ترحيل من ثانيتين لتسعة بيتحسب على المنصة، والتحقيق بيبدأ من المكان الغلط"
+     ],
+     [
+      "قول للمستخدم حاجة بس لما الفشل يهمه",
+      "ديالوج خطأ لملاحظة ماتحفظتش بيحوّل ترحيل روتيني لمكالمة دعم، والعميل بيبطّل يثق في التدفق"
      ]
     ]
    },
@@ -28373,8 +28458,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "What a query is, and why a consultant should care",
-    "en": "A query retrieves records from one or more tables and combines them into a single dataset of rows and columns, and it can calculate on that data, such as the sum or the average of a column. That makes it the cheapest way to answer a question that crosses tables: customers with their salesperson and their country, in one flat result, ready for a page, a report or an API. There are two kinds of query object, normal and API, and only the normal one can be displayed in the user interface; API queries generate web service endpoints and cannot be shown. Today is the normal kind, because a consultant needs to open the thing and read it before handing it to anyone.",
-    "ar": "الـquery بتجيب سجلات من جدول أو أكتر وتجمعهم في dataset واحد صفوف وأعمدة، وتقدر تحسب عليه، زي مجموع أو متوسط عمود. وده بيخليها أرخص طريقة تجاوب سؤال بيعدّي على أكتر من جدول: العملاء مع السيلزperson والبلد، في نتيجة واحدة مسطحة، جاهزة لصفحة أو تقرير أو API. وفيه نوعين من أوبجكت الـquery: normal وAPI، والنوع الـnormal بس هو اللي يظهر في الواجهة؛ والـAPI بيعمل web service endpoints ومش بيتعرض. النهاردة النوع الـnormal، لأن المستشار محتاج يفتح الحاجة ويقراها قبل ما يسلّمها لحد."
+    "en": "A query retrieves records from one or more tables and combines them into a single dataset of rows and columns, and it can calculate on that data, such as the sum or the average of a column. That makes it the cheapest way to answer a question that crosses tables: customers with their salesperson and their country, in one flat result, ready for a page, a report or an API. There are two kinds of query object, normal and API, and only the normal one can be displayed in the user interface; API queries generate web service endpoints and cannot be shown. Today is the normal kind, because a consultant needs to open the thing and read it before handing it to anyone. A query is the object you reach for when the answer is data and the reader is a person who will export it, pivot it and send it on.",
+    "ar": "الـquery بتجيب سجلات من جدول أو أكتر وتجمعهم في dataset واحد صفوف وأعمدة، وتقدر تحسب عليه، زي مجموع أو متوسط عمود. وده بيخليها أرخص طريقة تجاوب سؤال بيعدّي على أكتر من جدول: العملاء مع السيلزperson والبلد، في نتيجة واحدة مسطحة، جاهزة لصفحة أو تقرير أو API. وفيه نوعين من أوبجكت الـquery: normal وAPI، والنوع الـnormal بس هو اللي يظهر في الواجهة؛ والـAPI بيعمل web service endpoints ومش بيتعرض. النهاردة النوع الـnormal، لأن المستشار محتاج يفتح الحاجة ويقراها قبل ما يسلّمها لحد.الـquery هي الكائن اللي بتوصل له لما الإجابة بيانات والقارئ شخص هيصدّرها ويحوّلها ويبعتها."
    },
    {
     "kind": "table",
@@ -28441,12 +28526,69 @@ var DAYCONTENT = {
       "The order the user sees in the client and in any export",
       "A dataset that is correct and unreadable, which is the same as wrong for a director"
      ]
+    ],
+    "rowsAr": [
+     [
+      "elements",
+      "الحاوية للـdataset: كل dataitem وcolumn بتعيش جواها",
+      "query مش بتترجم، والخطأ بيشاور على سطر غلط"
+     ],
+     [
+      "dataitem(DataItemName; TableName)",
+      "جدول واحد في الـdataset، والاسم اللي هتستخدمه من الـdataitems اللي تحته",
+      "dataset فيه أعمدة ومفيش مصدر، ومش ممكن يتبني خالص"
+     ],
+     [
+      "column(ColumnName; FieldName)",
+      "حقل واحد من الجدول ده، بالترتيب اللي بتكتبه بيه",
+      "dataset فيه الصفوف الصح ومفيش أي رقم من اللي المستخدم طلبه"
+     ],
+     [
+      "dataitem متداخل",
+      "جدول تاني مربوط باللي فوقه، فالنتيجة فيها حقول من الاتنين",
+      "queryين منفصلين بيتلحموا في Excel، وده بالظبط اللي كنت بتستبدله"
+     ],
+     [
+      "DataItemLink",
+      "الشرط اللي بيربط الـdataitem اللي تحت باللي فوق، زي Code = Customer.\"Salesperson Code\"",
+      "cross join: كل عميل مع كل مندوب، وأرقام محدش يقدر يفسّرها"
+     ],
+     [
+      "SqlJoinType",
+      "نوع الـjoin، زي InnerJoin، بيتحط على الـdataitem اللي تحت جنب الـlink",
+      "صفوف بتختفي لأن الـjoin الافتراضي مش اللي افترضته"
+     ],
+     [
+      "QueryType",
+      "Normal لحاجة المستخدم يقدر يفتحها، وAPI لنقطة نهاية web service",
+      "query API مش قادر تعرضها، وفتحتها في الكلاينت قدام مستخدم"
+     ],
+     [
+      "DataAccessIntent = ReadOnly",
+      "بيقرا من نسخة قاعدة البيانات الثانوية، أسرع للتقارير",
+      "query تقيلة بتنافس الترحيل اللي فريق المالية مستنيه"
+     ],
+     [
+      "UsageCategory, AboutTitle, AboutText",
+      "من إصدار 23: بتخلّي الـquery تتلاقى في Tell Me وrole explorer، مع نصيحة تعليمية",
+      "query إنت بس اللي لاقيها، في البيئة اللي بنيتها فيها"
+     ],
+     [
+      "فلتر على dataitem",
+      "بيحدد الـdataset من المصدر، فالـquery بتجاوب سؤال واحد مش كل الأسئلة",
+      "query بترجّع الجدول كله، ومستخدم بيفلتر في Excel ويبعت الملف"
+     ],
+     [
+      "ترتيب الأعمدة",
+      "الترتيب اللي المستخدم شايفه في الكلاينت وفي أي تصدير",
+      "dataset صح ومش مقروء، وده زي الغلط بالنسبة لمدير"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Build the customer query",
-    "en": "The structure below follows Microsoft's own example query, which links Customer to Salesperson/Purchaser and to Country/Region. The names are the point: the dataitem name is what the link refers to.",
+    "en": "The structure below follows Microsoft's own example query, which links Customer to Salesperson/Purchaser and to Country/Region. The names are the point: the dataitem name is what the link refers to. Build it in this order: the data items, then the join, then the columns you actually read, then the filter, and only then look at the result.",
     "items": [
      {
       "en": "Type tquery and pick the snippet. It writes the elements section, and the object ID and name are yours to fill, with a name of 30 characters or fewer.",
@@ -28484,7 +28626,8 @@ var DAYCONTENT = {
       "en": "Set DataAccessIntent = ReadOnly on the query if it only reads, so it can be served from the secondary replica. That one property is the difference between a query the finance team can run at month end and one they cannot.",
       "ar": "حدد DataAccessIntent = ReadOnly على الـquery لو بتقرا بس، عشان تتخدم من الـsecondary replica. الخاصية الواحدة دي هي الفرق بين query فريق المالية يقدر يشغّلها آخر الشهر وواحدة لأ."
      }
-    ]
+    ],
+    "ar": "undefinedابنيه بالترتيب ده: عناصر البيانات، وبعدها الـjoin، وبعدها الأعمدة اللي بتقراها فعلاً، وبعدها الفلتر، وبعد كده بس بص على النتيجة."
    },
    {
     "kind": "table",
@@ -28518,6 +28661,32 @@ var DAYCONTENT = {
      [
       "How do users find a query you shipped?",
       "From version 23, set UsageCategory so it appears in Tell Me search and the role explorer under Report and Analysis"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "هل query عادية ممكن تتعرض في واجهة المستخدم؟",
+      "أيوه: بتتشغل من الكلاينت، أو تتفتح بـURL أو من إجراء صفحة، وتتحلل في analysis mode"
+     ],
+     [
+      "هل query من نوع API ممكن تتعرض في واجهة المستخدم؟",
+      "لأ: كائنات API query بتولّد نقاط نهاية web service ومش ممكن تتعرض"
+     ],
+     [
+      "هل query واحدة تقدر تقرا من قاعدة بيانات التطبيق وقاعدة بيانات البيزنس في نفس الوقت؟",
+      "لأ، والقاعدة سارية على نشر single-tenant كمان، عشان الـquery ماتحتاجش تتكتب تاني لو التطبيق اتصدّر"
+     ],
+     [
+      "الـlink ونوع الـjoin بيتحطوا فين؟",
+      "على الـdataitem اللي تحت، الاتنين: DataItemLink وSqlJoinType"
+     ],
+     [
+      "هل الـquery بتحسب، ولا بتختار صفوف بس؟",
+      "بتقدر تعمل حسابات على البيانات، زي جمع أو متوسط كل القيم في عمود"
+     ],
+     [
+      "المستخدمين بيلاقوا الـquery اللي إنت شحنتها إزاي؟",
+      "من إصدار 23، ظبّط UsageCategory فتظهر في بحث Tell Me وrole explorer تحت Report and Analysis"
      ]
     ]
    },
@@ -28574,13 +28743,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The hierarchy is the query",
-    "en": "Microsoft says the hierarchy of dataitem and column controls determines the sequence in which data items are linked, which in turn controls the results. That sentence is the whole design: a dataitem nested inside another is a child, and the link on the child decides which children belong to each parent row. Get the nesting wrong and no property fixes it. The practical habit is to draw the result on paper first, one row per customer with the salesperson and the country beside it, and then nest exactly the dataitems that drawing needs. A useful check before publishing: read the nesting out loud as sentences, customer has salesperson, salesperson has country. If the sentence is wrong, the dataset will be wrong in a way no property fixes.",
-    "ar": "مايكروسوفت بتقول إن ترتيب dataitem وcolumn هو اللي بيحدد تسلسل الربط، وهو اللي بيتحكم في النتائج. الجملة دي هي التصميم كله: الـdataitem المتداخل جوّه واحد تاني هو ابن، والربط على الابن بيحدد أنهي أبناء بيتبعوا كل صف أب. لو التداخل غلط، مفيش خاصية هتصلحه. والعادة العملية إنك ترسم النتيجة على ورق الأول، صف لكل عميل وجنبه السيلزperson والبلد، وبعدها تعمل تداخل للـdataitems اللي الرسمة محتاجاها بالظبط. وفحص مفيد قبل النشر: اقرا التداخل جمل بصوت عالي، العميل عنده سيلزperson، والسيلزperson عنده بلد. لو الجملة غلط، الـdataset هيبقى غلط بطريقة مفيش خاصية تصلحها."
+    "en": "Microsoft says the hierarchy of dataitem and column controls determines the sequence in which data items are linked, which in turn controls the results. That sentence is the whole design: a dataitem nested inside another is a child, and the link on the child decides which children belong to each parent row. Get the nesting wrong and no property fixes it. The practical habit is to draw the result on paper first, one row per customer with the salesperson and the country beside it, and then nest exactly the dataitems that drawing needs. A useful check before publishing: read the nesting out loud as sentences, customer has salesperson, salesperson has country. If the sentence is wrong, the dataset will be wrong in a way no property fixes. Build the parent dataitem first, link the child, then decide the join type, because that order is the one that produces numbers you can defend.",
+    "ar": "مايكروسوفت بتقول إن ترتيب dataitem وcolumn هو اللي بيحدد تسلسل الربط، وهو اللي بيتحكم في النتائج. الجملة دي هي التصميم كله: الـdataitem المتداخل جوّه واحد تاني هو ابن، والربط على الابن بيحدد أنهي أبناء بيتبعوا كل صف أب. لو التداخل غلط، مفيش خاصية هتصلحه. والعادة العملية إنك ترسم النتيجة على ورق الأول، صف لكل عميل وجنبه السيلزperson والبلد، وبعدها تعمل تداخل للـdataitems اللي الرسمة محتاجاها بالظبط. وفحص مفيد قبل النشر: اقرا التداخل جمل بصوت عالي، العميل عنده سيلزperson، والسيلزperson عنده بلد. لو الجملة غلط، الـdataset هيبقى غلط بطريقة مفيش خاصية تصلحها.ابني dataitem الأب الأول، واربط الابن، وبعدها قرر نوع الـjoin، لأن الترتيب ده هو اللي بيطلّع أرقام تقدر تدافع عنها."
    },
    {
     "kind": "steps",
     "h": "Worked example: Northwind's top customer overview",
-    "en": "A worked example with illustrative values, close to Microsoft's own example query, on a tenant with 1,900 customers.",
+    "en": "A worked example with illustrative values, close to Microsoft's own example query, on a tenant with 1,900 customers. Then show it to the person who asked, because the number they recognise is the only proof the query is right.",
     "items": [
      {
       "en": "The question from the sales director is one line: which customers bought the most this year, and who is their salesperson. Three tables in the answer, so a query and not a list page.",
@@ -28602,7 +28771,8 @@ var DAYCONTENT = {
       "en": "You set UsageCategory so the query appears in Tell Me, and write one line in the handover note: the query ID, the tables it joins, and the join type. The next person changes the join on purpose, not by accident.",
       "ar": "بتحدد UsageCategory عشان الـquery تظهر في Tell Me، وتكتب سطر في ملاحظة التسليم: ID الـquery، والجداول اللي بتربطها، ونوع الـjoin. اللي بعدك يغيّر الـjoin بقصد مش بالغلط."
      }
-    ]
+    ],
+    "ar": "undefinedوبعدها وريه للشخص اللي طلبها، لأن الرقم اللي هو عارفه هو الإثبات الوحيد إن الـquery صح."
    },
    {
     "kind": "table",
@@ -28638,6 +28808,33 @@ var DAYCONTENT = {
       "Someone wants the numbers in Excel today",
       "A query with a read-only data access intent",
       "Nothing wrong with it, but say out loud that this is a temporary answer, not the design"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "مستخدم لازم يكتب حاجة ويحفظها",
+      "صفحة",
+      "الـquery بتقرا بيانات؛ مش بتدي المستخدم فورم يكتب فيه"
+     ],
+     [
+      "مستخدم لازم يتنقل من عميل لفواتيره",
+      "صفحة فيها drill-down، أو تقرير",
+      "الـquery بترجّع dataset مسطح، والتنقل اللي المستخدم متوقعه عايش في الصفحات"
+     ],
+     [
+      "المخرجات لازم تتطبع، بتنسيق عميل بيمضيه",
+      "تقرير",
+      "التقرير بيملك التنسيق؛ الـquery مالكةاش تنسيق تتطبع بيه"
+     ],
+     [
+      "نظام خارجي محتاج البيانات على جدول",
+      "API page أو API query",
+      "query عادية مش ممكن تتعرض كنقطة نهاية، وquery API مش ممكن تتعرض لمستخدم"
+     ],
+     [
+      "حد عايز الأرقام في Excel النهاردة",
+      "query بـread-only data access intent",
+      "مفيش مشكلة، بس قول بصراحة إن دي إجابة مؤقتة مش التصميم"
      ]
     ]
    },
@@ -28730,12 +28927,44 @@ var DAYCONTENT = {
       "The user adds the query to their own role centre after you set UsageCategory",
       "You cannot do it for them, which is why the UsageCategory property is the part you own"
      ]
+    ],
+    "rowsAr": [
+     [
+      "URL الـquery",
+      "افتح الكلاينت بـ?query=50102 في العنوان، مثلاً ?query=50102",
+      "للتجربة، وتبعت لينك لزميل في شات وإنت لسه بتبني"
+     ],
+     [
+      "إجراء صفحة بـRunObject",
+      "إجراء على صفحة خاصية RunObject بتاعته بتشاور على الـquery، وبيتفتح من الشريط",
+      "المستخدم بيشتغل من الصفحة دي ومش المفروض يفتكر ID"
+     ],
+     [
+      "UsageCategory",
+      "الـquery بتظهر في بحث Tell Me وفي role explorer تحت Report and Analysis، من إصدار 23",
+      "المستخدمين مش بيبدأوا من صفحة، بيبدأوا من سؤال، وTell Me هي اللي بيسألوا فيها"
+     ],
+     [
+      "نصيحة تعليمية",
+      "AboutTitle وAboutText بيشرحوا الـdataset، وContextSensitiveHelpPage بيوصّل للمساعدة، من إصدار 23",
+      "الـquery بتجاوب سؤال المستخدمين عمرهم ما شافوا إجابته، فمحتاجة جملة سياق"
+     ],
+     [
+      "فلتر المستخدم يقدر يظبطه",
+      "فلتر على الـquery، أو فلتر الصفحة نفسه بيتنزّل لما الـquery تتفتح من الصفحة",
+      "المستخدم مش قادر يسأل سؤال أضيق من غير ما يعدّل الـquery"
+     ],
+     [
+      "bookmark في role centre",
+      "المستخدم بيضيف الـquery لـrole centre بتاعه بعد ما تظبط UsageCategory",
+      "إنت مش قادر تعملها عنه، وعشان كده خاصية UsageCategory هي الجزء اللي بتملكه"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Put the query on the page the user already opens",
-    "en": "Microsoft's own example does exactly this on the Item List: a page extension, an action added before an existing action group, and RunObject pointing at the query.",
+    "en": "Microsoft's own example does exactly this on the Item List: a page extension, an action added before an existing action group, and RunObject pointing at the query. Pick the page the user already opens every morning, add one action with RunObject, and the query stops being your file and becomes part of their day. Give the action a caption in their words, not the query name, because the name means nothing to them. Then test it as them: open the page, run the action, and check the filters the page passes down are the filters the number needs. If the page passes a customer filter and your query ignores it, you have built a report that answers a different question from the one on the screen.",
     "items": [
      {
       "en": "Create a page extension on the page the user works from, for example the Item List or the Customers list, with an object ID in your own range.",
@@ -28773,12 +29002,13 @@ var DAYCONTENT = {
       "en": "Keep a note of the page you extended and the group you anchored to. When Microsoft adds an action to that group in a release, you want to know where yours sits before a user tells you it moved.",
       "ar": "سجّل الصفحة اللي مدّدتها والمجموعة اللي علّقت عليها. لما مايكروسوفت تضيف action في المجموعة دي في إصدار، إنت عايز تعرف مكان اللي بتاعك قبل ما يوزر يقولك إنه اتنقل."
      }
-    ]
+    ],
+    "ar": "undefinedاختار الصفحة اللي المستخدم بيفتحها كل صباح، وضيف إجراء واحد بـRunObject، والـquery بتبطّل تبقى ملفك وتبقى جزء من يومه. سمّي الإجراء بكلامه هو، مش باسم الـquery، لأن الاسم مش معناه حاجة عنده. وبعدها اختبرها من مكانه: افتح الصفحة، شغّل الإجراء، واتأكد إن الفلاتر اللي الصفحة بتنزّلها هي الفلاتر اللي الرقم محتاجها. لو الصفحة بتنزّل فلتر عميل والـquery بتتجاهله، يبقى بنيت تقرير بيجاوب سؤال تاني غير اللي على الشاشة."
    },
    {
     "kind": "steps",
     "h": "Reconcile the number before anyone else sees it",
-    "en": "Two numbers that agree are the deliverable. A query that opens is only a screen.",
+    "en": "Two numbers that agree are the deliverable. A query that opens is only a screen. The first person to see a wrong number is the one who will not trust any number after it. Reconcile before you hand over: run the query, run the list page the user knows, and explain every difference in one sentence. If you cannot explain it, it is not a rounding difference, it is a bug, and it is your bug until you can say which record is missing and why.",
     "items": [
      {
       "en": "Pick one number the user cares about, for example total sales for this year, and read it from the query in analysis mode.",
@@ -28804,7 +29034,8 @@ var DAYCONTENT = {
       "en": "Repeat with one number that should not match, for example a total including blocked customers, and confirm the difference is the one you predicted. Predicted differences are the only ones you can defend.",
       "ar": "كرر برقم المفروض ميطلعش مطابق، مثلاً إجمالي شامل العملاء الموقوفين، واتأكد إن الفرق هو اللي توقعته. الفروق المتوقعة هي الوحيدة اللي تقدر تدافع عنها."
      }
-    ]
+    ],
+    "ar": "undefinedأول واحد يشوف رقم غلط هو اللي مش هيصدّق أي رقم بعده. طابق قبل ما تسلّم: شغّل الـquery، وشغّل صفحة القائمة اللي المستخدم عارفها، وفسّر كل فرق في جملة. لو مش قادر تفسّره، فمش فرق تقريب، ده باج، وهو باجك لحد ما تقدر تقول أنهي سجل ناقص وليه."
    },
    {
     "kind": "table",
@@ -28855,6 +29086,48 @@ var DAYCONTENT = {
       "A total that includes a document type the page excludes",
       "A difference that repeats every month on the same documents",
       "Match the document types in both places, and write the rule down"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "فلاتر مختلفة",
+      "فرق صغير ومستدير، غالبًا في مدى تاريخ",
+      "طبّق نفس الفلاتر على نفس المستوى، وبعدها اقرا الرقمين تاني"
+     ],
+     [
+      "inner join",
+      "عملاء كاملين ناقصين، والإجمالي أقل بمقدار معروف",
+      "غيّر نوع الـjoin على الـdataitem اللي تحت، أو اقبل الاستبعاد وقوله بصوت عالي"
+     ],
+     [
+      "DataItemLink ناقص",
+      "إجمالي أعلى بكتير، وعدد صفوف محدش مصدّقه",
+      "حط الـlink على الـdataitem اللي تحت، زي ما مايكروسوفت بتقول إن الخاصيتين مكانهم"
+     ],
+     [
+      "الـquery بتقرا حقل تاني",
+      "فرق بيفضل موجود مع أي تغيير فلاتر",
+      "قارن الأعمدة بحقول الصفحة، واحد واحد"
+     ],
+     [
+      "سجلات blocked أو متشالة الصفحة بتخفيها",
+      "فرق ثابت في شوية عملاء",
+      "قرر مع البيزنس أي سلوك صح، وبعدها خلّي الاتنين يطابقوه"
+     ],
+     [
+      "فرق صلاحيات بينك وبين المستخدم",
+      "المستخدم شايف صفوف أقل منك",
+      "اختبر من مكان المستخدم ده، لأن الـquery بتحترم أمان البيانات زي أي كائن تاني"
+     ],
+     [
+      "حقل تاريخ بمعنى مختلف",
+      "فرق بيبان عشوائي لحد ما تقرا أسماء الحقول",
+      "اتأكد إذا فلترت على تاريخ المستند ولا تاريخ الترحيل، وقول الرقم معناه أنهي واحد"
+     ],
+     [
+      "إجمالي شامل نوع مستند الصفحة بتستبعده",
+      "فرق بيتكرر كل شهر على نفس المستندات",
+      "طابق أنواع المستندات في المكانين، واكتب القاعدة"
      ]
     ]
    },
@@ -28925,7 +29198,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind's sales director opens the query herself",
-    "en": "A worked example with illustrative values, continuing yesterday's query.",
+    "en": "A worked example with illustrative values, continuing yesterday's query. Write down what you did to reconcile it, because the next person to touch the query will be asked the same question.",
     "items": [
      {
       "en": "Yesterday's query is called Top Customer Overview, object 50102, and it links Customer to Salesperson/Purchaser and to Country/Region. Today it needs a door and a number that survives a question.",
@@ -28947,7 +29220,8 @@ var DAYCONTENT = {
       "en": "You set UsageCategory so the query also appears in Tell Me, and hand over one line: the query ID, where the action is, and the number it agrees with. The director stops asking you for the list in Excel.",
       "ar": "بتحدد UsageCategory عشان الـquery تظهر في Tell Me كمان، وتسلّم سطر واحد: ID الـquery، ومكان الـaction، والرقم اللي بتتفق معاه. المدير بيبطّل يطلب منك الليستة في إكسل."
      }
-    ]
+    ],
+    "ar": "undefinedاكتب اللي عملته عشان تطابقها، لأن اللي هيلمس الـquery بعدك هيتسأل نفس السؤال."
    },
    {
     "kind": "text",
@@ -29042,12 +29316,44 @@ var DAYCONTENT = {
       "Run something before or after the report with OnPreReport and OnPostReport",
       "Use OnInitReport, which is not supported for report extensions"
      ]
+    ],
+    "rowsAr": [
+     [
+      "إضافة أعمدة لـdata items موجودة",
+      "تحط حقل البيزنس طلبته في تقرير هو واثق فيه خلاص",
+      "تخلّي العمود يظهر على المستند الحالي؛ الـlayout لازم يوريه"
+     ],
+     [
+      "إضافة data items جديدة",
+      "تحط مستوى تاني في الـdataset، زي رقم على مستوى السطر جنب رقم على مستوى الرأس",
+      "تغيّر موديل بيانات التقرير الأساسي لعملاء تانيين"
+     ],
+     [
+      "إضافة تنفيذ triggers",
+      "تحسب قيمة أو تغيّر واحدة وهي خارجة، في تدفق التقرير نفسه",
+      "تشغّل triggers التقرير الأساسي مش بيرفعها"
+     ],
+     [
+      "إضافة لـrequest pages",
+      "تدي المستخدم فلتر أو خيار امتدادك بس محتاجه",
+      "تعدّل خصائص عناصر request page الموجودة، لأن جوه requestpage مش ممكن تعدّل أي خصائص"
+     ],
+     [
+      "إضافة layouts أكتر",
+      "تشحن layout بيوري عمودك الجديد، أو layout في Excel للتحليل",
+      "تمدّ الـlayout الموجود؛ layout تقرير موجود مش ممكن يتمدّ، بس يتضاف جديد"
+     ],
+     [
+      "إضافة كود حوالين التشغيل",
+      "تشغّل حاجة قبل أو بعد التقرير بـOnPreReport وOnPostReport",
+      "تستخدم OnInitReport، وهو مش مدعوم في report extensions"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Extend the dataset with a column the business asked for",
-    "en": "The structure follows Microsoft's own report extension example: a dataset section with add and modify blocks, and columns that name the table they come from.",
+    "en": "The structure follows Microsoft's own report extension example: a dataset section with add and modify blocks, and columns that name the table they come from. Add the column in the dataset first and run the report before you touch a layout, because a dataset column that does not fill is a data problem and a layout column that does not show is a design problem, and you want to know which one you have before you start moving boxes. Check the value on a record you can verify by hand, then check it on a record that has nothing in the field, because the empty case is the one that breaks the export.",
     "items": [
      {
       "en": "Type treportext and pick the snippet, then declare the extension against a report that is extensible, for example reportextension 50101 \"NX Cust Top 10 Ext\" extends \"Customer - Top 10 List\". Reports are extensible by default unless the property is explicitly false.",
@@ -29085,7 +29391,8 @@ var DAYCONTENT = {
       "en": "Only then look at the printed report. Your column is missing there, and that is not a failure: it is the second half of the job, which is the next day.",
       "ar": "بعد كده بس بص على التقرير المطبوع. عمودك ناقص هناك، وده مش فشل: ده نص الشغل التاني، وهو درس بكره."
      }
-    ]
+    ],
+    "ar": "undefinedضيف العمود في الـdataset الأول وشغّل التقرير قبل ما تلمس أي layout، لأن عمود dataset مش بيتعبى مشكلة بيانات، وعمود layout مش بيظهر مشكلة تصميم، وإنت عايز تعرف أنهي واحدة قبل ما تبدأ تحرك صناديق. اتأكد من القيمة على سجل تقدر تتحقق منه بإيدك، وبعدها على سجل الحقل فيه فاضي، لأن الحالة الفاضية هي اللي بتكسر التصدير."
    },
    {
     "kind": "table",
@@ -29132,6 +29439,43 @@ var DAYCONTENT = {
       "A dependency on the extension that owns it, declared in app.json",
       "A dataset column that compiles on your machine and fails on the customer's"
      ]
+    ],
+    "rowsAr": [
+     [
+      "حقل على الجدول الأساسي",
+      "column(fromBaseTable; Customer.GLN)",
+      "الحقل لازم يكون موجود في سياق data item التقرير، مش على الجدول بس"
+     ],
+     [
+      "حقل من table extension بتاعك",
+      "column(fromBaseTableExt; Customer.\"Credit Hold Reason\")",
+      "الـtable extension لازم تكون متسطبة في نفس الـapp أو dependency ليه"
+     ],
+     [
+      "قيمة بتحسبها",
+      "var معرّف على الامتداد، بيتعبى في trigger OnBeforeAfterGetRecord بتاع بلوك modify",
+      "احسب لكل سجل، مش مرة للتقرير كله، إلا لو ده معنى الرقم"
+     ],
+     [
+      "label أو caption",
+      "label معرّف في التقرير، أو IncludeCaption على عمود",
+      "الـlabels للنص اللي الـlayout بيوريه؛ مش بيانات"
+     ],
+     [
+      "رقم من data item تاني",
+      "data item جديد متضاف بـadd، بأعمدته",
+      "شكل الـdataset بيتغير، وأي layout بيوري المستوى الجديد لازم يكون موجود"
+     ],
+     [
+      "caption الـlayout محتاجه",
+      "IncludeCaption على العمود، فـcaption الحقل بيسافر مع البيانات",
+      "layout بيوري اسم عمود مش مترجم بلغة العميل"
+     ],
+     [
+      "حقل من جدول مش بتملكه لسه",
+      "dependency على الامتداد اللي بيملكه، متعرّفة في app.json",
+      "عمود dataset بيترجم على جهازك وبيفشل عند العميل"
+     ]
     ]
    },
    {
@@ -29173,6 +29517,38 @@ var DAYCONTENT = {
       "I need it in another system",
       "An API page or an API query",
       "A report layout is for humans, and a normal query cannot be an endpoint"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "عايز أطبع ده لعميل",
+      "تقرير مستند بـlayout RDL أو Word",
+      "الـquery مش بتطبع، والصفحة بتطبع شاشة"
+     ],
+     [
+      "عايز أقطّع ده بالبلد والمندوب",
+      "query، مفتوحة في analysis mode",
+      "التقرير بيجاوب السؤال اللي صممته؛ الـquery بتخلّي المستخدم يسأل اللي بعده"
+     ],
+     [
+      "عايز أكتب حاجة وأحفظها",
+      "صفحة",
+      "التقارير والـqueries بتقرا؛ مفيش واحدة بتدي المستخدم فورم"
+     ],
+     [
+      "عايزه كل اتنين الساعة ستة",
+      "تقرير مع السماح بالجدولة",
+      "الـquery بتتفتح بشخص، والصفحة محتاجة شخص قدامها"
+     ],
+     [
+      "عايزه في Excel كل شهر",
+      "تقرير بـExcel layout، أو query",
+      "تصدير من صفحة قائمة هو الإجابة التالتة، واللي بتبدأ جدال عن أنهي ملف صح"
+     ],
+     [
+      "عايزه في نظام تاني",
+      "API page أو API query",
+      "layout تقرير للبشر، وquery عادية مش ممكن تبقى نقطة نهاية"
      ]
     ]
    },
@@ -29243,7 +29619,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: Northwind wants the credit hold reason on the top ten list",
-    "en": "A worked example with illustrative IDs, continuing the field you built on day three.",
+    "en": "A worked example with illustrative IDs, continuing the field you built on day three. Then hand the layout owner the field list, in order, so the column they add is the column your dataset actually fills.",
     "items": [
      {
       "en": "The credit manager runs the Customer - Top 10 List every Monday and then opens each customer to read the hold reason. The requirement is one column in the dataset, and nothing about the printed document changes today.",
@@ -29265,7 +29641,8 @@ var DAYCONTENT = {
       "en": "You write the handover line: report name, the two column names, the object ID of the extension, and the fact that the layout still does not show them. That last part is the next day's work, and now it is written down.",
       "ar": "بتكتب سطر التسليم: اسم التقرير، واسمي العمودين، وID الأوبجكت، وإن الـlayout لسه مش بيوريهم. الجزء الأخير ده شغل بكره، ودلوقتي هو مكتوب."
      }
-    ]
+    ],
+    "ar": "undefinedوبعدها سلّم صاحب الـlayout قائمة الحقول، بالترتيب، عشان العمود اللي هيضيفه هو العمود اللي الـdataset بتاعك بيعبّيه فعلاً."
    },
    {
     "kind": "text",
