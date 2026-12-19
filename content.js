@@ -49871,7 +49871,7 @@ var DAYCONTENT = {
       "ar": "تاريخ إصدارات في سطر لكل إصدار: اتغير إيه في كل release، بكلام أدمن العميل يقدر يكرره لمستخدميه."
      }
     ],
-    "ar": "والتسليم مستند مش اجتماع، لأن الشخص اللي محتاجه مش في الاجتماع."
+    "ar": "كل مشروع بيخلص بسؤال من حد: أعمل إيه لما يبوظ؟ دي الصفحة اللي بتكتبها مرة وتستخدمها كل مرة، والترتيب مهم لأن أول بند هو اللي بيتقري. والتسليم مستند مش اجتماع، لأن الشخص اللي محتاجه مش في الاجتماع."
    },
    {
     "h": "What a handover needs that a demo does not",
@@ -50174,7 +50174,7 @@ var DAYCONTENT = {
       "ar": "خلي sandbox واحدة الـapp بتشتغل فيها باللغة اللي بتنشرها، وافتحها قبل كل release. ترجمة كانت صح في مارس ممكن تبقى غلط بعد أربع ميزات غيّرت الجمل حواليها."
      }
     ],
-    "ar": "والقاعدة اللي بتخلّي الترجمات عايشة زي قاعدة الكود: مفيش حاجة بتتترجم لحد ما حد يملك الملف."
+    "ar": "الترجمات بتبوظ من لحظة ما تخلص، لأن الـapp بيتغير والملف لأ. العادات الخمسة دي هي اللي بتخلي app بلغتين أمين بعد سنة. والقاعدة اللي بتخلّي الترجمات عايشة زي قاعدة الكود: مفيش حاجة بتتترجم لحد ما حد يملك الملف."
    },
    {
     "kind": "table",
@@ -50471,8 +50471,8 @@ var DAYCONTENT = {
       "ar": "سيب Language من غير ظبط لما المستلم المفروض يقراه بلغة المستخدم، وظبطها في trigger التقرير بس لما اللغة تبقى قاعدة أعمال. لغة مثبتة في تقرير المفروض يتبع المستخدم هي ticket دعم كل ربع."
      },
      {
-      "en": "Check what the admin can override. The Report Limits and Settings page carries tenant and company defaults for both properties, so a value you set in code can still be replaced by the customer's admin, and that is usually what they want.",
-      "ar": "اتأكد من اللي الأدمن يقدر يغيّره. صفحة Report Limits and Settings فيها افتراضيات الـtenant والشركة للخاصيتين، فقيمة إنت ظبطتها في الكود ممكن العميل يغيّرها، وعادةً ده اللي هو عايزه."
+      "en": "Check what the admin can override. The Report Limits and Settings page carries tenant and company defaults for both properties, so a value you set in the object definition can still be replaced by the customer's admin, and that is usually what they want. A value the report trigger sets at runtime is a different row in that table: it is code's decision, and only the request page overrides it.",
+      "ar": "اتأكد من اللي الأدمن يقدر يغيّره. صفحة Report Limits and Settings فيها افتراضيات الـtenant والشركة للخاصيتين، فقيمة ظبطتها في تعريف الـobject ممكن العميل يغيّرها، وعادةً ده اللي هو عايزه. أما قيمة الـreport trigger بيظبطها وقت التشغيل فهي صف تاني في الجدول ده: قرار الكود، ومش بيتجاوزها غير صفحة الطلب."
      },
      {
       "en": "Remember the Language field is filtered to the languages the tenant supports, while FormatRegion accepts all available languages. A language you cannot select is a language the tenant has not enabled, not a bug in your report.",
@@ -50609,7 +50609,7 @@ var DAYCONTENT = {
       "ar": "احتفظ بنموذج مخرج واحد لكل لغة في الـrepo، مولّد من بيانات ثابتة، وقارن بيه بعد تغييرات الـlayout. صورة المطبوع الصح بتساوي أكتر من باراجراف تعليمات."
      }
     ],
-    "ar": "والتخطيط مش الترجمة؛ نص التقرير ونص التخطيط ملفين مختلفين بمالكين مختلفين."
+    "ar": "شغل التقارير دايمًا شخصين، والباجات بتعيش في الحد الفاصل بينهم. الاتفاقات الخمسة دي بتشيل معظمها. والتخطيط مش الترجمة؛ نص التقرير ونص التخطيط ملفين مختلفين بمالكين مختلفين."
    },
    {
     "kind": "table",
@@ -50873,7 +50873,7 @@ var DAYCONTENT = {
       "Only for something genuinely fixed, such as a signature pad of a known size"
      ]
     ],
-    "ar": "والتحجيم هو الخاصية اللي بتحدد إذا كان الـadd-in شكله مكسور على لابتوب، فهو قرار بتاخده قبل أول سكرين شوت.",
+    "ar": "الـcontrol add-in اللي شكله بيظبط على مقاس شباك واحد بس هو add-in شكله مكسور على موبايل، والموبايل نسبة متزايدة من المستخدمين اللي بتتبني لهم. والتحجيم هو الخاصية اللي بتحدد إذا كان الـadd-in شكله مكسور على لابتوب، فهو قرار بتاخده قبل أول سكرين شوت.",
     "rowsAr": [
      [
       "HorizontalShrink وHorizontalStretch وVerticalShrink وVerticalStretch",
