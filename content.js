@@ -7771,7 +7771,7 @@ var DAYCONTENT = {
      [
       "Minimum Amount (LCY)",
       "500",
-      "Interest is only charged when the overdue amount clears this threshold. It is a threshold, not a fee."
+      "A finance charge memo is only created when the calculated interest reaches this amount; it is a threshold on the charge, not an extra fee."
      ],
      [
       "The charge",
@@ -7803,7 +7803,7 @@ var DAYCONTENT = {
      [
       "Minimum Amount (LCY)",
       "500",
-      "الفايدة بتتحسب بس لما المبلغ المتأخر يعدّي الحد ده. هو حد، مش رسم"
+      "إشعار الـfinance charge مش بيتعمل غير لما الفايدة المحسوبة توصل للمبلغ ده؛ فهو حد أدنى للتحصيل نفسه، مش رسمة زيادة."
      ],
      [
       "الرسم",
@@ -7853,7 +7853,7 @@ var DAYCONTENT = {
       "ar": "تفعيل الـpayment tolerance لعميل الـApplication Method بتاعه Apply to Oldest. التكلفة: Business Central مش بتعمل post للـtolerance خالص، حتى لو المبلغ جوه الحد، لأن الطريقة دي معناها حساب جاري. الفاتورة تفضل مفتوحة والكل يلوم الإعداد."
      },
      {
-      "en": "Tolerance set up only for LCY and then used on a EUR customer. Cost: the short payment is not tolerated, the entry stays open, and the difference lands in the currency gain and loss account instead of the tolerance account.",
+      "en": "Tolerance set up only for LCY and then used on a EUR customer. Cost: the short payment is not tolerated, the invoice stays partly open, and someone has to write the difference off by hand or chase it.",
       "ar": "الـtolerance متظبطة للـLCY بس ومستخدمة على عميل EUR. التكلفة: الدفعة الناقصة مش هتتسامح، والـentry تفضل مفتوحة، والفرق يروح على حساب فروق العملة بدل حساب الـtolerance."
      },
      {
@@ -8496,7 +8496,7 @@ var DAYCONTENT = {
       "ar": "اقرا الخصم على السطور المقترحة: 24,000 لو اتدفعت قبل 05/12 بياخد 480، فسطر الدفع يبقى 23,520 والخصم ينزل على حساب الـpayment discount من الـvendor posting group."
      },
      {
-      "en": "If the calculated posting date falls in the past, Business Central moves it to the work date and warns you. Do not ignore the warning: it means the discount you planned is no longer available.",
+      "en": "If the calculated posting date falls in the past, Business Central moves it to the work date and warns you. Read the warning: if the moved date lands after the payment discount date, the discount you planned is gone.",
       "ar": "لو تاريخ الـposting المحسوب وقع في الماضي، Business Central بتنقله لتاريخ الشغل وتحذّرك. متتجاهلش التحذير: معناه إن الخصم اللي كنت مخططه مش متاح خلاص."
      }
     ]
