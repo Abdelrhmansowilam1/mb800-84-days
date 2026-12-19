@@ -29224,7 +29224,7 @@ var DAYCONTENT = {
      ],
      [
       "DataAccessIntent = ReadOnly",
-      "Reads from the secondary database replica, which is faster for reporting",
+      "Reads from the secondary database replica, which is faster for reporting; it takes effect on API queries and API pages, not on a normal query run in the client",
       "A heavy query competing with the posting the finance team is waiting for"
      ],
      [
@@ -29281,7 +29281,7 @@ var DAYCONTENT = {
      ],
      [
       "DataAccessIntent = ReadOnly",
-      "بيقرا من نسخة قاعدة البيانات الثانوية، أسرع للتقارير",
+      "بيقرا من نسخة قاعدة البيانات الثانوية، أسرع للتقارير؛ وبيأثر في API queries وAPI pages، مش في query عادية بتتشغل في الكلاينت",
       "query تقيلة بتنافس الترحيل اللي فريق المالية مستنيه"
      ],
      [
@@ -29339,8 +29339,8 @@ var DAYCONTENT = {
       "ar": "شغّل سويتش Analyze في الكلاينت تشتغل على البيانات في analysis mode، وراجع الإجماليات مقابل صفحة الليستة اللي إنت واثق فيها. رقمين متطابقين أغلى من query بتفتح."
      },
      {
-      "en": "Set DataAccessIntent = ReadOnly on the query if it only reads, so it can be served from the secondary replica. That one property is the difference between a query the finance team can run at month end and one they cannot.",
-      "ar": "حدد DataAccessIntent = ReadOnly على الـquery لو بتقرا بس، عشان تتخدم من الـsecondary replica. الخاصية الواحدة دي هي الفرق بين query فريق المالية يقدر يشغّلها آخر الشهر وواحدة لأ."
+      "en": "Set DataAccessIntent = ReadOnly if the query only reads, but know exactly what it buys: the property only takes effect on queries exposed through OData (API queries). A normal query run from the client or from a page action still reads the primary database, so ReadOnly there is a note to the next developer, not a performance change. For an API query it is the difference between a call the finance team can run at month end and one they cannot.",
+      "ar": "حدد DataAccessIntent = ReadOnly لو الـquery بتقرا بس، بس اعرف هي بتجيب إيه بالظبط: الخاصية بتأثر على الـqueries اللي بتتعرض من خلال OData (API queries) بس. الـquery العادية اللي بتتشغل من الكلاينت أو من إجراء صفحة لسه بتقرا من قاعدة البيانات الأساسية، فـReadOnly هناك ملاحظة للمطور اللي بعدك مش تغيير في الأداء. أما في API query فهي الفرق بين استدعاء فريق المالية يقدر يشغّله آخر الشهر واستدعاء لأ."
      }
     ],
     "ar": "ابنيه بالترتيب ده: عناصر البيانات، وبعدها الـjoin، وبعدها الأعمدة اللي بتقراها فعلاً، وبعدها الفلتر، وبعد كده بس بص على النتيجة."
@@ -29377,6 +29377,10 @@ var DAYCONTENT = {
      [
       "How do users find a query you shipped?",
       "From version 23, set UsageCategory so it appears in Tell Me search and the role explorer under Report and Analysis"
+     ],
+     [
+      "Can an API page use DataAccessIntent = ReadOnly?",
+      "Yes, but the page's Editable property must be set to false: the property only applies to pages of type API, and an editable API page cannot be routed to the read-only replica"
      ]
     ],
     "rowsAr": [
@@ -29403,6 +29407,10 @@ var DAYCONTENT = {
      [
       "المستخدمين بيلاقوا الـquery اللي إنت شحنتها إزاي؟",
       "من إصدار 23، ظبّط UsageCategory فتظهر في بحث Tell Me وrole explorer تحت Report and Analysis"
+     ],
+     [
+      "هل API page تقدر تستخدم DataAccessIntent = ReadOnly؟",
+      "أيوه، بس لازم خاصية Editable بتاعة الصفحة تبقى false: الخاصية بتتطبق على الصفحات من نوع API بس، وAPI page قابلة للتعديل مش ممكن تتوجه للـread-only replica"
      ]
     ]
    },
