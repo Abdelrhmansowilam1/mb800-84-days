@@ -25805,7 +25805,7 @@ var DAYCONTENT = {
    },
    {
     "h": "The field is invisible until a page says where it goes",
-    "en": "A page extension adds controls to an existing page, and the keyword you choose is the whole job: addlast puts your control after everything, addfirst before everything, addafter puts it after a control you name, and addbefore puts it before one. The name you anchor to is the control's name in Microsoft's page definition, not the caption the user reads, which is the mistake that costs the most time in the first week. How to place the credit hold reason on the customer card: write a pageextension on Customer Card, add a field whose SourceExpr is the table field you made yesterday, anchor it addafter a control you found in Microsoft's page, then publish and look at the card. Why you prove the failure too: change the anchor to a control name that does not exist and watch the compiler refuse, because that is the error you will meet on a real page with a hundred controls. Example with numbers: one field and one anchor publish in 15 seconds, and shipping it needs it visible on the card and on the list, which is two page extensions.",
+    "en": "A page extension adds controls to an existing page, and the keyword you choose is the whole job: addlast puts your control last inside the anchor you name, addfirst puts it first inside that anchor, addafter puts it after a control you name, and addbefore puts it before one. The name you anchor to is the control's name in Microsoft's page definition, not the caption the user reads, which is the mistake that costs the most time in the first week. How to place the credit hold reason on the customer card: write a pageextension on Customer Card, add a field whose SourceExpr is the table field you made yesterday, anchor it addafter a control you found in Microsoft's page, then publish and look at the card. Why you prove the failure too: change the anchor to a control name that does not exist and watch the compiler refuse, because that is the error you will meet on a real page with a hundred controls. Example with numbers: one field and one anchor publish in 15 seconds, and shipping it needs it visible on the card and on the list, which is two page extensions.",
     "ar": "الـpage extension بيضيف كونترولات لصفحة موجودة، والكلمة اللي تختارها هي الشغل كله: addlast بيحط كونترولك بعد كل حاجة، وaddfirst قبل كل حاجة، وaddafter بيحطه بعد كونترول تسمّيه، وaddbefore بيحطه قبله. والاسم اللي بتعلّق عليه هو اسم الكونترول في تعريف صفحة مايكروسوفت، مش الـcaption اللي المستخدم بيقراه، وده الغلط اللي بيكلّف أكتر وقت في أول أسبوع. وإزاي تحط سبب إيقاف الائتمان على كارت العميل: اكتب pageextension على Customer Card، وضيف حقل SourceExpr بتاعه حقل الجدول اللي عملته إمبارح، وعلّقه addafter كونترول لقيته في صفحة مايكروسوفت، وبعدها انشر وبص على الكارت. وليه تثبت الفشل كمان: غيّر الـanchor لاسم كونترول مش موجود وشوف المترجم بيرفض، لأن ده الخطأ اللي هتقابله على صفحة حقيقية فيها مية كونترول. مثال بالأرقام: حقل وanchor بيتنشروا في 15 ثانية، وشحنه محتاج الحقل ظاهر على الكارت وعلى الليستة، وده page extension اتنين."
    },
    {
@@ -25871,11 +25871,6 @@ var DAYCONTENT = {
     ],
     "rowsAr": [
      [
-      "الكلمة",
-      "الصيغة",
-      "الـanchor لازم يكون إيه"
-     ],
-     [
       "addfirst",
       "addfirst(Anchor)",
       "area أو group"
@@ -25914,6 +25909,11 @@ var DAYCONTENT = {
       "movebefore",
       "movebefore(Anchor; Target1, Target2)",
       "الـanchor كونترول أو إجراء أو group؛ والأهداف بتتنقل قبله"
+     ],
+     [
+      "modify",
+      "modify(Target)",
+      "الكونترول أو الإجراء أو الـgroup اللي بتغيّر خاصيته"
      ],
      [
       "group جوه area",
@@ -26640,8 +26640,8 @@ var DAYCONTENT = {
       "ar": "اكتب trigger OnAction وسيبه فاضي في الأول، برسالة بتقول إن الـaction اشتغلت. انشر، افتح ليستة العملاء، ولاقي الـaction على الريبون قبل ما تكتب سطر منطق بيزنس."
      },
      {
-      "en": "Then read the selection inside OnAction and do nothing with it yet: a Rec variable for the current record and, if you need many, a Record variable with the filters the page already applied. Printing the count first is the cheapest way to find out what the user actually selected.",
-      "ar": "وبعدها اقرا التحديد جوّه OnAction واعمل بيه حاجة لسه: متغير Rec للسجل الحالي، ولو محتاج كتير، متغير Record بالفلاتر اللي الصفحة طبقتها. طباعة العدد الأول أرخص طريقة تعرف اليوزر اختار إيه فعلاً."
+      "en": "Then read the selection inside OnAction and do nothing with it yet: a Rec variable for the current record and, if you need many, a Record variable filled with the page's current selection through CurrPage.SetSelectionFilter, because a separate Record variable does not inherit the page's filters on its own. Printing the count first is the cheapest way to find out what the user actually selected.",
+      "ar": "وبعدها اقرا التحديد جوّه OnAction واعمل بيه حاجة لسه: متغير Rec للسجل الحالي، ولو محتاج كتير، متغير Record بتتملى بتحديد الصفحة الحالي بـCurrPage.SetSelectionFilter، لأن متغير Record لوحده مش بيورث فلاتر الصفحة. طباعة العدد الأول أرخص طريقة تعرف اليوزر اختار إيه فعلاً."
      },
      {
       "en": "Only after the count prints correctly do you add the change. Writing the loop first is how an action ends up modifying 4,000 customers because a filter was empty.",
@@ -26902,8 +26902,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Message is asynchronous, and that changes how you write the loop",
-    "en": "Microsoft is explicit: the Message method runs asynchronously, so the message is not displayed until the method that called it ends or another method asks for user input. The practical consequences are the two bugs people write on this day. A message placed at the top of a long loop appears after the loop, which makes it look like a progress message and is not one. A message placed inside the loop asks the user for input on every pass, so the loop stops at each record and the user clicks OK forty times. If the work is long, the documented answer is a Dialog progress window, not a message. The safe pattern is boring: collect, change, then report once at the end, with the number you collected.",
-    "ar": "مايكروسوفت واضحة: الـMessage بيشتغل asynchronously، فالرسالة مش بتظهر لحد ما الإجراء اللي ناداها يخلص أو حاجة تانية تطلب إدخال من اليوزر. والنتايج العملية هما البَجّين اللي الناس بتكتبهم في اليوم ده. رسالة في أول loop طويل بتظهر بعد الـloop، فشكلها رسالة تقدّم وهي مش كده. ورسالة جوّه الـloop بتطلب إدخال من اليوزر في كل لفة، فالـloop بيقف عند كل سجل واليوزر يدوس OK أربعين مرة. ولو الشغل طويل، الإجابة الموثّقة هي progress window من نوع Dialog، مش رسالة. النمط الآمن ممل: اجمع، غيّر، وبعدين بلّغ مرة واحدة في الآخر بالرقم اللي جمعته."
+    "en": "Microsoft is explicit: the Message method runs asynchronously, so the message is not displayed until the method that called it ends or another method asks for user input. The practical consequences are the two bugs people write on this day. A message placed at the top of a long loop appears after the loop, which makes it look like a progress message and is not one. A message placed inside the loop is queued, not shown on every pass: it appears when the method that called it ends, and the last message replaces the ones before it, so the user sees one number instead of every record. If the work is long, the documented answer is a Dialog progress window, not a message. The safe pattern is boring: collect, change, then report once at the end, with the number you collected.",
+    "ar": "مايكروسوفت واضحة: الـMessage بيشتغل asynchronously، فالرسالة مش بتظهر لحد ما الإجراء اللي ناداها يخلص أو حاجة تانية تطلب إدخال من اليوزر. والنتايج العملية هما البَجّين اللي الناس بتكتبهم في اليوم ده. رسالة في أول loop طويل بتظهر بعد الـloop، فشكلها رسالة تقدّم وهي مش كده. ورسالة جوّه الـloop مش بتوقف الـloop عند كل سجل؛ الرسالة بتتسجّل وبتظهر بعد ما الإجراء يخلص، وآخر رسالة بتلغي اللي قبلها، فالمستخدم بيشوف رقم واحد بدل كل السجلات. ولو الشغل طويل، الإجابة الموثّقة هي progress window من نوع Dialog، مش رسالة. النمط الآمن ممل: اجمع، غيّر، وبعدين بلّغ مرة واحدة في الآخر بالرقم اللي جمعته."
    },
    {
     "kind": "steps",
