@@ -43455,7 +43455,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The release checklist, in the order you actually do it",
-    "en": "Nine items. The last three are the ones that turn a build into something a customer's IT team can support.",
+    "en": "Ten items. The last three are the ones that turn a build into something a customer's IT team can support.",
     "cols": [
      "Item",
      "What 'done' looks like",
@@ -43681,7 +43681,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Where a release fails, and what to check first",
-    "en": "Six failures you will meet, in the order they cost you least to check. The last one is the only one that is not a configuration problem.",
+    "en": "Eight failures you will meet, in the order they cost you least to check. The last one is the only one that is not a configuration problem.",
     "cols": [
      "Symptom",
      "First thing to check",
@@ -43948,7 +43948,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The README sections, and the artefact each one comes from",
-    "en": "Nine sections, and none of them requires you to remember anything: each one is copied from something you already produced on this track.",
+    "en": "Thirteen sections, and none of them requires you to remember anything: each one is copied from something you already produced on this track.",
     "cols": [
      "Section",
      "What goes in it",
@@ -44140,7 +44140,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "What makes a README useless",
-    "en": "Six habits that turn a handover document into something nobody opens twice.",
+    "en": "Eight habits that turn a handover document into something nobody opens twice.",
     "cols": [
      "The habit",
      "What the reader does instead",
@@ -44362,7 +44362,7 @@ var DAYCONTENT = {
     "kind": "text",
     "h": "What done looks like, after twenty-four days",
     "en": "Not a certificate and not a course. A sandbox you can rebuild, an extension you can publish and prove, a field and a page and a rule that a business asked for, a query and a report that answer a question, an API with a contract, a home page with numbers that reconcile, telemetry you can search, a release you can reinstall, and a document somebody else can act on. If you can hand those to a customer's IT team and leave the room, the twenty-four days did what they were supposed to do. And the last habit to keep: write the next day's version of this document while the work is still fresh, because the cheapest documentation is the one you write on the day.",
-    "ar": "مش شهادة ولا كورس. sandbox تقدر تعيد بناءه، وإكستنشن تقدر تنشره وتثبته، وفيلد وصفحة وقاعدة طلبهم بيزنس، وquery وتقرير بيجاوبوا سؤال، وAPI بعقد، وصفحة رئيسية بأرقام بتتفق، وتليمتري تقدر تدوّر فيها، وإصدار تقدر تعيد تثبيته، ومستند حد تاني يقدر يتصرف عليه. لو قدرت تسلّم دول لفريق IT عند العميل وتخرج من الأوضة، يبقى التلاتة وعشرين يوم عملوا اللي المفروض يعملوه. وآخر عادة تحافظ عليها: اكتب نسخة بكره من المستند ده وإنت لسه فاكر، لأن أرخص توثيق هو اللي بتكتبه في يومه."
+    "ar": "مش شهادة ولا كورس. sandbox تقدر تعيد بناءه، وإكستنشن تقدر تنشره وتثبته، وفيلد وصفحة وقاعدة طلبهم بيزنس، وquery وتقرير بيجاوبوا سؤال، وAPI بعقد، وصفحة رئيسية بأرقام بتتفق، وتليمتري تقدر تدوّر فيها، وإصدار تقدر تعيد تثبيته، ومستند حد تاني يقدر يتصرف عليه. لو قدرت تسلّم دول لفريق IT عند العميل وتخرج من الأوضة، يبقى الأربعة وعشرين يوم عملوا اللي المفروض يعملوه. وآخر عادة تحافظ عليها: اكتب نسخة بكره من المستند ده وإنت لسه فاكر، لأن أرخص توثيق هو اللي بتكتبه في يومه."
    }
   ],
   "exercises": [
