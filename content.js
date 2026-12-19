@@ -16309,7 +16309,7 @@ var DAYCONTENT = {
       "ar": "8. كميات الـblanket order مش بتأثر على الإتاحة، بالتصميم. لو العميل عايز التخطيط يشوف الالتزام، الطلب لازم يبقى في أوامر أو في forecast، مش في blanket order."
      },
      {
-      "en": "9. The price is recalculated at conversion, so a price list that changed between quote and order changes the price the customer saw. Set an ending date on the old list, or convert the quote on the day it is accepted.",
+      "en": "9. The converted order keeps the lines the quote carried, so a price list that changed in between does not reprice them by itself; a line whose price you want re-checked has to be recalculated on purpose. Set an ending date on the old list, or convert the quote on the day it is accepted.",
       "ar": "9. السعر بيتحسب من جديد عند التحويل، فـprice list اتغيرت بين العرض والأمر تغيّر السعر اللي العميل شافه. حدّد تاريخ نهاية للليستة القديمة، أو حوّل العرض يوم قبوله."
      },
      {
@@ -17497,7 +17497,7 @@ var DAYCONTENT = {
     "en": "The customer paid, then found two lines that should not be there.",
     "items": [
      {
-      "en": "Accept that Cancel and Correct are not available, because the invoice is paid. The route is a sales credit memo, created manually.",
+      "en": "Accept that Cancel and Correct are not available, because the invoice is paid. The route is Create Corrective Credit Memo on the posted invoice, which brings the original lines in, then you adjust and post it.",
       "ar": "اتقبل إن Cancel وCorrect مش متاحين، لأن الفاتورة مدفوعة. الطريق credit memo بتتعمل بالإيد."
      },
      {
