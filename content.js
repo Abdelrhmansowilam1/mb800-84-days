@@ -4381,8 +4381,8 @@ var DAYCONTENT = {
    },
    {
     "h": "The seven things week 3 must leave you with",
-    "en": "One: two pages run every posting, General Ledger Setup and General Posting Setup, and a wrong account is almost always a missing row for a pair of posting groups. Two: accounting periods do not control posting dates, Allow Posting From and Allow Posting To do. Three: Close Year moves the income statement to retained earnings and marks the year closed, and it does not stop posting into that year. Four: a payment term is a date formula evaluated at posting, so 1M and 30D are different dates and 2%10D has a discount date that is stored on the entry. Five: a realized currency gain lands on the account on the Currency Card, and an unrealized one comes from the revaluation, with its own two accounts. Six: a chart of accounts is a directory, and its posting/heading/total types decide whether the statement balances. Seven: account categories are what turn accounts into a statement, and an account with no category disappears from the generated report. Say each one in one sentence, out loud, without opening anything. The seven, and each one is a sentence you should be able to finish without opening the product.",
-    "ar": "واحد: صفحتين بيديروا كل ترحيل، General Ledger Setup وGeneral Posting Setup، والحساب الغلط تقريبًا دايمًا سطر ناقص لزوج من مجموعات الترحيل. اتنين: الفترات المحاسبية مش هي اللي بتحكم تواريخ الترحيل، اللي بيحكمها Allow Posting From وAllow Posting To. تلاتة: Close Year بينقل قائمة الدخل للأرباح المحتجزة وبيعلّم السنة مقفولة، ومش بيمنع الترحيل في السنة دي. أربعة: شرط الدفع date formula بتتحسب وقت الترحيل، فـ1M و30D تاريخين مختلفين، و2%10D ليه تاريخ خصم متخزن على القيد. خمسة: ربح العملة المحقق بيقع على الحساب اللي في كارت العملة، وغير المحقق بييجي من إعادة التقييم وليه حسابين. ستة: شجرة الحسابات دليل، وأنواع posting/heading/total فيها هي اللي بتقرر إذا كانت القائمة بتوازن. سبعة: فئات الحسابات هي اللي بتحوّل الحسابات لقائمة، والحساب اللي من غير فئة بيختفي من التقرير المولّد. قول كل واحدة في جملة واحدة، بصوت عالي، من غير ما تفتح حاجة. السبعة، وكل واحدة جملة المفروض تقدر تكمّلها من غير ما تفتح المنتج."
+    "en": "One: two pages run every posting, General Ledger Setup and General Posting Setup, and a wrong account is almost always a missing row for a pair of posting groups. Two: accounting periods do not control posting dates, Allow Posting From and Allow Posting To do. Three: Close Year marks the year closed and flags its entries as prior year, the income statement result moves to retained earnings only when you run Close Income Statement and post its journal, and closing does not stop posting into that year. Four: a payment term is a date formula calculated from the document date, so 1M and 30D are different dates and 2%10D has a discount date that is stored on the entry. Five: a realized currency gain lands on the account on the Currency Card, and an unrealized one comes from the revaluation, with its own two accounts. Six: a chart of accounts is a directory, and its posting/heading/total types decide whether the statement balances. Seven: account categories are what turn accounts into a statement, and an account with no category disappears from the generated report. Say each one in one sentence, out loud, without opening anything. The seven, and each one is a sentence you should be able to finish without opening the product.",
+    "ar": "واحد: صفحتين بيديروا كل ترحيل، General Ledger Setup وGeneral Posting Setup، والحساب الغلط تقريبًا دايمًا سطر ناقص لزوج من مجموعات الترحيل. اتنين: الفترات المحاسبية مش هي اللي بتحكم تواريخ الترحيل، اللي بيحكمها Allow Posting From وAllow Posting To. تلاتة: Close Year بيعلّم السنة مقفولة وبيعلّم قيودها كسنة سابقة، ونتيجة قائمة الدخل بتروح للأرباح المحتجزة بس لما تشغّل Close Income Statement وترحّل دفتره، والقفل مش بيمنع الترحيل في السنة دي. أربعة: شرط الدفع date formula بتتحسب من تاريخ المستند، فـ1M و30D تاريخين مختلفين، و2%10D ليه تاريخ خصم متخزن على القيد. خمسة: ربح العملة المحقق بيقع على الحساب اللي في كارت العملة، وغير المحقق بييجي من إعادة التقييم وليه حسابين. ستة: شجرة الحسابات دليل، وأنواع posting/heading/total فيها هي اللي بتقرر إذا كانت القائمة بتوازن. سبعة: فئات الحسابات هي اللي بتحوّل الحسابات لقائمة، والحساب اللي من غير فئة بيختفي من التقرير المولّد. قول كل واحدة في جملة واحدة، بصوت عالي، من غير ما تفتح حاجة. السبعة، وكل واحدة جملة المفروض تقدر تكمّلها من غير ما تفتح المنتج."
    },
    {
     "kind": "list",
@@ -5131,7 +5131,7 @@ var DAYCONTENT = {
       "Buy the part, receive the invoice",
       "Inventory 1,000",
       "Payables 1,000",
-      "Vendor posting group for payables, product posting group for inventory."
+      "Vendor posting group for payables, inventory posting group plus location for inventory."
      ],
      [
       "Sell the part",
@@ -5143,7 +5143,7 @@ var DAYCONTENT = {
       "Recognise the cost",
       "COGS 1,000",
       "Inventory 1,000",
-      "Inventory posting setup, at the moment the product decides."
+      "General Posting Setup for the COGS account, Inventory Posting Setup for the inventory side, and the timing depends on Automatic Cost Posting."
      ],
      [
       "VAT on the purchase",
@@ -5170,7 +5170,7 @@ var DAYCONTENT = {
       "اشتري القطعة واستلم الفاتورة",
       "المخزون 1,000",
       "الدائنون 1,000",
-      "مجموعة ترحيل المورّد للدائنين، ومجموعة ترحيل المنتج للمخزون"
+      "مجموعة ترحيل المورّد للدائنين، ومجموعة ترحيل المخزن مع المكان للمخزون"
      ],
      [
       "بيع القطعة",
@@ -5182,7 +5182,7 @@ var DAYCONTENT = {
       "اعترف بالتكلفة",
       "تكلفة المبيعات 1,000",
       "المخزون 1,000",
-      "Inventory posting setup، في اللحظة اللي المنتج بيقرر فيها"
+      "General Posting Setup لحساب تكلفة المبيعات، وInventory Posting Setup لناحية المخزون، والتوقيت بيعتمد على Automatic Cost Posting"
      ],
      [
       "ضريبة على الشراء",
@@ -5554,7 +5554,7 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "When COGS is recognised, exactly",
-    "en": "Two moments, and people mix them up. The cost of the sale is known the moment you post the shipment: a value entry of -80.00 is created against the item. That cost reaches the general ledger only when the Post Inventory Cost to G/L batch job runs, usually at period end. So a P&L read in the middle of the month can show the revenue and no cost of goods sold at all, and that is not a bug.",
+    "en": "Two moments, and people mix them up. The cost of the sale is known the moment you post the shipment: a value entry of -80.00 is created against the item. That cost reaches the general ledger in one of two ways: immediately, if Automatic Cost Posting is switched on in Inventory Setup, or later, when you run the Post Inventory Cost to G/L batch job, usually at period end. So with manual cost posting a P&L read in the middle of the month can show the revenue and no cost of goods sold at all, and that is not a bug: it is a setting.",
     "ar": "فيه لحظتين والناس بتخلط بينهم. تكلفة البيع بتتعرف لحظة ترحيل الشحنة: بيتعمل value entry بـ -80.00 على الصنف. لكن التكلفة دي بتوصل للـgeneral ledger بس لما تشغّل batch job اسمه Post Inventory Cost to G/L، وده عادة آخر الفترة. فلو قريت P&L في نص الشهر ممكن تلاقي الإيراد من غير أي cost of goods sold، وده مش bug.",
     "rowsAr": [
      [
