@@ -36001,6 +36001,43 @@ var DAYCONTENT = {
       "An assisted setup with InstructionalText on each step",
       "A view filters data; it cannot teach a value"
      ]
+    ],
+    "rowsAr": [
+     [
+      "«أنا شايف Role Center المالية وأنا في المخزن»",
+      "profile بـRole Center، متعيّن للدور",
+      "page customization بتغيّر صفحة، مش الصفحة الرئيسية اللي المستخدم بياخدها"
+     ],
+     [
+      "«الليستة دي طويلة، أنا يهمني أصناف Gold بس»",
+      "view على الليستة",
+      "profile هيخفيها عن ناس ويسيب الباقي بيسكرول"
+     ],
+     [
+      "«مش عارف أحط إيه في حقول الحدود»",
+      "دليل assisted setup",
+      "الـview بيفلتر بيانات؛ مش قادر يشرح إعداد"
+     ],
+     [
+      "«العمود ده في مكان غلط للكل»",
+      "page customization، أو page extension نفسه",
+      "الـview ينفع يغيّر أعمدة، بس الـcustomization هي اللي الـprofile بيطبقها"
+     ],
+     [
+      "«عايز نفس الليستة مفلترة بشكل مختلف لفريقين»",
+      "viewين، أو profileين بـcustomizations مختلفة",
+      "view واحد فيه if مش view"
+     ],
+     [
+      "«عايز الليستة دي مفلترة بنفس الطريقة كل صباح»",
+      "view، متظبط كافتراضي للصفحة عبر SourceTableView لو عالمي",
+      "profile هيخفي سجلات عن أدوار تانية محتاجاها"
+     ],
+     [
+      "«المستخدمين الجداد بيغلطوا في الإعداد»",
+      "assisted setup بـInstructionalText على كل خطوة",
+      "الـview بيفلتر بيانات؛ مش قادر يعلّم قيمة"
+     ]
     ]
    },
    {
