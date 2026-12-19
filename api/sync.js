@@ -261,7 +261,9 @@ function merge(oldS, newS) {
       mockLog: mergeLog(o.mockLog, n.mockLog),
       practiceWrong: Object.assign({}, o.practiceWrong || {}, n.practiceWrong || {}),
       bm: Object.assign({}, o.bm || {}, n.bm || {}),
-      lbId: (n.lbLeft === true) ? null : (o.lbId || n.lbId || null),
+      /* the board row id belongs to the account only once a name is published
+         with it: an unnamed browser never captures the row */
+      lbId: (n.lbLeft === true || !(newerName.lbName || o.lbName || n.lbName)) ? null : (o.lbId || n.lbId || null),
       lbName: (n.lbLeft === true) ? null : (newerName.lbName || o.lbName || n.lbName || null),
       lbTrack: (n.lbLeft === true) ? null : (newerName.lbTrack || o.lbTrack || n.lbTrack || null),
       lbWatch: lbWatch,

@@ -70,11 +70,14 @@
           .then(function (ok) { st.busy = false; if (rerender) rerender(); return ok; });
     }
     /* name, track and board id come from the account, so the same row follows the
-       person to any browser that signs in */
+       person to any browser that signs in. The id only counts together with the
+       name it was published under: a browser that has not named itself yet must
+       not capture the account's row id, or every device would fight over it. */
     function adoptIdentity(d) {
         if (!d || !window.LB || !LB.applyRemote) return;
         if (d.lbLeft === true) return;
-        if (d.lbId || d.lbName || d.lbTrack) LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbId || '');
+        if (!d.lbName && !d.lbTrack) return;
+        LB.applyRemote(d.lbName || '', d.lbTrack || '', d.lbName ? (d.lbId || '') : '');
     }
     function googleCredential(resp) {
         st.g = resp && resp.credential ? resp.credential : '';
@@ -148,7 +151,9 @@
             mockLog: s.mockLog || [],
             practiceWrong: s.practiceWrong || {},
             bm: s.bm || {},
-            lbId: (window.LB && LB.id ? LB.id() : null),
+            /* the row id is only sent with a name, so a nameless browser cannot
+               overwrite the account's identity */
+            lbId: (window.LB && LB.id && LB.name && LB.name() ? LB.id() : null),
                 lbName: (window.LB && LB.name ? (LB.name() || null) : null),
                 lbLeft: !!(window.LB && LB.left && LB.left()),
                 lbTrack: (window.LB && LB.track ? LB.track() : null),
