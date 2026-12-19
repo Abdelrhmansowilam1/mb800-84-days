@@ -3112,8 +3112,8 @@ var DAYCONTENT = {
    },
    {
     "h": "Trace one posting to its account, end to end",
-    "en": "A sales invoice line for 10 units to a customer in Cairo, and the ledger has to know which account to hit. The chain: the item carries an inventory posting group, the customer carries a general business posting group, and General Posting Setup holds the row where those two meet, with the sales account in it. That is the whole mechanism, and it explains every 'wrong account' complaint: the mapping is right, and one of the two groups on the document is not the one you tested with. Trace it in this order and it takes five minutes: open the item card and read Inventory Posting Group; open the customer card and read Gen. Bus. Posting Group; open General Posting Setup and find that pair; then open the posted invoice and check the two groups actually carried on the line. Example with numbers: a client with 6 business groups and 4 product groups needs 24 rows before a single account is assigned, and the missing row is the one nobody tested, which is why a new customer group goes live with a test invoice, not a test plan. Write the pair on the test invoice itself, in the comment: six months later that comment is the only reason anyone knows what was tested. The mapping is a grid, and a grid has holes nobody sees until a document lands in one.",
-    "ar": "سطر فاتورة بيع لـ10 وحدات لعميل في القاهرة، والأستاذ لازم يعرف أنهي حساب يضرب. السلسلة: الصنف شايل مجموعة ترحيل مخزن، والعميل شايل مجموعة ترحيل أعمال عامة، وGeneral Posting Setup فيه السطر اللي الاتنين بيتقابلوا فيه، وجواه حساب المبيعات. ده الميكانيزم كله، وهو نفسه اللي بيفسّر كل شكوى «الحساب غلط»: المابنج صح، وواحدة من المجموعتين على المستند مش اللي جرّبت بيها. تتبّعها بالترتيب ده وبتاخد خمس دقايق: افتح كارت الصنف واقرا Inventory Posting Group؛ وافتح كارت العميل واقرا Gen. Bus. Posting Group؛ وافتح General Posting Setup ولاقي الزوج ده؛ وبعدها افتح الفاتورة المرحّلة واتأكد من المجموعتين اللي اتحطوا فعلاً على السطر. مثال بالأرقام: عميل عنده 6 مجموعات أعمال و4 مجموعات منتجات محتاج 24 سطر قبل ما تحدد حساب واحد، والسطر الناقص هو اللي محدش جرّبه، وعشان كده مجموعة عميل جديدة بتتنزل بفاتورة اختبار مش بخطة اختبار. واكتب الزوج على فاتورة الاختبار نفسها في التعليق: بعد ست شهور التعليق ده هو السبب الوحيد إن حد يعرف إيه اللي اتجرّب. المابنج شبكة، والشبكة فيها خرم محدش بيشوفه لحد ما مستند يقع فيه."
+    "en": "A sales invoice line for 10 units to a customer in Cairo, and the ledger has to know which account to hit. The chain has two halves, and mixing them up is the most common confusion in this area. The sales account comes from General Posting Setup, which holds one row per combination of a general business posting group (on the customer) and a general product posting group (on the item). The inventory account comes from Inventory Posting Setup, which holds one row per combination of an inventory posting group (on the item) and a location. That is the whole mechanism, and it explains every wrong-account complaint: the mapping is right, and one of the groups on the document is not the one you tested with. Trace it in this order and it takes five minutes: open the item card and read Gen. Prod. Posting Group and Inventory Posting Group; open the customer card and read Gen. Bus. Posting Group; open General Posting Setup and find the business-and-product pair; then open the posted invoice and check the groups actually carried on the line. Example with numbers: a client with 6 business groups and 4 product groups needs 24 rows in General Posting Setup before a single account is assigned, and the missing row is the one nobody tested, which is why a new customer group goes live with a test invoice, not a test plan. Write the pair on the test invoice itself, in the comment: six months later that comment is the only reason anyone knows what was tested. The mapping is a grid, and a grid has holes nobody sees until a document lands in one.",
+    "ar": "سطر فاتورة بيع لـ10 وحدات لعميل في القاهرة، والأستاذ لازم يعرف أنهي حساب يضرب. السلسلة ليها نصين، وخلطهم هو أشهر لبس في الموضوع ده. حساب المبيعات بييجي من General Posting Setup، اللي فيه سطر لكل تركيبة من مجموعة ترحيل أعمال عامة (على العميل) ومجموعة ترحيل منتجات عامة (على الصنف). وحساب المخزون بييجي من Inventory Posting Setup، اللي فيه سطر لكل تركيبة من مجموعة ترحيل مخزن (على الصنف) ومكان (location). ده الميكانيزم كله، وهو نفسه اللي بيفسّر كل شكوى «الحساب غلط»: المابنج صح، وواحدة من المجموعات على المستند مش اللي جرّبت بيها. تتبّعها بالترتيب ده وبتاخد خمس دقايق: افتح كارت الصنف واقرا Gen. Prod. Posting Group وInventory Posting Group؛ وافتح كارت العميل واقرا Gen. Bus. Posting Group؛ وافتح General Posting Setup ولاقي زوج الأعمال والمنتج؛ وبعدها افتح الفاتورة المرحّلة واتأكد من المجموعات اللي اتحطت فعلاً على السطر. مثال بالأرقام: عميل عنده 6 مجموعات أعمال و4 مجموعات منتجات محتاج 24 سطر في General Posting Setup قبل ما تحدد حساب واحد، والسطر الناقص هو اللي محدش جرّبه، وعشان كده مجموعة عميل جديدة بتتنزل بفاتورة اختبار مش بخطة اختبار. واكتب الزوج على فاتورة الاختبار نفسها في التعليق: بعد ست شهور التعليق ده هو السبب الوحيد إن حد يعرف إيه اللي اتجرّب. المابنج شبكة، والشبكة فيها خرم محدش بيشوفه لحد ما مستند يقع فيه."
    },
    {
     "kind": "steps",
@@ -3280,8 +3280,8 @@ var DAYCONTENT = {
    },
    {
     "h": "What closing a year does, and what it does not",
-    "en": "Closing a year is a small action with a large effect, and knowing the difference is what stops a panicked phone call in January. Close Year on the Accounting Periods page does three things: it moves the year's income statement balances into the retained earnings account, it marks the fiscal year Closed, and it creates the next fiscal year if it does not exist. What it does not do is stop anyone posting into the closed year: that is Allow Posting From and Allow Posting To on General Ledger Setup, and they are two different controls that people confuse because both sound final. The order that avoids rework: finish the year's postings, run the trial balance and agree it with the accountant, close the inventory periods month by month through the year so inventory reporting is right before the close, close the year, and only then move Allow Posting From forward. Example with numbers: a company with 12 periods and 4 inventory periods spends about an hour on the close itself, and two days on the reconciliation that has to happen before it, which is the honest ratio. And print the trial balance before the close, not after: a number you cannot explain on paper is a number you will explain to an auditor later.",
-    "ar": "قفل السنة حركة صغيرة بتأثير كبير، ومعرفة الفرق هي اللي بتمنع تليفون مرعوب في يناير. Close Year في صفحة Accounting Periods بيعمل تلات حاجات: بينقل أرصدة قائمة الدخل للسنة لحساب الأرباح المحتجزة، وبيعلّم السنة المالية Closed، وبيعمل السنة المالية اللي بعدها لو مش موجودة. واللي مش بيعمله إنه يمنع حد يرحّل في السنة المقفولة: ده Allow Posting From وAllow Posting To في General Ledger Setup، وهما أداتين مختلفتين والناس بتخلطهم لأن الاتنين بيسمعوا نهائيين. والترتيب اللي بيمنع إعادة الشغل: خلّص ترحيلات السنة، وطلّع ميزان المراجعة واتفق عليه مع المحاسب، واقفل فترات المخزون شهر بشهر على مدار السنة عشان تقارير المخزون تبقى صح قبل القفل، واقفل السنة، وبعد كده بس حرّك Allow Posting From لقدّام. مثال بالأرقام: شركة عندها 12 فترة و4 فترات مخزون بتاخد حوالي ساعة في القفل نفسه، ويومين في المطابقة اللي لازم تحصل قبله، وده النسبة الأمينة. واطبع ميزان المراجعة قبل القفل مش بعده: رقم مش قادر تفسّره على ورق هو رقم هتفسّره لمراجع بعدين."
+    "en": "Closing a year is a small action with a large effect, and knowing what it does not do is what stops a panicked phone call in January. Close Year on the Accounting Periods page marks the fiscal year's periods as closed, flags the general ledger entries posted to it as prior-year entries, and cannot be reopened. What it does not do is transfer the income statement result to retained earnings: that is the Close Income Statement batch job, which creates the closing entries in a journal you review and then post. It also does not stop anyone posting into the closed year, because that is Allow Posting From and Allow Posting To on General Ledger Setup, two different controls that people confuse because both sound final. The order that avoids rework: finish the year's postings, run the trial balance and agree it with the accountant, close the inventory periods month by month through the year so inventory reporting is right before the close, run Close Income Statement and post its journal, close the year, and only then move Allow Posting From forward. Example with numbers: a company with 12 periods and 4 inventory periods spends about an hour on the close itself, and two days on the reconciliation that has to happen before it, which is the honest ratio. And print the trial balance before the close, not after: a number you cannot explain on paper is a number you will explain to an auditor later.",
+    "ar": "قفل السنة حركة صغيرة بتأثير كبير، ومعرفة اللي هي مش بتعمله هي اللي بتمنع تليفون مرعوب في يناير. Close Year في صفحة Accounting Periods بيعلّم فترات السنة المالية Closed، وبيعلّم قيود الأستاذ المرحّلة فيها كقيود سنة سابقة، ومش ممكن تفتحها تاني. واللي مش بيعمله إنه ينقل نتيجة قائمة الدخل للأرباح المحتجزة: ده شغل الـbatch job اللي اسمه Close Income Statement، وهو اللي بيعمل قيود الإقفال في دفتر يومية إنت بتراجعه وبعدها بترحّله. وكمان مش بيمنع حد يرحّل في السنة المقفولة، لأن ده Allow Posting From وAllow Posting To في General Ledger Setup، أداتين مختلفتين والناس بتخلطهم لأن الاتنين بيسمعوا نهائيين. والترتيب اللي بيمنع إعادة الشغل: خلّص ترحيلات السنة، وطلّع ميزان المراجعة واتفق عليه مع المحاسب، واقفل فترات المخزون شهر بشهر على مدار السنة عشان تقارير المخزون تبقى صح قبل القفل، وشغّل Close Income Statement ورحّل الدفتر بتاعه، واقفل السنة، وبعد كده بس حرّك Allow Posting From لقدّام. مثال بالأرقام: شركة عندها 12 فترة و4 فترات مخزون بتاخد حوالي ساعة في القفل نفسه، ويومين في المطابقة اللي لازم تحصل قبله، وده النسبة الأمينة. واطبع ميزان المراجعة قبل القفل مش بعده: رقم مش قادر تفسّره على ورق هو رقم هتفسّره لمراجع بعدين."
    },
    {
     "kind": "steps",
@@ -3411,8 +3411,8 @@ var DAYCONTENT = {
    },
    {
     "h": "Two dates, one formula, and why the formula matters",
-    "en": "A payment term is not a sentence, it is a date formula, and Business Central evaluates it at the moment of posting, not when the order was created. 30D means the due date is the posting date plus 30 days. 1M means the same day next month, not 30 days later, which is why the two produce different dates in February. 2%10D means the customer gets a 2 percent discount if the payment arrives within ten days of the posting date, and the discount date is calculated then and stored on the entry. Why it matters in practice: the discount is money, and a wrong formula quietly gives away 2 percent of every invoice for a year. How you check a term before you assign it: write the formula on paper, write the posting date, work out the due date and the discount date by hand, then create one invoice in the sandbox and compare the three dates on the posted entry. Example with numbers: an invoice of 25,000 posted on 28 January with 2%10D is due 27 February, the discount date is 7 February, and the discount is 500, which is the number the finance manager will ask about if the customer takes it.",
-    "ar": "شروط الدفع مش جملة، هي date formula، وبيزنس سنترال بيحسبها لحظة الترحيل مش لحظة إنشاء الأوردر. 30D معناها إن تاريخ الاستحقاق هو تاريخ الترحيل زائد 30 يوم. و1M معناها نفس اليوم في الشهر اللي بعده، مش 30 يوم بعده، وعشان كده الاتنين بيدّوا تاريخين مختلفين في فبراير. و2%10D معناها إن العميل بياخد خصم 2% لو الدفع وصل في خلال عشرة أيام من تاريخ الترحيل، وتاريخ الخصم بيتحسب ساعتها ويتخزن على القيد. وليه مهم عمليًا: الخصم فلوس، وفورمولا غلط بتدي 2% من كل فاتورة ببلاش لسنة. وإزاي تتأكد من شرط قبل ما تعيّنه: اكتب الفورمولا على ورق، واكتب تاريخ الترحيل، واحسب تاريخ الاستحقاق وتاريخ الخصم بالإيد، وبعدها اعمل فاتورة واحدة في الـsandbox وقارن التلات تواريخ على القيد المرحّل. مثال بالأرقام: فاتورة 25,000 مرحّلة في 28 يناير بـ2%10D تستحق 27 فبراير، وتاريخ الخصم 7 فبراير، والخصم 500، وده الرقم اللي مدير المالية هيسأل عنه لو العميل خده.",
+    "en": "A payment term is not a sentence, it is a date formula, and Business Central calculates the dates from the document date, not the posting date. 30D means the due date is the document date plus 30 days. 1M means the same day next month, not 30 days later, which is why the two produce different dates in February. 2%10D means the customer gets a 2 percent discount if the payment arrives within ten days of the document date, and the discount date is calculated then and stored on the entry. Why it matters in practice: the discount is money, and a wrong formula quietly gives away 2 percent of every invoice for a year. How you check a term before you assign it: write the formula on paper, write the document date, work out the due date and the discount date by hand, then create one invoice in the sandbox and compare the three dates on the posted entry. Example with numbers: an invoice of 25,000 dated 28 January with 2%10D is due 27 February, the discount date is 7 February, and the discount is 500, which is the number the finance manager will ask about if the customer takes it.",
+    "ar": "شروط الدفع مش جملة، هي date formula، وبيزنس سنترال بيحسب التواريخ من تاريخ المستند مش من تاريخ الترحيل. 30D معناها إن تاريخ الاستحقاق هو تاريخ المستند زائد 30 يوم. و1M معناها نفس اليوم في الشهر اللي بعده، مش 30 يوم بعده، وعشان كده الاتنين بيدّوا تاريخين مختلفين في فبراير. و2%10D معناها إن العميل بياخد خصم 2% لو الدفع وصل في خلال عشرة أيام من تاريخ المستند، وتاريخ الخصم بيتحسب ساعتها ويتخزن على القيد. وليه مهم عمليًا: الخصم فلوس، وفورمولا غلط بتدي 2% من كل فاتورة ببلاش لسنة. وإزاي تتأكد من شرط قبل ما تعيّنه: اكتب الفورمولا على ورق، واكتب تاريخ المستند، واحسب تاريخ الاستحقاق وتاريخ الخصم بالإيد، وبعدها اعمل فاتورة واحدة في الـsandbox وقارن التلات تواريخ على القيد المرحّل. مثال بالأرقام: فاتورة 25,000 بتاريخ 28 يناير بـ2%10D تستحق 27 فبراير، وتاريخ الخصم 7 فبراير، والخصم 500، وده الرقم اللي مدير المالية هيسأل عنه لو العميل خده.",
     "rowsAr": [
      [
       "السؤال اللي بيجاوب عليه",
@@ -3487,7 +3487,44 @@ var DAYCONTENT = {
       "No default payment method is assigned to credit memos, because money flows the other way."
      ]
     ],
-    "ar": "undefined التاريخين على الفاتورة المطبوعة هم الإثبات اللي العميل بيقراه."
+    "ar": "undefined التاريخين على الفاتورة المطبوعة هم الإثبات اللي العميل بيقراه.",
+    "rowsAr": [
+     [
+      "",
+      "شروط الدفع",
+      "طرق الدفع"
+     ],
+     [
+      "السؤال اللي بجاوبه",
+      "مستحق إمتى، وكام الخصم؟",
+      "الفلوس بتتحرك إزاي؟"
+     ],
+     [
+      "قيم نموذجية",
+      "30 يوم صافي؛ 2% خصم لو الدفع في خلال 10 أيام",
+      "بنك، كاش، شيك، حساب"
+     ],
+     [
+      "بتتعيّن فين",
+      "كارت العميل، وكارت المورّد، واختياريًا على طريقة الدفع",
+      "كارت العميل، وكارت المورّد، في حقل Payment Method Code"
+     ],
+     [
+      "المستخدم يقدر يغيّرها على المستند",
+      "أيوه، والتغيير مش بيلمس افتراضي العميل",
+      "أيوه، زي دفع فاتورة كاش بدل شيك"
+     ],
+     [
+      "بتتحكم في إيه",
+      "تاريخ الاستحقاق، وتاريخ خصم الدفع، وتوقيت التذكيرات",
+      "أنهي حساب الدفعة بتعدي عليه، وسلوك دفتر المدفوعات"
+     ],
+     [
+      "استثناء إشعار الدائن",
+      "الشروط لسه بتتطبق، والخصم بيتحسب على الإشعار زي الفاتورة",
+      "مفيش طريقة دفع افتراضية بتتعيّن للإشعارات، لأن الفلوس بتمشي في الاتجاه التاني"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -4147,7 +4184,44 @@ var DAYCONTENT = {
       "Operating costs: rent, salaries, administration, marketing."
      ]
     ],
-    "ar": "undefined وأثبته على ميزان المراجعة مش على الشهر اللي فات: القائمة المولّدة اللي بتطابق الأستاذ هي النسخة الوحيدة اللي حد يمضيها. ولّد، واقرا المسودة مع المحاسب، وبعدها ضيف الإجماليات اللي تفرق."
+    "ar": "undefined وأثبته على ميزان المراجعة مش على الشهر اللي فات: القائمة المولّدة اللي بتطابق الأستاذ هي النسخة الوحيدة اللي حد يمضيها. ولّد، واقرا المسودة مع المحاسب، وبعدها ضيف الإجماليات اللي تفرق.",
+    "rowsAr": [
+     [
+      "الفئة",
+      "بتغذي أنهي قائمة",
+      "اللي بيقعد فيها عادة"
+     ],
+     [
+      "Assets",
+      "الميزانية العمومية",
+      "النقدية، والمدينون، والمخزون، والأصول الثابتة"
+     ],
+     [
+      "Liabilities",
+      "الميزانية العمومية",
+      "الدائنون، والالتزامات الضريبية، والقروض"
+     ],
+     [
+      "Equity",
+      "الميزانية العمومية",
+      "رأس المال، والأرباح المحتجزة، ونتيجة السنة الحالية"
+     ],
+     [
+      "Income",
+      "قائمة الدخل",
+      "إيراد المبيعات، وأي بند إيراد تاني"
+     ],
+     [
+      "Cost of Goods",
+      "قائمة الدخل",
+      "التكلفة المباشرة للمبيعات، منفصلة عن مصاريف التشغيل عشان هامش الربح الإجمالي يبقى له وجود"
+     ],
+     [
+      "Expense",
+      "قائمة الدخل",
+      "مصاريف التشغيل: إيجار ومرتبات وإدارة وتسويق"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -4634,7 +4708,34 @@ var DAYCONTENT = {
       "You can reverse an individual allocated line instead of the whole allocation, which is the reason the extra lines are worth it."
      ]
     ],
-    "ar": "undefined ترتيب السطور بيفرق في القراية مش في الترحيل: النسبة والحصة هما اللي بيقرروا المبالغ."
+    "ar": "undefined ترتيب السطور بيفرق في القراية مش في الترحيل: النسبة والحصة هما اللي بيقرروا المبالغ.",
+    "rowsAr": [
+     [
+      "الطريقة",
+      "التقسيم بيتقرر إزاي",
+      "إمتى تبقى الإجابة الصح"
+     ],
+     [
+      "Fixed",
+      "إنت بتحدد التقسيم على صفحة Allocation Account؛ وبيتغير بس لما تغيّر الإعداد ده",
+      "تقسيم بيتكرر فترة طويلة: إيجار، أو عقد خدمة مشترك، أو أتعاب إدارة ثابتة"
+     ],
+     [
+      "Variable",
+      "النسب بتتحسب من مصادر بتتغير مع الوقت، باستخدام الأبعاد والحسابات الإحصائية",
+      "تكاليف الموظفين مقسومة بعدد الأفراد لكل إدارة، والإيجار مقسوم بمساحة الإنتاج لكل خط"
+     ],
+     [
+      "Fixed مع share أو percent",
+      "حقلَي Share وPercent على سطور الوجهة بيقرروا كل حساب بياخد قد إيه",
+      "تلات وجهات بنسب 40 و35 و25 بالمئة"
+     ],
+     [
+      "نتيجة التقسيم",
+      "سطر دفتر واحد بيبقى كذا سطر أستاذ، ستة أو أكتر لو فيه ضريبة قيمة مضافة",
+      "تقدر تعكس سطر موزّع لوحده بدل التوزيع كله، وده سبب إن السطور الزيادة تستاهل"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -4845,7 +4946,39 @@ var DAYCONTENT = {
       "You cannot split a report later without a data project, because the information was never captured."
      ]
     ],
-    "ar": "undefined ابني بالترتيب ده والمابنج يفضل صغير: المجموعات العامة الأول، وبعدها المحددة، وبعدها الضريبة، وبعد كده بس سطور الإعداد."
+    "ar": "undefined ابني بالترتيب ده والمابنج يفضل صغير: المجموعات العامة الأول، وبعدها المحددة، وبعدها الضريبة، وبعد كده بس سطور الإعداد.",
+    "rowsAr": [
+     [
+      "المظلة",
+      "المجموعات",
+      "بتقرر إيه"
+     ],
+     [
+      "General",
+      "Gen. Business Posting Groups وGen. Product Posting Groups وGeneral Posting Setup",
+      "إنت بتبيع لمين وبتشتري من مين، وبتبيع وبتشتري إيه، والحسابات لكل تركيبة. فكّر عندك كام مجموعة محتاجها عشان تقسّم المبيعات: بالجغرافيا، أو بنوع البيزنس، أو خام مقابل تجزئة"
+     ],
+     [
+      "Specific",
+      "Customer Posting Groups وVendor Posting Groups ومجموعات المخزون والبنك",
+      "ناحية المدينين والدائنين: العملاء والموردين بيرحّلوا على أنهي حسابات، منفصل عن حسابات الإيراد"
+     ],
+     [
+      "Tax",
+      "مجموعات ترحيل ضريبة القيمة المضافة: الأعمال والمنتج وVAT posting setup",
+      "النسب وأنواع الحساب اللي بتتطبق على تركيبة مين بتبيع له وبتنبيع إيه"
+     ],
+     [
+      "قاعدة التركيب",
+      "General Posting Setup",
+      "لكل تركيبة من مجموعة أعمال ومجموعة منتج إنت بتحدد مجموعة حسابات، وعشان كده نفس الصنف ممكن يرحّل على حسابات مختلفة لعملاء مختلفين"
+     ],
+     [
+      "الفخ",
+      "مجموعة واحدة لكل حاجة",
+      "مش هتقدر تقسّم تقرير بعدين من غير مشروع بيانات، لأن المعلومة مااتسجلتش أصلاً"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -5051,7 +5184,51 @@ var DAYCONTENT = {
       "Income minus COGS, which is why the two must come from different setups and both be right."
      ]
     ],
-    "ar": "undefined رحّل الشراء، وبعدها البيع، واقرا القيود بينهم: الترتيب بيعلّمك أنهي إعداد بيشتغل إمتى. واعملها ومجموعات ضريبة الترحيل متظبطة، وإلا التتبع يبقى أربع سطور وتتعلم نص الدرس. رحّلها، واطبعها، واحتفظ بالطبع: الشيت ده دليلك في الامتحان وفي المشروع."
+    "ar": "undefined رحّل الشراء، وبعدها البيع، واقرا القيود بينهم: الترتيب بيعلّمك أنهي إعداد بيشتغل إمتى. واعملها ومجموعات ضريبة الترحيل متظبطة، وإلا التتبع يبقى أربع سطور وتتعلم نص الدرس. رحّلها، واطبعها، واحتفظ بالطبع: الشيت ده دليلك في الامتحان وفي المشروع.",
+    "rowsAr": [
+     [
+      "الترحيل",
+      "مدين",
+      "دائن",
+      "الإعداد اللي قرر"
+     ],
+     [
+      "اشتري القطعة واستلم الفاتورة",
+      "المخزون 1,000",
+      "الدائنون 1,000",
+      "مجموعة ترحيل المورّد للدائنين، ومجموعة ترحيل المنتج للمخزون"
+     ],
+     [
+      "بيع القطعة",
+      "المدينون 1,500",
+      "الإيراد 1,500",
+      "مجموعة ترحيل العميل للمدينين، وضرب مجموعة الأعمال في المنتج للإيراد"
+     ],
+     [
+      "اعترف بالتكلفة",
+      "تكلفة المبيعات 1,000",
+      "المخزون 1,000",
+      "Inventory posting setup، في اللحظة اللي المنتج بيقرر فيها"
+     ],
+     [
+      "ضريبة على الشراء",
+      "ضريبة مدخلات",
+      "الدائنون",
+      "مجموعة أعمال ومجموعة منتج الضريبة مع VAT posting setup"
+     ],
+     [
+      "ضريبة على البيع",
+      "المدينون",
+      "ضريبة مخرجات",
+      "نفس إعداد الضريبة، اتجاه مختلف"
+     ],
+     [
+      "اللي العميل بيشوفه",
+      "إجمالي ربح 500",
+      "",
+      "الإيراد ناقص تكلفة المبيعات، وعشان كده لازم ييجوا من إعدادين مختلفين والاتنين صح"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -6207,7 +6384,34 @@ var DAYCONTENT = {
       "Requests to Approve, then the workflow's Enabled state"
      ]
     ],
-    "ar": "undefined والاختبار اللي تقدر تعيده هو المقصود: سيناريو تقدر تعيده يبقى قاعدة، وسيناريو صلحته مرة يبقى حكاية."
+    "ar": "undefined والاختبار اللي تقدر تعيده هو المقصود: سيناريو تقدر تعيده يبقى قاعدة، وسيناريو صلحته مرة يبقى حكاية.",
+    "rowsAr": [
+     [
+      "الرسالة عن إيه",
+      "بتقول إيه فعلاً",
+      "تروح فين الأول"
+     ],
+     [
+      "إعداد ترحيل ناقص",
+      "التركيبة دي من المجموعات ملهاش حسابات",
+      "مصفوفة الإعداد، مش الكارت"
+     ],
+     [
+      "مجموعة ترحيل ناقصة على الكارت",
+      "المستند مش قادر يختار تركيبة أصلاً",
+      "كارت الصنف أو العميل أو المورّد أو حساب الأستاذ"
+     ],
+     [
+      "رفض تاريخ أو فترة",
+      "التاريخ برّه اللي الـtemplate بيسمح بيه، أو الفترة مقفولة",
+      "الفترات المحاسبية، وبعدها الـtemplate أو الـbatch"
+     ],
+     [
+      "موافقة معلّقة",
+      "شخص لازم يقول أيوه قبل أي حاجة تحصل",
+      "Requests to Approve، وبعدها حالة الـworkflow Enabled"
+     ]
+    ]
    },
    {
     "kind": "list",
@@ -6739,7 +6943,45 @@ var DAYCONTENT = {
       "Same as BD plus a reversing entry the next day."
      ]
     ],
-    "ar": "ده أهم حقل في الصفحة: F بيخلّي المبلغ، V بيمسحه بعد الترحيل، B بيوزّع الرصيد على حسابات الـAllocations ويصفّر الحساب، وكل واحد فيه نسخة Reversing بتعمل قيد عكسي تاني يوم. BD وRBD بيوزّعوا رصيد الحساب حسب الأبعاد."
+    "ar": "ده أهم حقل في الصفحة: F بيخلّي المبلغ، V بيمسحه بعد الترحيل، B بيوزّع الرصيد على حسابات الـAllocations ويصفّر الحساب، وكل واحد فيه نسخة Reversing بتعمل قيد عكسي تاني يوم. BD وRBD بيوزّعوا رصيد الحساب حسب الأبعاد.",
+    "rowsAr": [
+     [
+      "الطريقة",
+      "بتعمل إيه"
+     ],
+     [
+      "F · Fixed",
+      "المبلغ بيفضل على السطر بعد الترحيل. سطر بمبلغ صفر بيفضل في الدفتر ومش بيترحّل، فتحدّثه للدورة الجاية"
+     ],
+     [
+      "V · Variable",
+      "المبلغ بيتشال بعد الترحيل؛ الحسابات والنص بيفضلوا. استخدمها لما المبلغ يتغير كل مرة"
+     ],
+     [
+      "B · Balance",
+      "المبلغ المرحّل بيتوزع على الحسابات في صفحة Allocations ورصيد الحساب بيتصفّر. لازم تعمّر Allocation %"
+     ],
+     [
+      "RF · Reversing Fixed",
+      "المبلغ بيفضل، وبيترحّل قيد مقاصة اليوم اللي بعده"
+     ],
+     [
+      "RV · Reversing Variable",
+      "المبلغ بيتشال، وبيترحّل قيد مقاصة اليوم اللي بعده"
+     ],
+     [
+      "RB · Reversing Balance",
+      "بيتوزع في صفحة Allocations، والرصيد بيتصفّر، وبيترحّل قيد مقاصة اليوم اللي بعده"
+     ],
+     [
+      "BD · Balance by Dimension",
+      "بيوزّع رصيد الحساب المصدر بالبُعد؛ بيطلب منك فلاتر البُعد (أو استخدم Set Dimension Filters بعدين)"
+     ],
+     [
+      "RBD · Reversing Balance by Dimension",
+      "زي BD مع قيد مقاصة اليوم اللي بعده"
+     ]
+    ]
    },
    {
     "kind": "list",
@@ -34038,7 +34280,39 @@ var DAYCONTENT = {
       "The next change starting from memory"
      ]
     ],
-    "ar": "undefinedالإعلان فيه تلات أجزاء: إيه اللي بيتغير، وإمتى، والمستهلك يعمل إيه لو ماعملش حاجة. الجزء الأخير هو اللي الناس بتسيبه، وهو الجزء الوحيد اللي المستهلك يقدر يتصرف على أساسه."
+    "ar": "undefinedالإعلان فيه تلات أجزاء: إيه اللي بيتغير، وإمتى، والمستهلك يعمل إيه لو ماعملش حاجة. الجزء الأخير هو اللي الناس بتسيبه، وهو الجزء الوحيد اللي المستهلك يقدر يتصرف على أساسه.",
+    "rowsAr": [
+     [
+      "الخطوة",
+      "إنت بتبعت إيه فعلاً",
+      "بتمنع إيه"
+     ],
+     [
+      "سمّي التغيير بمصطلحاتهم",
+      "الخاصية أو نقطة النهاية، والسلوك القديم، والسلوك الجديد",
+      "رسالة بتقول «تحديث API» وبتتجاهل"
+     ],
+     [
+      "قول بيحصل إيه لو ماعملوش حاجة",
+      "إما «مفيش حاجة بتتكسر» أو الخطأ بالظبط اللي هيشوفوه",
+      "مفاجأة صباح يوم الإصدار"
+     ],
+     [
+      "ادي تاريخ، مش مدى زمني",
+      "تاريخ ووقت محددين، وبتوقيت مين",
+      "«قريب» بمعنى مختلف لفريقين"
+     ],
+     [
+      "اعرض بيئة الاختبار",
+      "نقطة نهاية الـsandbox وحساب تجربة، قبل ما التغيير ينزل الإنتاج",
+      "مستهلك بيختبر تغييرك أول مرة في الإنتاج"
+     ],
+     [
+      "اكتب الاتفاق",
+      "سطر واحد في حزمة العقد بالتاريخ ومين وافق",
+      "التغيير الجاي يبدأ من الذاكرة"
+     ]
+    ]
    }
   ],
   "exercises": [
@@ -48827,7 +49101,49 @@ var DAYCONTENT = {
       "The first hour of a new developer is decided by this file"
      ]
     ],
-    "ar": "undefinedوالمراجعة اللي تفرق مش اللي بتلاقي مشكلة تنسيق؛ هي اللي بتلاقي تغيير محدش يقدر يرجّعه يوم جمعة."
+    "ar": "undefinedوالمراجعة اللي تفرق مش اللي بتلاقي مشكلة تنسيق؛ هي اللي بتلاقي تغيير محدش يقدر يرجّعه يوم جمعة.",
+    "rowsAr": [
+     [
+      "الملف أو المجلد",
+      "في الريبو؟",
+      "ليه"
+     ],
+     [
+      "ملفات المصدر .al",
+      "أيوه، دايمًا",
+      "هي الـapp؛ أي حاجة تانية ممكن تتولد من جديد"
+     ],
+     [
+      "app.json",
+      "أيوه، دايمًا",
+      "فيه الـid والاسم والإصدار والـdependencies، وتغييره تغيير في الـapp"
+     ],
+     [
+      "إعدادات AppSourceCop وCodeCop في ملف settings متعمول له commit",
+      "أيوه",
+      "قاعدة موجودة على جهاز واحد مش قاعدة"
+     ],
+     [
+      "الـsymbols المنزّلة",
+      "لأ",
+      "كبيرة، ومرتبطة بإصدار، والبناء بينزّلها تاني"
+     ],
+     [
+      "ملفات .app المبنية",
+      "لأ، بتروح في release artifacts",
+      "بايناري في الريبو بيخلّي كل diff مش مقروء"
+     ],
+     [
+      "أسرار وconnection strings وtenant ids",
+      "عمرها ما تكون",
+      "مكانها في secret store بتاع الـpipeline، والريبو بيفضل للأبد"
+     ],
+     [
+      "README فيه أوامر البناء والاختبار",
+      "أيوه",
+      "أول ساعة لمطوّر جديد بتتقرر بالملف ده"
+     ]
+    ]
    },
    {
     "kind": "steps",
