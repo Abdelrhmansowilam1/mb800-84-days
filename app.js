@@ -2558,7 +2558,10 @@
             mockRun = null;
             try { localStorage.removeItem(MOCKRUN_KEY); } catch (e) {}
         }
-        if (currentPath() === '/mock' || currentPath() === '/mock820') { startTimer(); render(); }
+        /* the paper can arrive while the reader is on another page: repaint so a
+           mock route they open later shows the run, not the start screen */
+        startTimer();
+        render();
     };
     /* The paper lives in the browser, not only in memory: a refresh during a
        100-minute exam must not throw the attempt away. The deadline is stored as
