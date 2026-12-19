@@ -17728,7 +17728,7 @@ var DAYCONTENT = {
    },
    {
     "h": "Cancelling is about the ledger, releasing is about the workflow",
-    "en": "These are two unrelated problems that people describe with the same word. Cancel changes what the books say about a document that was already posted, and it is a posting action with an audit trail. Release changes whether a document can still be edited, and it is a workflow state: released means no more changes, reopen means changes are allowed again. A document that cannot be edited is usually released, approved, or blocked by a posting date, and none of those is a reason to cancel anything. How to handle the common call: ask whether the document is posted. If it is not posted, the answer is release and reopen, or a workflow step, and nothing reaches the ledger. If it is posted, the answer is cancel, correct, or a credit memo, and the ledger gets a second entry that someone will have to explain. Why mixing the two is expensive: cancelling an unposted order does nothing useful, and reopening a posted invoice is not possible at all, so the client's request has to be translated before you touch a button. Example with numbers: an order for 40,000 that the warehouse cannot change is a release problem, solved in one action with no entries; a posted invoice for 40,000 that should have been 38,000 is a credit memo for 2,000, and the audit trail shows both.",
+    "en": "These are two unrelated problems that people describe with the same word. Cancel changes what the books say about a document that was already posted, and it is a posting action with an audit trail. Release changes whether a document can still be edited, and it is a workflow state: released means the lines of type Item and Fixed Asset are locked, reopen means changes are allowed again. A document that cannot be edited is usually released, approved, or blocked by a posting date, and none of those is a reason to cancel anything. How to handle the common call: ask whether the document is posted. If it is not posted, the answer is release and reopen, or a workflow step, and nothing reaches the ledger. If it is posted, the answer is cancel, correct, or a credit memo, and the ledger gets a second entry that someone will have to explain. Why mixing the two is expensive: cancelling an unposted order does nothing useful, and reopening a posted invoice is not possible at all, so the client's request has to be translated before you touch a button. Example with numbers: an order for 40,000 that the warehouse cannot change is a release problem, solved in one action with no entries; a posted invoice for 40,000 that should have been 38,000 is a credit memo for 2,000, and the audit trail shows both.",
     "ar": "دي مشكلتين ملهومش علاقة ببعض والناس بتوصفهم بنفس الكلمة. Cancel بيغيّر اللي الدفاتر بتقوله عن مستند اترحّل خلاص، وهو إجراء ترحيل له أثر مراجعة. وRelease بيغيّر إذا كان المستند لسه ينفع يتعدّل، وهو حالة workflow: مرحّل للتنفيذ معناها مفيش تعديل، وreopen معناها التعديل مسموح تاني. والمستند اللي مش بينفع يتعدّل غالبًا release أو approved أو متقفل بتاريخ ترحيل، ومفيش واحدة من دول سبب تلغي أي حاجة. وإزاي تتعامل مع المكالمة الشائعة: اسأل المستند اترحّل ولا لأ. لو مارحّلش، الإجابة release وreopen أو خطوة workflow، ومفيش حاجة بتوصل للأستاذ. ولو اترحّل، الإجابة cancel أو correct أو إشعار دائن، والأستاذ بياخد قيد تاني حد هيضطر يفسّره. وليه خلط الاتنين غالي: إلغاء أوردر مارحّلش مش بيعمل حاجة مفيدة، وإعادة فتح فاتورة مرحّلة مستحيلة أصلاً، فطلب العميل لازم يترجم قبل ما تلمس زرار. مثال بالأرقام: أوردر 40,000 المخزن مش قادر يعدّله مشكلة release، بتتحل بإجراء واحد من غير قيود؛ وفاتورة مرحّلة 40,000 المفروض كانت 38,000 تبقى إشعار دائن 2,000، وأثر المراجعة بيوري الاتنين."
    },
    {
@@ -18245,7 +18245,7 @@ var DAYCONTENT = {
      ],
      [
       "Invoice is wrong and unpaid",
-      "Cancel or correct on the posted invoice",
+      "Cancel or correct on the posted invoice, unless it was built from combined receipts, and then a credit memo",
       "A payment already applied"
      ],
      [
@@ -18277,7 +18277,7 @@ var DAYCONTENT = {
      ],
      [
       "الفاتورة غلط وغير مدفوعة",
-      "Cancel أو Correct على الفاتورة المرحّلة",
+      "Cancel أو Correct على الفاتورة المرحّلة، إلا لو اتبنت من استلامات مجمّعة فساعتها إشعار دائن",
       "دفعة متطبقة خلاص"
      ],
      [
@@ -18465,8 +18465,8 @@ var DAYCONTENT = {
       "ar": "الاستلام بيحرّك المخزون والتكلفة؛ والفاتورة بتحرّك رصيد المورد والـVAT. مسموح يكونوا في فترات مختلفة."
      },
      {
-      "en": "Nothing is deleted in Business Central. Corrections are new documents that point at old ones.",
-      "ar": "مفيش حاجة بتتمسح في Business Central. التصحيح مستند جديد بيشاور على القديم."
+      "en": "Nothing posted is deleted in Business Central: unposted documents can be deleted, posted ones are corrected. Corrections are new documents that point at old ones.",
+      "ar": "مفيش مستند مرحّل بيتمسح في Business Central؛ غير المرحّل ينفع يتمسح، والمرحّل بيتصحح. التصحيح مستند جديد بيشاور على القديم."
      },
      {
       "en": "A credit memo that is not applied changes nothing in the vendor balance.",
@@ -19334,20 +19334,24 @@ var DAYCONTENT = {
     ],
     "rowsAr": [
      [
-      "Currency Amount وRelational Currency Amount",
-      "زوج السعر، مثلاً 1 يورو مقابل قيمته باللاري"
+      "فاتورة مرحّلة بسعر 1.123",
+      "سعر المستند 1.123، والمبلغ بالعملة المحلية على المستند",
+      "1000 يورو، 1123 بالعملة المحلية"
      ],
      [
-      "Adjustment Exch. Rate Amount",
-      "السعر اللي الـbatch job بيستخدمه"
+      "آخر الشهر، 31 يناير",
+      "Adjust Exchange Rates بيتشغّل بسعر تسوية 1.125",
+      "ربح غير محقق 2"
      ],
      [
-      "Relational Adjmt Exch. Rate Amt",
-      "السعر العلائقي اللي نفس الـbatch job بيستخدمه"
+      "دفعة في 15 فبراير",
+      "تسوية الربح غير المحقق بتتعكس وقت الدفع",
+      "ربح غير محقق -2"
      ],
      [
-      "المبالغ في الـbatch job",
-      "Currency Amount = Amount / Adjustment Exch. Rate Amount * Relational Adjmt Exch. Rate Amt"
+      "نفس الدفعة",
+      "السعر الحقيقي وقت الدفع بيطلّع الرقم النهائي",
+      "الخسارة أو الربح المحقق بيتسجل"
      ]
     ]
    },
@@ -19524,12 +19528,12 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "An asset is a card, a book, and a journal",
-    "en": "The Fixed Asset Card holds the asset: number, description, class, department, location, and its Depreciation Method. A depreciation book holds how that asset is depreciated: method, number of years, and the accounts. You must set up and assign a depreciation book before you can acquire the asset. Acquisition itself is a posting: you record the acquisition cost against a G/L account, a bank account or a vendor by posting an acquisition transaction from the Fixed Asset G/L Journal, or through the Assisted Fixed Asset Acquisition page which builds those lines for you. And the number the client quotes in the meeting is the book value, not the cost.",
-    "ar": "كارت الـFixed Asset شايل الأصل: الرقم والوصف والكلاس والإدارة والمكان و Depreciation Method. والـdepreciation book شايل إزاي الأصل ده بيتهلك: الطريقة وعدد السنين والحسابات. لازم تعمل وتخصّص depreciation book قبل ما تقدر تعمل acquisition. والـacquisition نفسه ترحيل: بتسجل تكلفة الشراء على حساب G/L أو بنك أو مورد بترحيل حركة acquisition من Fixed Asset G/L Journal، أو من صفحة Assisted Fixed Asset Acquisition اللي بتبني السطور دي لك.والرقم اللي العميل بيقوله في الاجتماع هو قيمة الدفتر، مش التكلفة."
+    "en": "The Fixed Asset Card holds the asset: number, description, class, department and location. The depreciation book holds how that asset is depreciated, and the Depreciation Method itself lives on the book record for that asset, not on the card: method, number of years and the accounts. You must set up and assign a depreciation book before you can acquire the asset. Acquisition itself is a posting: you record the acquisition cost against a G/L account, a bank account or a vendor by posting an acquisition transaction from the Fixed Asset G/L Journal, or through the Assisted Fixed Asset Acquisition page which builds those lines for you. And the number the client quotes in the meeting is the book value, not the cost.",
+    "ar": "كارت الـFixed Asset شايل الأصل: الرقم والوصف والكلاس والإدارة والمكان. والـdepreciation book شايل إزاي الأصل ده بيتهلك، والـDepreciation Method نفسها على سجل الدفتر للأصل ده مش على الكارت: الطريقة وعدد السنين والحسابات. لازم تعمل وتخصّص depreciation book قبل ما تقدر تعمل acquisition. والـacquisition نفسه ترحيل: بتسجل تكلفة الشراء على حساب G/L أو بنك أو مورد بترحيل حركة acquisition من Fixed Asset G/L Journal، أو من صفحة Assisted Fixed Asset Acquisition اللي بتبني السطور دي لك.والرقم اللي العميل بيقوله في الاجتماع هو قيمة الدفتر، مش التكلفة."
    },
    {
     "h": "The card holds the plan, the book holds the postings, the journal holds the proof",
-    "en": "A fixed asset card is a promise about the future: acquisition cost, depreciation method, useful life, and the book value that results. The depreciation book is the version of that promise for a set of books, because a company can depreciate the same forklift differently for tax and for management. The journal is where the monthly posting lands, and it is the only one of the three that changes the ledger. How to acquire a forklift: create the card with the acquisition cost and the depreciation book fields, then post the acquisition cost through a purchase invoice or an item journal of type Fixed Asset, and check that the book value equals the cost on day one. Why the book value surprises people: depreciation starts from the depreciation starting date, not from the purchase date, and the first month can be a full month or a partial one depending on the setup. Example with numbers: a 240,000 forklift over 60 months straight line is 4,000 a month; after 12 months the accumulated depreciation is 48,000 and the book value is 192,000, and if the client expected 240,000 minus a year of use at a different rate, the difference is the method, not a mistake.",
+    "en": "A fixed asset card is a promise about the future: acquisition cost, depreciation method, useful life, and the book value that results. The depreciation book is the version of that promise for a set of books, because a company can depreciate the same forklift differently for tax and for management. The journal is where the monthly posting lands, and it is the only one of the three that changes the ledger. How to acquire a forklift: create the card with the acquisition cost and the depreciation book fields, then post the acquisition cost through a purchase invoice or a Fixed Asset G/L Journal line, and check that the book value equals the cost on day one. Why the book value surprises people: depreciation starts from the depreciation starting date, not from the purchase date, and the first month can be a full month or a partial one depending on the setup. Example with numbers: a 240,000 forklift over 60 months straight line is 4,000 a month; after 12 months the accumulated depreciation is 48,000 and the book value is 192,000, and if the client expected 240,000 minus a year of use at a different rate, the difference is the method, not a mistake.",
     "ar": "كارت الأصل الثابت وعد عن المستقبل: تكلفة الاقتناء وطريقة الإهلاك والعمر الإنتاجي وقيمة الدفتر الناتجة. ودفتر الإهلاك هو نسخة الوعد ده لمجموعة دفاتر، لأن الشركة ينفع تهلك نفس الكلارك بشكل مختلف للضرائب وللإدارة. واليومية هي اللي الترحيل الشهري بينزل فيها، وهي الوحيدة من التلاتة اللي بتغيّر الأستاذ. وإزاي تقتني كلارك: اعمل الكارت بتكلفة الاقتناء وحقول دفتر الإهلاك، وبعدها رحّل تكلفة الاقتناء من فاتورة شراء أو يومية أصناف نوعها Fixed Asset، واتأكد إن قيمة الدفتر بتساوي التكلفة أول يوم. وليه قيمة الدفتر بتفاجئ الناس: الإهلاك بيبدأ من تاريخ بداية الإهلاك مش من تاريخ الشراء، وأول شهر ينفع يبقى شهر كامل أو جزئي حسب الإعداد. مثال بالأرقام: كلارك 240,000 على 60 شهر بالقسط الثابت يبقى 4,000 في الشهر؛ وبعد 12 شهر الإهلاك المتراكم 48,000 وقيمة الدفتر 192,000، ولو العميل كان مستني 240,000 ناقص سنة استخدام بمعدل تاني، فالفرق في الطريقة مش غلطة."
    },
    {
@@ -19749,8 +19753,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Moving stock is two postings, not one",
-    "en": "A transfer order ships out of one location and receives into another. Between those two events the goods are nowhere in particular, and Business Central handles that honestly with an in-transit location: a temporary location you name on the order. Until the receipt is posted, the stock sits in transit and is unavailable. Direct Transfer removes the second posting and the waiting, and it also removes your ability to undo a shipment. One move, two documents, and a quantity that exists in two places for a few hours.",
-    "ar": "الـtransfer order بيشحن من مكان ويستلم في مكان تاني. بين الحدثين البضاعة مش في مكان محدد، والبرنامج بيتعامل مع ده بصدق عن طريق in-transit location: مكان مؤقت بتسميه على الأوردر. لحد ما الاستلام يترحّل، البضاعة في الطريق ومش متاحة. والـDirect Transfer بيشيل الترحيل التاني والانتظار، وبيشيل معاهم قدرتك على عمل undo للشحنة.حركة واحدة، مستندين، وكمية موجودة في مكانين لكام ساعة."
+    "en": "A transfer order ships out of one location and receives into another. Between those two events the goods are nowhere in particular, and Business Central handles that honestly with an in-transit location: a temporary location you name on the order. Until the receipt is posted, the stock sits in transit and is unavailable. Direct Transfer with the Direct Transfer posting method removes the second posting and the waiting, and it also removes your ability to undo a shipment; the Shipment and Receipt method keeps the two documents and posts them together. One move, two documents, and a quantity that exists in two places for a few hours.",
+    "ar": "الـtransfer order بيشحن من مكان ويستلم في مكان تاني. بين الحدثين البضاعة مش في مكان محدد، والبرنامج بيتعامل مع ده بصدق عن طريق in-transit location: مكان مؤقت بتسميه على الأوردر. لحد ما الاستلام يترحّل، البضاعة في الطريق ومش متاحة. والـDirect Transfer بطريقة Direct Transfer بيشيل الترحيل التاني والانتظار، وطريقة Shipment and Receipt بتسيب المستندين وتترحّلهم مع بعض، وبيشيل معاهم قدرتك على عمل undo للشحنة.حركة واحدة، مستندين، وكمية موجودة في مكانين لكام ساعة."
    },
    {
     "h": "A transfer order is a shipment and a receipt wearing one number",
