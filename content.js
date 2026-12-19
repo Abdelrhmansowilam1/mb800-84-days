@@ -34637,7 +34637,7 @@ var DAYCONTENT = {
      ],
      [
       "Description",
-      "The text that explains what the profile is for",
+      "An internal comment for developers; the text the user sees in the role picker is ProfileDescription",
       "Two profiles with similar names and nobody knows which to assign"
      ],
      [
@@ -34659,7 +34659,7 @@ var DAYCONTENT = {
      ],
      [
       "Description",
-      "النص اللي بيشرح الـprofile معمول لإيه",
+      "تعليق داخلي للمطورين؛ النص اللي المستخدم بيشوفه في اختيار الدور هو ProfileDescription",
       "profileين بأسماء متشابهة ومحدش عارف يعيّن أنهي واحد"
      ],
      [
@@ -36918,7 +36918,7 @@ var DAYCONTENT = {
      [
       "What time was it for the user",
       "| extend timestamp_in_local_timezone = datetime_utc_to_local(timestamp, 'Africa/Cairo')",
-      "The server emits UTC, so a local column stops you misreading an incident by two hours"
+      "The server emits UTC, so a local column stops you misreading an incident by two or three hours, depending on daylight saving"
      ],
      [
       "When did the slow operation start",
@@ -36955,7 +36955,7 @@ var DAYCONTENT = {
      [
       "كانت الساعة كام عند المستخدم",
       "| extend timestamp_in_local_timezone = datetime_utc_to_local(timestamp, 'Africa/Cairo')",
-      "السيرفر بيطلع UTC، فعمود بالتوقيت المحلي بيمنعك تقرا حادثة بفارق ساعتين"
+      "السيرفر بيطلع UTC، فعمود بالتوقيت المحلي بيمنعك تقرا حادثة بفارق ساعتين أو تلاتة حسب التوقيت الصيفي"
      ],
      [
       "العملية البطيئة بدأت إمتى",
@@ -37187,7 +37187,7 @@ var DAYCONTENT = {
      ],
      [
       "Is it getting worse",
-      "| summarize avg(duration) by bin(timestamp, 1d) over thirty days",
+      "| where timestamp > ago(30d) | summarize avg(duration) by bin(timestamp, 1d)",
       "A line instead of a feeling, and the answer to 'will it happen again'"
      ]
     ],
@@ -37229,11 +37229,11 @@ var DAYCONTENT = {
      ],
      [
       "بيزيد سوء؟",
-      "| summarize avg(duration) by bin(timestamp, 1d) على تلاتين يوم",
+      "| where timestamp > ago(30d) | summarize avg(duration) by bin(timestamp, 1d)",
       "خط بدل إحساس، وإجابة سؤال «هيحصل تاني؟»"
      ]
     ],
-    "ar": "اختار الشكل قبل ما تفتح الـresource، لأن استعلام بيتكتب وإنت بتخمّن بيكلف دور، والاستعلام المحفوظ مش بيكلف حاجة."
+    "ar": "دي أمثلة مايكروسوفت نفسها، والنمط اللي ورا كل واحد هو اللي بتاخده للحادثة اللي بعدها. اختار الشكل قبل ما تفتح الـresource، لأن استعلام بيتكتب وإنت بتخمّن بيكلف دور، والاستعلام المحفوظ مش بيكلف حاجة."
    },
    {
     "kind": "steps",
@@ -42563,7 +42563,7 @@ var DAYCONTENT = {
      [
       "launchBrowser",
       "true by default",
-      "Whether starting a launch session opens the web client, which is why F5 sometimes feels slow"
+      "Whether a publish without debugging opens the web client; in a debugging session the browser opens anyway, so this is not the reason F5 feels slow"
      ],
      [
       "allowDebugging",
@@ -42605,7 +42605,7 @@ var DAYCONTENT = {
      [
       "launchBrowser",
       "true افتراضيًا",
-      "هل بدء جلسة launch بيفتح web client، وعشان كده F5 ساعات بيبان بطيء"
+      "هل النشر من غير debugging بيفتح web client؛ في جلسة debugging المتصفح بيفتح على أي حال، فده مش سبب إن F5 بيبان بطيء"
      ],
      [
       "allowDebugging",
@@ -43012,7 +43012,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "The experiments, and what each one proves",
-    "en": "Run all four in order. Each one answers a question the next one depends on, and the results are not what most people assume.",
+    "en": "Run the five in order. Each one answers a question the next one depends on, and the results are not what most people assume. The bonus and repeat rows are variations you come back to later.",
     "cols": [
      "Experiment",
      "What you do",
