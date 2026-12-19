@@ -36402,13 +36402,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The question is not 'is it slow', it is 'which operation, for whom, and since when'",
-    "en": "Telemetry from Business Central lands in two tables in Azure Application Insights: traces and pageViews, and the language you query them with is Kusto Query Language. That is enough to turn a complaint into a finding, but only if you ask a question a table can answer. 'Why was it slow yesterday' is not one. 'Which long-running operations in the 08:00 to 11:00 window took more than five seconds, in which company, and did they start after the deployment' is one, and every clause in it is a filter you can write. Write the window down before you write the query: the window is the part you can defend when the answer is challenged.",
-    "ar": "تليمتري Business Central بتنزل في جدولين في Azure Application Insights: traces وpageViews، واللغة اللي بتستعلم بيها هي Kusto Query Language. وده كفاية تحوّل شكوى لاكتشاف، بس لو سألت سؤال جدول يقدر يجاوبه. «ليه كان بطيء إمبارح» مش سؤال. «أنهي عمليات طويلة في نافذة 8 لـ11 أخدت أكتر من خمس ثواني، وفي أنهي شركة، وهل بدأت بعد النشر» سؤال، وكل شرط فيه فلتر تقدر تكتبه. اكتب النافذة قبل ما تكتب الـquery: النافذة هي الجزء اللي تقدر تدافع عنه لما الإجابة تتشكك فيها."
+    "en": "Telemetry from Business Central lands in two tables in Azure Application Insights: traces and pageViews, and the language you query them with is Kusto Query Language. That is enough to turn a complaint into a finding, but only if you ask a question a table can answer. 'Why was it slow yesterday' is not one. 'Which long-running operations in the 08:00 to 11:00 window took more than five seconds, in which company, and did they start after the deployment' is one, and every clause in it is a filter you can write. Write the window down before you write the query: the window is the part you can defend when the answer is challenged. Write the question as a sentence with a person, an operation and a date in it, because a sentence you can check is worth more than a suspicion you cannot.",
+    "ar": "تليمتري Business Central بتنزل في جدولين في Azure Application Insights: traces وpageViews، واللغة اللي بتستعلم بيها هي Kusto Query Language. وده كفاية تحوّل شكوى لاكتشاف، بس لو سألت سؤال جدول يقدر يجاوبه. «ليه كان بطيء إمبارح» مش سؤال. «أنهي عمليات طويلة في نافذة 8 لـ11 أخدت أكتر من خمس ثواني، وفي أنهي شركة، وهل بدأت بعد النشر» سؤال، وكل شرط فيه فلتر تقدر تكتبه. اكتب النافذة قبل ما تكتب الـquery: النافذة هي الجزء اللي تقدر تدافع عنه لما الإجابة تتشكك فيها.اكتب السؤال كجملة فيها شخص وعملية وتاريخ، لأن جملة تقدر تتأكد منها أغلى من شك مش قادر تتأكد منه."
    },
    {
     "kind": "table",
     "h": "Eight query shapes that answer eight different questions",
-    "en": "Microsoft's own examples, and the pattern behind each one is what you carry to the next incident.",
+    "en": "Microsoft's own examples, and the pattern behind each one is what you carry to the next incident. Pick the shape before you open the resource, because a query written while you are guessing costs a turn and a saved query costs nothing.",
     "cols": [
      "The question",
      "The shape",
@@ -36502,7 +36502,8 @@ var DAYCONTENT = {
       "| summarize avg(duration) by bin(timestamp, 1d) على تلاتين يوم",
       "خط بدل إحساس، وإجابة سؤال «هيحصل تاني؟»"
      ]
-    ]
+    ],
+    "ar": "undefinedاختار الشكل قبل ما تفتح الـresource، لأن استعلام بيتكتب وإنت بتخمّن بيكلف دور، والاستعلام المحفوظ مش بيكلف حاجة."
    },
    {
     "kind": "steps",
@@ -36698,8 +36699,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "The answer is four lines, and the query is the evidence behind it",
-    "en": "A customer does not want your KQL. They want to know what happened, whether it will happen again, and what you are doing about it. The query is how you earn the right to say those three things, and the four lines are how you say them without a meeting. Keep the query itself with the answer, because the second question is always 'how do you know', and the second-best answer to that is a screenshot. And say what you do not know, because the one thing a customer will find is the part you guessed.",
-    "ar": "العميل مش عايز KQL بتاعك. عايز يعرف حصل إيه، وهيتكرر ولا لأ، وإنت بتعمل إيه. الـquery هي اللي بتكسب بيها حق إنك تقول التلاتة دول، والأربع سطور هي اللي بتقولهم بيهم من غير اجتماع. سيب الـquery نفسها مع الإجابة، لأن السؤال التاني دايماً «إنت عارف منين»، وتاني أحسن إجابة عليه سكرين شوت. وقول اللي مش عارفه، لأن الحاجة الوحيدة اللي العميل هيلاقيها هي الجزء اللي خمّنته."
+    "en": "A customer does not want your KQL. They want to know what happened, whether it will happen again, and what you are doing about it. The query is how you earn the right to say those three things, and the four lines are how you say them without a meeting. Keep the query itself with the answer, because the second question is always 'how do you know', and the second-best answer to that is a screenshot. And say what you do not know, because the one thing a customer will find is the part you guessed. Then stop writing and read it out loud: if the sentence does not name an operation, a company and a date, you have not finished the investigation.",
+    "ar": "العميل مش عايز KQL بتاعك. عايز يعرف حصل إيه، وهيتكرر ولا لأ، وإنت بتعمل إيه. الـquery هي اللي بتكسب بيها حق إنك تقول التلاتة دول، والأربع سطور هي اللي بتقولهم بيهم من غير اجتماع. سيب الـquery نفسها مع الإجابة، لأن السؤال التاني دايماً «إنت عارف منين»، وتاني أحسن إجابة عليه سكرين شوت. وقول اللي مش عارفه، لأن الحاجة الوحيدة اللي العميل هيلاقيها هي الجزء اللي خمّنته.وبعدها بطّل كتابة واقراها بصوت عالي: لو الجملة مش بتسمّي عملية وشركة وتاريخ، يبقى التحقيق مش خلص."
    },
    {
     "kind": "steps",
@@ -36732,7 +36733,7 @@ var DAYCONTENT = {
    {
     "kind": "table",
     "h": "Which table your question lives in",
-    "en": "Two tables, two kinds of question. Getting this wrong is a query that returns nothing and a conclusion that the data is missing.",
+    "en": "Two tables, two kinds of question. Getting this wrong is a query that returns nothing and a conclusion that the data is missing. Read the pageViews first and the traces second, because the user's complaint is about the wait and the server's story only explains part of it.",
     "cols": [
      "Your question",
      "The table",
@@ -36826,7 +36827,8 @@ var DAYCONTENT = {
       "مدة pageViews مقابل العمليات جوه نفس الجلسة",
       "صفحة أربع ثواني كانت تلاتة انتظار لعملية على السيرفر، ولا تلاتة متصفح بطيء"
      ]
-    ]
+    ],
+    "ar": "undefinedاقرا pageViews الأول وtraces بعدها، لأن شكوى المستخدم عن الانتظار وحكاية السيرفر بتشرح جزء منها بس."
    },
    {
     "kind": "table",
@@ -41872,12 +41874,54 @@ var DAYCONTENT = {
       "Stops only when the condition evaluates to true",
       "A session that stops on every record instead of the one that reproduces the bug"
      ]
+    ],
+    "rowsAr": [
+     [
+      "breakOnError",
+      "All، None، ExcludeTry، وقيم Boolean قديمة لسه مقبولة",
+      "هل المصحح بيقف على الأخطاء؛ الافتراضي All، فبيقف على الأخطاء المعالَجة كمان"
+     ],
+     [
+      "breakOnRecordWrite",
+      "None، All، ExcludeTemporary",
+      "هل بيقف قبل ما سجل يتعمل أو يتعدّل أو يتمسح؛ الافتراضي None"
+     ],
+     [
+      "launchBrowser",
+      "true افتراضيًا",
+      "هل بدء جلسة launch بيفتح web client، وعشان كده F5 ساعات بيبان بطيء"
+     ],
+     [
+      "allowDebugging",
+      "إعداد resource exposure policy على الامتداد التاني",
+      "هل تقدر تعمل debug لكود خارجي أصلاً؛ من غيره تقدر تقرا الكود بس مش تتحرك فيه"
+     ],
+     [
+      "إيقاف الجلسة مؤقتًا",
+      "مش مدعوم",
+      "مش ممكن توقف وتكمل؛ بتوقف وتبدأ، وعشان كده الـbreakpoints والشروط مهمة"
+     ],
+     [
+      "Snapshot debugging",
+      "بديل للـdebugging الكلاسيكي",
+      "تسجيل كود شغال وdebugging بعدين، لما العملية مش ممكن تشغّلها عند الطلب"
+     ],
+     [
+      "جزء VARIABLES",
+      "بيوري البارامترات والمتغيرات المحلية، مقطوعة عند 1024 حرف للنصوص",
+      "قيمة بتبان غلط لأن العرض قطعها، وDEBUG CONSOLE هو الحل"
+     ],
+     [
+      "breakpoint شرطي",
+      "بيقف بس لما الشرط يتحقق",
+      "جلسة بتقف على كل سجل بدل السجل اللي بيعيد الباج"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Step through a posting, in the order that teaches the most",
-    "en": "The goal is not to watch code run, it is to answer a question you could not answer from reading it.",
+    "en": "The goal is not to watch code run, it is to answer a question you could not answer from reading it. Start from the page the user opens, put one breakpoint on the publisher call you suspect, and step into it rather than over it. Then step until you reach the line that writes, and read the values there, not the values at the top of the method, because the value that matters is the one at the write.",
     "items": [
      {
       "en": "Write the question down before you start: which value does my subscriber receive, and is it the one I assumed. A debug session without a question ends in scrolling.",
@@ -41919,7 +41963,8 @@ var DAYCONTENT = {
       "en": "Note the object and version you are debugging in the finding. A fix confirmed against version 1.0.0.4 means nothing three releases later.",
       "ar": "سجّل الأوبجكت والإصدار اللي بتعمل عليه debug في الاكتشاف. تصليح اتأكد على إصدار 1.0.0.4 مش معناه حاجة بعد تلات إصدارات."
      }
-    ]
+    ],
+    "ar": "undefinedابدأ من الصفحة اللي المستخدم بيفتحها، وحط breakpoint واحد على نداء الناشر اللي بتشك فيه، وادخل جواه بدل ما تعديه. وبعدها اتحرك لحد ما توصل للسطر اللي بيكتب، واقرا القيم هناك، مش القيم في أول الـmethod، لأن القيمة المهمة هي اللي عند الكتابة."
    },
    {
     "kind": "table",
@@ -41961,12 +42006,49 @@ var DAYCONTENT = {
       "Modify or ModifyAll called many times",
       "Whether the same record is written twice, which is a different bug from writing it once"
      ]
+    ],
+    "rowsAr": [
+     [
+      "تغيير السجل",
+      "الـmethods اللي بتسببه",
+      "بتتعلم إيه عند الوقفة"
+     ],
+     [
+      "إنشاء سجل جديد",
+      "Insert",
+      "أنهي كود عمل السجل، وبأي قيم حقول، قبل أي commit"
+     ],
+     [
+      "تعديل سجل موجود",
+      "Modify، ModifyAll، Rename",
+      "هل الكتابة اللي شكيت فيها حصلت، وهل حصلت مرة ولا في loop"
+     ],
+     [
+      "مسح سجل موجود",
+      "Delete، DeleteAll",
+      "مين مسح الصف، وده السؤال اللي محدش يقدر يجاوبه من الدفتر بعدها"
+     ],
+     [
+      "كتابات على سجلات مؤقتة",
+      "نفس الـmethods على سجل temporary",
+      "بتتستبعد بـExcludeTemporary، وبكده تخلّي الجلسة مقروءة"
+     ],
+     [
+      "كتابة متوقعها وعمرها ما ظهرت",
+      "ولا واحد منهم",
+      "إن الكتابة بتحصل في جلسة تانية أو بعد ما تدفق الـbreakpoint بتاعك خلص"
+     ],
+     [
+      "كتابة في loop",
+      "Modify أو ModifyAll بيتنادوا كتير",
+      "هل نفس السجل بيتكتب مرتين، وده باج مختلف عن كتابته مرة"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Catch a process nobody clicks: attach and debug next",
-    "en": "When the bug arrives through a web service call, a job queue entry or an API, there is no screen to press F5 on. Attach instead.",
+    "en": "When the bug arrives through a web service call, a job queue entry or an API, there is no screen to press F5 on. Attach instead. When nobody clicks, attach and debug next: start the session, then trigger the process from whatever triggers it, a job queue entry, a scheduled task or a web request. The session waits for you, which is the whole point, and the breakpoint is the only thing that tells you when it arrived.",
     "items": [
      {
       "en": "Set your breakpoints first, then use Attach and debug next to attach a session to the server and wait for a process to trigger the breakpoint. The order matters: attaching before the breakpoints are in place means you miss the first call.",
@@ -41988,7 +42070,8 @@ var DAYCONTENT = {
       "en": "Write down the sequence you used to catch it, because the next person will need the same sequence and will not invent it from the breakpoints alone.",
       "ar": "اكتب التسلسل اللي استخدمته عشان تلقطها، لأن اللي بعدك هيحتاج نفس التسلسل ومش هيخترعه من الـbreakpoints لوحدها."
      }
-    ]
+    ],
+    "ar": "undefinedلما مفيش حد بيدوس، اعمل attach and debug next: ابدأ الجلسة، وبعدها شغّل العملية من اللي بيشغّلها، إدخال job queue أو مهمة مجدولة أو طلب web. الجلسة بتستناك، وده كل الغرض، والـbreakpoint هو الحاجة الوحيدة اللي بتقولك وصلت إمتى."
    },
    {
     "kind": "list",
@@ -42059,13 +42142,13 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Snapshot debugging, and when it is the only option",
-    "en": "Microsoft describes snapshot debugging as an alternative to classic debugging that lets you record running code and debug it later. That sentence is the answer to two problems this day creates: a process you cannot trigger on demand, and a problem that only appears in an environment where holding a session open is unacceptable. You take a snapshot, then inspect the recorded state at your pace. It is not a replacement for a breakpoint when you can use one, because a snapshot is a recording and a breakpoint is a conversation, but it is the difference between 'we cannot reproduce it' and a finding. Take one early, before you need it, so the first time is not during an incident.",
-    "ar": "مايكروسوفت بتوصف snapshot debugging كبديل للـdebugging الكلاسيكي بيخليك تسجل الكود وهو شغال وتعمل له debug بعدين. الجملة دي إجابة على مشكلتين اليوم ده بيعملهم: عملية مش قادر تشغّلها عند الطلب، ومشكلة بتظهر في بيئة مش مقبول تسيب فيها جلسة مفتوحة. بتاخد snapshot، وبعدها تفحص الحالة المسجلة على راحتك. وهو مش بديل للـbreakpoint لما تقدر تستخدمه، لأن الـsnapshot تسجيل والـbreakpoint كلام، لكنه الفرق بين «مش قادرين نعيدها» واكتشاف. خد واحد بدري قبل ما تحتاجه، عشان أول مرة متبقاش في نص حادثة."
+    "en": "Microsoft describes snapshot debugging as an alternative to classic debugging that lets you record running code and debug it later. That sentence is the answer to two problems this day creates: a process you cannot trigger on demand, and a problem that only appears in an environment where holding a session open is unacceptable. You take a snapshot, then inspect the recorded state at your pace. It is not a replacement for a breakpoint when you can use one, because a snapshot is a recording and a breakpoint is a conversation, but it is the difference between 'we cannot reproduce it' and a finding. Take one early, before you need it, so the first time is not during an incident. Snapshot debugging records the session and lets you read it later, which is the only tool that works for a process that ran at three in the morning. Start the snapshot, let the process run, stop it, then download the snapshot and debug it like a session you can rewind.",
+    "ar": "مايكروسوفت بتوصف snapshot debugging كبديل للـdebugging الكلاسيكي بيخليك تسجل الكود وهو شغال وتعمل له debug بعدين. الجملة دي إجابة على مشكلتين اليوم ده بيعملهم: عملية مش قادر تشغّلها عند الطلب، ومشكلة بتظهر في بيئة مش مقبول تسيب فيها جلسة مفتوحة. بتاخد snapshot، وبعدها تفحص الحالة المسجلة على راحتك. وهو مش بديل للـbreakpoint لما تقدر تستخدمه، لأن الـsnapshot تسجيل والـbreakpoint كلام، لكنه الفرق بين «مش قادرين نعيدها» واكتشاف. خد واحد بدري قبل ما تحتاجه، عشان أول مرة متبقاش في نص حادثة.Snapshot debugging بيسجل الجلسة ويخلّيك تقراها بعدين، وهي الأداة الوحيدة اللي تنفع لعملية اشتغلت الساعة تلاتة الفجر. ابدأ الـsnapshot، سيب العملية تشتغل، وقّفه، وبعدها نزّل الـsnapshot واعمل له debug زي جلسة تقدر ترجع فيها لورا."
    },
    {
     "kind": "steps",
     "h": "Worked example: Northwind's subscriber that never fired",
-    "en": "A worked example with illustrative values, continuing the posting subscriber from day seven.",
+    "en": "A worked example with illustrative values, continuing the posting subscriber from day seven. The subscriber that never fired was not a subscriber problem: the event name had a typo the compiler accepts and the publisher never raises.",
     "items": [
      {
       "en": "The complaint is precise for once: 'the note appears for invoices but not for credit memos'. You write the question as: does my subscriber receive the credit memo, and what document type does it see.",
@@ -42091,7 +42174,8 @@ var DAYCONTENT = {
       "en": "You add the credit memo case to the test list in the handover note, so the next change to that guard is tested against both document types before it ships.",
       "ar": "بتضيف حالة إشعار الدائن لليستة الاختبار في ملاحظة التسليم، فأي تغيير جاي على الحماية دي يتختبر على نوعي المستند قبل النشر."
      }
-    ]
+    ],
+    "ar": "undefinedالمشترك اللي عمره ما اشتغل مكنش مشكلة مشترك: اسم الحدث كان فيه غلطة المترجم بيقبلها والناشر عمره ما بيرفعها."
    },
    {
     "kind": "table",
@@ -42132,6 +42216,43 @@ var DAYCONTENT = {
       "The same bug in two companies only",
       "Breakpoints plus a company filter in the page you start from",
       "Attaching blind catches every company and buries the one you want"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "الموقف",
+      "الأداة",
+      "وليه التانية لأ"
+     ],
+     [
+      "مستخدم بيدوس على صفحة والنتيجة غلط",
+      "breakpoint، F5، step",
+      "Snapshot debugging بيسجل أكتر من اللي محتاجه وبياخد وقت أطول في القراءة"
+     ],
+     [
+      "نداء web service بيتصرف غلط",
+      "Attach and debug next",
+      "مفيش شاشة تشغّله، فـF5 مفيش عنده حاجة يشغلها"
+     ],
+     [
+      "الباج حصل الساعة 3 الفجر في job queue",
+      "Snapshot debugging",
+      "مش ممكن تسيب جلسة مفتوحة طول الليل، والحالة بتكون راحت الصبح"
+     ],
+     [
+      "الباج في البيانات مش في التدفق",
+      "query أو تحقيق telemetry",
+      "المصحح بيوريك مسارات كود، مش شهر من السجلات"
+     ],
+     [
+      "الباج في التوقيت بين transactionين",
+      "breakOnRecordWrite مع كتابات السجل نفسها",
+      "التحرك في جلسة واحدة بيوري ناحية واحدة من الحكاية"
+     ],
+     [
+      "نفس الباج في شركتين بس",
+      "breakpoints مع فلتر شركة في الصفحة اللي تبدأ منها",
+      "الـattach الأعمى بيمسك كل الشركات ويدفن اللي إنت عايزه"
      ]
     ]
    }
@@ -42227,12 +42348,54 @@ var DAYCONTENT = {
       "Run experiment one again on the new version of your own extension",
       "That the rule you proved still holds in the build the customer is about to get"
      ]
+    ],
+    "rowsAr": [
+     [
+      "التجربة",
+      "بتعمل إيه",
+      "لازم تشوف إيه"
+     ],
+     [
+      "واحد: الـrollback العادي",
+      "في مشترك أو codeunit، أدخل سجل في جدولك، وبعدها نادي Error",
+      "السجل مش موجود بعدها، لأن الإدخال والخطأ في نفس الـtransaction"
+     ],
+     [
+      "اتنين: حد الـcommit",
+      "أدخل السجل، نادي Commit، وبعدها نادي Error",
+      "السجل بيفضل، لأن Commit بينهي transaction الكتابة الحالية والخطأ مش قادر يرجّع اللي اتعمل له commit"
+     ],
+     [
+      "تلاتة: المشترك المعزول",
+      "خلّي الحدث معزول، أو اشترك في واحد معزول، وبعدها افشل جوه المشترك",
+      "transaction المشترك ده بس بترجع والناشر بيكمّل، بس تغييرات قاعدة البيانات على الجداول العادية بس هي اللي بترجع"
+     ],
+     [
+      "أربعة: try function",
+      "حط كتابة جوه try method، وبعدها خلّيها تفشل وامسك الإرجاع false",
+      "الكتابة مش بترجع بسبب الـcatch، وعلى on-premises السيرفر بيمنع write transactions جوه try methods افتراضيًا"
+     ],
+     [
+      "خمسة: سطر الـError نفسه",
+      "حط breakpoint على جملة Error واقرا call stack عند الإطار ده",
+      "أنهي إطار رفع الخطأ، وده الفرق بين العرض والسبب"
+     ],
+     [
+      "بونس: نفس الفشل في جلستين",
+      "شغّل التجربة الأولى وجلسة تانية بتكتب في نفس الجدول",
+      "اللي جلسة تقدر ترجّعه، واللي الجلسة التانية عملت له commit خلاص، ومن هنا بتيجي أغلب البيانات «الناقصة»"
+     ],
+     [
+      "إعادة: نفس التجربة بعد ترقية",
+      "شغّل التجربة الأولى تاني على الإصدار الجديد من امتدادك",
+      "إن القاعدة اللي أثبتتها لسه سارية في البنية اللي العميل هياخدها"
+     ]
     ]
    },
    {
     "kind": "steps",
     "h": "Run experiments one and two with the debugger open",
-    "en": "The debugger from yesterday is what makes this measurable rather than theoretical. Watch the insert happen, then watch it not exist.",
+    "en": "The debugger from yesterday is what makes this measurable rather than theoretical. Watch the insert happen, then watch it not exist. Run the two experiments in a sandbox company, in a codeunit you can delete, and run them in this order: the plain rollback first, because it proves the rule, then the commit boundary, because it proves the exception. If the first one does not roll back, you are not testing what you think you are testing, and the second result means nothing.",
     "items": [
      {
       "en": "Create a small table in your own range to be the evidence, with one text field and one key. You want a table whose contents you can count in one glance, not a real business table.",
@@ -42266,7 +42429,8 @@ var DAYCONTENT = {
       "en": "Repeat the pair on a second table that your subscriber writes to, because the first result might be about that table and not about transactions in general.",
       "ar": "كرر الاتنين على جدول تاني المستمع بيكتب فيه، لأن النتيجة الأولى ممكن تكون عن الجدول ده مش عن المعاملات عموماً."
      }
-    ]
+    ],
+    "ar": "undefinedشغّل التجربتين في شركة sandbox، في codeunit تقدر تمسحها، وشغّلهم بالترتيب ده: الـrollback العادي الأول، لأنه بيثبت القاعدة، وبعدها حد الـcommit، لأنه بيثبت الاستثناء. لو الأولى مارجعتش، يبقى إنت مش بتختبر اللي فاكره، ونتيجة التانية ملهاش معنى."
    },
    {
     "kind": "table",
@@ -42317,6 +42481,53 @@ var DAYCONTENT = {
       "Showed a Message before the error",
       "The user saw it",
       "A message is not a record; it is not part of what rolls back, which is why a Message is not a log"
+     ]
+    ],
+    "rowsAr": [
+     [
+      "كودك عمل إيه",
+      "بعد الخطأ",
+      "السبب الموثّق"
+     ],
+     [
+      "أدخل أو عدّل أو مسح صف في جدول عادي",
+      "بيترجع",
+      "التغييرات اللي اتعملت بـModify وDelete وInsert على جداول نوعها Normal بس هي اللي بترجع أوتوماتيك"
+     ],
+     [
+      "نادى خدمة خارجية عبر HTTP",
+      "مش بيترجع",
+      "النداء خرج من قاعدة البيانات، فالنظام التاني لازم يتبلّغ أو يتعمل idempotent"
+     ],
+     [
+      "غيّر قيمة متغيرة بالـvar",
+      "بيفضل بالقيمة الجديدة",
+      "حالة المتغيرات مش جزء من transaction قاعدة البيانات"
+     ],
+     [
+      "غيّر عضو في codeunit single-instance",
+      "بيفضل بالقيمة الجديدة",
+      "عايش في الذاكرة، مش في الـtransaction"
+     ],
+     [
+      "كتب حدث telemetry بـLogError",
+      "لسه متسجل",
+      "مايكروسوفت بتقول إن LogError لسه بيسجل حدث في telemetry حتى لو الـtransaction رجعت"
+     ],
+     [
+      "عمل commit قبل الخطأ",
+      "بيفضل",
+      "Commit بينهي transaction الكتابة الحالية، فخطأ بعدين مفيش عنده حاجة يرجّعها"
+     ],
+     [
+      "كتب صف والخطأ جه من مشترك تاني",
+      "بيرجع مع الـtransaction",
+      "كل المشتركين في transaction واحدة بيشاركوا نفس المصير، وده سبب وجود الأحداث المعزولة"
+     ],
+     [
+      "عرض Message قبل الخطأ",
+      "المستخدم شافه",
+      "الرسالة مش سجل؛ مش جزء من اللي بيرجع، وعشان كده Message مش log"
      ]
     ]
    },
@@ -42389,7 +42600,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "Worked example: proving the note table cannot be trusted as a log",
-    "en": "A worked example with illustrative values, on the subscriber from day seven.",
+    "en": "A worked example with illustrative values, on the subscriber from day seven. The note table lost its row, and the telemetry event stayed, which is the whole lesson in two lines: the table cannot be your log, and the log is the only witness you have.",
     "items": [
      {
       "en": "The collections team asks for a log of every refused posting. Your first design writes a row to your note table and then throws, which sounds right and is wrong for a reason you can now prove in five minutes.",
@@ -42415,7 +42626,8 @@ var DAYCONTENT = {
       "en": "You write the decision in the handover note with the two experiment results. The next person who proposes a log table reads two lines and does not repeat the week.",
       "ar": "بتكتب القرار في ملاحظة التسليم بنتيجة التجربتين. اللي بعدك لما يقترح جدول لوج بيقرا سطرين ومش بيكرر الأسبوع."
      }
-    ]
+    ],
+    "ar": "undefinedجدول الملاحظات ضاع منه السجل، وحدث الـtelemetry فضل، وده الدرس كله في سطرين: الجدول مش ممكن يكون الـlog بتاعك، والـlog هو الشاهد الوحيد اللي عندك."
    },
    {
     "kind": "table",
@@ -42452,19 +42664,51 @@ var DAYCONTENT = {
       "At the end of the job queue's own transaction",
       "Your writes, unless the job queue or your code committed earlier"
      ]
+    ],
+    "rowsAr": [
+     [
+      "التدفق",
+      "الـcommit فين",
+      "خطؤك يقدر يرجّع إيه"
+     ],
+     [
+      "ترحيل بيرفع integration event بعد الشغل",
+      "كود Sales-Post بتاع مايكروسوفت بيعمل commit قبل OnAfterPostSalesDoc إلا لو الترحيل preview، أو inventory pick and put-away، أو الـcommit متوقف",
+      "كتاباتك اللي لسه مش متعمولها commit بس؛ المستند المُرحّل بيفضل"
+     ],
+     [
+      "codeunit بتاعك بيتنادى من إجراء صفحة",
+      "في أي مكان، لحد ما الـcodeunit يخلص",
+      "كل اللي الـcodeunit كتبه في الـtransaction، وده السلوك اللي إنت عايزه"
+     ],
+     [
+      "codeunit تركيب أو ترقية",
+      "المنصة بتطلب العملية كلها في transaction واحدة",
+      "ولا حاجة جوه العملية، والأحداث المعزولة مش معزولة هناك"
+     ],
+     [
+      "نداء API بيكتب",
+      "في آخر الطلب، إلا لو كودك عمل commit",
+      "كل اللي الطلب كتبه، وعشان كده تحقق قبل الكتابة أغلى من catch بعدها"
+     ],
+     [
+      "إدخال job queue بينادي codeunit بتاعك",
+      "في آخر transaction الـjob queue نفسها",
+      "كتاباتك، إلا لو الـjob queue أو كودك عمل commit قبل كده"
+     ]
     ]
    },
    {
     "kind": "text",
     "h": "What the evidence looks like when a customer asks",
-    "en": "Three things, and none of them is a paragraph: the experiment, the result, and the version it was run against. 'We inserted a record and threw an error on version 1.0.0.4 in the sandbox, the record was not there afterwards, therefore the log has to be telemetry' is a sentence a customer's IT lead can repeat to their auditor. The alternative, 'we think it rolls back', is the sentence that gets you a change request in month three. Keep the screenshot of the row count with the note, because the count is the part nobody can argue with.",
-    "ar": "تلات حاجات، ومفيش واحدة فيهم فقرة: التجربة، والنتيجة، والإصدار اللي اتجربت عليه. «أدخلنا سجل ورمينا خطأ على إصدار 1.0.0.4 في الـsandbox، والسجل مابقاش موجود بعدها، يبقى اللوج لازم يكون تليمتري» جملة مسؤول IT عند العميل يقدر يكررها للمراجع بتاعه. والبديل «إحنا فاكرين إنه بيرجع» هو الجملة اللي بتجيبلك طلب تغيير في الشهر التالت. سيب سكرين شوت عدد الصفوف مع الملاحظة، لأن العدد هو الجزء اللي محدش يقدر يجادل فيه."
+    "en": "Three things, and none of them is a paragraph: the experiment, the result, and the version it was run against. 'We inserted a record and threw an error on version 1.0.0.4 in the sandbox, the record was not there afterwards, therefore the log has to be telemetry' is a sentence a customer's IT lead can repeat to their auditor. The alternative, 'we think it rolls back', is the sentence that gets you a change request in month three. Keep the screenshot of the row count with the note, because the count is the part nobody can argue with. The evidence is two runs and two sentences: in the first the row is gone, in the second the row survives, and the difference is one Commit. That is what a customer can follow, and it is what a support engineer can repeat without your sandbox.",
+    "ar": "تلات حاجات، ومفيش واحدة فيهم فقرة: التجربة، والنتيجة، والإصدار اللي اتجربت عليه. «أدخلنا سجل ورمينا خطأ على إصدار 1.0.0.4 في الـsandbox، والسجل مابقاش موجود بعدها، يبقى اللوج لازم يكون تليمتري» جملة مسؤول IT عند العميل يقدر يكررها للمراجع بتاعه. والبديل «إحنا فاكرين إنه بيرجع» هو الجملة اللي بتجيبلك طلب تغيير في الشهر التالت. سيب سكرين شوت عدد الصفوف مع الملاحظة، لأن العدد هو الجزء اللي محدش يقدر يجادل فيه.الدليل تشغيلتين وجملتين: في الأولى الصف راح، وفي التانية الصف فضل، والفرق Commit واحد. ده اللي العميل يقدر يتابعه، وده اللي مهندس الدعم يقدر يعيده من غير الـsandbox بتاعك."
    },
    {
     "kind": "text",
     "h": "The habit that comes out of today",
-    "en": "Before you ship any code that writes and can fail, ask the transaction question out loud: if this throws, what is left. Then answer it with one experiment, not with the documentation alone, because the documentation is right about the rules and silent about your flow. Four experiments, two lines of evidence each, and you never have to guess about a rollback again in that extension. And re-run the pair after any change that touches a commit, because a commit is the one line that can quietly turn your safety net into a hole.",
-    "ar": "قبل ما تنشر أي كود بيكتب وممكن يفشل، اسأل سؤال المعاملة بصوت عالي: لو ده رمى، فاضل إيه. وبعدها جاوبه بتجربة واحدة، مش بالتوثيق لوحده، لأن التوثيق صح في القواعد وساكت عن مسارك. أربع تجارب، سطرين دليل لكل واحدة، وعمرك ما تحتاج تخمّن في rollback في الإكستنشن ده تاني. وأعد تشغيل الاتنين بعد أي تغيير بيلمس commit، لأن الـcommit هو السطر اللي بيحوّل شبكة أمانك لخرم بهدوء."
+    "en": "Before you ship any code that writes and can fail, ask the transaction question out loud: if this throws, what is left. Then answer it with one experiment, not with the documentation alone, because the documentation is right about the rules and silent about your flow. Four experiments, two lines of evidence each, and you never have to guess about a rollback again in that extension. And re-run the pair after any change that touches a commit, because a commit is the one line that can quietly turn your safety net into a hole. The habit is simple and it changes how you write: before you write a line that must survive a failure, prove that it survives one.",
+    "ar": "قبل ما تنشر أي كود بيكتب وممكن يفشل، اسأل سؤال المعاملة بصوت عالي: لو ده رمى، فاضل إيه. وبعدها جاوبه بتجربة واحدة، مش بالتوثيق لوحده، لأن التوثيق صح في القواعد وساكت عن مسارك. أربع تجارب، سطرين دليل لكل واحدة، وعمرك ما تحتاج تخمّن في rollback في الإكستنشن ده تاني. وأعد تشغيل الاتنين بعد أي تغيير بيلمس commit، لأن الـcommit هو السطر اللي بيحوّل شبكة أمانك لخرم بهدوء.العادة بسيطة وبتغيّر طريقة كتابتك: قبل ما تكتب سطر لازم يعيش بعد فشل، اثبت إنه بيعيش بعد فشل."
    }
   ],
   "exercises": [
