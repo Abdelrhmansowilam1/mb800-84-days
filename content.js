@@ -20,14 +20,19 @@ var DAYCONTENT = {
    },
    {
     "kind": "table",
-    "h": "The four phases, and what you hand over at each",
-    "en": "The Success by Design implementation guide names these phases and puts reviews inside them. Your partner may run its own methodology, but the phases still map onto these four, and the handover at each one is the same. Read the table as four promises: what you promise at the end of each phase, and what the client promises back.",
+    "h": "The five phases, and what you hand over at each",
+    "en": "The Success by Design implementation guide maps the Dynamics 365 implementation lifecycle into five phases, and puts reviews inside them: Discover, Initiate, Implement, Prepare and Operate. Your partner may run its own methodology, but the phases still map onto these five, and the handover at each one is the same. Read the table as five promises: what you promise at the end of each phase, and what the client promises back.",
     "cols": [
      "Phase",
      "What happens",
      "What you hand over"
     ],
     "rows": [
+     [
+      "Discover",
+      "Requirements are gathered and validated, the high-level solution approach is finalized, and the environment and organizational strategies are set. The Solution Blueprint Review starts here, not later.",
+      "A validated requirement set, a high-level solution approach, an environment and organizational strategy, and the Solution Blueprint Review opened."
+     ],
      [
       "Initiate",
       "Scope, the process catalog, as-is and to-be process mapping, the team and the decision owners.",
@@ -49,7 +54,34 @@ var DAYCONTENT = {
       "A handover pack: what was built, how to support it, what is out of scope, and the open list."
      ]
     ],
-    "ar": "دليل Success by Design بيسمّي المراحل دي وبيحط جواها مراجعات. الشريك ممكن يشتغل بمنهجية تانية، بس المراحل بتترجم لنفس الأربعة، والتسليم في كل مرحلة واحد. اقرأ الجدول كأربع وعود: إنت بتوعد بإيه في آخر كل مرحلة، والعميل بيوعد بإيه في المقابل."
+    "ar": "دليل Success by Design بيقسّم دورة حياة التنفيذ في Dynamics 365 لخمس مراحل وبيحط المراجعات جواها: Discover وInitiate وImplement وPrepare وOperate. الشريك ممكن يشتغل بمنهجية تانية، بس المراحل بتترجم لنفس الخمسة، والتسليم في كل مرحلة واحد. اقرأ الجدول كخمس وعود: إنت بتوعد بإيه في آخر كل مرحلة، والعميل بيوعد بإيه في المقابل.",
+    "rowsAr": [
+     [
+      "Discover",
+      "المتطلبات بتتجمع وتتحقق، والاتجاه العام للحل بيتبلور نهائيًا، واستراتيجية البيئة والتنظيم بتتحدد. ومراجعة Solution Blueprint بتبدأ هنا، مش بعدين",
+      "مجموعة متطلبات متحقق منها، واتجاه حل عام، واستراتيجية بيئة وتنظيم، ومراجعة Solution Blueprint مفتوحة"
+     ],
+     [
+      "Initiate",
+      "الـscope، وكتالوج العمليات، ورسم العملية الحالية والمستهدفة، والفريق وأصحاب القرار",
+      "بيان scope بلغة العمليات، وقائمة عمليات مرقّمة، وخريطة للعملية الحالية والمستهدفة، وصاحب قرار بالاسم لكل مجال"
+     ],
+     [
+      "Implement",
+      "الإعداد على العمليات، وبناء اللي الستاندرد مش بيعمله، والهجرة والاختبار",
+      "شركة مُعدّة، وقائمة fit-gap بقراراتها، وحالات اختبار متوصلة بأرقام المتطلبات، وبيانات رئيسية مهاجَرة"
+     ],
+     [
+      "Prepare",
+      "الجاهزية، والـcutover، والتدريب، والتشغيل",
+      "خطة cutover بنافذة تجميد، ومستخدمين مدرّبين، ورصيد افتتاحي مطابق، ومسار دعم للأسبوع الأول"
+     ],
+     [
+      "Operate",
+      "الدعم، وإقفال الشهر، والتحسينات، والإصدار الجاي",
+      "حزمة تسليم: اللي اتبنى، وإزاي يتدعم، واللي برّه الـscope، والقائمة المفتوحة"
+     ]
+    ]
    },
    {
     "kind": "text",
@@ -208,7 +240,25 @@ var DAYCONTENT = {
       "Whatever tool you use, number the processes and never renumber them mid-project. The number is what people say in meetings."
      ]
     ],
-    "ar": "الكتالوج فيه مئات العمليات القياسية المرقّمة والهرمية، بتنزّله من aka.ms/BusinessProcessCatalog، ومايكروسوفت بتحدّثه ٤ مرات في السنة على الأقل، فاكتب رقم النسخة اللي استخدمتها في وثايق المشروع. وتقدر تحمّله كـtemplate في Azure DevOps فتبقى العمليات والـrequirements في مكان واحد."
+    "ar": "الكتالوج فيه مئات العمليات القياسية المرقّمة والهرمية، بتنزّله من aka.ms/BusinessProcessCatalog، ومايكروسوفت بتحدّثه ٤ مرات في السنة على الأقل، فاكتب رقم النسخة اللي استخدمتها في وثايق المشروع. وتقدر تحمّله كـtemplate في Azure DevOps فتبقى العمليات والـrequirements في مكان واحد.",
+    "rowsAr": [
+     [
+      "الكتالوج",
+      "مئات العمليات القياسية، مرقّمة ومجمّعة بسلسلة القيمة أو الإدارة أو الدور أو الوظيفة. هو تشيك ليست الـscope، مش قائمة أمنيات"
+     ],
+     [
+      "كـtemplate في Azure DevOps",
+      "كل عملية بتبقى work item تقدر تسنده وتقدّره وتتابعه. وعناصر Demo Deliverable موجودة عشان الفريق يتعلم ميزة إنه يعرضها"
+     ],
+     [
+      "في Mavim",
+      "نفس العمليات كخريطة بصرية على مراحل Success by Design، لما العميل يحب يشوف التدفق مش الـbacklog"
+     ],
+     [
+      "ترقيمك إنت",
+      "أي أداة تستخدمها، رقّم العمليات وعمرك ما تعيد ترقيمها في نص المشروع. الرقم هو اللي الناس بتقوله في الاجتماعات"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -265,7 +315,29 @@ var DAYCONTENT = {
      ]
     ],
     "ar": "كل GAP لازم تنتهي بواحدة من أربعة: إعداد، extension، تغيير العملية، أو بره النطاق. وأصعب واحدة هي تغيير العملية، وهي أكتر إجابة صح.",
-    "en": "Every gap has to end in one of four decisions, and they are not equal in cost: a setting, an extension, a change to the process, or out of scope. The hardest one is changing the process, and it is the answer that is right most often. A gap with no decision next to it is not a gap, it is an open risk with a date on it."
+    "en": "Every gap has to end in one of four decisions, and they are not equal in cost: a setting, an extension, a change to the process, or out of scope. The hardest one is changing the process, and it is the answer that is right most often. A gap with no decision next to it is not a gap, it is an open risk with a date on it.",
+    "rowsAr": [
+     [
+      "Configure",
+      "المنتج يقدر يعملها بإعداد أو workflow أو تركيبة مختلفة من ميزات قياسية",
+      "وقت إعداد واختبار. الأرخص، والعميل بيحافظ على مسار الترقية"
+     ],
+     [
+      "Extend",
+      "المتطلب حقيقي، والستاندرد مش قادر، والعميل قابِل بحزمة ليها إصدار ومالك",
+      "تصميم وكود واختبار وتوثيق، وحاجة تتصان مع كل إصدار"
+     ],
+     [
+      "غيّر العملية",
+      "الطريقة القياسية أحسن من اللي العميل بيعمله النهاردة، وحد عنده صلاحية يوافق",
+      "تدريب وتغيير في طريقة شغل الناس. أكتر إجابة صح، وأصعب واحدة تتبيع"
+     ],
+     [
+      "برّه الـscope",
+      "حقيقي بس مش محتاج للـgo-live، أو بتاع نظام تاني",
+      "سطر مكتوب في قائمة out-of-scope، متفق عليه مع العميل، بتاريخ نرجع له"
+     ]
+    ]
    },
    {
     "kind": "list",
@@ -370,8 +442,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "A company is not an environment",
-    "en": "An environment is the thing that hosts the service and the database; a company is a data container inside it. One environment can hold several companies, and a user can switch between them without signing out. What it is: the environment is the box, the company is the folder inside the box, and the data, the users and the extensions belong to the box. Why it matters: it explains most of the confusion around 'we will make a test company' — a test company in the production environment still lives in production, with the same users, the same extensions and the same nightly job queue. How you work with it, in this order: 1) decide which environment the work belongs in (sandbox for building and testing, production for the client's real data); 2) create the company inside that environment; 3) choose the data option deliberately; 4) write down the environment and the company name in the project documentation, because 'the test company' is not an address. Example with numbers: one sandbox environment holding three companies (build, test, demo) costs nothing extra in licences beyond the sandbox itself, while three environments means three extension deployments and three upgrade windows every release. Write both names down: in a support call, the environment and the company are two different answers, and giving the wrong one costs an hour.",
-    "ar": "الـenvironment هو اللي مستضيف الخدمة وقاعدة البيانات، والـcompany حاوية داتا جواه. environment واحد ممكن فيه أكتر من company، والمستخدم بينقل بينهم من غير ما يخرج. إيه هو: الـenvironment هو الصندوق، والـcompany الفولدر اللي جواه، والداتا والمستخدمين والـextensions بتاعة الصندوق. ليه مهم: ده يفسّر أغلب اللبس في «هنعمل شركة تجريبية» — شركة تجريبية جوه بيئة الإنتاج لسه عايشة في الإنتاج، بنفس المستخدمين ونفس الـextensions ونفس الـjob queue اللي بيشتغل بالليل. إزاي تشتغل صح بالترتيب: ١) قرر الشغل بتاع أنهي بيئة (sandbox للبناء والاختبار، production لداتا العميل الحقيقية). ٢) اعمل الشركة جوه البيئة دي. ٣) اختار نوع الداتا بقرار واعي. ٤) اكتب اسم البيئة والشركة في وثايق المشروع، لأن «الشركة التجريبية» مش عنوان. مثال بالأرقام: sandbox واحد فيه تلات شركات (بناء، اختبار، ديمو) مش بيكلّف تراخيص زيادة غير الـsandbox نفسه، بينما تلات بيئات معناهم تلات نشر extensions وتلات نوافذ upgrade مع كل إصدار. واكتب الاتنين: في أي مكالمة دعم، البيئة والشركة إجابتين مختلفتين، ولو أديت الغلط بتخسر ساعة."
+    "en": "An environment is the thing that hosts the service and the database; a company is a data container inside it. One environment can hold several companies, and a user can switch between them without signing out. What it is: the environment is the box, the company is the folder inside the box, and the data and the extensions belong to the box, while the users are shared by every company in it. Why it matters: it explains most of the confusion around 'we will make a test company' — a test company in the production environment still lives in production, with the same users, the same extensions and the same nightly job queue. How you work with it, in this order: 1) decide which environment the work belongs in (sandbox for building and testing, production for the client's real data); 2) create the company inside that environment; 3) choose the data option deliberately; 4) write down the environment and the company name in the project documentation, because 'the test company' is not an address. Example with numbers: one sandbox environment holding three companies (build, test, demo) costs nothing extra in licences beyond the sandbox itself, while three environments means three extension deployments and three upgrade windows every release. Write both names down: in a support call, the environment and the company are two different answers, and giving the wrong one costs an hour.",
+    "ar": "الـenvironment هو اللي مستضيف الخدمة وقاعدة البيانات، والـcompany حاوية داتا جواه. environment واحد ممكن فيه أكتر من company، والمستخدم بينقل بينهم من غير ما يخرج. إيه هو: الـenvironment هو الصندوق، والـcompany الفولدر اللي جواه، والداتا والـextensions بتاعة الصندوق، والمستخدمين مشتركين بين كل الشركات اللي جواه. ليه مهم: ده يفسّر أغلب اللبس في «هنعمل شركة تجريبية» — شركة تجريبية جوه بيئة الإنتاج لسه عايشة في الإنتاج، بنفس المستخدمين ونفس الـextensions ونفس الـjob queue اللي بيشتغل بالليل. إزاي تشتغل صح بالترتيب: ١) قرر الشغل بتاع أنهي بيئة (sandbox للبناء والاختبار، production لداتا العميل الحقيقية). ٢) اعمل الشركة جوه البيئة دي. ٣) اختار نوع الداتا بقرار واعي. ٤) اكتب اسم البيئة والشركة في وثايق المشروع، لأن «الشركة التجريبية» مش عنوان. مثال بالأرقام: sandbox واحد فيه تلات شركات (بناء، اختبار، ديمو) مش بيكلّف تراخيص زيادة غير الـsandbox نفسه، بينما تلات بيئات معناهم تلات نشر extensions وتلات نوافذ upgrade مع كل إصدار. واكتب الاتنين: في أي مكالمة دعم، البيئة والشركة إجابتين مختلفتين، ولو أديت الغلط بتخسر ساعة."
    },
    {
     "h": "What the tenant actually gives you",
@@ -404,7 +476,24 @@ var DAYCONTENT = {
      ]
     ],
     "ar": "تلات بدايات: شركة فاضية (إعداد من الأول، أنضف بداية وأكتر شغل)، أو setup data بس (هيكل شغال من غير حركات)، أو evaluation data (داتا كرونس للتعلم والديمو، وعمرها ما تكون بداية لعميل حقيقي لأنها بتورّيك بنود مفتوحة وهمية).",
-    "en": "Three ways to start a company, and when each is right: an empty company (set up from nothing — the cleanest start and the most work, and the only honest start for a real client), setup data only (a working skeleton with the chart of accounts, posting groups and number series but no transactions), or evaluation data (sample data for learning and demos, which is never the start of a real client company because it puts fake open invoices in the aged report on day one)."
+    "en": "Three ways to start a company, and when each is right: an empty company (set up from nothing — the cleanest start and the most work, and the only honest start for a real client), setup data only (a working skeleton with the chart of accounts, posting groups and number series but no transactions), or evaluation data (sample data for learning and demos, which is never the start of a real client company because it puts fake open invoices in the aged report on day one).",
+    "rowsAr": [
+     [
+      "شركة فاضية",
+      "جداول الإعداد فاضية؛ إنت بتظبط كل حاجة بنفسك أو من باكدج",
+      "عميل حقيقي وعنده شجرة حسابات تتبني وباكدج إعدادات تتطبق. أنضف بداية، وأكتر شغل"
+     ],
+     [
+      "إعدادات بس",
+      "سجلات إعداد قياسية من غير حركات: هيكل شغال، ومفيش تاريخ",
+      "لما تحب تتخطى الافتراضيات الممّلة وتسيب داتا العميل برّه خالص"
+     ],
+     [
+      "داتا evaluation (عيّنة)",
+      "داتا CRONUS النموذجية: أصناف وعملاء ومستندات مفتوحة وقيود مُرحّلة",
+      "للتعلم والديمو واختبار عملية من أولها لآخرها. عمرها ما تكون بداية لعميل حقيقي: بتورث بنود مفتوحة وهمية بتكسر كل مطابقة"
+     ]
+    ]
    },
    {
     "kind": "steps",
@@ -425,7 +514,7 @@ var DAYCONTENT = {
      },
      {
       "en": "Work through the Get Started checklist that appears for a new company. Its steps vary by country and by any industry functionality you added, so it is also a quick way to see what your localisation expects.",
-      "ar": "امشي قائمة Get Started اللي بتظهر للشركة الجديدة. خطواتها بتختلف حسب الدولة والنسخة."
+      "ar": "امشي على قائمة Get Started اللي بتظهر للشركة الجديدة، لأنها بترتب أول الإعدادات بالترتيب اللي المنتج بيحتاجه، وبتوريك اللي لسه ناقص قبل ما المستخدم يلمسه."
      },
      {
       "en": "Then the five that make it usable: chart of accounts, posting groups, dimensions, number series, and users with permission sets. Nothing posts sensibly before those five exist.",
@@ -488,13 +577,13 @@ var DAYCONTENT = {
      }
     ],
     "en": "Five mistakes, and what each one costs:",
-    "ar": "خمس أخطاء وكل واحدة بتكلف: تعمل الشركة التجريبية في الإنتاج «بس عشان نتأكد من حاجة» — المستخدمين بيشوفوها، وحد بيرحّل فيها، ومبتتمسحش تاني. أو تبدأ عميل حقيقي بداتا evaluation لأنها «شكلها حيّ» — فواتير مفتوحة وهمية في تقرير الأعمار من أول يوم. أو تسيب شجرة الحسابات لباكدج — الباكدج بتحط حسابات من غير هيكل العميل. أو تنسى إن الأرقام المسلسلة مش موجودة فالترحيل بيقف. أو تدي المستخدم صلاحيات واسعة عشان «يخلص شغله» فتبقى مشكلة أمنية من أول أسبوع."
+    "ar": "خمس أخطاء وكل واحدة بتكلف: تعمل الشركة التجريبية في الإنتاج «بس عشان نتأكد من حاجة» — المستخدمين بيشوفوها، وحد بيرحّل فيها، ومبتتمسحش تاني. أو تبدأ عميل حقيقي بداتا evaluation لأنها «شكلها حيّ» — فواتير مفتوحة وهمية في تقرير الأعمار من أول يوم. أو تسيب شجرة الحسابات لباكدج — الباكدج بتحط حسابات من غير هيكل العميل، فتعيد الـmapping من الأول. أو تعمل شركة واحدة لكيانين قانونيين «توفيرًا» — قيود بين الشركات بتتعمل بإيدك وتوحيد محدش يقدر يفسّره. أو تسمّي الشركات على اسم البيئة — بعد ست شهور محدش عارف المحاسب شغال في أنهي واحدة."
    },
    {
     "kind": "text",
     "h": "What 'ready' looks like on day one",
     "en": "A company is ready to post when five things are true: a chart of accounts with categories, general posting setup filled for the business and product groups you will use, two global dimensions chosen, number series for the documents you will create, and a user with a permission set that lets them do their job and nothing else. Everything else is refinement. The test is not a checklist: post one sales invoice and read its three entries — the customer ledger entry, the item ledger entry and the G/L entries. If those three agree, the skeleton is right and the rest is detail.",
-    "ar": "الشركة بقت جاهزة للترحيل لما خمس حاجات يبقوا صح: شجرة حسابات بفئاتها، وgeneral posting setup مليان للمجموعات اللي هتستخدمها، وبُعدين global مختارين، وأرقام مسلسلة للمستندات اللي هتنشئها، ومستخدم بصلاحيات تخليه يعمل شغله وبس. أي حاجة تانية تحسين. ولو قدرت ترحّل فاتورة بيع واحدة وتقرا قيودها التلاتة، فهيكل الشركة صح."
+    "ar": "الشركة بقت جاهزة للترحيل لما خمس حاجات يبقوا صح: شجرة حسابات بفئاتها، وgeneral posting setup مليان للمجموعات اللي هتستخدمها، وبُعدين global مختارين، وأرقام مسلسلة للمستندات اللي هتنشئها، ومستخدم بصلاحيات تخليه يعمل شغله وبس. أي حاجة تانية تحسين. والاختبار مش تشيك ليست: رحّل فاتورة بيع واحدة واقرا قيودها التلاتة — قيد دفتر العملاء (customer ledger entry)، وقيد دفتر الأصناف (item ledger entry)، وقيود الحساب العام (G/L entries). لو التلاتة متفقين، الهيكل صح والباقي تفاصيل."
    }
   ],
   "exercises": [
@@ -823,8 +912,8 @@ var DAYCONTENT = {
    {
     "kind": "text",
     "h": "Three routes, and the question that picks one",
-    "en": "Every data move into Business Central is one of three routes. Route one: copy setup values from an existing company in the same tenant. Route two: a configuration package or an Excel workbook, which is setup plus master data. Route three: the built-in cloud migration tools, which are for moving a whole on-premises system into Business Central online. The question that picks the route is not 'how much data' but 'what is the source'. Same tenant and only setup needed: copy. Different system and master data only: package or Excel. The customer already runs Business Central, NAV, GP, SL or another SQL database and wants everything: migration tools. Getting this wrong at the start is the most expensive mistake in the list, because a package is not built to carry history and a migration tool is not built to be quick. Why the route decision comes first: everything downstream inherits it. A package cannot carry ledger history, so choosing it for a customer who needs five years of transaction detail means discovering that in week six. A migration tool carries history but is built to move a whole system, so choosing it for six setup tables means an upgrade path, a version check and a cut-over plan for a job a workbook would finish in an afternoon. How you pick, in order: 1) name the source system exactly, including its version; 2) name what has to move — setup only, setup plus master data, or setup plus master data plus open balances and history; 3) check the source against the supported list; 4) only then choose the tool, and write the choice down with the reason.",
-    "ar": "أي نقل بيانات لبيزنس سنترال واحد من تلات طرق. الطريق الأول: تنسخ قيم إعدادات من شركة موجودة في نفس الـtenant. الطريق التاني: configuration package أو وركبوك إكسل، وده إعدادات + بيانات رئيسية. الطريق التالت: أدوات الـcloud migration المدمجة، ودي لنقل نظام on-premises كامل لبيزنس سنترال أونلاين. السؤال اللي بيختار الطريق مش «قد إيه داتا» لكن «المصدر إيه». نفس الـtenant ومحتاج إعدادات بس: انسخ. نظام تاني وبيانات رئيسية بس: باكدج أو إكسل. العميل شغال أصلاً على بيزنس سنترال أو NAV أو GP أو SL أو داتابيز SQL وعايز كل حاجة: أدوات الهجرة. الغلط هنا في الأول أغلى غلطة في القائمة، لأن الباكدج مش معمول يشيل تاريخ، وأداة الهجرة مش معمولة تبقى سريعة. وليه قرار الطريق هو الأول: كل حاجة بعده بتورثه. الباكدج مش بتشيل تاريخ قيود، فاختيارها لعميل محتاج خمس سنين تفاصيل معناه إنك تكتشف ده في الأسبوع السادس. وأداة الهجرة بتشيل التاريخ بس معمولة تنقل نظام كامل، فاختيارها لستة جداول إعدادات معناه مسار upgrade وفحص نسخة وخطة cut-over لشغل وركبوك كان هيخلصه في نص يوم. وإزاي تختار بالترتيب: ١) سمّي النظام المصدر بالظبط بنسخته. ٢) سمّي اللي لازم ينتقل — إعدادات بس، ولا إعدادات وبيانات رئيسية، ولا إعدادات وبيانات رئيسية وأرصدة مفتوحة وتاريخ. ٣) قارن المصدر بالقائمة المدعومة. ٤) بعد كده بس اختار الأداة، واكتب اختيارك مع السبب."
+    "en": "Every data move into Business Central is one of three routes. Route one: copy setup values from an existing company in the same tenant. Route two: a configuration package or an Excel workbook, which is setup plus master data. Route three: the built-in cloud migration tools, which are for moving the supported business data of an on-premises system into Business Central online. The question that picks the route is not 'how much data' but 'what is the source'. Same tenant and only setup needed: copy. Different system and master data only: package or Excel. The customer already runs Business Central, NAV, GP, SL or another SQL database and wants everything: migration tools. Getting this wrong at the start is the most expensive mistake in the list, because a package is not built to carry history and a migration tool is not built to be quick. Why the route decision comes first: everything downstream inherits it. A package cannot carry ledger history, so choosing it for a customer who needs five years of transaction detail means discovering that in week six. A migration tool carries history but is built to move a supported source, with its own setup and cut-over steps, so choosing it for six setup tables means an upgrade path, a version check and a cut-over plan for a job a workbook would finish in an afternoon. How you pick, in order: 1) name the source system exactly, including its version; 2) name what has to move — setup only, setup plus master data, or setup plus master data plus open balances and history; 3) check the source against the supported list; 4) only then choose the tool, and write the choice down with the reason.",
+    "ar": "أي نقل بيانات لبيزنس سنترال واحد من تلات طرق. الطريق الأول: تنسخ قيم إعدادات من شركة موجودة في نفس الـtenant. الطريق التاني: configuration package أو وركبوك إكسل، وده إعدادات + بيانات رئيسية. الطريق التالت: أدوات الـcloud migration المدمجة، ودي لنقل بيانات البيزنس المدعومة من نظام on-premises لبيزنس سنترال أونلاين، مش الكود ولا التخصيصات. السؤال اللي بيختار الطريق مش «قد إيه داتا» لكن «المصدر إيه». نفس الـtenant ومحتاج إعدادات بس: انسخ. نظام تاني وبيانات رئيسية بس: باكدج أو إكسل. العميل شغال أصلاً على بيزنس سنترال أو NAV أو GP أو SL أو داتابيز SQL وعايز كل حاجة: أدوات الهجرة. الغلط هنا في الأول أغلى غلطة في القائمة، لأن الباكدج مش معمول يشيل تاريخ، وأداة الهجرة مش معمولة تبقى سريعة. وليه قرار الطريق هو الأول: كل حاجة بعده بتورثه. الباكدج مش بتشيل تاريخ قيود، فاختيارها لعميل محتاج خمس سنين تفاصيل معناه إنك تكتشف ده في الأسبوع السادس. وأداة الهجرة بتشيل التاريخ بس معمولة تنقل مصدر مدعوم، بإعداداته وخطوات cut-over بتاعته، فاختيارها لستة جداول إعدادات معناه مسار upgrade وفحص نسخة وخطة cut-over لشغل وركبوك كان هيخلصه في نص يوم. وإزاي تختار بالترتيب: ١) سمّي النظام المصدر بالظبط بنسخته. ٢) سمّي اللي لازم ينتقل — إعدادات بس، ولا إعدادات وبيانات رئيسية، ولا إعدادات وبيانات رئيسية وأرصدة مفتوحة وتاريخ. ٣) قارن المصدر بالقائمة المدعومة. ٤) بعد كده بس اختار الأداة، واكتب اختيارك مع السبب."
    },
    {
     "kind": "table",
