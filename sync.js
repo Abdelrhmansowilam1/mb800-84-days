@@ -118,6 +118,10 @@
             .then(function (j) { gCfg = j && j.google_client_id ? j.google_client_id : ''; cb(gCfg); })
             .catch(function () { cb(''); });
     }
+    function runSnap() {
+        try { return window.__runSnapshot ? window.__runSnapshot() : { run: null, at: 0 }; }
+        catch (e) { return { run: null, at: 0 }; }
+    }
     function snapshot() {
         var s = getState() || {};
         return {
@@ -140,7 +144,10 @@
                 lbTrack: (window.LB && LB.track ? LB.track() : null),
                 lbWatch: (window.LB && LB.watchSnapshot ? LB.watchSnapshot() : null),
                 nameAt: s.nameAt || null,
-                time: s.time || { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {} }
+                time: s.time || { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {} },
+                /* the exam paper in progress travels too, so it opens on another device */
+                run: runSnap().run,
+                runAt: runSnap().at
             }
         };
     }

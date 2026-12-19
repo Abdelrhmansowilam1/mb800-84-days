@@ -46,6 +46,19 @@
     }
 
     var KEY = 'mb800.v1';
+    /* A stable id for this browser. Study time is kept per device so two devices
+       add up on the same day while one device syncing twice cannot double count. */
+    var DEVICE = (function () {
+        try {
+            var d = localStorage.getItem('mb800.dev');
+            if (!d) {
+                d = 'd' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+                localStorage.setItem('mb800.dev', d);
+            }
+            return d;
+        } catch (e) { return 'local'; }
+    })();
+    var TIME_MAPS = ['byDate', 'byDay', 'byTechDay', 'byM820'];
     var state = { done: [], tdone: [], mdone: [], marks: {}, marksAt: {}, doneLog: [], answers: {}, musts: {}, open: {}, seen: {}, lab: {}, time: null, last: null, mock: null, extOff: false, extExam: 'mb-800', paused: false, mapSeen: false, picks: {}, labDone: {}, examDate: null, examDateAt: null, examAsked: false, nameAt: null, firstSeen: null, lastSeen: null, lastStudyAt: null,
       notes: {}, bm: {}, review: {}, mockLog: [], practice: null, practiceWrong: {}, watched: {} };
 
@@ -1057,7 +1070,8 @@
         for (k = 0; k < fields.length; k++) if (Array.isArray(d[fields[k]])) state[fields[k]] = d[fields[k]];
         var maps = ['marks', 'marksAt', 'answers', 'lab', 'labDone', 'mock', 'picks', 'musts', 'open', 'seen'];
         for (k = 0; k < maps.length; k++) if (d[maps[k]] && typeof d[maps[k]] === 'object') state[maps[k]] = d[maps[k]];
-        if (d.time && typeof d.time === 'object') state.time = d.time;
+        if (d.time && typeof d.time === 'object') { state.time = d.time; recalcTime(); }
+        if (window.__adoptRun) window.__adoptRun(d.run || null, Number(d.runAt) || 0);
         if (d.examDate !== undefined) state.examDate = d.examDate;
         if (d.examDateAt !== undefined) state.examDateAt = d.examDateAt;
         if (d.examAsked !== undefined) state.examAsked = !!d.examAsked;
@@ -1766,13 +1780,49 @@
     }
     function pad2(x) { return (x < 10 ? '0' : '') + x; }
     function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    /* The sums shown anywhere are rebuilt from the per-device map, so a merge
+       from the server can never inflate them. */
+    function recalcTime(t) {
+        t = t || ensureTime();
+        var total = 0;
+        var sums = { byDate: {}, byDay: {}, byTechDay: {}, byM820: {} };
+        for (var id in t.dev) {
+            if (!Object.prototype.hasOwnProperty.call(t.dev, id)) continue;
+            var d = t.dev[id] || {};
+            total += Number(d.total) || 0;
+            for (var m = 0; m < TIME_MAPS.length; m++) {
+                var f = TIME_MAPS[m], src = d[f] || {}, dst = sums[f];
+                for (var k in src) {
+                    if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+                    dst[k] = (Number(dst[k]) || 0) + (Number(src[k]) || 0);
+                }
+            }
+        }
+        t.total = total;
+        for (var m2 = 0; m2 < TIME_MAPS.length; m2++) t[TIME_MAPS[m2]] = sums[TIME_MAPS[m2]];
+        return t;
+    }
     function ensureTime() {
-        if (!state.time) state.time = { total: 0, byDate: {}, byDay: {}, byTechDay: {} };
-        if (!state.time.byDate) state.time.byDate = {};
-        if (!state.time.byDay) state.time.byDay = {};
-        if (!state.time.byTechDay) state.time.byTechDay = {};
-        if (!state.time.byM820) state.time.byM820 = {};
+        if (!state.time) state.time = { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {}, dev: {} };
+        if (!state.time.dev || typeof state.time.dev !== 'object') {
+            /* older saved state: whatever this browser accumulated becomes this device's row */
+            state.time.dev = {};
+            state.time.dev[DEVICE] = {
+                total: Number(state.time.total) || 0,
+                byDate: state.time.byDate || {},
+                byDay: state.time.byDay || {},
+                byTechDay: state.time.byTechDay || {},
+                byM820: state.time.byM820 || {}
+            };
+        }
+        if (!state.time.dev[DEVICE]) state.time.dev[DEVICE] = { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {} };
         return state.time;
+    }
+    function devTime() {
+        var t = ensureTime();
+        var d = t.dev[DEVICE];
+        for (var m = 0; m < TIME_MAPS.length; m++) if (!d[TIME_MAPS[m]]) d[TIME_MAPS[m]] = {};
+        return d;
     }
     function fmtMin(sec) {
         sec = Math.max(0, Math.round(sec || 0));
@@ -1801,18 +1851,19 @@
     function tickTime() {
         if (state.paused) return;
         if (document.visibilityState && document.visibilityState !== 'visible') return;
-        var t = ensureTime();
         var TICK = 15;
         var now = new Date();
-        t.total += TICK;
+        var d = devTime();
+        d.total = (Number(d.total) || 0) + TICK;
         var dk = dateKey(now);
-        t.byDate[dk] = (t.byDate[dk] || 0) + TICK;
+        d.byDate[dk] = (Number(d.byDate[dk]) || 0) + TICK;
         var k = currentKey();
-        if (typeof k === 'number') t.byDay[k] = (t.byDay[k] || 0) + TICK;
+        if (typeof k === 'number') d.byDay[k] = (Number(d.byDay[k]) || 0) + TICK;
         else if (typeof k === 'string') {
-            if (k.charAt(0) === 'm') t.byM820[k] = (t.byM820[k] || 0) + TICK;
-            else t.byTechDay[k] = (t.byTechDay[k] || 0) + TICK;
+            if (k.charAt(0) === 'm') d.byM820[k] = (Number(d.byM820[k]) || 0) + TICK;
+            else d.byTechDay[k] = (Number(d.byTechDay[k]) || 0) + TICK;
         }
+        recalcTime();
         save();
         updateClock();
     }
@@ -2484,17 +2535,43 @@
     };
     var mockRun = null;
     var MOCKRUN_KEY = 'mb800.mockrun';
+    var MOCKRUN_AT = (function () { try { return Number(localStorage.getItem('mb800.mockrun.at')) || 0; } catch (e) { return 0; } })();
+    function setRunAt(v) { MOCKRUN_AT = v; try { localStorage.setItem('mb800.mockrun.at', String(v)); } catch (e) {} }
+    /* What travels to the server: the paper, where they are, and the answers.
+       The deadline is absolute, so the clock reads the same on any device. */
+    window.__runSnapshot = function () {
+        if (!mockRun || mockRun.phase !== 'run') return { run: null, at: MOCKRUN_AT };
+        return { run: { key: mockRun.key, paper: mockRun.paper, index: mockRun.index, answers: mockRun.answers,
+            marks: mockRun.marks, order: mockRun.order, deadline: mockRun.deadline }, at: MOCKRUN_AT };
+    };
+    /* A newer paper from the server replaces this browser's copy; a cleared one
+       (they submitted somewhere else) removes it here too. */
+    window.__adoptRun = function (run, at) {
+        if (!at || at <= MOCKRUN_AT) return;
+        setRunAt(at);
+        if (run && run.paper && run.paper.length) {
+            mockRun = { key: run.key || 'mb800', phase: 'run', paper: run.paper, index: run.index || 0,
+                answers: run.answers || {}, marks: run.marks || {}, order: run.order || {},
+                deadline: run.deadline, confirm: false };
+            try { localStorage.setItem(MOCKRUN_KEY, JSON.stringify({ key: mockRun.key, paper: mockRun.paper, index: mockRun.index, answers: mockRun.answers, marks: mockRun.marks, order: mockRun.order, deadline: mockRun.deadline })); } catch (e) {}
+        } else {
+            mockRun = null;
+            try { localStorage.removeItem(MOCKRUN_KEY); } catch (e) {}
+        }
+        if (currentPath() === '/mock' || currentPath() === '/mock820') { startTimer(); render(); }
+    };
     /* The paper lives in the browser, not only in memory: a refresh during a
        100-minute exam must not throw the attempt away. The deadline is stored as
        an absolute timestamp, so the clock keeps running across a reload. */
     function persistMockRun() {
         try {
-            if (!mockRun || mockRun.phase !== 'run') { localStorage.removeItem(MOCKRUN_KEY); return; }
+            if (!mockRun || mockRun.phase !== 'run') { localStorage.removeItem(MOCKRUN_KEY); setRunAt(Date.now()); return; }
             localStorage.setItem(MOCKRUN_KEY, JSON.stringify({
                 key: mockRun.key, paper: mockRun.paper, index: mockRun.index,
                 answers: mockRun.answers, marks: mockRun.marks, order: mockRun.order,
                 deadline: mockRun.deadline
             }));
+            setRunAt(Date.now());
         } catch (e) {}
     }
     function restoreMockRun() {
@@ -2761,6 +2838,7 @@
         if (state.mockLog.length > 40) state.mockLog = state.mockLog.slice(-40);
         state.lastStudyAt = Date.now();
         try { localStorage.removeItem(MOCKRUN_KEY); } catch (e) {}
+        setRunAt(Date.now());
         save();
         render();
     }

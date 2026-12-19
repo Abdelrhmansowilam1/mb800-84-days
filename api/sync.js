@@ -93,6 +93,51 @@ function unionLog(a, b) {
   out.sort((x, y) => x.at - y.at);
   return out.slice(-400);
 }
+/* Study time is kept per device, per date. Two devices used on the same day add
+   up (20 minutes on a phone plus 20 on a laptop is 40), while the same device
+   syncing twice cannot double count: the server keeps the max for that device. */
+function mergeDevTime(a, b) {
+  const out = {};
+  [a, b].forEach(m => {
+    if (!m || typeof m !== 'object') return;
+    Object.keys(m).forEach(id => {
+      const src = m[id] || {};
+      const dst = out[id] || (out[id] = { total: 0, byDate: {}, byDay: {}, byTechDay: {}, byM820: {} });
+      dst.total = Math.max(Number(dst.total) || 0, Number(src.total) || 0);
+      ['byDate', 'byDay', 'byTechDay', 'byM820'].forEach(f => { dst[f] = maxMap(dst[f], src[f]); });
+    });
+  });
+  return out;
+}
+function sumMap(dev, field) {
+  const out = {};
+  Object.keys(dev).forEach(id => {
+    const m = (dev[id] || {})[field] || {};
+    Object.keys(m).forEach(k => { out[k] = (Number(out[k]) || 0) + (Number(m[k]) || 0); });
+  });
+  return out;
+}
+function mergedTime(a, b) {
+  a = a || {}; b = b || {};
+  /* an old snapshot has no per-device map: fold its totals in under "legacy" */
+  const legacy = (t) => {
+    if (t.dev && typeof t.dev === 'object' && Object.keys(t.dev).length) return t.dev;
+    if (!t.byDate && !t.total) return null;
+    return { legacy: { total: Number(t.total) || 0, byDate: t.byDate || {}, byDay: t.byDay || {}, byTechDay: t.byTechDay || {}, byM820: t.byM820 || {} } };
+  };
+  const dev = mergeDevTime(legacy(a), legacy(b));
+  let total = 0;
+  Object.keys(dev).forEach(id => { total += Number(dev[id].total) || 0; });
+  return {
+    dev: dev,
+    total: total,
+    byDate: sumMap(dev, 'byDate'),
+    byDay: sumMap(dev, 'byDay'),
+    byTechDay: sumMap(dev, 'byTechDay'),
+    byM820: sumMap(dev, 'byM820')
+  };
+}
+
 function mergeMap(oldV, newV, preferNew) {
   const out = Object.assign({}, oldV || {});
   Object.keys(newV || {}).forEach(k => {
@@ -183,6 +228,8 @@ function merge(oldS, newS) {
       lbWatch = { me: newer.me || null, above: Array.isArray(newer.above) ? newer.above.slice(0, 60) : [], seen };
     }
   }
+  const runAtO = Number(o.runAt) || 0, runAtN = Number(n.runAt) || 0;
+  const runWinner = runAtN >= runAtO ? { run: n.run || null, at: runAtN } : { run: o.run || null, at: runAtO };
   const labDone = Object.assign({}, o.labDone || {});
   Object.keys(n.labDone || {}).forEach(k => { if (n.labDone[k] || labDone[k]) labDone[k] = true; });
   return {
@@ -217,13 +264,11 @@ function merge(oldS, newS) {
       examDate: newerExam.examDate || null,
       examDateAt: examAt || null,
       examAsked: !!(n.examAsked || o.examAsked),
-      time: {
-        total: Math.max(Number((o.time || {}).total) || 0, Number((n.time || {}).total) || 0),
-        byDate: maxMap((o.time || {}).byDate, (n.time || {}).byDate),
-        byDay: maxMap((o.time || {}).byDay, (n.time || {}).byDay),
-        byTechDay: maxMap((o.time || {}).byTechDay, (n.time || {}).byTechDay),
-        byM820: maxMap((o.time || {}).byM820, (n.time || {}).byM820)
-      }
+      time: mergedTime(o.time, n.time),
+      /* the exam paper in progress: the newest edit wins, and a cleared paper
+         (someone submitted) beats an older one so it does not come back */
+      run: runWinner.run,
+      runAt: runWinner.at
     }
   };
 }
