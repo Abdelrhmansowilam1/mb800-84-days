@@ -1764,3 +1764,17 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   .mockgrid { grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 5px; }
   .mg { padding: 6px 0; }
 }
+
+/* The nav is one scrolling row on a phone. Fade its right edge so the cut reads
+   as "there is more to the right" instead of a broken label. Nothing about the
+   layout changes: same row, same height. */
+@media (max-width: 560px) {
+  #nav {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), rgba(0,0,0,0));
+    mask-image: linear-gradient(to right, #000 calc(100% - 30px), rgba(0,0,0,0));
+  }
+  #nav.nav-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

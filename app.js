@@ -3575,6 +3575,18 @@
         }
     }
 
+    /* the nav scrolls sideways on a phone; drop the fade once it is at the end */
+    function navFade() {
+        var n = el('nav');
+        if (!n) return;
+        var more = (n.scrollWidth - n.clientWidth - n.scrollLeft) > 6;
+        if (more) n.classList.remove('nav-end'); else n.classList.add('nav-end');
+    }
+    document.addEventListener('scroll', function (e) {
+        if (e.target && e.target.id === 'nav') navFade();
+    }, true);
+    window.addEventListener('resize', navFade);
+
     function render() {
         var path = currentPath();
         var routeChanged = (path !== lastRenderedPath);
@@ -3588,6 +3600,7 @@
         if (old && old.parentNode) old.parentNode.removeChild(old);
         recordPlace();
         renderNav(path);
+        navFade();
         updateExamChip();
         updatePauseBtn();
         var app = el('app');
