@@ -25059,8 +25059,8 @@ var DAYCONTENT = {
    },
    {
     "h": "Publish is three jobs wearing one button",
-    "en": "The publish command compiles the AL into a package, publishes that package into the environment's application database, and installs it for the tenant. They are three different failures: compile is your code, publish is the platform accepting it, install is the tenant running it. How to publish an empty extension and prove it landed: press F5, wait for the status bar to say the publish succeeded, then open Extension Management in the sandbox and find your extension by name and version, and open the Extension Detail page to see the objects it added. Why the proof matters more than the message: the publish message says the package arrived, and the install is what makes the objects appear, and the two can disagree when the extension needs a dependency the tenant does not have. Example with numbers: an empty extension of 4 objects publishes in about 15 seconds and installs in 3, and the first time it fails it will be a dependency or an app.json id, not the AL.",
-    "ar": "أمر الـpublish بيترجم الـAL لباكدج، وبينشر الباكدج في قاعدة بيانات تطبيق البيئة، ويثبّته للـtenant. وتلاتتهم فشل مختلف: الترجمة كودك، والنشر المنصة بتقبل، والتثبيت الـtenant بيشغّله. وإزاي تنشر امتداد فاضي وتثبت إنه وصل: دوس F5، واستنى شريط الحالة يقول إن النشر نجح، وبعدها افتح Extension Management في الـsandbox ولاقي امتدادك بالاسم والإصدار، وافتح صفحة Extension Detail تشوف الكائنات اللي ضافها. وليه الإثبات أهم من الرسالة: رسالة النشر بتقول الباكدج وصل، والتثبيت هو اللي بيخلّي الكائنات تظهر، والاتنين ينفع يتخالفوا لما الامتداد محتاج dependency مش موجود عند الـtenant. مثال بالأرقام: امتداد فاضي بـ4 كائنات بيتنشر في حوالي 15 ثانية وبيتثبت في 3، وأول مرة يفشل هيكون dependency أو id في app.json، مش الـAL."
+    "en": "The publish command compiles the AL into a package, publishes that package into the environment's application database, synchronizes the tenant database schema with it, and installs it for the tenant. They are three different failures: compile is your code, publish is the platform accepting it, install is the tenant running it. How to publish an empty extension and prove it landed: press F5, wait for the status bar to say the publish succeeded, then open Extension Management in the sandbox and find your extension by name and version, and open the Extension Detail page to see the objects it added. Why the proof matters more than the message: the publish message says the package arrived, and the install is what makes the objects appear, and the two can disagree when the extension needs a dependency the tenant does not have. Example with numbers: an empty extension of 4 objects publishes in about 15 seconds and installs in 3, and the first time it fails it will be a dependency or an app.json id, not the AL.",
+    "ar": "أمر الـpublish بيترجم الـAL لباكدج، وبينشر الباكدج في قاعدة بيانات تطبيق البيئة، ويزامن schema قاعدة بيانات الـtenant معاه، ويثبّته للـtenant. وتلاتتهم فشل مختلف: الترجمة كودك، والنشر المنصة بتقبل، والتثبيت الـtenant بيشغّله. وإزاي تنشر امتداد فاضي وتثبت إنه وصل: دوس F5، واستنى شريط الحالة يقول إن النشر نجح، وبعدها افتح Extension Management في الـsandbox ولاقي امتدادك بالاسم والإصدار، وافتح صفحة Extension Detail تشوف الكائنات اللي ضافها. وليه الإثبات أهم من الرسالة: رسالة النشر بتقول الباكدج وصل، والتثبيت هو اللي بيخلّي الكائنات تظهر، والاتنين ينفع يتخالفوا لما الامتداد محتاج dependency مش موجود عند الـtenant. مثال بالأرقام: امتداد فاضي بـ4 كائنات بيتنشر في حوالي 15 ثانية وبيتثبت في 3، وأول مرة يفشل هيكون dependency أو id في app.json، مش الـAL."
    },
    {
     "kind": "table",
@@ -51839,7 +51839,7 @@ var DAYCONTENT = {
    {
     "kind": "steps",
     "h": "The go or no-go checklist, before any code",
-    "en": "Six questions in this order. A no on any of the first three ends the project politely, which is a service to the customer.",
+    "en": "Eight questions in this order. A no on any of the first three ends the project politely, which is a service to the customer.",
     "items": [
      {
       "en": "Is there a real decision here, or a task the user would rather not do twice? A Copilot feature on a task nobody minds doing is a demo, not a product.",
@@ -51913,7 +51913,7 @@ var DAYCONTENT = {
       "ar": "قرر مدة الاحتفاظ بالـprompts والمخرجات. لو بتحفظها شهر، قول كده؛ ولو بتحفظها للأبد، قول ده كمان، لأن مسؤول حماية البيانات عند العميل هيسأل السؤال ده بالظبط."
      }
     ],
-    "ar": "والحد اللي بتكتبه قبل الكود هو الجملة اللي بتنقذ الديمو: الميزة دي بتقترح، والإنسان بيقرر، والسجل بيوري الاتنين."
+    "ar": "التكنولوجيا هي الجزء السهل. الخطوات دي هي المحادثة اللي بتقرر إذا كانت الميزة تستاهل تتعمل أصلًا، وهي بتمشي على حدود الاستخدام المقصود اللي فوق. والحد اللي بتكتبه قبل الكود هو الجملة اللي بتنقذ الديمو: الميزة دي بتقترح، والإنسان بيقرر، والسجل بيوري الاتنين."
    },
    {
     "kind": "list",
@@ -52638,7 +52638,7 @@ var DAYCONTENT = {
       "What happens when the agent gets work, and when does it need a human"
      ]
     ],
-    "ar": "والواجهات هي العقد: ميزة محتاجة رابعة هي ميزة محتاجة منتج تاني، مش prompt أكبر.",
+    "ar": "عشان تعرّف agent في AL بتوسّع الـenum اللي بيعرّف أنواع الـagents المتاحة وتنفّذ التلاتة دول. التقسيم هو التصميم: إنشاء، وبيانات وصفية، وتنفيذ. والواجهات هي العقد: ميزة محتاجة رابعة هي ميزة محتاجة منتج تاني، مش prompt أكبر.",
     "rowsAr": [
      [
       "IAgentFactory",
